@@ -409,7 +409,13 @@ ${(s.blocks || []).map(b => block(b, c, page, T)).join('\n')}${s.legend ? '\n<!-
   // 先整页画一遍,数出每一档出处各有几处;再正式画(首屏的成色条要用这些数)
   const dry = makeCtx(figs); hero(page, dry, T, { strip: '', block: '' }); body(dry);
   const total = Object.values(dry.grades).reduce((a, x) => a + x, 0), assay = assayHtml(dry.grades, total);
-  const c = makeCtx(figs), heroHtml = hero(page, c, T, assay), secs = body(c).replace('<!--legend-->', () => legend(c));
+  // 「这一页的话有多硬」放哪:hero 首屏(默认)· end 页尾 · off 不出。周报、日报这类进度页用 end:
+  // 读者先要知道这段时间推了什么,出处统计放首屏会抢掉判断的位置(summary-writing 第 2 节)
+  const where = page.firm || 'hero';
+  if (!['hero', 'end', 'off'].includes(where)) throw new Error(`page.json 的 firm 只能是 hero / end / off,写的是 ${JSON.stringify(page.firm)}`);
+  const heroAssay = where === 'hero' ? assay : { strip: assay.strip, block: '' };
+  const endAssay = where === 'end' && assay.block ? `\n<section class="rb-sec rb-sec-assay" id="firm-tally"><div class="rb-body">${assay.block}</div></section>` : '';
+  const c = makeCtx(figs), heroHtml = hero(page, c, T, heroAssay), secs = body(c).replace('<!--legend-->', () => legend(c)) + endAssay;
   const nav = (page.sections || []).filter(s => s.nav !== false).map((s, i) => ({ id: s.id, t: s.nav || s.title, n: String(i + 1).padStart(2, '0') }));
   const footer = [].concat(page.footer || []).map(f => `<p>${c.inline(f)}</p>`).join('\n  ');
   const taste = o.taste && Object.keys(o.taste).length ? ` data-taste='${JSON.stringify(o.taste)}'` : '';
@@ -432,7 +438,7 @@ ${o.extraCss}
 </style>` : ''}
 </head>
 <body class="rb-page"${taste}>
-<div class="rb-strip" aria-hidden="true">${assay.strip}</div>
+<div class="rb-strip" aria-hidden="true">${where === 'off' ? '' : assay.strip}</div>
 <header class="rb-top"><div class="rb-wrap rb-top-in">
   <a class="rb-brand" href="#top">RISO BRIEF</a>
   <p class="rb-crumb"><span>${esc(page.kind || '总结')}</span>${page.date ? `<span>${esc(page.date)}</span>` : ''}</p>
@@ -449,7 +455,7 @@ ${secs}
 </div>
 </main>
 <footer class="rb-foot"><div class="rb-wrap">
-  <div class="rb-strip" aria-hidden="true">${assay.strip}</div>
+  <div class="rb-strip" aria-hidden="true">${where === 'off' ? '' : assay.strip}</div>
   ${footer}
 </div></footer>
 ${(o.scripts || []).map(s => `<script src="${s}"></script>`).join('\n')}
