@@ -50,6 +50,7 @@ const ROSTER = {
   'hardware-3d': 'systems',
   'explain-ladder': 'systems',
   'kernel-explain': 'systems',
+  'summary-writing': 'systems',
 
   'anthropic-design': 'design',
   'apple-design': 'design',
