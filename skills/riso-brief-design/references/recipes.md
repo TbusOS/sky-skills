@@ -309,7 +309,7 @@
 ### `agenda` 会上的时间花在哪
 
 - `agenda-meeting`:会议纪要：时间花在哪。标题:「90 分钟的会,31 分钟花在「模具归谁」上,最后是分歧」
-- `agenda-weekly`:例会。标题:「例会 55 分钟,3 个议题有结论,1 个留到下周」
+- `agenda-weekly`:例会。标题:「例会 55 分钟,2 个议题达成共识,2 个还没拍板」
 
 字段:
 
@@ -320,11 +320,23 @@
 - `total`: number
 - `n`: number
 - `longest`: { name, minutes, outcome, outcomeZh, pct }
-- `unresolved`: number
-- `unresolvedPct`: number
-- `unresolvedN`: number
-- `resolvedN`: number
-- `longestUnresolved`: boolean
+- `longestUnsettled`: boolean
+- `agreeN`: number
+- `agreeMin`: number
+- `agreePct`: number
+- `leanN`: number
+- `leanMin`: number
+- `leanPct`: number
+- `splitN`: number
+- `splitMin`: number
+- `splitPct`: number
+- `openN`: number
+- `openMin`: number
+- `openPct`: number
+- `unsettledN`: number
+- `unsettledMin`: number
+- `unsettledPct`: number
+- `unsettledNames`: […]
 
 ## 决策:什么情况下要改主意
 

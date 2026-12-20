@@ -162,19 +162,31 @@
     },
     eg: { id: 'time', title: '{=f.total} 分钟的会,{=f.longest.minutes} 分钟花在「{=f.longest.name}」上', spec: { type: 'agenda', items: [{ name: '报价', minutes: 16, outcome: 'agree' }, { name: '模具归谁', minutes: 33, outcome: 'split' }, { name: '谁去查诉讼', minutes: 8, outcome: 'open' }] } }
   }, function (s, c) {
+    // 共识、倾向、分歧、待定分开数、分开算时间。倾向不是结论:以前 lean 被算进「有结论」,
+    // 例会图例 12 分钟倾向 + 20 分钟待定只报 36% 没结论,实际没拍板的是 58%,正好跨过图注说的「一半」那条线
     var M = R.MARKS, it = s.items, total = it.reduce(function (a, i) { return a + i.minutes; }, 0), longest = it.slice().sort(function (a, b) { return b.minutes - a.minutes; })[0];
-    var un = it.filter(function (i) { return i.outcome === 'split' || i.outcome === 'open'; }), unM = un.reduce(function (a, i) { return a + i.minutes; }, 0);
-    var facts = { total: total, n: it.length, longest: { name: longest.name, minutes: longest.minutes, outcome: longest.outcome, outcomeZh: M[longest.outcome].zh, pct: Math.round(longest.minutes / total * 100) },
-      unresolved: unM, unresolvedPct: Math.round(unM / total * 100), unresolvedN: un.length, resolvedN: it.length - un.length, longestUnresolved: longest.outcome === 'split' || longest.outcome === 'open' };
+    var of = function (o) { return it.filter(function (i) { return i.outcome === o; }); }, mins = function (l) { return l.reduce(function (a, i) { return a + i.minutes; }, 0); }, pct = function (m) { return total ? Math.round(m / total * 100) : 0; };
+    var facts = { total: total, n: it.length, longest: { name: longest.name, minutes: longest.minutes, outcome: longest.outcome, outcomeZh: M[longest.outcome].zh, pct: pct(longest.minutes) }, longestUnsettled: longest.outcome !== 'agree' };
+    ['agree', 'lean', 'split', 'open'].forEach(function (o) { var l = of(o); facts[o + 'N'] = l.length; facts[o + 'Min'] = mins(l); facts[o + 'Pct'] = pct(mins(l)); });
+    var uns = it.filter(function (i) { return i.outcome !== 'agree'; });
+    facts.unsettledN = uns.length; facts.unsettledMin = mins(uns); facts.unsettledPct = pct(mins(uns)); facts.unsettledNames = uns.map(function (i) { return i.name; });
     var bh = (c.narrow ? 30 : 40) * c.wt, gap = 3, usable = c.W - gap * (it.length - 1), x = 0, by = 26;
+    // 分歧:一段连续的灰底,时长只表示议题谈了多久;分歧用第二种记号(蓝、珊瑚两个点)表示,不再劈成两半
+    function pair(cx, cy, r) { c.ci(cx - r * .95, cy, r, 'fb'); c.ci(cx + r * .95, cy, r, 'fc'); }
     function seg(xx, yy, w, hh, o, pt) {
       if (o === 'agree') c.r(xx, yy, w, hh, 'fv', { r: 3, pt: pt });
       else if (o === 'lean') { c.r(xx, yy, w, hh, 'fvt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sv', { r: 2.5, sw: 1.5 }); }
-      else if (o === 'split') { c.r(xx, yy, w / 2, hh, 'fb', { r: 3, pt: pt }); c.r(xx + w / 2, yy, w / 2, hh, 'fc', { r: 3 }); }
+      else if (o === 'split') { c.r(xx, yy, w, hh, 'fkt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sk', { r: 2.5, sw: 1.5 }); }
       else { c.r(xx, yy, w, hh, 'fy', { r: 3, pt: pt }); c.r(xx + .5, yy + .5, w - 1, hh - 1, 'fn sk', { r: 2.6, sw: 1 }); }
     }
     c.t(0, 14, '开始', { size: 12, cls: 't3' }); c.t(c.W, 14, '共 ' + total + ' ' + (s.unit || '分钟'), { size: 12, cls: 'w7', a: 'end', v: total });
-    it.forEach(function (i, k) { var w = Math.max(8, usable * i.minutes / total); seg(x, by, w, bh, i.outcome, 1); if (w > 30) c.t(x + (i.outcome === 'split' ? w / 4 : w / 2), by + bh / 2 + 4.5, String(k + 1), { size: 12.5, cls: 'w9 ' + (i.outcome === 'agree' ? 'tov' : i.outcome === 'open' ? 'toy' : i.outcome === 'lean' ? 'tv' : 'tob'), a: 'middle' }); x += w + gap; });
+    it.forEach(function (i, k) {
+      var w = Math.max(8, usable * i.minutes / total), cx = x + w / 2, cy = by + bh / 2, sp = i.outcome === 'split';
+      seg(x, by, w, bh, i.outcome, 1);
+      if (w > (sp ? 44 : 30)) c.t(sp ? cx - 9 : cx, cy + 4.5, String(k + 1), { size: 12.5, cls: 'w9 ' + (i.outcome === 'agree' ? 'tov' : i.outcome === 'open' ? 'toy' : i.outcome === 'lean' ? 'tv' : ''), a: 'middle' });
+      if (sp) pair(w > 44 ? cx + 11 : cx, cy, 4.6);
+      x += w + gap;
+    });
     var y = by + bh + 18, rh = c.narrow ? 52 : 40, vmax = longest.minutes;
     it.forEach(function (i, k) {
       var yy = y + k * rh, soft = i.outcome === 'split' || i.outcome === 'open', big = i === longest;
