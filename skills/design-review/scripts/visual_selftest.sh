@@ -273,6 +273,24 @@ page "" "<p>recognised by its link</p>" | sed 's|<title>t</title>|<title>t</titl
 out="$(raw "$R/bylink.html")"
 t "$(has "$out" "cannot tell which style")" "no" "and from a <link href=…/riso-brief.css>"
 t "$(has "$out" "brand not visible in top region: \"riso-brief")" "yes" "and it is checked as that style"
+# 路径里有 skills/<名>-design/、名字也带连字符，但没有登记过这个风格：正则抓得到 foo-bar，
+# SKILL_SIGNATURES 里没有它，必须照样拒绝 —— 不能因为路径「长得像」就当认出来了。
+mkdir -p "$D/skills/foo-bar-design"
+page "" "<p>an unregistered hyphenated style</p>" > "$D/skills/foo-bar-design/unknown.html"
+out="$(raw "$R/skills/foo-bar-design/unknown.html")"; rc=$?
+t "$rc" "2" "skills/foo-bar-design/ (hyphenated, but no style registered under it) is refused"
+t "$(has "$out" "cannot tell which style")" "yes" "with the same refusal as a page of no style"
+# --skill=none 只给谁都认不出的页用。认得出的页再说 none，就是把它那一套品牌色和串风格检查关掉，
+# 正是这一节要堵的「跳过」，所以也拒绝。路径和 <link> 两条认法各测一次。
+out="$(raw --skill=none "$R/skills/riso-brief-design/bypath.html")"; rc=$?
+t "$rc" "2" "--skill=none on a page recognised from its path is refused"
+t "$(has "$out" "recognised as riso-brief")" "yes" "and the refusal names the style it was recognised as"
+t "$(has "$out" "error(s)")" "no" "and prints no summary line"
+out="$(raw --skill=none "$R/bylink.html")"; rc=$?
+t "$rc" "2" "--skill=none on a page recognised from its <link> is refused too"
+# --skill=none 放行的那一页，其余检查照常跑完：结果行在（上面只验了不拒绝、说了跳过哪两项）。
+out="$(raw --skill=none "$R/nostyle.html")"
+t "$(grep -cE '^visual-audit: (OK|[0-9]+ error\(s\))' <<<"$out")" "1" "--skill=none still runs every other check and prints the summary line"
 
 echo ""
 echo "$pass passed, $fail failed"

@@ -67,9 +67,13 @@ async function canonicalPages(skill) {
 
 // Run visual-audit on one page; return {errors, warnings}. visual-audit prints
 // a summary line:  "visual-audit: N error(s), M warning(s)  (path)".
-function audit(htmlPath, theme) {
+// The skill is passed on, not left to visual-audit to recognise from the path:
+// every page here is one of that skill's canonicals, so the answer is known, and
+// a page visual-audit cannot place is refused (exit 2) — which this gate, reading
+// stdout only, would see as nothing more than a missing summary line.
+function audit(htmlPath, theme, skill) {
   return new Promise((res) => {
-    const args = [AUDIT];
+    const args = [AUDIT, `--skill=${skill}`];
     if (theme) args.push(`--theme=${theme}`);
     args.push(htmlPath);
     execFile('node', args, { cwd: REPO_ROOT, maxBuffer: 32 * 1024 * 1024 }, (err, stdout) => {
@@ -89,7 +93,7 @@ async function scoreAll(skill, theme) {
   const result = {};
   for (const p of pages) {
     process.stderr.write(`  auditing ${skill}/${p.name}…\r`);
-    result[p.name] = await audit(p.path, theme);
+    result[p.name] = await audit(p.path, theme, skill);
   }
   process.stderr.write(' '.repeat(40) + '\r');
   return result;

@@ -14,7 +14,7 @@
 //
 // Usage:
 //   node audit.mjs <path-or-url>
-//                  [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief]
+//                  [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief|none]
 //                  [--out=<dir>]
 //                  [--repo=<path>]            // webroot for serving CSS/img
 //                  [--include='**/*.html']    // glob (NB: simple substring, not glob)
@@ -157,6 +157,8 @@ function printHelp() {
     '',
     'flags:',
     '  --skill=<name>          force skill (anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief); auto-detect otherwise',
+    '                          --skill=none: no style. visual-audit skips brand + cross-skill and says so;',
+    '                          verify.py is not told (it has no "no style") and auto-detects as before',
     '  --out=<dir>             where to write reports (default <repo>/shots/)',
     '  --repo=<path>           webroot for visual-audit static server',
     '  --include=<substr>      filename filter (default ".html")',
@@ -270,7 +272,9 @@ console.log('');
 // ---------- per-file gate runners ----------
 function runVerify(htmlAbs) {
   const args = [VERIFY];
-  if (skill) args.push(`--skill=${skill}`);
+  // none ("belongs to no style") is visual-audit's answer only: verify.py would
+  // reject it as an unknown name, so it is not told and auto-detects as before.
+  if (skill && skill !== 'none') args.push(`--skill=${skill}`);
   if (allowMonolingual) args.push('--allow-monolingual');
   args.push(htmlAbs);
   const r = spawnSync('python3', args, { cwd: repoAbs, encoding: 'utf8' });

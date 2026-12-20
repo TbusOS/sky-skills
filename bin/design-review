@@ -31,6 +31,11 @@
 #   --no-design-md     Ignore a DESIGN.md that would otherwise apply.
 #   --skill=<name>     Force a skill: anthropic | apple | ember | sage | glass | eclat | lectern | atelier | primer | relief | graphite | riso-brief.
 #                      If omitted, verify.py auto-detects from the HTML's <link>.
+#                      --skill=none: the page belongs to no style. Only gate 2 takes
+#                      it (visual-audit skips brand-presence and cross-skill there and
+#                      says so; it refuses none on a page it recognises). verify.py and
+#                      the critics have no "no style", so they are not told and
+#                      auto-detect as before.
 #   --lang=<list>      en | zh | en,zh — forwarded to visual-audit, screenshot
 #                      and pixel-gate. Omitted: gate 2 and each gate-5 capture
 #                      run the page as authored, and a page that carries
@@ -413,7 +418,10 @@ MULTI_CRITIC_SCRIPT="$SKY_ROOT/skills/design-review/scripts/multi-critic.mjs"
 LEARN_SCRIPT="$SKY_ROOT/skills/design-review/scripts/learning-loop.mjs"
 
 SKILL_FLAG=()
-[ -n "$SKILL" ] && SKILL_FLAG=("--skill=$SKILL")
+# none 只对 gate 2(visual-audit)有意义。verify.py 和 critic 没有「不属于任何风格」这一档,
+# 传过去会被当成不认识的名字拒掉(verify.py 直接退出,set -e 下整个脚本停在 gate 1),
+# 所以不传,让它们照旧自己认。gate 2 那边用的是 $SKILL 本身,不受这里影响。
+[ -n "$SKILL" ] && [ "$SKILL" != "none" ] && SKILL_FLAG=("--skill=$SKILL")
 
 PIXEL_GATE="${PIXEL_GATE:-}"
 PIXEL_BASELINE="${PIXEL_BASELINE:-}"
@@ -536,6 +544,10 @@ for theme in "${THEMES[@]}"; do
       ( cd "$REPO" && node "$VISUAL" "${VL_FLAGS[@]}" "${DESIGN_WAIVERS[@]}" "${DESIGN_WAIVE_QUIET[@]}" "$html" ) || rc=$?
       if [ "$rc" -eq 4 ]; then
         exit_visual_lang=1
+      elif [ "$rc" -eq 2 ]; then
+        # 2 = visual-audit 没开审就停了(认不出风格、--skill=none 用在认得出的页、参数错)。
+        # 那一页什么都没审,不能和「审了、有 error」混成同一句话。
+        exit_visual_refused=1
       elif [ "$rc" -ne 0 ]; then
         exit_visual=1
       fi
@@ -547,6 +559,13 @@ if [ "${exit_visual_lang:-0}" -ne 0 ]; then
   echo "✗ visual-audit skipped a page: --lang never took on it, so nothing was" >&2
   echo "  audited in that language. A clean line there would have been about the" >&2
   echo "  other language. Fix the page's html[data-lang] rules, or drop --lang." >&2
+  exit 1
+fi
+if [ "${exit_visual_refused:-0}" -ne 0 ]; then
+  echo ""
+  echo "✗ visual-audit stopped before auditing a page (exit 2, its reason is printed above):" >&2
+  echo "  nothing was checked on it. If it could not tell the page's style, name it with" >&2
+  echo "  --skill=<name>, or --skill=none for a page that really belongs to no style." >&2
   exit 1
 fi
 if [ "$exit_visual" -ne 0 ]; then
@@ -748,7 +767,7 @@ if [ -n "$CRITIC" ]; then
     echo ""
     echo "━━ critic.mjs · LLM taste, outside the numbered gates (solo critic prompt)   $html"
     critic_args=("$html")
-    [ -n "$SKILL" ] && critic_args+=("--skill=$SKILL")
+    [ -n "$SKILL" ] && [ "$SKILL" != "none" ] && critic_args+=("--skill=$SKILL")
     [ -n "$PAGE" ]  && critic_args+=("--page=$PAGE")
     critic_args+=("--out=$critic_prompt")
     if ( cd "$REPO" && node "$CRITIC_SCRIPT" "${critic_args[@]}" ); then
@@ -766,7 +785,7 @@ if [ -n "$MULTI_CRITIC" ]; then
     echo ""
     echo "━━ multi-critic.mjs · LLM taste, outside the numbered gates (4 specialists — composition/copy/illustration/brand)   $html"
     mc_args=("$html")
-    [ -n "$SKILL" ] && mc_args+=("--skill=$SKILL")
+    [ -n "$SKILL" ] && [ "$SKILL" != "none" ] && mc_args+=("--skill=$SKILL")
     [ -n "$PAGE" ]  && mc_args+=("--page=$PAGE")
     mc_args+=("--out-dir=$OUT_DIR")
     if ! ( cd "$REPO" && node "$MULTI_CRITIC_SCRIPT" "${mc_args[@]}" >/dev/null ); then
@@ -862,8 +881,12 @@ skill_check_list() {
     riso-brief)
       # 图例、展示页、示范页都是 build.mjs 从数据生成的:源码改了没重建、
       # 或有人手改了生成物,--check 抓得到
+      # check_figures:图里印出来的每个数和数据对得上、窄版图一张不缺(约 0.3 秒)
+      # check_taste --self-test:八个口味量改值必变、删掉实现必报(约 18 秒,开浏览器量)
       printf '%s\n' \
-        "node|skills/riso-brief-design/scripts/build.mjs --check"
+        "node|skills/riso-brief-design/scripts/build.mjs --check" \
+        "node|skills/riso-brief-design/scripts/check_figures.mjs" \
+        "node|skills/riso-brief-design/scripts/check_taste.mjs --self-test"
       ;;
     glass)
       # 水珠光标的折射必须落在位移图说的位置(元素带 rotate() 会错位)。

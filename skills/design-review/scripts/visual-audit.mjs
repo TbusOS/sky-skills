@@ -38,7 +38,9 @@
 //                         brand-presence and cross-skill checks used to be skipped
 //                         for it without a word. --skill=none says "this page
 //                         belongs to no style": both checks are skipped and the
-//                         run prints that it skipped them.
+//                         run prints that it skipped them. It is refused (exit 2)
+//                         on a page that IS recognised — there it would only
+//                         turn that style's checks off.
 //   --ignore-intentional  Suppress contrast warnings for colour pairs explicitly
 //                         documented as brand-intentional in INTENTIONAL_EXCEPTIONS
 //                         (e.g. white on anthropic orange #d97757 is a known 3.12
@@ -600,7 +602,20 @@ if (skillArg && skillArg !== 'none' && !SKILL_SIGNATURES[skillArg]) {
   process.exit(2);
 }
 const skillDeclaredNone = skillArg === 'none';
-const skillId = skillDeclaredNone ? null : (skillArg || detectSkill(target, rawHtml));
+const detectedSkill = detectSkill(target, rawHtml);
+// --skill=none is the answer for a page nothing recognises. Said of a page whose
+// path or <link> already names a style, it would be a switch that turns that
+// style's brand-presence and cross-skill checks off — the skip this block exists
+// to end, only spelled out. Wrappers forward one --skill to every page they are
+// given, so a styled page can receive it without anyone having meant that page.
+if (skillDeclaredNone && detectedSkill) {
+  console.error(`visual-audit: --skill=none, but this page is recognised as ${detectedSkill}  (${target})`);
+  console.error('  Its path has skills/<name>-design/ in it, or it links <name>.css. --skill=none');
+  console.error('  would switch its brand-presence and cross-skill checks off. Nothing was audited.');
+  console.error(`  Drop --skill=none (it is then checked as ${detectedSkill}), or name the style it really is.`);
+  process.exit(2);
+}
+const skillId = skillDeclaredNone ? null : (skillArg || detectedSkill);
 if (!skillId && !skillDeclaredNone) {
   console.error(`visual-audit: cannot tell which style this page belongs to  (${target})`);
   console.error('  Its path has no skills/<name>-design/ in it, and the page has no');
