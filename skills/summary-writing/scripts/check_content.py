@@ -4,21 +4,32 @@
     python3 check_content.py content.json                 # 内容稿(材料清单写在 json 的 sources 字段)
     python3 check_content.py page.html --sources sources.md
     python3 check_content.py page.html --sources sources.md --skip C4
+    python3 check_content.py page.html --sources sources.md --audience team \\
+        --allow-names team.txt --block-names external.txt    # 给团队、老板、外部看的页面
     python3 check_content.py --self-test
 
-查六项:
+查八项:
   C0 有答案句        内容稿要有 answer;HTML 认得出答案句(riso-brief 的 .rb-answer)才查,认不出就说跳过
   C1 免责句密度      正文里挂着「未查到 / 待确认 / 还不知道 / 只限 / 不能直接」这类话的段落太多
   C2 首屏不放出处统计 首屏(答案句、导语、首屏块)里出现「有多硬」「共 N 处出处」这类元数据
   C3 每节先给判断    每节的标题加第一段,只写了做了什么,没有一句判断
   C4 下一步有人有日子 下一步、待办里的每条,要写谁做或哪天前
   C5 材料清单读全了  材料清单文件在,每一行写了读没读;读了一部分要写读到哪,没读要写为什么
+  C6 来源式小标题    小标题按「谁说了什么 / 手上有几条 / 还碰过几家 / 这周见了谁」排,不是一句判断。
+                     「原话 / 牵线的人 / 人脉 / 联系人」这一类只在 --audience team 时报(个人版可以留)
+  C7 外部人名        只在 --audience team 时查:--block-names 名单里的名字出现就报;
+                     「王总 / 李经理 / 赵老师 / 孙工」这类称呼,不在 --allow-names 名单里的也报
+
+读者:--audience self|team,默认取内容稿的 audience 字段,没有就是 self。老板、外部都按 team 查。
+名单文件:一行一个名字,# 开头的行是注释,空行不算。团队成员被叫成「李工」的,把「李工」也写进 allow 名单。
 
 退出码:0 全过;1 有没过的;2 用法错、文件打不开。
 
 C1 和 C3 是启发式:按词表数,查不出「换了说法的免责」和「没用这些词的判断」,
 也可能把一句恰好带「建议」二字的流水账当成判断放过去。它们只负责把最明显的空话拦下来,
 真正的把关是 SKILL.md 第 2 节的读者测试。
+C6 也是按词表认的,换个说法的来源式标题查不出来;标题里同时有一句判断(带「比…高」「只有」「不做」这类词)就放过。
+C7 只认名单里的名字和「姓 + 称呼」,名单外、不带称呼的外部人名查不出来,要人看。
 """
 import html as htmllib
 import json
@@ -45,6 +56,52 @@ WHO = re.compile(r'负责|牵头|跟进人|owner|Owner|由\s*\S{1,8}\s*(做|负�
 NEXT_HEAD = re.compile(r'下一步|下两周|下周|接下来|待办|Next|next|To-?do|to-?do')
 OPEN_HEAD = re.compile(r'待确认|没把握|还没定|没核实|待核实|还要验证|没有回答|没顾上|没有碰|没做的|没做完|Open questions|风险')
 REPORTED = re.compile(r'^\S{1,12}\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?\s*(提出|问|说|发|让|要)')  # 「某人 12-15 提出……」开头,转述起因,不是判断
+
+# C6 来源式小标题:按「谁说的 / 手上有什么 / 见了谁」排,而不是按事排。四类,第五类只在 team 时报
+SRC_KINDS = [
+    ('谁说了什么', re.compile(
+        r'(各|都|分别)?(说过|说了|讲过|讲了|提过|提了|聊过|聊了|谈过|谈了|反馈过?|表态)(些)?(什么|啥|哪些)'
+        r'|(?<!之前)(?<!以前)(?<!原来)(?<!当时)(?<!上次)(?<!过去)(?<!本来)怎么(说|讲)的?$'
+        # 「的说法」前面要是一方(各家、对方、供应商、客户),「要改的说法」「四类以外的意见」不算
+        r'|(?<!我)(家|方|厂|商|们|户|人|甲|乙|丙|丁)的(说法|看法|观点|意见|反馈|表态)$|各自的?(说法|看法|观点|意见)')),
+    ('手上有几条', re.compile(
+        r'(手上|手里|手头|收到|拿到|攒下?|收集到?)(的)?(这|那)?(周|次)?(的)?[几两三四五六七八九十百\d]+\s*(条|份|个|张|家|轮)')),
+    ('还碰过几家', re.compile(
+        r'(还|另外|另|其他|其余|此外)\S{0,4}?(碰过|碰了|见过|见了|接触过|接触了|聊过|聊了|问过|问了|联系过|联系了|拜访过|拜访了|约过|约了)'
+        r'|(碰过|接触过|见过|聊过|问过|拜访过|联系过)\S{0,2}[几两三四五六七八九十百\d]+\s*(家|个|位|人)')),
+    ('这周见了谁', re.compile(
+        r'^(这周|本周|上周|今天|昨天|周[一二三四五六日天]|\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?)?\s*(先|又|还|也)?'
+        r'(见了|拜访了|回访了|去了|约了|聊了|跑了|走访了|参观了)')),
+]
+# 「原话 / 牵线的人」这一类要是标题的结尾(「张三的原话」「牵线的人」「联系人名单」),
+# 「原话后面跟录音时间」「原话和转述」这种讲写法的标题不算
+SRC_PERSONAL = ('原话和人脉', re.compile(
+    r'(原话|语录|发言|牵线|引荐|介绍人|中间人|人脉|联系人)(摘录|记录|汇总|列表|名单|清单|合集|的人|们)?$'))
+JUDGE_EXTRA = re.compile(r'对不上|不一致|只有|没有|都没|不做|不接|不能|不够|不含|贵|便宜|高于|低于|高出|差\s*\d|差了')
+HEAD_NUM = re.compile(r'^\s*(\d+(\.\d+)*\s*[.、)）]?|[一二三四五六七八九十]+、|§\s*\d+)\s*')
+
+# C7 外部人名:名单 + 「姓 + 称呼」。姓只收常见的单姓和复姓,去掉了和常用字重的
+# (和、时、全、应、明、成、单、商、车、路、方、尚、房、池、万 …),否则「供应商总经理」「对方总说」「电池总容量」「840 万总开发者」都会被当成称呼
+SURNAME_2 = '欧阳|司马|上官|诸葛|东方|皇甫|尉迟|公孙|慕容|令狐|司徒|夏侯|长孙|宇文|端木|南宫|呼延'
+SURNAME_1 = ('王李张刘陈杨黄赵吴周徐孙马朱胡郭何高林罗郑梁谢宋唐许韩冯邓曹彭曾肖田董袁潘于蒋蔡余杜叶程苏魏吕丁任沈姚卢姜'
+             '崔钟谭陆汪范金石廖贾夏韦付白邹孟熊秦邱江尹薛闫段雷侯龙史陶黎贺顾毛郝龚邵钱严覃武戴莫孔汤温康施文牛樊'
+             '葛邢乔伍庞颜倪庄聂章鲁岳翟殷詹欧耿兰焦俞左柳甘祝包宁符舒阮柯纪梅童凌毕季裴霍涂苗谷盛曲翁冉骆蓝游辛靳'
+             '柴蒙鲍华喻祁蒲滕屈饶牟艾尤穆卓吉缪褚娄窦戚岑费卜冷晏卫柏瞿桂佟臧闵苟邬卞姬栾隋刁巫寇桑郎甄仲虞敖巩'
+             '佘迟邝关')
+TITLE_RE = re.compile(r'(%s|[%s])(总经理|总监|经理|老师|主任|主管|厂长|老板|博士|教授|总|工)' % (SURNAME_2, SURNAME_1))
+TITLE_NEXT_BAD = {  # 称呼后面跟着这些字,多半是别的词(「最高总价」「周总结」「施工期」)
+    '总': set('价计共数量额和体成线结部账表包费重功裁署则长是要得会算值装台产资投销收营预时周分评人面容思目纲览括论图'),
+    '工': set('厂程作艺期资具位序业人时种件装单地商会伤龄号费'),
+}
+TITLE_WORD_BAD = {'施工', '代工', '包工', '金工', '童工', '石工', '费工', '华工', '高工'}  # 「高工」多指高级工程师
+# 姓前面那个字和姓连成一个常用词(「工程总监」「允许经理」「两周总结」),这个姓就不是姓
+PREV_WORD_BAD = set('工程 过程 流程 课程 日程 进程 行程 规程 章程 允许 也许 或许 不许 准许 '
+                    '每周 本周 这周 上周 下周 一周 两周 几周 提高 最高 很高 太高 较高 偏高 更高 拉高 '
+                    '资金 现金 租金 基金 合金 美金 定金 押金 订金 奖金 黄金 五金 钣金 百万 千万 上万 几万 数万 '
+                    '中华 豪华 精华 大陆 登陆 历史 阶段 分段 手段 地段 时段 '
+                    '新任 担任 出任 现任 前任 继任 兼任 首任 历任 曾任 升任 接任 '
+                    '对于 关于 由于 至于 等于 属于 用于 基于 处于 位于 便于 利于 助于 在于 终于 过于 易于 '
+                    '谢谢 感谢 多谢 致谢 答谢 道谢 鸣谢'.split())
 
 # ---------------------------------------------------------------- HTML 读成树
 
@@ -125,6 +182,57 @@ def has_cls(c):
     return lambda n: c in n.cls
 
 
+BLOCK_TAGS = {'p', 'div', 'li', 'td', 'th', 'tr', 'br', 'section', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'dd', 'dt',
+              'figcaption', 'caption', 'header', 'footer', 'nav', 'aside', 'article', 'ul', 'ol', 'table', 'text', 'tspan'}
+
+
+class AllText(HTMLParser):
+    """C7 用:读者在页面上能看到的全部文字,包括出处小字、页脚、图里的字、悬停提示(title / alt)。
+    C0–C6 用的 Node.text() 会跳过出处小字和页脚,查人名不能跳 —— 名字写在出处里,团队一样看得见。"""
+    HIDE = {'script', 'style', 'template'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth, self.out = 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.HIDE:
+            self.depth += 1
+        if tag in BLOCK_TAGS:
+            self.out.append('\n')
+        for k, v in attrs:
+            if k in ('title', 'alt', 'aria-label') and v:
+                self.out.append('\n%s\n' % v)
+
+    def handle_endtag(self, tag):
+        if tag in self.HIDE and self.depth:
+            self.depth -= 1
+        if tag in BLOCK_TAGS:
+            self.out.append('\n')
+
+    def handle_data(self, data):
+        if not self.depth:
+            self.out.append(data)
+
+
+def all_text(s):
+    p = AllText()
+    p.feed(s)
+    p.close()
+    return ''.join(p.out)
+
+
+def _json_strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _json_strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _json_strings(v)
+
+
 # ---------------------------------------------------------------- 把两种输入变成同一个样子
 
 def from_json(d):
@@ -139,9 +247,18 @@ def from_json(d):
                               for n in s.get('next', [])],
                      'open': False})
     nxt = [{'text': n.get('what', ''), 'who': n.get('who', ''), 'by': n.get('by', '')} for n in d.get('next', [])]
+    heads = []
+    for s in d.get('sections', []):
+        heads.append(s.get('title', ''))
+        heads += [b.get('text', '') for b in s.get('body', []) if isinstance(b, dict) and b.get('type') in ('h3', 'h4')]
+    aud = d.get('audience')
     return {'kind': 'json', 'answer': d.get('answer', ''), 'answer_known': True,
             'hero': [d.get('answer', ''), d.get('lead', '')] + [x.get('advice', '') for x in d.get('decide', [])],
-            'sections': secs, 'next': nxt, 'sources': d.get('sources')}
+            'sections': secs, 'next': nxt, 'sources': d.get('sources'),
+            'headings': [h for h in heads if h],
+            'alltext': '\n'.join(_json_strings(d)),
+            # 不认识的值按 team 算:读者写错了,宁可多查人名
+            'audience': None if aud is None else ('self' if aud == 'self' else 'team')}
 
 
 def from_html(s):
@@ -184,8 +301,10 @@ def from_html(s):
                     nxt.append({'text': t, 'who': '', 'by': ''})
         secs.append({'title': title, 'judge': '', 'first': first, 'paras': paras, 'next': nxt,
                      'open': bool(OPEN_HEAD.search(title))})
+    heads = [n.text() for n in root.find(lambda n: n.tag in ('h2', 'h3', 'h4'))]
     return {'kind': 'html', 'answer': ans[0].text() if ans else '', 'answer_known': bool(ans),
-            'hero': hero_text, 'hero_meta': hero_meta, 'sections': secs, 'next': [], 'sources': None}
+            'hero': hero_text, 'hero_meta': hero_meta, 'sections': secs, 'next': [], 'sources': None,
+            'headings': [h for h in heads if h], 'alltext': all_text(s), 'audience': None}
 
 
 # ---------------------------------------------------------------- 六项检查
@@ -322,9 +441,95 @@ def c5(path):
     return 'pass', '%d 份材料,读完 %d 份,其余写了读到哪或为什么没读' % (len(rows), n_read)
 
 
+def src_kind(head, team):
+    """小标题是来源式标签就返回是哪一类,否则 None。标题里同时有一句判断就放过。"""
+    t = HEAD_NUM.sub('', head).strip()
+    if not t or JUDGE.search(t) or JUDGE_EXTRA.search(t):
+        return None
+    for name, rx in SRC_KINDS + ([SRC_PERSONAL] if team else []):
+        if rx.search(t):
+            return name
+    return None
+
+
+def c6(doc, audience):
+    team = audience == 'team'
+    heads = doc.get('headings') or []
+    if not heads:
+        return 'pass', '没有小标题'
+    bad = [(h, k) for h in heads for k in [src_kind(h, team)] if k]
+    note = '' if team else ';「原话 / 牵线的人」这类读者是自己时不查'
+    if bad:
+        ex = ';'.join('「%s」(%s)' % (h[:28], k) for h, k in bad[:6])
+        return 'fail', ('%d 个小标题里 %d 个按来源排,不是判断:%s。小标题写这一节的判断,'
+                        '谁说的、在哪拿到的写进出处%s') % (len(heads), len(bad), ex, note)
+    return 'pass', '%d 个小标题没有按来源排的%s' % (len(heads), note)
+
+
+def _ctx(text, m, w=10):
+    a, b = max(0, m.start() - w), min(len(text), m.end() + w)
+    return re.sub(r'\s+', ' ', text[a:b]).strip()
+
+
+def find_titles(text):
+    """「姓 + 称呼」:王总、李经理、赵老师、孙工。去掉三种看着像、其实是别的词的"""
+    for m in TITLE_RE.finditer(text):
+        word, title = m.group(0), m.group(2)
+        nxt = text[m.end():m.end() + 1]
+        prev = (text[m.start() - 1] + m.group(1)[0]) if m.start() else ''
+        if word in TITLE_WORD_BAD or nxt in TITLE_NEXT_BAD.get(title, ()) or prev in PREV_WORD_BAD:
+            continue
+        yield m
+
+
+def c7(doc, audience, allow=(), block=()):
+    if audience != 'team':
+        extra = ',给了名单也没查' if (allow or block) else ''
+        return 'skip', '读者是自己(audience self)%s;给团队、老板、外部看的加 --audience team' % extra
+    orig = text = doc.get('alltext') or ''
+    for n in sorted(allow, key=len, reverse=True):   # 先盖掉团队成员,「张三丰」在 allow 里时不会被「张三」误报
+        text = text.replace(n, '□' * len(n))        # 盖的时候长度不变,例句按同样的位置从原文取
+    named, ex = {}, []
+    for n in sorted(block, key=len, reverse=True):
+        for m in re.finditer(re.escape(n), text):
+            named[n] = named.get(n, 0) + 1
+            if len(ex) < 3:
+                ex.append(_ctx(orig, m))
+        text = text.replace(n, '■' * len(n))
+    titled = {}
+    for m in find_titles(text):
+        word = m.group(0)
+        titled[word] = titled.get(word, 0) + 1
+        if len(ex) < 5:
+            ex.append(_ctx(orig, m))
+    lists = 'allow %d 个、block %d 个' % (len(allow), len(block)) + ('' if block else ',没给 --block-names,只查了称呼')
+    if not named and not titled:
+        return 'pass', '没有外部人名,也没有名单外的称呼(%s)' % lists
+    n1, n2 = sum(named.values()), sum(titled.values())
+    parts = []
+    if named:
+        parts.append('名单里的外部人名 %d 处:%s' % (n1, '、'.join('%s ×%d' % kv for kv in
+                                                         sorted(named.items(), key=lambda kv: -kv[1])[:6])))
+    if titled:
+        parts.append('名单外的称呼 %d 处:%s' % (n2, '、'.join('%s ×%d' % kv for kv in
+                                                     sorted(titled.items(), key=lambda kv: -kv[1])[:6])))
+    return 'fail', ('%s(%s)。外部的人写成「公司 + 角色」,人名和原话留在个人版;团队成员加进 --allow-names。例:%s'
+                    % (';'.join(parts), lists, ';'.join('「%s」' % e for e in ex[:3])))
+
+
 # ---------------------------------------------------------------- 跑
 
-def run(target, sources=None, skip=()):
+def load_names(path):
+    """名单文件:一行一个名字;# 开头的行是注释;空行不算"""
+    out = []
+    for line in open(path, encoding='utf-8'):
+        s = line.strip()
+        if s and not s.startswith('#'):
+            out.append(s)
+    return out
+
+
+def run(target, sources=None, skip=(), audience=None, allow=(), block=()):
     raw = open(target, encoding='utf-8').read()
     if target.endswith('.json'):
         doc = from_json(json.loads(raw))
@@ -333,14 +538,16 @@ def run(target, sources=None, skip=()):
     else:
         doc = from_html(raw)
         src = sources
-    res = {'C0': c0(doc), 'C1': c1(doc), 'C2': c2(doc), 'C3': c3(doc), 'C4': c4(doc), 'C5': c5(src)}
+    aud = audience or doc.get('audience') or 'self'
+    res = {'C0': c0(doc), 'C1': c1(doc), 'C2': c2(doc), 'C3': c3(doc), 'C4': c4(doc), 'C5': c5(src),
+           'C6': c6(doc, aud), 'C7': c7(doc, aud, allow, block)}
     for k in skip:
         res[k] = ('skip', '你指定跳过')
     return res
 
 
 NAMES = {'C0': '有答案句', 'C1': '免责句密度', 'C2': '首屏不放出处统计', 'C3': '每节先给判断',
-         'C4': '下一步有人有日子', 'C5': '材料清单读全了'}
+         'C4': '下一步有人有日子', 'C5': '材料清单读全了', 'C6': '小标题不按来源排', 'C7': '外部人名'}
 
 
 def report(target, res):
@@ -419,8 +626,30 @@ def _no_owner(d):
     d['next'] = [{'what': '再看看', 'who': '', 'by': ''}]
 
 
+def _html_add(extra):
+    """在 GOOD_HTML 第二节第一段后面插一段(小标题、段落)"""
+    anchor = '做工上不去价格再低也卖不动。</p>'
+    assert anchor in GOOD_HTML
+    return GOOD_HTML.replace(anchor, anchor + extra)
+
+
+def _h3(head, para='两位工程师各打一次分,结果一致。'):
+    return _html_add('<h3>%s</h3><p>%s</p>' % (head, para))
+
+
+def _json_dump(mut):
+    return json.dumps(_case_json(mut), ensure_ascii=False)
+
+
+# C6、C7 的名单样例都用虚构的名字。名单写成文件内容,自测时落成文件再读,顺带测 load_names(注释、空行)
+BLOCK_TXT = '# 外部的人(虚构)\n张三\n\n李四\n'
+ALLOW_TXT = '# 团队成员(虚构)\n李工\n陆明远\n'
+NEAR_MISS = ('本周总结:最高总价 12 万,两周总思路不变;施工和代工厂都按项目经理的排期走,'
+             '结构工程师跟进,对于老板来说先看做工。')
+
+
 def self_test():
-    cases = []  # (名字, 文件名, 内容, 材料清单内容或 None, 应该没过的项)
+    cases = []  # (名字, 文件名, 内容, 材料清单内容或 None, 应该没过的项[, 读者和名单])
     cases.append(('好的内容稿', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES, set()))
     cases.append(('好的 HTML', 'p.html', GOOD_HTML, GOOD_SOURCES, set()))
     cases.append(('没有答案句', 'c.json', json.dumps(_case_json(lambda d: d.update(answer='')), ensure_ascii=False), GOOD_SOURCES, {'C0'}))
@@ -439,9 +668,31 @@ def self_test():
     cases.append(('没读也没写为什么', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES.replace('和本周无关', ''), {'C5'}))
     cases.append(('读了没写了别的词', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES.replace('| 团队日报 | 共享文档 | 读完 |', '| 团队日报 | 共享文档 | 看过 |'), {'C5'}))
     cases.append(('没有材料清单文件', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), None, {'C5'}))
+    team = {'audience': 'team'}
+    # C6 来源式小标题:5 条该报,4 条不该报
+    cases.append(('C6 小标题是谁各说过什么', 'p.html', _h3('三家的做工,张三各说过什么'), GOOD_SOURCES, {'C6'}))
+    cases.append(('C6 小标题是还碰过几家', 'c.json', _json_dump(lambda d: d['sections'][1].update(title='另外碰过十一家厂家')), GOOD_SOURCES, {'C6'}))
+    cases.append(('C6 内容稿 h3 是手上几条', 'c.json', _json_dump(lambda d: d['sections'][0].update(body=[{'type': 'h3', 'text': '现成小主机:这周手上的几条价'}])), GOOD_SOURCES, {'C6'}))
+    cases.append(('C6 节标题是这周见了谁', 'p.html', GOOD_HTML.replace('外壳做工差距比价格差距大', '这周见了甲厂、回访了乙厂;丙厂改到下周'), GOOD_SOURCES, {'C6'}))
+    cases.append(('C6 团队版有牵线的人一节', 'p.html', _h3('牵线的人', '两家同行介绍的。'), GOOD_SOURCES, {'C6'}, team))
+    cases.append(('C6 见了几家但有判断', 'p.html', _h3('另外见了两家,只有乙厂做工到 9 分'), GOOD_SOURCES, set()))
+    cases.append(('C6 这周见了谁但有判断', 'p.html', _h3('这周见了乙厂,做工比甲厂高 4 分'), GOOD_SOURCES, set(), team))
+    cases.append(('C6 团队版的来源一节', 'p.html', _h3('来源', '报价单、样品评分表。'), GOOD_SOURCES, set(), team))
+    cases.append(('C6 个人版可以有牵线的人', 'p.html', _h3('牵线的人', '两家同行介绍的。'), GOOD_SOURCES, set()))
+    # C7 外部人名:4 条该报,4 条不该报
+    cases.append(('C7 团队版写了名单里的人', 'p.html', _html_add('<p>张三说 3 月起涨价,乙厂书面确认了。</p>'), GOOD_SOURCES, {'C7'}, dict(team, block=BLOCK_TXT)))
+    cases.append(('C7 团队版有名单外的王总', 'p.html', _html_add('<p>王总说 3 月起涨 10%,乙厂书面确认了。</p>'), GOOD_SOURCES, {'C7'}, team))
+    cases.append(('C7 名字只在出处小字里', 'p.html', _html_add('<p>乙厂 3 月起涨 10%。<span class="rb-sn" role="note">李四 2 月 18 日微信</span></p>'), GOOD_SOURCES, {'C7'}, dict(team, block=BLOCK_TXT)))
+    cases.append(('C7 内容稿 audience=team 有赵老师', 'c.json', _json_dump(lambda d: (d.update(audience='team'), d['decide'][0].update(who='赵老师'))), GOOD_SOURCES, {'C7'}))
+    cases.append(('C7 个人版不查人名', 'p.html', _html_add('<p>张三说 3 月起涨价,乙厂书面确认了。</p>'), GOOD_SOURCES, set(), {'block': BLOCK_TXT}))
+    cases.append(('C7 团队成员在 allow 里', 'p.html', _html_add('<p>李工说外壳能改到 9 分,陆明远同意。</p>'), GOOD_SOURCES, set(), dict(team, allow=ALLOW_TXT, block=BLOCK_TXT)))
+    cases.append(('C7 像称呼其实不是', 'p.html', _html_add('<p>%s</p>' % NEAR_MISS), GOOD_SOURCES, set(), team))
+    cases.append(('C7 内容稿 team 只写角色', 'c.json', _json_dump(lambda d: d.update(audience='team')), GOOD_SOURCES, set()))
     ok = 0
     with tempfile.TemporaryDirectory() as td:
-        for name, fn, content, src, want in cases:
+        for case in cases:
+            name, fn, content, src, want = case[:5]
+            opts = case[5] if len(case) > 5 else {}
             sub = tempfile.mkdtemp(dir=td)
             p = os.path.join(sub, fn)
             open(p, 'w', encoding='utf-8').write(content)
@@ -449,7 +700,15 @@ def self_test():
             if src is not None:
                 sp = os.path.join(sub, 'sources.md')
                 open(sp, 'w', encoding='utf-8').write(src)
-            res = run(p, sources=sp if fn.endswith('.html') else None)
+            names = {}
+            for key in ('allow', 'block'):
+                names[key] = []
+                if opts.get(key):
+                    np_ = os.path.join(sub, key + '.txt')
+                    open(np_, 'w', encoding='utf-8').write(opts[key])
+                    names[key] = load_names(np_)
+            res = run(p, sources=sp if fn.endswith('.html') else None, audience=opts.get('audience'),
+                      allow=names['allow'], block=names['block'])
             got = {k for k, (st, _) in res.items() if st == 'fail'}
             good = got == want
             ok += good
@@ -458,21 +717,35 @@ def self_test():
             if not good:
                 for k, (st, msg) in res.items():
                     print('      %s %s %s' % (k, st, msg))
+        # 名单文件的读法:注释和空行不能当成名字
+        np_ = os.path.join(td, 'names.txt')
+        open(np_, 'w', encoding='utf-8').write(BLOCK_TXT)
+        got_names = load_names(np_)
+        good = got_names == ['张三', '李四']
+        ok += good
+        print('%s %-24s 应读出 张三,李四 实际读出 %s' % ('✓' if good else '✗', '名单跳过注释和空行', ','.join(got_names)))
+    total = len(cases) + 1
     neg = sum(1 for c in cases if c[4])
-    print('自测 %d/%d 通过(其中 %d 条是故意写坏、必须报的)' % (ok, len(cases), neg))
-    return 0 if ok == len(cases) else 1
+    print('自测 %d/%d 通过(其中 %d 条是故意写坏、必须报的)' % (ok, total, neg))
+    return 0 if ok == total else 1
 
 
 def main(argv):
     if '--self-test' in argv:
         return self_test()
-    args, sources, skip = [], None, ()
+    args, sources, skip, audience, allow_f, block_f = [], None, (), None, None, None
     it = iter(argv)
     for a in it:
         if a == '--sources':
             sources = next(it, None)
         elif a == '--skip':
             skip = tuple(x.strip().upper() for x in next(it, '').split(',') if x.strip())
+        elif a == '--audience':
+            audience = next(it, None)
+        elif a == '--allow-names':
+            allow_f = next(it, None)
+        elif a == '--block-names':
+            block_f = next(it, None)
         elif a.startswith('-'):
             print(__doc__)
             return 2
@@ -486,9 +759,25 @@ def main(argv):
         return 2
     bad = [k for k in skip if k not in NAMES]
     if bad:
-        print('--skip 只认 C0-C5,写的是 %s' % ' '.join(bad))
+        print('--skip 只认 C0-C7,写的是 %s' % ' '.join(bad))
         return 2
-    return report(args[0], run(args[0], sources, skip))
+    if audience is not None and audience not in ('self', 'team'):
+        print('--audience 只认 self / team(老板、外部都写 team),写的是 %s' % audience)
+        return 2
+    names = {}
+    for key, f in (('allow', allow_f), ('block', block_f)):
+        if f is None:
+            names[key] = []
+        elif not os.path.isfile(f):
+            print('名单打不开:%s' % f)
+            return 2
+        else:
+            names[key] = load_names(f)
+    both = sorted(set(names['allow']) & set(names['block']))
+    if both:
+        print('这些名字同时在 allow 和 block 名单里,先定是团队成员还是外部的人:%s' % '、'.join(both))
+        return 2
+    return report(args[0], run(args[0], sources, skip, audience, names['allow'], names['block']))
 
 
 if __name__ == '__main__':
