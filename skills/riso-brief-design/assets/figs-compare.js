@@ -69,7 +69,7 @@
         r.cells.forEach(function (cell, k) {
           var x = lw + cw * k, bad = r.must && cell.v === 'fail';
           c.verdict(x + 9, y + 23, cell.v, 9);
-          c.para(x + 28, y + 28, cell.t || V[cell.v], cw - 52, { size: c.fs, cls: bad ? 'w7 tc' : cell.v === 'pass' ? '' : cell.v === 'ask' ? 'w5' : 't2', lh: c.fs + 6 });
+          c.para(x + 28, y + 28, String(cell.t != null ? cell.t : V[cell.v]), cw - 52, { size: c.fs, cls: bad ? 'w7 tc' : cell.v === 'pass' ? '' : cell.v === 'ask' ? 'w5' : 't2', lh: c.fs + 6 });
         });
         y += rhs[i];
       });
@@ -85,7 +85,8 @@
       });
       y = y0;
       s.rows.forEach(function (r) {
-        var ls = r.cells.map(function (cell) { return c.wrap(cell.t || V[cell.v], 12, cw2 - 10).slice(0, 3); }), ml = Math.max.apply(null, ls.map(function (l) { return l.length; }));
+        // 字多就让这一行长高,不截:限制条件、例外、否定常写在句尾,截掉就把意思改了
+        var ls = r.cells.map(function (cell) { return c.wrap(String(cell.t != null ? cell.t : V[cell.v]), 12, cw2 - 10); }), ml = Math.max.apply(null, ls.map(function (l) { return l.length; }));
         c.l(0, y, c.W, y, 'sk', 1.5);
         c.t(0, y + 22, r.name, { size: c.fs + 1, cls: 'w7' });
         if (r.must) c.tag(c.tw(r.name, c.fs + 1, true) + 8, y + 22, '硬条件', 'fk', 'tp', { size: 11 });

@@ -50,20 +50,44 @@
         node(x, y, i);
       });
       if (today != null) { var xt = X(today); c.l(xt, y - 26, xt, y + 26, 'sk', 2); c.tag(xt, y + 46, '今天 ' + mdS(s.today), 'fk', 'tp', { a: xt > c.W - 80 ? 'end' : xt < 60 ? 'start' : 'middle', size: 11.5 }); }
-      if (dl != null) { var xd = X(dl); c.l(xd, y - 40, xd, y + 40, 'sc', 2, { dash: '5 4' }); c.t(xd, lastUp ? y + 56 : y - 48, (s.deadline.label || '期限') + ' ' + md(s.deadline.date), { size: 12, cls: 'w7 tc', a: 'end' }); }
+      if (dl != null) {
+        // 期限的字放在哪一侧:避开附近节点的名字和日期(节点上下交替摆);两边都有人,就放到最上面一行
+        var xd = X(dl), dt = (s.deadline.label || '期限') + ' ' + md(s.deadline.date) + (dl < last.d ? ' · 晚 ' + (last.d - dl) + ' 天' : ''), dw = c.tw(dt, 12, true), da = xd < 160 ? 'start' : 'end';
+        var dx0 = da === 'start' ? xd : xd - dw, dx1 = da === 'start' ? xd + dw : xd;
+        var hit = function (up) { return it.some(function (i, k) { var x = X(i.d); return (k % 2 === 0) === up && x + 80 > dx0 && x - 80 < dx1; }) || (!up && today != null && Math.abs(X(today) - xd) < dw); };
+        var dy = !hit(true) ? y - 48 : !hit(false) ? y + 56 : y - 96;
+        c.l(xd, Math.min(y - 40, dy + 6), xd, y + 40, 'sc', 2, { dash: '5 4' });
+        c.t(xd, dy, dt, { size: 12, cls: 'w7 tc', a: da, v: dl < last.d ? last.d - dl : null });
+      }
       h = y + 108;
     } else {
-      var xl = 12, yy = 14, lw2 = 4 * c.wt, ys = [];
-      it.forEach(function (i, k) { if (k) yy += Math.max(58, Math.min(112, (i.d - it[k - 1].d) * 2.2)); ys.push(yy); });
-      var yEnd = ys[ys.length - 1], yDl = dl != null && dl > last.d ? yEnd + Math.max(46, Math.min(90, (dl - last.d) * 2.2)) : yEnd;
-      c.l(xl, ys[0], xl, yDl, 'sm', lw2);
-      var Yof = function (d) { for (var q = 1; q < it.length; q++) if (d <= it[q].d) return ys[q - 1] + (ys[q] - ys[q - 1]) * (d - it[q - 1].d) / Math.max(1, it[q].d - it[q - 1].d); return yEnd; };
-      if (today != null && today > it[0].d) c.l(xl, ys[0], xl, Yof(today), 'sk', lw2);
+      // 手机上节点等距排:按真实天数排,短的一段挤在一起放不下字,长的一段又太空。
+      // 段长不再代表天数,所以图里第一行就写明,每一段旁边印天数,最紧的一段印珊瑚
+      var xl = 12, gap0 = 74, yy = 44, lw2 = 4 * c.wt, ys = [];
+      c.t(0, 14, '手机上节点等距排,段的长短不代表天数,看右边的天数', { size: 12, cls: 't3' });
+      it.forEach(function (i, k) { if (k) yy += gap0; ys.push(yy); });
+      var yEnd = ys[ys.length - 1], late = dl != null && dl < last.d;
+      var Yof = function (d) { if (d <= it[0].d) return ys[0] - Math.min(24, (it[0].d - d) * 2); for (var q = 1; q < it.length; q++) if (d <= it[q].d) return ys[q - 1] + (ys[q] - ys[q - 1]) * (d - it[q - 1].d) / Math.max(1, it[q].d - it[q - 1].d); return yEnd + Math.min(48, (d - last.d) * 2 + 24); };
+      var yDl = dl == null ? yEnd : dl > last.d ? yEnd + 56 : Yof(dl), yLast = Math.max(yEnd, yDl);
+      c.l(xl, ys[0], xl, yLast, 'sm', lw2);
+      if (today != null && today > it[0].d) c.l(xl, ys[0], xl, Math.min(Yof(today), yLast), 'sk', lw2);
       segs.forEach(function (g) { var ya = ys[g.i - 1], yb = ys[g.i], hot = g === tight; if (hot) c.l(xl, ya + 10, xl, yb - 10, 'sc', lw2); c.t(c.W, (ya + yb) / 2 + 4, g.days + ' 天', { size: 12, cls: hot ? 'w9 tc' : 't3', a: 'end', v: g.days }); });
       it.forEach(function (i, k) { node(xl, ys[k], i); c.t(xl + 20, ys[k] + 1, i.name, { size: c.fs + 1, cls: 'w7' }); c.t(xl + 20, ys[k] + 20, md(i.date) + (i.who ? ' · ' + i.who : ''), { size: 12, cls: 't3' }); });
       if (today != null && today >= it[0].d && today <= last.d) { var yt = Yof(today); c.l(xl - 10, yt, xl + 10, yt, 'sk', 2); c.tag(c.W, yt - 8, '今天 ' + mdS(s.today), 'fk', 'tp', { a: 'end', size: 11 }); }
-      if (yDl > yEnd) { c.r(xl - 7, yEnd + 10, 14, yDl - yEnd - 10, 'fyt', { r: 2 }); c.l(xl - 10, yDl, xl + 10, yDl, 'sc', 2); c.t(xl + 20, yDl + 4, (s.deadline.label || '期限') + ' ' + md(s.deadline.date), { size: 12, cls: 'w7 tc' }); c.t(c.W, (yEnd + yDl) / 2 + 6, '余量 ' + (dl - last.d) + ' 天', { size: 12, cls: 'w7', a: 'end', v: dl - last.d }); }
-      h = yDl + 30;
+      // 期限:早于最后一个节点也要画出来(那就是赶不上),写明晚几天
+      if (dl != null) {
+        if (dl > last.d) { c.r(xl - 7, yEnd + 10, 14, yDl - yEnd - 10, 'fyt', { r: 2 }); c.t(c.W, (yEnd + yDl) / 2 + 6, '余量 ' + (dl - last.d) + ' 天', { size: 12, cls: 'w7', a: 'end', v: dl - last.d }); }
+        c.l(xl - 10, yDl, xl + 10, yDl, 'sc', 2.5);
+        var dlTxt = (s.deadline.label || '期限') + ' ' + md(s.deadline.date) + (late ? ' · 晚 ' + (last.d - dl) + ' 天' : '');
+        if (dl > last.d) c.t(xl + 20, yDl + 4, dlTxt, { size: 12, cls: 'w7 tc' });
+        else {
+          // 落在两个节点之间:字放在左边记号旁,夹在上一个节点的日期和下一个节点的名字之间
+          var q = 1; while (q < ys.length - 1 && ys[q] < yDl) q++;
+          var ly = Math.max(ys[q - 1] + 40, Math.min(ys[q] - 16, yDl + 4));
+          c.t(xl + 20, ly, dlTxt, { size: 12, cls: 'w7 tc', v: late ? last.d - dl : null });
+        }
+      }
+      h = yLast + 30;
     }
     return { h: h, facts: facts, pts: it.length };
   });
