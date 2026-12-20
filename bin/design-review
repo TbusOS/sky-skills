@@ -392,8 +392,8 @@ if [ -n "$AUDIT" ]; then
   [ -n "$DESIGN_MD" ] && audit_args+=("--design-md=${DESIGN_MD#"$REPO"/}")
   # Waivers too: without them a finding DESIGN.md already accepted still fails
   # --audit, while the same page passes the non-audit run below.
-  for w in "${DESIGN_WAIVERS[@]}"; do audit_args+=("$w"); done
-  for f in "${AUDIT_FORWARD[@]}"; do audit_args+=("$f"); done
+  for w in ${DESIGN_WAIVERS[@]+"${DESIGN_WAIVERS[@]}"}; do audit_args+=("$w"); done
+  for f in ${AUDIT_FORWARD[@]+"${AUDIT_FORWARD[@]}"}; do audit_args+=("$f"); done
   exec node "$SKY_ROOT/skills/design-review/scripts/audit.mjs" "${audit_args[@]}"
 fi
 
@@ -456,7 +456,7 @@ echo ""
 if [ -z "$NO_INTERACT" ] && [ -z "$NO_AXE" ] && command -v python3 >/dev/null 2>&1; then
   gate_state="$REPO/.design-gate"
   if mkdir -p "$gate_state" 2>/dev/null; then
-    for html in "${HTMLS[@]}"; do
+    for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
       [ -f "$REPO/$html" ] || continue
       gate_sha="$(python3 - "$REPO/$html" <<'PYSHA' 2>/dev/null
 import hashlib, sys
@@ -477,7 +477,7 @@ fi
 VERIFY_FLAGS=()
 [ -n "$INTERNAL" ] && VERIFY_FLAGS+=("--internal")
 echo "━━ [1/$TOTAL_GATES] verify.py (structural)"
-( cd "$REPO" && python3 "$VERIFY" "${SKILL_FLAG[@]}" "${VERIFY_FLAGS[@]}" "${CSS_ARGS[@]}" "${HTMLS[@]}" )
+( cd "$REPO" && python3 "$VERIFY" ${SKILL_FLAG[@]+"${SKILL_FLAG[@]}"} ${VERIFY_FLAGS[@]+"${VERIFY_FLAGS[@]}"} ${CSS_ARGS[@]+"${CSS_ARGS[@]}"} ${HTMLS[@]+"${HTMLS[@]}"} )
 
 # ---------- Theme matrix ----------
 # Default: one run, no theme override. Explicit --theme: that theme only.
@@ -499,14 +499,14 @@ fi
 LANGS=("as-authored")
 if [ -n "${LANG_LIST:-}" ]; then
   IFS=',' read -r -a LANGS <<< "$LANG_LIST"
-  for l in "${LANGS[@]}"; do
+  for l in ${LANGS[@]+"${LANGS[@]}"}; do
     case "$l" in en|zh) ;; *) echo "design-review: --lang=$l is not one of en|zh" >&2; exit 2 ;; esac
   done
 fi
 
 # ---------- Gate 2 · visual-audit ----------
 exit_visual=0
-for theme in "${THEMES[@]}"; do
+for theme in ${THEMES[@]+"${THEMES[@]}"}; do
   VISUAL_FLAGS=(--ignore-intentional)
   # --skill 也传给 visual-audit：它认不出页面属于哪个风格时会拒绝运行（2026-12-20 起；
   # 以前是不出声地跳过品牌色和串风格两项）。命令行或 DESIGN.md 已经说了风格，就不必再认。
@@ -520,17 +520,17 @@ for theme in "${THEMES[@]}"; do
     VISUAL_FLAGS+=("--theme=$theme")
     theme_label="  [theme=$theme]"
   fi
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     # Same language rule as the gate-5 captures below: as authored, plus zh
     # when the page has a Chinese side. The zh run is not a formality — the
     # Chinese render wraps, widens and overflows differently, and the language
     # leak check only means anything from inside the zh view.
-    va_langs=("${LANGS[@]}")
+    va_langs=(${LANGS[@]+"${LANGS[@]}"})
     if [ -z "${LANG_LIST:-}" ] && ( cd "$REPO" && grep -q 'class="lang-zh"' "$html" 2>/dev/null ); then
       va_langs+=("zh")
     fi
     for lang in "${va_langs[@]}"; do
-      VL_FLAGS=("${VISUAL_FLAGS[@]}")
+      VL_FLAGS=(${VISUAL_FLAGS[@]+"${VISUAL_FLAGS[@]}"})
       lang_label=""
       if [ "$lang" != "as-authored" ]; then
         VL_FLAGS+=("--lang=$lang")
@@ -541,7 +541,7 @@ for theme in "${THEMES[@]}"; do
       # `|| rc=$?`, not a bare `rc=$?` on the next line: this script runs
       # under set -e, which would end it at the first page with an error.
       rc=0
-      ( cd "$REPO" && node "$VISUAL" "${VL_FLAGS[@]}" "${DESIGN_WAIVERS[@]}" "${DESIGN_WAIVE_QUIET[@]}" "$html" ) || rc=$?
+      ( cd "$REPO" && node "$VISUAL" ${VL_FLAGS[@]+"${VL_FLAGS[@]}"} ${DESIGN_WAIVERS[@]+"${DESIGN_WAIVERS[@]}"} ${DESIGN_WAIVE_QUIET[@]+"${DESIGN_WAIVE_QUIET[@]}"} "$html" ) || rc=$?
       if [ "$rc" -eq 4 ]; then
         exit_visual_lang=1
       elif [ "$rc" -eq 2 ]; then
@@ -590,7 +590,7 @@ if [ -n "$NO_AXE" ]; then
   echo ""
   echo "━━ [3/$TOTAL_GATES] axe-audit.mjs — SKIPPED (--no-axe)"
 fi
-for theme in "${THEMES[@]}"; do
+for theme in ${THEMES[@]+"${THEMES[@]}"}; do
   [ -n "$NO_AXE" ] && break
   AXE_FLAGS=("--strict")
   axe_label=""
@@ -598,10 +598,10 @@ for theme in "${THEMES[@]}"; do
     AXE_FLAGS+=("--theme=$theme")
     axe_label="  [theme=$theme]"
   fi
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     echo ""
     echo "━━ [3/$TOTAL_GATES] axe-audit.mjs (accessibility · axe-core)  $html$axe_label"
-    if ! ( cd "$REPO" && node "$AXE" "${AXE_FLAGS[@]}" "$html" ); then
+    if ! ( cd "$REPO" && node "$AXE" ${AXE_FLAGS[@]+"${AXE_FLAGS[@]}"} "$html" ); then
       exit_axe=1
     fi
   done
@@ -621,7 +621,7 @@ if [ -n "$NO_INTERACT" ]; then
   echo ""
   echo "━━ interaction-audit.mjs — SKIPPED (--no-interact)"
 fi
-for theme in "${THEMES[@]}"; do
+for theme in ${THEMES[@]+"${THEMES[@]}"}; do
   [ -n "$NO_INTERACT" ] && break
   IA_FLAGS=("--strict")
   ia_label=""
@@ -629,10 +629,10 @@ for theme in "${THEMES[@]}"; do
     IA_FLAGS+=("--theme=$theme")
     ia_label="  [theme=$theme]"
   fi
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     echo ""
     echo "━━ [4/$TOTAL_GATES] interaction-audit.mjs (the states a click reaches)  $html$ia_label"
-    if ! ( cd "$REPO" && node "$INTERACT" "${IA_FLAGS[@]}" "${DESIGN_WAIVERS[@]}" "${DESIGN_WAIVE_QUIET[@]}" "$html" ); then
+    if ! ( cd "$REPO" && node "$INTERACT" ${IA_FLAGS[@]+"${IA_FLAGS[@]}"} ${DESIGN_WAIVERS[@]+"${DESIGN_WAIVERS[@]}"} ${DESIGN_WAIVE_QUIET[@]+"${DESIGN_WAIVE_QUIET[@]}"} "$html" ); then
       exit_interact=1
     fi
   done
@@ -645,24 +645,24 @@ fi
 
 # ---------- Gate 5 · screenshot ----------
 exit_shot=0
-for theme in "${THEMES[@]}"; do
+for theme in ${THEMES[@]+"${THEMES[@]}"}; do
   SCREEN_FLAGS=()
   suffix=""
   if [ "$theme" != "default" ]; then
     SCREEN_FLAGS=("--theme=$theme")
     suffix="-$theme"
   fi
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     base="$(basename "$html" .html)"
     # The languages this page gets captured in. With no --lang that is "as
     # authored" plus zh when the page has a Chinese side to show; the grep is
     # what keeps a monolingual page from paying for a second launch.
-    shot_langs=("${LANGS[@]}")
+    shot_langs=(${LANGS[@]+"${LANGS[@]}"})
     if [ -z "${LANG_LIST:-}" ] && ( cd "$REPO" && grep -q 'class="lang-zh"' "$html" 2>/dev/null ); then
       shot_langs+=("zh")
     fi
     for lang in "${shot_langs[@]}"; do
-      SL_FLAGS=("${SCREEN_FLAGS[@]}")
+      SL_FLAGS=(${SCREEN_FLAGS[@]+"${SCREEN_FLAGS[@]}"})
       lsuffix=""
       if [ "$lang" != "as-authored" ]; then
         SL_FLAGS+=("--lang=$lang")
@@ -674,7 +674,7 @@ for theme in "${THEMES[@]}"; do
       # A capture in the wrong language misleads exactly like a blank block, so
       # screenshot.mjs exits non-zero on it. Do not let that kill the run —
       # the other captures are still worth having — but do not swallow it either.
-      if ! ( cd "$REPO" && node "$SCREEN" "${SL_FLAGS[@]}" "$html" "$out" ); then
+      if ! ( cd "$REPO" && node "$SCREEN" ${SL_FLAGS[@]+"${SL_FLAGS[@]}"} "$html" "$out" ); then
         exit_shot=1
       fi
     done
@@ -696,7 +696,7 @@ fi
 # findings. --pixel-baseline records; --pixel compares.
 if [ -n "$PIXEL_GATE" ]; then
   exit_pixel=0
-  for theme in "${THEMES[@]}"; do
+  for theme in ${THEMES[@]+"${THEMES[@]}"}; do
     PIXEL_FLAGS=()
     pixel_label=""
     [ -n "$PIXEL_BASELINE" ] && PIXEL_FLAGS+=("--baseline")
@@ -704,13 +704,13 @@ if [ -n "$PIXEL_GATE" ]; then
       PIXEL_FLAGS+=("--theme=$theme")
       pixel_label="  [theme=$theme]"
     fi
-    for html in "${HTMLS[@]}"; do
+    for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
      # Language is opt-in here, unlike gate 5: every zh baseline is another PNG
      # committed to the repo (14 of them, 9.5 MB as of 2026-09-22 — the zh half
      # doubled it), so the decision to carry one belongs to whoever runs it
      # rather than to a default.
-     for lang in "${LANGS[@]}"; do
-      PL_FLAGS=("${PIXEL_FLAGS[@]}")
+     for lang in ${LANGS[@]+"${LANGS[@]}"}; do
+      PL_FLAGS=(${PIXEL_FLAGS[@]+"${PIXEL_FLAGS[@]}"})
       lang_label=""
       if [ "$lang" != "as-authored" ]; then
         PL_FLAGS+=("--lang=$lang")
@@ -719,7 +719,7 @@ if [ -n "$PIXEL_GATE" ]; then
       echo ""
       echo "━━ [5/$TOTAL_GATES] pixel-gate.mjs (visual regression)  $html$pixel_label$lang_label"
       pg_rc=0
-      ( cd "$REPO" && node "$PIXEL" "${PL_FLAGS[@]}" --out="$OUT_DIR" "$html" ) || pg_rc=$?
+      ( cd "$REPO" && node "$PIXEL" ${PL_FLAGS[@]+"${PL_FLAGS[@]}"} --out="$OUT_DIR" "$html" ) || pg_rc=$?
       # 3 means the baseline was taken somewhere else — a different Chromium, a
       # different set of web fonts. Saying "visual regressions" about that sends
       # the reader to look at a page that did not change. Kept apart here for
@@ -761,7 +761,7 @@ fi
 
 # ---------- Taste · design-critic (solo OR 4 specialists, outside the mechanical gates) ----------
 if [ -n "$CRITIC" ]; then
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     base="$(basename "$html" .html)"
     critic_prompt="$OUT_DIR/critic-${base}-$(date +%Y%m%d-%H%M%S).md"
     echo ""
@@ -781,7 +781,7 @@ if [ -n "$CRITIC" ]; then
 fi
 
 if [ -n "$MULTI_CRITIC" ]; then
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     echo ""
     echo "━━ multi-critic.mjs · LLM taste, outside the numbered gates (4 specialists — composition/copy/illustration/brand)   $html"
     mc_args=("$html")
@@ -799,7 +799,7 @@ fi
 
 # ---------- Learning-loop (component 07) ----------
 if [ -n "$LEARN" ]; then
-  for html in "${HTMLS[@]}"; do
+  for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
     echo ""
     echo "━━ [learn] learning-loop.mjs (propose known-bugs / check / dos-and-donts codifications)  $html"
     learn_args=(--verdicts-dir="$OUT_DIR" --target="$html")
@@ -905,7 +905,7 @@ if [ -z "${NO_SKILL_CHECKS:-}" ]; then
   # 没显式给 --skill 时，从被检查的页面路径里认出 skill
   sc_skill="$SKILL"
   if [ -z "$sc_skill" ]; then
-    for html in "${HTMLS[@]}"; do
+    for html in ${HTMLS[@]+"${HTMLS[@]}"}; do
       case "$html" in
         *relief-design*) sc_skill=relief ;;
         *glass-design*) sc_skill=glass ;;
