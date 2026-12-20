@@ -7,7 +7,7 @@
 // 图算出来的数用 {=fig.图id.名字} 取(图自己的标题和图注里写 {=f.名字})。条数(待办几条、没人领的几条)由这里数。
 //
 // 文字里能用的记号:
-//   {=式子|格式}      从数据里取数。式子可以是路径,也可以带加减乘除;格式:默认千分位整数,1 / 2 = 小数位,+ = 带正负号,raw = 原样
+//   {=式子|格式}      从数据里取数。式子可以是路径,也可以带加减乘除;格式:默认千分位整数,1 / 2 = 小数位,+ = 带正负号,raw = 原样,zh = 汉字条数
 //   [[出处文字|档]]    出处进页边,正文只留一个小圆点编号。档:doc ours self relay infer open(省略 = doc)
 //   {{标记}}          一个小标记带字,如 {{agree}};{{标记!}} 只要图形
 //   **粗** ==划重点== `等宽` [文字](网址) [12:34:56](时间戳)
@@ -49,12 +49,22 @@ const bi = (z, e) => `<span class="lang-zh">${z}</span><span class="lang-en">${e
 const strip = s => String(s || '').replace(/\[\[(?:[^\]]|\](?!\]))*\]\]|\{\{[^}]*\}\}|[*=`|]/g, '');
 
 // ── 取数:{=式子|格式} ──
+// |zh:条数写成汉字(节标题「定了三条」)。2 写「两」(两条、两件);0 到 99 以外照旧印阿拉伯数字
+const ZD = '零一二三四五六七八九';
+export function zhNum(v) {
+  if (!Number.isInteger(v) || v < 0 || v > 99) return Riso.fmt(v);
+  if (v === 2) return '两';
+  if (v < 10) return ZD[v];
+  const t = Math.floor(v / 10), o = v % 10;
+  return (t === 1 ? '' : ZD[t]) + '十' + (o ? ZD[o] : '');
+}
 const fmtVal = (v, f) => {
   if (typeof v !== 'number') return String(v);
   if (f === 'raw') return String(v);
   if (f === '+') return (v > 0 ? '+' : '') + Riso.fmt(v);
   if (f === 'abs') return Riso.fmt(Math.abs(v));
   if (/^\d$/.test(f || '')) return Riso.fmt(v, +f);
+  if (f === 'zh') return zhNum(v);
   return Riso.fmt(v, Number.isInteger(v) ? 0 : 1);
 };
 // 日期:YYYY-MM-DD 印成「1 月 8 日」
@@ -114,6 +124,9 @@ export function drawFigures(specs, opts = {}, scope = {}) {
   });
 }
 
+// 标题里「数 + 空格 + 量词」的空格换成不换行空格:标题按 keep-all 只在空格和标点处断行,
+// 数字两边按排版习惯留的空格也是断点,于是会断成「…3」/「个和记录对不上」。数前面的空格不动,还能在那里断
+export const keepNum = s => typeof s === 'string' ? s.replace(/(\d)[ \t]+(?=[\u3400-\u9fff])/g, '$1\u00a0') : s;
 // ── 一次渲染的上下文 ──
 // 出处的档写错了直接报错:以前 [[某人说的|oral]] 悄悄算成 doc,首屏那条「有多硬」就虚高了
 export function gradeOf(g, where) {
@@ -154,9 +167,10 @@ function makeCtx(figs) {
     if (!f) throw new Error(`没有 id 为 ${id} 的图(图数据里有:${[...figById.keys()].join(' ') || '无'})`);
     const text = cap || f.caption;
     figGrades(f);
-    return `<div class="rb-wide"><figure class="rb-figure" id="fig-${id}" data-type="${f.type}">${f.title ? `<h3 class="rb-fig-t">${inline(f.title)}${f.unit ? `<span class="rb-fig-u">${inline(f.unit)}</span>` : ''}</h3>` : ''}${f.svg}${text ? `<figcaption><span class="rb-rd">${bi('怎么看', 'Read')}</span>${inline(text)}</figcaption>` : ''}</figure></div>`;
+    return `<div class="rb-wide"><figure class="rb-figure" id="fig-${id}" data-type="${f.type}">${f.title ? `<h3 class="rb-fig-t">${title(f.title)}${f.unit ? `<span class="rb-fig-u">${inline(f.unit)}</span>` : ''}</h3>` : ''}${f.svg}${text ? `<figcaption><span class="rb-rd">${bi('怎么看', 'Read')}</span>${inline(text)}</figcaption>` : ''}</figure></div>`;
   };
-  return { used, grades, mk, chip, count, figGrades, src, inline, figure, figById, refs: () => n };
+  const title = s => inline(keepNum(s));
+  return { used, grades, mk, chip, count, figGrades, src, inline, title, figure, figById, refs: () => n };
 }
 
 // ── 各种块 ──
@@ -174,13 +188,13 @@ const ARROW = '<svg viewBox="0 0 40 14" aria-hidden="true" focusable="false"><pa
 
 B.p = (b, c) => `<p${b.lede ? ' class="rb-lede"' : ''}>${c.inline(b.text)}</p>`;
 B.lede = (b, c) => `<p class="rb-lede">${c.inline(b.text)}</p>`;
-B.h3 = (b, c) => `<h3>${c.inline(b.text)}</h3>`;
+B.h3 = (b, c) => `<h3>${c.title(b.text)}</h3>`;
 B.html = b => b.html;
 B.fig = (b, c) => c.figure(b.id, b.caption);
 // 引原话:名字在上,原话原样
 B.quote = (b, c) => (oneOf(b.side, { ours: '我方,引号印蓝', theirs: '对方,引号印珊瑚' }, '块 quote 的 side', true), `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`);
 // weak = 最弱的一步;note = 要记住的
-B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h3>${c.inline(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h3>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
+B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h3>${c.title(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h3>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
 B.weak = (b, c) => B.callout({ ...b, kind: 'weak' }, c);
 B.note = (b, c) => B.callout({ ...b, kind: 'note' }, c);
 B.list = (b, c) => {
@@ -216,7 +230,7 @@ B.decide = (b, c, page) => {
   // 已定的写谁定的(who);adviser 只是提建议的人,不拿它当拍板人
   const head = d => d.decided ? `${bi('已定', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}` : `${d.who ? c.inline(d.who) + ' ' + bi('定', 'decides') : bi('谁定没写', 'No owner')}${d.by ? ' · ' + c.inline(d.by) + ' ' + bi('前', '') : ''}`;
   const advHead = d => d.decided ? `${bi('定了', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}` : `${lab('advice', '建议', 'Advice')}${d.adviser ? ' · ' + c.inline(d.adviser) + ' ' + bi('提', '') : ''}`;
-  return wide(`<div class="rb-decide">${(b.items || page.decide || []).map((d, i) => `<article class="rb-dc" id="decide-${i + 1}"><div class="rb-dc-n" aria-hidden="true">${i + 1}</div><div><div class="rb-dc-h"><h3>${c.inline(d.title)}</h3><span class="who">${head(d)}</span></div><div class="rb-dc-flow"><div class="had"><em>${lab('had', '已有的', 'What we had')}</em>${c.inline(d.had)}</div><div class="heard"><em>${lab('heard', '新听到的', 'What we heard')}</em>${c.inline(d.heard)}</div><div class="adv${d.decided ? ' is-set' : ''}"><em>${advHead(d)}</em>${c.inline(d.advice)}${d.ifnot ? `<span class="ifnot">${lab('ifnot', '不定会怎样', 'If left open')}：${c.inline(d.ifnot)}</span>` : ''}</div></div></div></article>`).join('')}</div>`);
+  return wide(`<div class="rb-decide">${(b.items || page.decide || []).map((d, i) => `<article class="rb-dc" id="decide-${i + 1}"><div class="rb-dc-n" aria-hidden="true">${i + 1}</div><div><div class="rb-dc-h"><h3>${c.title(d.title)}</h3><span class="who">${head(d)}</span></div><div class="rb-dc-flow"><div class="had"><em>${lab('had', '已有的', 'What we had')}</em>${c.inline(d.had)}</div><div class="heard"><em>${lab('heard', '新听到的', 'What we heard')}</em>${c.inline(d.heard)}</div><div class="adv${d.decided ? ' is-set' : ''}"><em>${advHead(d)}</em>${c.inline(d.advice)}${d.ifnot ? `<span class="ifnot">${lab('ifnot', '不定会怎样', 'If left open')}：${c.inline(d.ifnot)}</span>` : ''}</div></div></div></article>`).join('')}</div>`);
 };
 B.flips = (b, c) => wide(`<ul class="rb-flips">${b.rows.map(r => `<li><div class="if"><em>${bi('如果', 'If')}</em>${c.inline(r.if)}</div><div class="arr">${ARROW}</div><div class="then"><em>${bi('那么', 'Then')}</em>${c.inline(r.then)}</div>${r.by ? `<span class="by">${c.inline(r.by)}</span>` : '<span></span>'}</li>`).join('')}</ul>`);
 const GATE = { done: ['done', '过了', 'Passed'], doing: ['doing', '在验', 'In progress'], todo: ['todo', '还没开始', 'Not started'], open: ['none', '没人领', 'Unassigned'] };
@@ -239,10 +253,10 @@ B.profile = (b, c) => {
     const f = p.fig ? c.figById.get(p.fig) : null;
     if (p.fig && !f) throw new Error(`画像里引用的图 ${p.fig} 不存在`);
     if (f) c.figGrades(f);
-    return `<section class="rb-pf-p"><h4>${c.inline(p.h)}<span>${(p.rows || []).length} ${bi('条', 'items')}</span></h4>${p.say ? `<p class="rb-pf-say"${p.c ? ` data-c="${p.c}"` : ''}>${c.inline(p.say)}</p>` : ''}${f ? `<div class="rb-pf-fig" id="fig-${f.id}" data-type="${f.type}">${f.svg}</div>` : ''}<dl>${rows}</dl></section>`;
+    return `<section class="rb-pf-p"><h4>${c.title(p.h)}<span>${(p.rows || []).length} ${bi('条', 'items')}</span></h4>${p.say ? `<p class="rb-pf-say"${p.c ? ` data-c="${p.c}"` : ''}>${c.inline(p.say)}</p>` : ''}${f ? `<div class="rb-pf-fig" id="fig-${f.id}" data-type="${f.type}">${f.svg}</div>` : ''}<dl>${rows}</dl></section>`;
   }).join('');
   const total = Object.values(tally).reduce((a, x) => a + x, 0), soft = GRADE_ORDER.filter(g => !GRADES[g].hard).reduce((a, g) => a + (tally[g] || 0), 0);
-  return wide(`<div class="rb-profile"${b.id ? ` id="${b.id}"` : ''}><header class="rb-pf-h"><div><p class="rb-pf-name">${c.inline(b.name)}${b.sub ? ' · ' + c.inline(b.sub) : ''}</p><h3>${c.inline(b.verdict)}</h3></div>${b.tags ? `<div class="rb-pf-tags">${b.tags.map(t => Array.isArray(t) ? `<span class="rb-chip" data-c="${t[1]}">${c.inline(t[0])}</span>` : `<span class="rb-chip">${c.inline(t)}</span>`).join('')}</div>` : ''}</header><div class="rb-pf-g">${panels}</div><footer class="rb-pf-f"><b>${total} ${bi('条信息', 'facts')}，${soft} ${bi('条还没有原件或到场的依据', 'not yet backed by a record or a visit')}</b>${GRADE_ORDER.filter(g => tally[g]).map(g => `<span>${c.chip(g)}${bi(GRADES[g].zh, GRADES[g].en)} ${tally[g]}</span>`).join('')}</footer></div>`);
+  return wide(`<div class="rb-profile"${b.id ? ` id="${b.id}"` : ''}><header class="rb-pf-h"><div><p class="rb-pf-name">${c.inline(b.name)}${b.sub ? ' · ' + c.inline(b.sub) : ''}</p><h3>${c.title(b.verdict)}</h3></div>${b.tags ? `<div class="rb-pf-tags">${b.tags.map(t => Array.isArray(t) ? `<span class="rb-chip" data-c="${t[1]}">${c.inline(t[0])}</span>` : `<span class="rb-chip">${c.inline(t)}</span>`).join('')}</div>` : ''}</header><div class="rb-pf-g">${panels}</div><footer class="rb-pf-f"><b>${total} ${bi('条信息', 'facts')}，${soft} ${bi('条还没有原件或到场的依据', 'not yet backed by a record or a visit')}</b>${GRADE_ORDER.filter(g => tally[g]).map(g => `<span>${c.chip(g)}${bi(GRADES[g].zh, GRADES[g].en)} ${tally[g]}</span>`).join('')}</footer></div>`);
 };
 export const BLOCKS = Object.keys(B);
 
@@ -277,12 +291,18 @@ export function tally(page) {
 const PT = '，。、；：！？,.;:!?';
 const FULLW = { ',': '，', '.': '。', ';': '；', ':': '：', '!': '！', '?': '？' };
 // 答案句里夹着 == 和 | 两种记号,汉字旁的半角标点先在这里换成全角(整页最后那一遍换不到记号旁边的)
-const answerZh = s => String(s).replace(/(?<=[\u2e80-\u9fff](?:==)?)[,.;:!?](?!\d)/g, m => FULLW[m]);
+const answerZh = s => String(s).replace(/(?<=[\u2e80-\u9fff](?:==)?|\]\])[,.;:!?](?!\d)/g, m => FULLW[m]);
+// 答案句按 | 切成建议的换行段。先把 [[出处|档]] 整个护住再切:出处里的那个 | 不是换行处
+// (以前直接切,[[报告|doc]] 被切成两半,出处坏掉,还多出一段)
+export function answerSegs(s) {
+  const keep = [], held = String(s).replace(/\[\[(?:[^\]]|\](?!\]))*\]\]/g, m => { keep.push(m); return `\u0002${keep.length - 1}\u0003`; });
+  return held.split('|').map(seg => seg.replace(/\u0002(\d+)\u0003/g, (m, i) => keep[+i]));
+}
 function answerHtml(s, c) {
-  return answerZh(s).split('|').map(seg => `<span class="seg">${c.inline(seg).replace(/<span class="rb-hl">([^<]*)<\/span>/g, '<mark>$1</mark>')}</span>`).join('<wbr>');
+  return answerSegs(answerZh(s)).map(seg => `<span class="seg">${c.inline(keepNum(seg)).replace(/<span class="rb-hl">([^<]*)<\/span>/g, '<mark>$1</mark>')}</span>`).join('<wbr>');
 }
 // 答案句最长的一段有几个字宽(标点收紧过,按 0.6 个字算),留 4% 的余量
-const segLen = s => Math.round(Math.max(...answerZh(s).split('|').map(seg => { const a = [...strip(seg)]; return a.reduce((w, ch, i) => w + (PT.includes(ch) && i < a.length - 1 ? .6 : ch.charCodeAt(0) > 0x2e7f ? 1 : .58), 0); })) * 100) / 100;
+const segLen = s => Math.round(Math.max(...answerSegs(answerZh(s)).map(seg => { const a = [...strip(seg)]; return a.reduce((w, ch, i) => w + (PT.includes(ch) && i < a.length - 1 ? .6 : ch.charCodeAt(0) > 0x2e7f ? 1 : .58), 0); })) * 100) / 100;
 function assayHtml(grades, total) {
   const ks = GRADE_ORDER.filter(g => grades[g]);
   if (!total) return { strip: '', block: '' };
@@ -309,12 +329,12 @@ function hero(page, c, T, assay) {
   const D = (page.decide || []).map((d, i) => ({ d, i })), pend = D.filter(x => !x.d.decided), done = D.filter(x => x.d.decided);
   const href = i => toDecide ? ` href="#decide-${i + 1}"` : '';
   const who = d => [d.who ? c.inline(d.who) : '', d.by ? c.inline(d.by) + ' ' + bi('前', '') : ''].filter(Boolean).join(' · ');
-  const item = ({ d, i }, set) => `<li${set ? ' class="is-set"' : ''}><i aria-hidden="true">${i + 1}</i><a${href(i)}><span class="t">${c.inline(d.title)}</span><span class="a">${set ? bi('定了', 'Decided') : bi('建议', 'Advice')}：<b>${c.inline(d.short || d.advice)}</b></span></a>${set ? `<span class="d is-set">${bi('已定', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}</span>` : who(d) ? `<span class="d">${who(d)}</span>` : '<span></span>'}</li>`;
+  const item = ({ d, i }, set) => `<li${set ? ' class="is-set"' : ''}><i aria-hidden="true">${i + 1}</i><a${href(i)}><span class="t">${c.title(d.title)}</span><span class="a">${set ? bi('定了', 'Decided') : bi('建议', 'Advice')}：<b>${c.inline(d.short || d.advice)}</b></span></a>${set ? `<span class="d is-set">${bi('已定', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}</span>` : who(d) ? `<span class="d">${who(d)}</span>` : '<span></span>'}</li>`;
   const note = page.askNote || (allSet ? '' : T.decided ? `已定的 ${T.decided} 件列在下面;建议是整理人提的,还没人拍板。点进去看依据。` : '建议是整理人提的,还没人拍板。点进去看依据。');
-  const box = T.decide ? `<aside class="rb-ask" data-state="${allSet ? 'decided' : 'proposed'}" aria-labelledby="ask-h"><h2 id="ask-h">${page.askTitle ? c.inline(page.askTitle) : allSet ? bi(`${T.decide} 件事都定了`, `All ${T.decide} decided`) : bi(`要你定的 ${T.pending} 件事`, `${T.pending} decisions for you`)}</h2>${note ? `<p class="rb-ask-sub">${c.inline(note)}</p>` : ''}<ol>${(allSet ? done : pend).map(x => item(x, allSet)).join('')}</ol></aside>` : '';
-  const setList = !allSet && done.length ? `<div class="rb-ask-set"><h3>${bi(`已经定了的 ${done.length} 件`, `${done.length} already decided`)}</h3><ol>${done.map(({ d, i }) => `<li><span class="n" aria-hidden="true">${i + 1}</span><a${href(i)}><b>${c.inline(d.title)}</b><span>${c.inline(d.short || d.advice)}</span></a><span class="d">${bi('已定', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}</span></li>`).join('')}</ol></div>` : '';
+  const box = T.decide ? `<aside class="rb-ask" data-state="${allSet ? 'decided' : 'proposed'}" aria-labelledby="ask-h"><h2 id="ask-h">${page.askTitle ? c.title(page.askTitle) : allSet ? bi(`${T.decide} 件事都定了`, `All ${T.decide} decided`) : bi(`要你定的 ${T.pending} 件事`, `${T.pending} decisions for you`)}</h2>${note ? `<p class="rb-ask-sub">${c.inline(note)}</p>` : ''}<ol>${(allSet ? done : pend).map(x => item(x, allSet)).join('')}</ol></aside>` : '';
+  const setList = !allSet && done.length ? `<div class="rb-ask-set"><h3>${bi(`已经定了的 ${done.length} 件`, `${done.length} already decided`)}</h3><ol>${done.map(({ d, i }) => `<li><span class="n" aria-hidden="true">${i + 1}</span><a${href(i)}><b>${c.title(d.title)}</b><span>${c.inline(d.short || d.advice)}</span></a><span class="d">${bi('已定', 'Decided')}${d.who ? ' · ' + c.inline(d.who) : ''}</span></li>`).join('')}</ol></div>` : '';
   return `<section class="rb-hero" id="top" data-state="${state}"><div class="rb-wrap">
-  <h1 class="rb-q"><span class="rb-q-tag" aria-hidden="true">${bi('问', 'Q')}</span><span>${c.inline(page.title)}</span></h1>
+  <h1 class="rb-q"><span class="rb-q-tag" aria-hidden="true">${bi('问', 'Q')}</span><span>${c.title(page.title)}</span></h1>
   ${page.answer ? `<p class="rb-answer" style="--rb-seg:${segLen(page.answer)}">${answerHtml(page.answer, c)}</p>` : ''}
   ${line}
   <div class="rb-hero-mid${box ? '' : ' no-ask'}">
@@ -349,7 +369,7 @@ export function renderPage(page, figs, o) {
   // D6:还等人定的事没写谁定、哪天前,不拦构建,但要说出来
   const warnings = (page.decide || []).flatMap((d, i) => d.decided ? [] : [!d.who && `要你定的第 ${i + 1} 件没写 who(谁定)`, !d.by && `要你定的第 ${i + 1} 件没写 by(哪天前)`].filter(Boolean));
   const body = c => (page.sections || []).map((s, i) => `<section class="rb-sec" id="${s.id}">
-  <header class="rb-sec-h"><p class="rb-sec-k"><span class="rb-sec-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${s.kicker ? c.inline(s.kicker) : ''}</p><h2>${c.inline(s.title)}</h2></header>
+  <header class="rb-sec-h"><p class="rb-sec-k"><span class="rb-sec-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${s.kicker ? c.inline(s.kicker) : ''}</p><h2>${c.title(s.title)}</h2></header>
   <div class="rb-body">
 ${(s.blocks || []).map(b => block(b, c, page, T)).join('\n')}${s.legend ? '\n<!--legend-->' : ''}
   </div>
