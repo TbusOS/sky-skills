@@ -879,14 +879,15 @@ skill_check_list() {
         "node|skills/graphite-design/scripts/taste.mjs --self-test"
       ;;
     riso-brief)
-      # 图例、展示页、示范页都是 build.mjs 从数据生成的:源码改了没重建、
-      # 或有人手改了生成物,--check 抓得到
-      # check_figures:图里印出来的每个数和数据对得上、窄版图一张不缺(约 0.3 秒)
+      # 这三条查的是仓库自己:图例、展示页、示范页是不是最新生成的,仓库里的图对不对账。
+      # 被审的那一页另外查(见下面「被审的页」那一段),两边分开报 ——
+      # 以前只跑无参数的 check_figures,查的是仓库里的示范页,别处生成的单文件总结
+      # 拿来审,这一项照样「通过」,其实根本没看它
       # check_taste --self-test:八个口味量改值必变、删掉实现必报(约 18 秒,开浏览器量)
       printf '%s\n' \
-        "node|skills/riso-brief-design/scripts/build.mjs --check" \
-        "node|skills/riso-brief-design/scripts/check_figures.mjs" \
-        "node|skills/riso-brief-design/scripts/check_taste.mjs --self-test"
+        "node|skills/riso-brief-design/scripts/build.mjs --check|仓库自身:生成物和源一致" \
+        "node|skills/riso-brief-design/scripts/check_figures.mjs|仓库自身:示范页和图例的图对账" \
+        "node|skills/riso-brief-design/scripts/check_taste.mjs --self-test|仓库自身:口味参数"
       ;;
     glass)
       # 水珠光标的折射必须落在位移图说的位置(元素带 rotate() 会错位)。
@@ -918,13 +919,24 @@ if [ -z "${NO_SKILL_CHECKS:-}" ]; then
   sc_lines="$(skill_check_list "$sc_skill")"
   if [ -n "$sc_lines" ]; then
     sc_failed=0
-    while IFS='|' read -r sc_runner sc_cmd; do
+    while IFS='|' read -r sc_runner sc_cmd sc_label; do
       [ -z "$sc_runner" ] && continue
       echo ""
-      echo "━━ skill check · ${sc_skill}   $(basename "${sc_cmd%% *}")"
+      echo "━━ skill check · ${sc_skill}   $(basename "${sc_cmd%% *}")${sc_label:+ · $sc_label}"
       # shellcheck disable=SC2086
       ( cd "$SKY_ROOT" && $sc_runner $sc_cmd ) || sc_failed=1
     done <<< "$sc_lines"
+    # 被审的页:riso-brief 的图对账要查用户给的那几个文件(绝对路径;路径里有空格也行)
+    if [ "$sc_skill" = riso-brief ] && [ ${#HTMLS[@]} -gt 0 ]; then
+      sc_targets=()
+      for html in "${HTMLS[@]}"; do
+        sc_dir="$(cd "$REPO" && cd "$(dirname "$html")" && pwd)" || { sc_failed=1; continue; }
+        sc_targets+=("$sc_dir/$(basename "$html")")
+      done
+      echo ""
+      echo "━━ skill check · ${sc_skill}   check_figures.mjs · 被审的页:${sc_targets[*]-}"
+      ( cd "$SKY_ROOT" && node skills/riso-brief-design/scripts/check_figures.mjs ${sc_targets[@]+"${sc_targets[@]}"} ) || sc_failed=1
+    fi
     if [ "$sc_failed" -ne 0 ]; then
       echo ""
       echo "✗ a skill-owned check failed — see the lines above." >&2
