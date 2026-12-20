@@ -42,8 +42,8 @@ last-verified: 2026-12-20
 下面这些由内容和读者定,风格不管:
 
 - 节的多少和顺序,要不要目录,正文长短。
-- 用哪几张图,用不用图,怎么画。图例是例子,不是模板:学的是「图标题写结论、数由图算、颜色按含义上」,不是那 40 张的版式。
-  21 种图型里没有合适的,就在页面目录里放 `figtypes.mjs` 自己写一个图型,走同一套出页和检查(`references/page-format.md` 第 8 节,例子 `examples/custom-figure/`)。
+- 用哪几张图,用不用图,怎么画。图例是例子,不是模板:学的是「图标题写结论、数由图算、颜色按含义上」,不是那 47 张的版式。
+  26 种图型里没有合适的,就在页面目录里放 `figtypes.mjs` 自己写一个图型,走同一套出页和检查(`references/page-format.md` 第 8 节,例子 `examples/custom-figure/`)。
 - 首屏的条数选哪几个数。
 - 留白、答案句大小、行宽、正文字号、图中字号、色块粗细、淡色底浓淡、动画快慢、主题、出处放哪。这 10 项按读者口味调,见第 8 节。
 - 页面之外的用法:单张图导出给幻灯片、聊天、文档,整页打印成 PDF。
@@ -75,7 +75,7 @@ last-verified: 2026-12-20
 
 | 画什么 | 默认用谁 | 为什么 |
 |---|---|---|
-| 有数的图 | 代码:图法库(`assets/riso.js` 和 `figs-*.js`)的 21 种图型,或者页面目录里自己写的图型(`figtypes.mjs`) | 每张图都有数,标题里的结论也是算出来的;出图模型会写错字、印错数,检查也没法对账 |
+| 有数的图 | 代码:图法库(`assets/riso.js` 和 `figs-*.js`)的 26 种图型,或者页面目录里自己写的图型(`figtypes.mjs`) | 每张图都有数,标题里的结论也是算出来的;出图模型会写错字、印错数,检查也没法对账 |
 | 首屏、表、卡片、出处 | 代码(`scripts/render.mjs` 和 `riso-brief.css`) | 一页里的数要和图对得上,只能从同一份数据出 |
 | 照片、地图、产线实景 | 贴原图 | 代码画不了;贴的时候出处标 `ours`(我们拍的)或 `doc`(对方给的),写在第 12 节 |
 
@@ -180,7 +180,7 @@ node $E --page 总结.html -o 总结.pdf       # 整页打印成 A4,出处展开
 
 ```bash
 R=skills/riso-brief-design/scripts; D=skills/design-review/scripts
-node $R/build.mjs --check                 # 图例、示范页、展示页、两个例子是不是最新生成的(52 个产物)
+node $R/build.mjs --check                 # 图例、示范页、展示页、两个例子是不是最新生成的(63 个产物)
 node $R/check_figures.mjs                 # 核对图:点数、印出的数、宽窄成对、不写死色值
 node $R/check_figures.mjs --self-test     # 7 种改坏都要报出来
 node $R/check_taste.mjs --self-test       # 口味参数:改值必变,删实现必报
@@ -223,11 +223,11 @@ bin/design-review --skill=riso-brief demos/riso-brief-design/meeting-minutes.htm
 ```
 assets/riso-brief.css      色值(浅 / 深)· 图里的 class · 页面组件
 assets/riso.js             图法库:宽窄两张、取数、印数(带 data-v)、数据点(带 data-pt)
-assets/figs-*.js           7 类 21 种图型
+assets/figs-*.js           8 类 26 种图型(决策类 7 类,进度类 1 类)
 assets/page.js             页面:主题、出处展开、目录、RisoPage.applyTaste
 assets/taste-profile.js    口味参数表(引擎在 design-taste)
 assets/taste-lab.js        展示页的口味实验室
-templates/src/*.mjs        40 张图例的源 → templates/figures/*.svg
+templates/src/*.mjs        47 张图例的源 → templates/figures/*.svg
 templates/pages/           三张示范页的源(data / figures / page)
 examples/skeleton/         最小范例
 examples/custom-figure/    自己写图型(figtypes.mjs)的最小一页
@@ -240,7 +240,7 @@ scripts/export.mjs         导出 SVG / PNG / PDF
 references/material.md     色值和理由
 references/page-format.md  几个文件的字段、待办只写一处、自己写图型
 references/chart-choices.md  按问题选图
-references/recipes.md      21 种图型的字段和能取的数(生成的)
+references/recipes.md      26 种图型的字段和能取的数(生成的)
 references/directions.md   首屏三个方向的比较
 references/dos-and-donts.md  该做和不该做的,评审和 evolve 都读它
 references/canonical/      三张示范页,各配一份 .md 写为什么这么排

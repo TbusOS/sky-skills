@@ -1,7 +1,7 @@
 # 按要回答的问题选图
 
 先写出这张图要回答的那个问题,再在下表里找。找不到对应的问题,多半是这段用文字或表就够了,不要硬画。
-每种图型的字段和能取的数见 `recipes.md`,40 张图例在 `demos/riso-brief-design/diagrams.html`。
+每种图型的字段和能取的数见 `recipes.md`,47 张图例在 `demos/riso-brief-design/diagrams.html`。
 
 ## 1. 画之前先问三件事
 
