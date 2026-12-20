@@ -559,12 +559,14 @@
 | 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
 |---|---|---|---|---|---|
 | `today` |  | 日期 YYYY-MM-DD | 今天;给了就画一条虚线 |  |  |
-| `lanes` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 一人一行 |  |  |
+| `from` |  | 日期 YYYY-MM-DD | 图从哪天画起;不写就从最早的开始日 |  |  |
+| `to` |  | 日期 YYYY-MM-DD | 图画到哪天;超出去的事在右边加「→ 到哪天」 |  |  |
+| `lanes` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 一人一行;也可以写 {"$calc": "byWho(todos)"} 从待办数据生成 |  |  |
 | `lanes[].who` | 必填 | 字 | 谁 |  | `null` = 没人领(这一行垫黄) |
 | `lanes[].tasks` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 这个人手上的事 |  |  |
 | `lanes[].tasks[].name` | 必填 | 字 | 事情(条上印的字,写短) |  |  |
-| `lanes[].tasks[].start` | 必填 | 日期 YYYY-MM-DD | 哪天开始 |  |  |
-| `lanes[].tasks[].end` | 必填 | 日期 YYYY-MM-DD | 哪天结束 |  |  |
+| `lanes[].tasks[].start` |  | 日期 YYYY-MM-DD | 哪天开始;start 或 end 不写 = 还没排期,画成虚线小签 |  |  |
+| `lanes[].tasks[].end` |  | 日期 YYYY-MM-DD | 哪天结束 |  |  |
 | `lanes[].tasks[].status` |  | 取值 | 状态<br>`done` 做完了(实心黑);`doing` 在做(蓝);`todo` 还没开始(空心) | `"todo"` |  |
 
 最小例子:
@@ -572,31 +574,32 @@
 ```json
 {
   "id": "who",
-  "title": "{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事",
+  "title": "{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事,{=f.nUnscheduled} 件还没排期",
   "spec": {
     "type": "lanes",
     "today": "2026-12-22",
+    "to": "2027-01-08",
     "lanes": [
       {
         "who": "周见山",
         "tasks": [
           {"name":"拿书面报价","start":"2026-12-22","end":"2027-01-08","status":"doing"},
-          {"name":"谈模具","start":"2026-12-28","end":"2027-01-08"}
+          {"name":"谈模具","start":"2026-12-28","end":"2027-01-15"}
         ]
       },
-      {"who":null,"tasks":[{"name":"查诉讼","start":"2026-12-22","end":"2027-01-08"}]}
+      {"who":null,"tasks":[{"name":"查诉讼"}]}
     ]
   }
 }
 ```
 
-上面这段画出来的标题:「周见山同时压着 2 件事」
+上面这段画出来的标题:「周见山同时压着 2 件事,1 件还没排期」
 
-能取的数:`n` number · `people` number · `unowned` number · `unownedNames` […] · `busiest` { who, atOnce, n } · `overloaded` […] · `days` number · `start` string · `end` string
+能取的数:`n` number · `people` number · `unowned` number · `unownedNames` […] · `busiest` { who, atOnce, n } · `overloaded` […] · `days` number · `start` string · `end` string · `nUnscheduled` number · `unscheduled` […] · `nBeyond` number · `beyond` […]
 
 图例库里的例子:
 
-- `lanes-january`:接下来几周谁在做什么。标题:「一月上半月周见山同时压着 2 件事,还有 1 件没人领」
+- `lanes-january`:接下来几周谁在做什么。标题:「一月上半月周见山同时压着 2 件事;1 件没人领,也还没排期」
 - `lanes-launch`:上线前两周的分工。标题:「上线前 11 天,3 个人 5 件事,没有人同时压两件」
 
 ### `agenda` 会上的时间花在哪

@@ -78,6 +78,24 @@ export const HELPERS = {
   pct: (a, b, d = 0) => Math.round(a / b * 100 * 10 ** d) / 10 ** d, abs: Math.abs,
   // 两个日期(YYYY-MM-DD)之间隔几天
   days: (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5),
+  // 待办按人排成 lanes 图要的样子:[{ who, tasks:[{ name, start, end, status }] }]。
+  // 待办写在 data 里一处(id、what、short、who、start、due、status),清单、一分钟版、任务图都从它来。
+  // 没有 start 或 due 的不编日期(图上画成「未排期」);没人领的(who 空)排在最后一行
+  byWho: (todos, o = {}) => {
+    const lanes = new Map();
+    for (const t of todos) {
+      if (o.open && t.status === 'done') continue;
+      const k = t.who || null;
+      if (!lanes.has(k)) lanes.set(k, []);
+      const task = { name: t.short || t.what };
+      if (t.start && t.due) { task.start = t.start; task.end = t.due; }
+      if (t.status) task.status = t.status;
+      lanes.get(k).push(task);
+    }
+    const out = [...lanes].filter(([k]) => k).map(([who, tasks]) => ({ who, tasks }));
+    if (lanes.has(null)) out.push({ who: null, tasks: lanes.get(null) });
+    return out;
+  },
   // 日期加减天数,返回 YYYY-MM-DD;md(日期) 印成「4 月 12 日」
   addDays: (a, n) => { mdDate(a); return new Date(Date.parse(a + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); },
   md: d => mdDate(d),
@@ -217,11 +235,25 @@ B.table = (b, c) => {
   return wide(`<table class="rb-tbl${b.cards === false ? '' : ' is-cards'}"><thead><tr>${head.map(h => `<th scope="col"${h.n ? ' class="n"' : ''}>${c.inline(h.t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
 };
 // 一分钟版:定了什么 / 谁做什么 / 还没讲通
+// 待办的每一行(所有 todos 块里的,按出现顺序)
+const allTodos = page => (page.sections || []).flatMap(s => (s.blocks || []).filter(b => b && b.type === 'todos').flatMap(b => b.rows || []));
+const todoLine = r => (r.due ? mdDate(r.due) + '前' : r.when ? r.when + ',' : '') + (r.what || '');
 B.three = (b, c, page, T) => {
   const S = b.summary || page.summary || {};
+  // 「谁做什么」一栏:写 { "pick": ["id", …] } 从待办里按 id 挑,小字照实际挑法写(前 M 条 / 挑了 M 条);
+  // 直接写数组的,小字只说列了几条,不说「前几条」
+  let todo = S.todo || [], sub;
+  const open = allTodos(page).filter(r => r.status !== 'done');
+  if (todo && !Array.isArray(todo) && Array.isArray(todo.pick)) {
+    const all = allTodos(page), byId = new Map(all.filter(r => r.id).map(r => [r.id, r]));
+    const rows = todo.pick.map(id => { const r = byId.get(id); if (!r) throw new Error(`一分钟版 summary.todo.pick 里的「${id}」在待办里没有(待办的 id:${[...byId.keys()].join('、') || '无'})`); return r; });
+    todo = rows.map(r => ({ h: r.who || '没人领', t: todoLine(r) }));
+    const first = open.slice(0, rows.length).every((r, i) => r === rows[i]);
+    sub = rows.length === open.length && first ? `${open.length} 条待办` : first ? `${open.length} 条待办里的前 ${rows.length} 条` : `${open.length} 条待办里挑了 ${rows.length} 条`;
+  } else sub = `列了 ${todo.length} 条` + (open.length ? `,共 ${open.length} 条待办` : '');
   const col = (title, items, cnt, ink) => `<div data-c="${ink}"><h3>${title}<span>${cnt}</span></h3><ol>${(items || []).map(i => `<li>${i.mark ? c.mk(i.mark, { bare: true }) : '<span></span>'}<span><b>${c.inline(i.h)}</b>${i.t ? '：' + c.inline(i.t) : ''}</span></li>`).join('')}</ol></div>`;
   const parts = (arr, order) => order.map(k => [k, (arr || []).filter(i => i.mark === k).length]).filter(x => x[1]).map(([k, v]) => `${MARKS[k].zh} ${v}`).join(' · ');
-  return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'v')}${col(bi('谁做什么', 'Who does what'), S.todo, T.todos ? `${T.todos} 条待办里的前 ${(S.todo || []).length} 条` : `${(S.todo || []).length} 条`, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
+  return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'v')}${col(bi('谁做什么', 'Who does what'), todo, sub, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
 };
 // 要你定的事(展开):已有的 → 新听到的 → 建议。没人定之前建议只印淡黄加黑框,定了才印实绿
 // labels:三栏的小标题可以换(默认 已有的 / 新听到的 / 建议 / 不定会怎样)

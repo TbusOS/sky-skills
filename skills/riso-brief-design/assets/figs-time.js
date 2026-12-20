@@ -97,51 +97,63 @@
   R.def('lanes', { zh: '谁在什么时候做什么', en: 'Who is on what, when', cat: 'time',
     fields: {
       today: DATE('今天;给了就画一条虚线'),
-      lanes: { t: 'arr', req: true, min: 1, d: '一人一行', of: { t: 'obj', d: '一个人', f: {
+      from: DATE('图从哪天画起;不写就从最早的开始日'), to: DATE('图画到哪天;超出去的事在右边加「→ 到哪天」'),
+      lanes: { t: 'arr', req: true, min: 1, d: '一人一行;也可以写 {"$calc": "byWho(todos)"} 从待办数据生成', of: { t: 'obj', d: '一个人', f: {
         who: { t: 'str', req: true, nul: '没人领(这一行垫黄)', d: '谁' },
         tasks: { t: 'arr', req: true, min: 1, d: '这个人手上的事', of: { t: 'obj', d: '一件事', f: {
-          name: { t: 'str', req: true, d: '事情(条上印的字,写短)' }, start: DATE('哪天开始', true), end: DATE('哪天结束', true),
+          name: { t: 'str', req: true, d: '事情(条上印的字,写短)' }, start: DATE('哪天开始;start 或 end 不写 = 还没排期,画成虚线小签'), end: DATE('哪天结束'),
           status: { t: 'enum', d: '状态', def: 'todo', vals: { done: '做完了(实心黑)', doing: '在做(蓝)', todo: '还没开始(空心)' } } } } } } } }
     },
-    eg: { id: 'who', title: '{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事', spec: { type: 'lanes', today: '2026-12-22', lanes: [{ who: '周见山', tasks: [{ name: '拿书面报价', start: '2026-12-22', end: '2027-01-08', status: 'doing' }, { name: '谈模具', start: '2026-12-28', end: '2027-01-08' }] }, { who: null, tasks: [{ name: '查诉讼', start: '2026-12-22', end: '2027-01-08' }] }] } }
+    eg: { id: 'who', title: '{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事,{=f.nUnscheduled} 件还没排期', spec: { type: 'lanes', today: '2026-12-22', to: '2027-01-08', lanes: [{ who: '周见山', tasks: [{ name: '拿书面报价', start: '2026-12-22', end: '2027-01-08', status: 'doing' }, { name: '谈模具', start: '2026-12-28', end: '2027-01-15' }] }, { who: null, tasks: [{ name: '查诉讼' }] }] } }
   }, function (s, c) {
-    var lo = Infinity, hi = -Infinity, nT = 0;
+    // 没有开始或结束日期的事 = 还没排期:不编日期,画成虚线小签单独一层;超出图右边界的事在条尾加「→ 到哪天」
+    var nT = 0, lo0 = Infinity, hi0 = -Infinity;
     var lanes = s.lanes.map(function (l) {
-      var ts = l.tasks.map(function (t) { var a = day(t.start), b = day(t.end); lo = Math.min(lo, a); hi = Math.max(hi, b); nT++; return { name: t.name, a: a, b: b, status: t.status || 'todo', row: 0 }; }).sort(function (p, q) { return p.a - q.a; });
-      var ends = [];
-      ts.forEach(function (t) { var r = 0; while (ends[r] != null && ends[r] >= t.a) r++; t.row = r; ends[r] = t.b; });
-      return { who: l.who || null, tasks: ts, rows: Math.max(1, ends.length) };
+      var all = l.tasks.map(function (t) { nT++; var sch = t.start != null && t.end != null, a = sch ? day(t.start) : null, b = sch ? day(t.end) : null; if (sch) { lo0 = Math.min(lo0, a); hi0 = Math.max(hi0, b); } return { name: t.name, a: a, b: b, end: t.end, status: t.status || 'todo', sch: sch, row: 0 }; });
+      return { who: l.who || null, all: all, tasks: all.filter(function (t) { return t.sch; }).sort(function (p, q) { return p.a - q.a; }), un: all.filter(function (t) { return !t.sch; }) };
     });
-    var today = s.today ? day(s.today) : null, owned = lanes.filter(function (l) { return l.who; }), busiest = owned.slice().sort(function (a, b) { return b.rows - a.rows || b.tasks.length - a.tasks.length; })[0] || null;
-    var unowned = lanes.filter(function (l) { return !l.who; }).reduce(function (a, l) { return a + l.tasks.length; }, 0);
-    var facts = { n: nT, people: owned.length, unowned: unowned, unownedNames: [].concat.apply([], lanes.filter(function (l) { return !l.who; }).map(function (l) { return l.tasks.map(function (t) { return t.name; }); })),
-      busiest: busiest ? { who: busiest.who, atOnce: busiest.rows, n: busiest.tasks.length } : null, overloaded: owned.filter(function (l) { return l.rows > 1; }).map(function (l) { return l.who; }), days: hi - lo, start: md(iso(lo)), end: md(iso(hi)) };
-    var lw = c.narrow ? 0 : 112, x0 = lw + 4, x1 = c.W - 4, X = function (d) { return x0 + (d - lo) / (hi - lo || 1) * (x1 - x0); }, top = 30, bh = 22 * c.wt, sub = c.narrow ? 46 : 34, y = top;
+    var lo = s.from ? day(s.from) : lo0, hi = s.to ? day(s.to) : hi0;
+    if (!isFinite(lo)) lo = s.today ? day(s.today) : 0; if (!isFinite(hi)) hi = lo + 14; if (hi <= lo) hi = lo + 1;
+    lanes.forEach(function (l) { var ends = []; l.tasks.forEach(function (t) { var a = Math.max(t.a, lo), r = 0; while (ends[r] != null && ends[r] >= a) r++; t.row = r; ends[r] = Math.min(t.b, hi); }); l.rows = ends.length; l.nRows = Math.max(1, ends.length + l.un.length); });
+    var today = s.today ? day(s.today) : null, owned = lanes.filter(function (l) { return l.who; }), busiest = owned.slice().sort(function (a, b) { return b.rows - a.rows || b.all.length - a.all.length; })[0] || null;
+    var unowned = lanes.filter(function (l) { return !l.who; }).reduce(function (a, l) { return a + l.all.length; }, 0), un = [].concat.apply([], lanes.map(function (l) { return l.un.map(function (t) { return t.name; }); }));
+    var beyond = [].concat.apply([], lanes.map(function (l) { return l.tasks.filter(function (t) { return t.b > hi; }).map(function (t) { return t.name; }); }));
+    var facts = { n: nT, people: owned.length, unowned: unowned, unownedNames: [].concat.apply([], lanes.filter(function (l) { return !l.who; }).map(function (l) { return l.all.map(function (t) { return t.name; }); })),
+      busiest: busiest ? { who: busiest.who, atOnce: busiest.rows, n: busiest.all.length } : null, overloaded: owned.filter(function (l) { return l.rows > 1; }).map(function (l) { return l.who; }),
+      days: hi - lo, start: md(iso(lo)), end: md(iso(hi)), nUnscheduled: un.length, unscheduled: un, nBeyond: beyond.length, beyond: beyond };
+    var lw = c.narrow ? 0 : 112, x0 = lw + 4, x1 = c.W - (c.narrow ? 4 : 10), X = function (d) { return x0 + (Math.max(lo, Math.min(hi, d)) - lo) / (hi - lo) * (x1 - x0); }, top = 30, bh = 22 * c.wt, sub = c.narrow ? 46 : 34, y = top;
     // 刻度:每周一条细线,月初写月份
     for (var d = lo; d <= hi; d++) { var dt = new Date(d * 864e5), first = dt.getUTCDate() === 1; if (dt.getUTCDay() === 1 || first) c.l(X(d), top - 6, X(d), top, first ? 'sk' : 'sm', 1); }
-    c.t(x0, 16, md(iso(lo)), { size: 12, cls: 't3' }); c.t(x1, 16, md(iso(hi)), { size: 12, cls: 't3', a: 'end' });
-    var ylines = [];
+    c.t(x0, 16, md(iso(lo)), { size: 12, cls: 't3' }); c.t(x1, 16, md(iso(hi)) + (beyond.length ? ' →' : ''), { size: 12, cls: 't3', a: 'end' });
     lanes.forEach(function (l, i) {
-      var lh = (c.narrow ? 30 : 12) + l.rows * sub, none = !l.who, over = l.rows > 1 && !none;
-      c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1); ylines.push(y);
+      var lh = (c.narrow ? 30 : 12) + l.nRows * sub, none = !l.who, over = l.rows > 1 && !none;
+      c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1);
       if (none) c.r(0, y + 1, c.W, lh - 1, 'fyt');
       var ny = c.narrow ? y + 22 : y + 6 + sub / 2 + 5;
-      c.t(none && !c.narrow ? 6 : none ? 6 : 0, ny, l.who || '没人领', { size: c.fs + 1, cls: 'w7' });
+      c.t(none ? 6 : 0, ny, l.who || '没人领', { size: c.fs + 1, cls: 'w7' });
       if (over) c.tag(c.narrow ? c.tw(l.who, c.fs + 1, true) + 8 : 0, c.narrow ? ny : ny + 22, '同时 ' + l.rows + ' 件', 'fc', 'toc', { size: 11 });
+      var rowY = function (r) { return y + (c.narrow ? 30 : 6) + r * sub + (sub - bh) / 2 - (c.narrow ? 4 : 0); };
       l.tasks.forEach(function (t) {
-        var xa = X(t.a), xb = Math.max(xa + 8, X(t.b)), by = y + (c.narrow ? 30 : 6) + t.row * sub + (sub - bh) / 2 - (c.narrow ? 4 : 0), w = xb - xa;
+        var xa = X(t.a), more = t.b > hi, xb = Math.max(xa + 8, X(t.b)), by = rowY(t.row), w = xb - xa;
         if (none) { c.r(xa, by, w, bh, 'fy', { r: 3, pt: 1 }); c.r(xa + .5, by + .5, w - 1, bh - 1, 'fn sk', { r: 2.6, sw: 1 }); }
         else if (t.status === 'done') c.r(xa, by, w, bh, 'fk', { r: 3, pt: 1 });
         else if (t.status === 'doing') c.r(xa, by, w, bh, 'fb', { r: 3, pt: 1 });
-        else c.r(xa + .75, by + .75, w - 1.5, bh - 1.5, 'fcard sk', { r: 2.5, sw: 1.5, pt: 1 });
-        var tw = c.tw(t.name, 12, true), inside = tw + 14 < w, tcl = none ? 'toy' : t.status === 'done' ? 'tp' : t.status === 'doing' ? 'tob' : '';
+        else c.r(xa + .75, by + .75, w - 1.5, bh - 1.5, 'fcard sk', { r: 2.5, sw: 1.5 , pt: 1 });
+        var label = t.name + (more ? ' → ' + md(t.end) : ''), tw = c.tw(label, 12, true), inside = tw + 14 < w, tcl = none ? 'toy' : t.status === 'done' ? 'tp' : t.status === 'doing' ? 'tob' : '';
+        // 超出右边界:条尾画一个箭头,字里写到哪天
+        if (more) c.pa('M' + (x1 + 6) + ' ' + (by + bh / 2) + 'l-7 -6v12Z', none ? 'fk' : t.status === 'doing' ? 'fb' : 'fk');
         // 条里放不下字:先放条的右边(不能压到同一层后面那一条),再不行窄图放条下面、宽图放条左边
         var next = l.tasks.filter(function (o) { return o !== t && o.row === t.row && o.a >= t.a; }).map(function (o) { return X(o.a); }),
           room = Math.min.apply(null, next.concat([c.W])) - 8;
-        if (inside) c.t(xa + 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w7 ' + tcl });
-        else if (xb + 7 + tw <= room) c.t(xb + 7, by + bh / 2 + 4.3, t.name, { size: c.narrow ? 11.5 : 12, cls: 'w5' });
-        else if (c.narrow) c.t(Math.min(xa, c.W - tw), by + bh + 13, t.name, { size: 11.5, cls: 'w5' });
-        else c.t(xa - 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w5', a: 'end' });
+        if (inside) c.t(xa + 7, by + bh / 2 + 4.3, label, { size: 12, cls: 'w7 ' + tcl });
+        else if (xb + 7 + tw <= room) c.t(xb + 7, by + bh / 2 + 4.3, label, { size: c.narrow ? 11.5 : 12, cls: 'w5' });
+        else if (c.narrow) c.t(Math.min(xa, c.W - tw), by + bh + 13, label, { size: 11.5, cls: 'w5' });
+        else c.t(xa - 7, by + bh / 2 + 4.3, label, { size: 12, cls: 'w5', a: 'end' });
+      });
+      l.un.forEach(function (t, k) {
+        var by = rowY(l.rows + k), label = '未排期 · ' + t.name, w = c.tw(label, 12, true) + 26;
+        c.r(x0 + .75, by + .75, w - 1.5, bh - 1.5, 'fcard sk', { r: 2.5, sw: 1.5, dash: '4 3', pt: 1 });
+        c.t(x0 + 8, by + bh / 2 + 4.3, label, { size: 12, cls: 'w5' });
       });
       y += lh;
     });

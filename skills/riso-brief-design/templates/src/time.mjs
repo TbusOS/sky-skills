@@ -16,13 +16,13 @@ export default [
       { date: '2027-03-15', name: '小批试用', status: 'doing' }, { date: '2027-04-19', name: '上线', status: 'todo' },
     ] } },
   { id: 'lanes-january', cat: 'time', use: '接下来几周谁在做什么',
-    title: '一月上半月{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事,还有 {=f.unowned} 件没人领',
-    caption: '一人一行。同一行里叠了两层,就是这个人同一段时间有两件事。黄色的一行是还没有人领的。',
-    spec: { type: 'lanes', today: '2026-12-21', lanes: [
+    title: '一月上半月{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事;{=f.nUnscheduled} 件没人领,也还没排期',
+    caption: '一人一行。同一行里叠了两层,就是这个人同一段时间有两件事。黄色的一行还没有人领;没有日期的事画成虚线小签,不编日期。图只画到 1 月 8 日,超出去的事条尾有箭头,写着到哪天。',
+    spec: { type: 'lanes', today: '2026-12-21', to: '2027-01-08', lanes: [
       { who: '周见山', tasks: [{ name: '拿电芯书面报价', start: '2026-12-22', end: '2027-01-08', status: 'doing' }, { name: '谈模具归属', start: '2026-12-28', end: '2027-01-08' }] },
       { who: '沈砚秋', tasks: [{ name: '对模具清单', start: '2026-12-22', end: '2026-12-30', status: 'doing' }, { name: '外壳改图', start: '2027-01-04', end: '2027-01-15' }] },
       { who: '何以宁', tasks: [{ name: '查出货不良记录', start: '2026-12-24', end: '2027-01-06' }] },
-      { who: null, tasks: [{ name: '查诉讼记录', start: '2026-12-22', end: '2027-01-08' }] },
+      { who: null, tasks: [{ name: '查诉讼记录' }] },
     ] } },
   { id: 'lanes-launch', cat: 'time', use: '上线前两周的分工',
     title: '上线前 {=f.days} 天,{=f.people} 个人 {=f.n} 件事,没有人同时压两件',

@@ -95,10 +95,12 @@ export function compose({ data, rawFigs, rawPage }, { taste } = {}) {
   });
   const figs = drawFigures(specs, { taste: figOpts(taste) }, data);
   const scope = { ...data, fig: Object.fromEntries(figs.map(f => [f.id.replace(/-/g, '_'), f.facts])) };
+  // page 里也能写 {"$data": "todos"} / {"$calc": "式子"}(比如待办清单直接取 data 里那一份)
+  const pageSrc = refData(rawPage, scope, 'page');
   // 条数也能在文字里取:{=n.todos} {=n.unassigned} …
-  const draft = interpDeep(rawPage, { ...scope, n: new Proxy({}, { get: () => 0 }) }, 'page');
+  const draft = interpDeep(pageSrc, { ...scope, n: new Proxy({}, { get: () => 0 }) }, 'page');
   scope.n = tally(draft);
-  const page = interpDeep(rawPage, scope, 'page');
+  const page = interpDeep(pageSrc, scope, 'page');
   return { page, figs, specs, scope };
 }
 
