@@ -1,0 +1,92 @@
+<svg class="rb-svg" viewBox="0 0 880 450" width="880" height="450" role="img" aria-label="说好这周做完的 6 件,按时 2 件;包装第一版打样推得最远,5 天。空心圈是说好的日子,实心点是做完的日子。黑点压在圈上或在圈左边是按时;赭石实线是晚了做完,赭石虚线是还没做完、改了日子;黄条是过了日子也没给新日子,一直拖到今天。周末垫灰。" data-pts="6" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 宣纸松烟(2026-12-20 换):纸是宣纸色,字是松烟墨;四种颜色的意思不变,饱和度降下来。
+     变量名还是 blue / coral / hi / violet(改名放到后面做),值是:
+     blue = 花青(我方 / 核实)· coral = 赭石(对方 / 新听到 / 当心)· hi = 淡藤黄(等人定,只做底)· violet = 石绿(已定 / 共识) */
+  --rb-paper:#F5F1E8; --rb-card:#FBF9F4;
+  --rb-ink:#22201C; --rb-ink-2:#4D4943; --rb-ink-3:#6B665D;
+  --rb-rule:#E3DCCD; --rb-mute:#CBC3B2; --rb-track:#ECE6DA;
+  /* 三种颜色 + 已定的一种 */
+  --rb-blue:#3E5C76;   --rb-blue-ink:#34506A;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#A8573A;  --rb-coral-ink:#94492F;  --rb-on-coral:#FFFFFF;
+  --rb-hi:#EAD58F;     --rb-hi-ink:#6B5711;     --rb-on-hi:#22201C;
+  --rb-violet:#4E7D6A; --rb-violet-ink:#3D6A57; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad)。
+     新颜色本身灰,.12 混出来的淡底离纸太近(石绿只差 17),提到 .14;淡藤黄按 4 倍混(原来 3.3 倍是给旧配色的荧光黄配的,
+     放在淡藤黄上淡底几乎和纸一个色)。inkLoad 拉满(1.8)时第二档灰在最浓的赭石淡底上 5.63:1 */
+  --rb-tint-base:.14; --rb-hi-mix:400%; --rb-tint-max:1;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(宣纸松烟这套 .28 时最差是石绿淡底 4.64:1;
+     不封顶 inkLoad 拉满是 .36,会掉到 4.5 以下)。深色的淡藤黄按 0.8 倍混:1 倍时封顶处只剩 4.16:1 */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色赭石淡底上只有 3.38:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>说好这周做完的 6 件,按时 2 件;包装第一版打样推得最远,5 天</title><line x1="240" y1="29" x2="240" y2="34" class="sr" stroke-width="1"/><line x1="292.22" y1="29" x2="292.22" y2="34" class="sr" stroke-width="1"/><text x="292.22" y="24" font-size="11.5" class="t3" text-anchor="middle">2/17</text><line x1="344.44" y1="29" x2="344.44" y2="34" class="sr" stroke-width="1"/><text x="344.44" y="24" font-size="11.5" class="t3" text-anchor="middle">2/18</text><line x1="396.67" y1="29" x2="396.67" y2="34" class="sr" stroke-width="1"/><text x="396.67" y="24" font-size="11.5" class="t3" text-anchor="middle">2/19</text><rect x="422.78" y="34" width="52.22" height="348" class="ft"/><line x1="448.89" y1="29" x2="448.89" y2="34" class="sr" stroke-width="1"/><text x="448.89" y="24" font-size="11.5" class="t3" text-anchor="middle">2/20</text><rect x="475" y="34" width="52.22" height="348" class="ft"/><line x1="501.11" y1="29" x2="501.11" y2="34" class="sr" stroke-width="1"/><text x="501.11" y="24" font-size="11.5" class="t3" text-anchor="middle">2/21</text><line x1="553.33" y1="29" x2="553.33" y2="34" class="sk3" stroke-width="1"/><text x="553.33" y="24" font-size="11.5" class="w7 t2" text-anchor="middle">2/22</text><line x1="605.56" y1="29" x2="605.56" y2="34" class="sr" stroke-width="1"/><text x="605.56" y="24" font-size="11.5" class="t3" text-anchor="middle">2/23</text><line x1="657.78" y1="29" x2="657.78" y2="34" class="sr" stroke-width="1"/><text x="657.78" y="24" font-size="11.5" class="t3" text-anchor="middle">2/24</text><line x1="710" y1="29" x2="710" y2="34" class="sr" stroke-width="1"/><text x="0" y="14" font-size="12" class="t3">说好的事</text><text x="880" y="14" font-size="12" class="t3" text-anchor="end">做完没有</text><line x1="0" y1="34" x2="880" y2="34" class="sk" stroke-width="1.5"/><text x="0" y="58" font-size="14" class="w7">拿到电芯锁价函</text><text x="0" y="78" font-size="12" class="t3">周见山</text><circle cx="344.44" cy="56" r="6.5" class="fcard sk" stroke-width="2"/><line x1="299.22" y1="56" x2="337.94" y2="56" class="sk" stroke-width="2"/><circle cx="292.22" cy="56" r="7" class="fk" data-pt="1"/><text x="880" y="59" font-size="16" class="w5 t2" text-anchor="end" data-v="1">提前 <tspan class="w9">1</tspan> 天</text><text x="880" y="78" font-size="12" class="t3" text-anchor="end">2 月 17 日做完</text><line x1="0" y1="92" x2="880" y2="92" class="sr" stroke-width="1"/><text x="0" y="116" font-size="14" class="w7">长周期料下单</text><text x="0" y="136" font-size="12" class="t3">何以宁</text><circle cx="292.22" cy="114" r="6.5" class="fcard sk" stroke-width="2"/><line x1="298.72" y1="114" x2="337.44" y2="114" class="sc" stroke-width="3"/><circle cx="344.44" cy="114" r="7" class="fc" data-pt="1"/><text x="880" y="117" font-size="17" class="tc" text-anchor="end" data-v="1"><tspan class="w9">+1</tspan><tspan class="w5" font-size="12"> 天</tspan></text><text x="880" y="136" font-size="12" class="t3" text-anchor="end">2 月 18 日做完</text><line x1="0" y1="150" x2="880" y2="150" class="sr" stroke-width="1"/><text x="0" y="174" font-size="14" class="w7">认证排期定下来</text><text x="0" y="194" font-size="12" class="t3">梁知夏</text><circle cx="396.67" cy="172" r="6.5" class="fcard sk" stroke-width="2"/><circle cx="396.67" cy="172" r="7" class="fk" data-pt="1"/><text x="880" y="175" font-size="16" class="w7 t2" text-anchor="end">按时</text><text x="880" y="194" font-size="12" class="t3" text-anchor="end">2 月 19 日做完</text><line x1="0" y1="208" x2="880" y2="208" class="sr" stroke-width="1"/><text x="0" y="232" font-size="14" class="w7">第一次试模</text><text x="0" y="252" font-size="12" class="t3">沈砚秋</text><circle cx="396.67" cy="230" r="6.5" class="fcard sk" stroke-width="2"/><line x1="403.17" y1="230" x2="598.56" y2="230" class="sc" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="605.56" cy="230" r="6.5" class="fcard sc" stroke-width="2.5" data-pt="1"/><text x="880" y="233" font-size="17" class="tc" text-anchor="end" data-v="4"><tspan class="w9">+4</tspan><tspan class="w5" font-size="12"> 天</tspan></text><text x="880" y="252" font-size="12" class="t3" text-anchor="end">推到 2 月 23 日,还没做完</text><line x1="0" y1="266" x2="880" y2="266" class="sr" stroke-width="1"/><text x="0" y="290" font-size="14" class="w7">包装第一版打样</text><text x="0" y="310" font-size="12" class="t3">青禾包装</text><circle cx="396.67" cy="288" r="6.5" class="fcard sk" stroke-width="2"/><line x1="403.17" y1="288" x2="650.78" y2="288" class="sc" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="657.78" cy="288" r="6.5" class="fcard sc" stroke-width="2.5" data-pt="1"/><text x="880" y="291" font-size="17" class="tc" text-anchor="end" data-v="5"><tspan class="w9">+5</tspan><tspan class="w5" font-size="12"> 天</tspan></text><text x="880" y="310" font-size="12" class="t3" text-anchor="end">推到 2 月 24 日,还没做完</text><line x1="0" y1="324" x2="880" y2="324" class="sr" stroke-width="1"/><text x="0" y="348" font-size="14" class="w7">渠道回首批数量</text><text x="0" y="368" font-size="12" class="t3">罗亦舟</text><rect x="292.22" y="340" width="104.44" height="12" rx="2" class="fy" data-pt="1"/><rect x="292.72" y="340.5" width="103.44" height="11" rx="2" class="fn sk" stroke-width="1"/><circle cx="292.22" cy="346" r="6.5" class="fcard sk" stroke-width="2"/><rect x="808.5" y="332.5" width="71.5" height="20.5" rx="3" class="fy"/><text x="815.5" y="346.5" font-size="11.5" class="w7 toy">没给新日子</text><text x="880" y="368" font-size="12" class="t3" text-anchor="end" data-v="2">说好 2 月 17 日,过了 <tspan class="w7">2</tspan> 天</text><line x1="0" y1="382" x2="880" y2="382" class="sr" stroke-width="1"/><line x1="396.67" y1="30" x2="396.67" y2="388" class="sk" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="364.26" y="392" width="64.82" height="20" rx="3" class="fk"/><text x="371.26" y="405.5" font-size="11" class="w7 tp">今天 2/19</text><circle cx="7" cy="434" r="6" class="fcard sk" stroke-width="2"/><text x="22" y="438" font-size="12" class="t2">说好的日子</text><circle cx="107" cy="434" r="6.5" class="fk"/><text x="122" y="438" font-size="12" class="t2">按时做完</text><circle cx="195" cy="434" r="6.5" class="fc"/><text x="210" y="438" font-size="12" class="t2">晚了做完</text><circle cx="283" cy="434" r="6" class="fcard sc" stroke-width="2.5"/><text x="298" y="438" font-size="12" class="t2">新说的日子,还没做完</text><rect x="427.6" y="429" width="16" height="10" rx="2" class="fy"/><rect x="428.1" y="429.5" width="15" height="9" rx="2" class="fn sk" stroke-width="1"/><text x="449.6" y="438" font-size="12" class="t2">过了日子,没给新的</text></svg>

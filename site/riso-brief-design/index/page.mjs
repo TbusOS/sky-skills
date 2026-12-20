@@ -19,6 +19,11 @@ const cards = (await Promise.all([
   entry('meeting-minutes', '会议纪要', '谁怎么说 · 时间花在哪 · 待办'),
   entry('stage-report', '阶段汇报', '节点 · 三条线 · 风险'),
 ])).join('');
+// 进度类两张:周报、日报
+const progressCards = (await Promise.all([
+  entry('weekly-report', '周报', '按事归类 · 说好的做完没有 · 下两周'),
+  entry('daily-report', '日报', '今天推了什么 · 明天 · 卡在哪'),
+])).join('');
 
 const G = Riso.GRADES, nTypes = Riso.libTypes.length, nFigs = ALL.length, nCats = new Set(ALL.map(f => f.cat)).size;
 const gradeLook = { doc: '实心黑', ours: '实心蓝', self: '赭石线圈', relay: '赭石虚线圈', infer: '蓝虚线圈', open: '垫黄' };
@@ -75,7 +80,7 @@ export default {
   title: '一页总结，怎么让人十秒看到结论，又信得过它？',
   answer: '把答案==印成海报==，|每句话带着出处。',
   lead: `Riso Brief 是给会议纪要、调研总结、多家对比、阶段汇报用的网页风格。首屏只做一件事：把这一页的答案印到最大，旁边一块黄色列出等你定的事。往下每句话都标着是谁说的、算哪一档，图里的数由代码从同一份数据里算出来。**读的人看完首屏就能定，想查再往下翻。**`,
-  meta: [['用在', '会议纪要、调研总结、多家供应商对比、阶段汇报'], ['不用在', '产品宣传页、产品介绍、数据看板、讲原理的图解'], ['怎么出', 'data.json 放数、page.json 放文字，带图再加 figures.json，一条命令出一页']],
+  meta: [['用在', '会议纪要、调研总结、多家供应商对比、阶段汇报；周报、日报'], ['不用在', '产品宣传页、产品介绍、数据看板、讲原理的图解'], ['怎么出', 'data.json 放数、page.json 放文字，带图再加 figures.json，一条命令出一页']],
   askTitle: '动笔前要你定的 3 件事',
   askNote: '风格管版式和图，这三件事只有写的人能定。',
   cut: '读到这里就知道它长什么样，下面是每一样为什么这么定',
@@ -132,7 +137,7 @@ export default {
       '首屏那条「这一页的话有多硬」的横条，是把整页的出处按这六档数出来排成的。一页里线圈和虚线占了一半，读的人在读正文之前就知道该打几折。',
     ] },
     { id: 'figs', nav: '图', kicker: `图 · ${nTypes} 种图型，${nFigs} 张图例`, title: '每张图只讲一件文字讲不清的事', blocks: [
-      `图例分 ${nCats} 类：钱、比较、公司画像、时间、决策、谁说的、关系。图的标题写的是这张图的结论，标题里的数是画图的代码算出来的，改了数据，标题跟着变。下面是其中四张，[全部 ${nFigs} 张在这里](./diagrams.html)。`,
+      `图例分两块、${nCats} 类：决策类是钱、比较、公司画像、时间、决策、谁说的、关系；进度类给周报、日报用，画推了几步、说好的日子守没守住、卡在谁那里。图的标题写的是这张图的结论，标题里的数是画图的代码算出来的，改了数据，标题跟着变。下面是其中五张，[全部 ${nFigs} 张在这里](./diagrams.html)。`,
       { type: 'h3', text: '比：多家放在同一把尺子上' },
       { type: 'fig', id: 'rulers-four' },
       { type: 'h3', text: '钱：一个总数里有几成是口头的' },
@@ -141,11 +146,16 @@ export default {
       { type: 'fig', id: 'claims-yumu' },
       { type: 'h3', text: '改主意：什么情况下结论要翻' },
       { type: 'fig', id: 'switch-yumu' },
+      { type: 'h3', text: '进度：说好的日子守没守住' },
+      { type: 'fig', id: 'slips-week' },
       '手机上不把宽图缩小了事。每张图按 340 宽另画一遍，行和列重新排，字号不变。',
     ] },
-    { id: 'pages', nav: '示范页', kicker: '三张示范页', title: '同一套东西，三种总结', blocks: [
-      '三页讲的是同一个虚构的项目：一款便携电源找代工厂。公司、人名、价格都是编的。',
+    { id: 'pages', nav: '示范页', kicker: '五张示范页', title: '同一个项目，决策类三张，进度类两张', blocks: [
+      '五页讲的是同一个虚构的项目：一款便携电源找代工厂。公司、人名、价格都是编的。',
+      { type: 'h3', text: '决策类：读完要定一件事' },
       { type: 'html', html: `<div class="rb-wide"><div class="rb-cards">${cards}</div></div>` },
+      { type: 'h3', text: '进度类：周报和日报' },
+      { type: 'html', html: `<div class="rb-wide"><div class="rb-cards">${progressCards}</div></div>` },
     ] },
     { id: 'taste', nav: '口味', kicker: '越用越懂你', title: '挑你更愿意读的那一张，它会记住', blocks: [
       '同一页总结，有人嫌挤，有人嫌翻得久。定死的五样不动，剩下 8 个量和 2 个选项可以跟着读的人走：留白、答案句大小、行宽、正文字号、图中字号、色块粗细、淡色底浓淡、动画快慢，加上主题和出处放哪。',

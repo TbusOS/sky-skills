@@ -2,7 +2,7 @@
 
 > 这个文件是 `scripts/build.mjs` 生成的,别手改。字段表来自图法库的字段定义(`assets/figs-*.js` 里 `Riso.def` 的 `fields`),
 > 构建时校验图规格用的是同一份;「最小例子」每次构建都真的画一遍,画不出来构建就失败。
-> 共 21 种图型、40 张图例。
+> 共 26 种图型、47 张图例。
 
 怎么读这一页:
 
@@ -931,4 +931,214 @@
 
 - `owners-yumu`:换一家厂的时候，哪些带得走。标题:「7 样东西里,2 样归我们,2 样还没说定」
 - `owners-agency`:外包合同里的归属。标题:「外包做完以后,1 样东西留在对方手里」
+
+## 进度:推了什么，说好的做完没有，卡在谁那里
+
+### `moves` 每件事往前走了几步
+
+| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
+|---|---|---|---|---|---|
+| `period` |  | 字 | 这段时间叫什么,印在图头和分组上 | `"这周"` |  |
+| `items` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 一件事一行;推进了的在前,没动的自动排到后面 |  |  |
+| `items[].name` | 必填 | 字 | 事情 |  |  |
+| `items[].steps` | 必填 | 数组,每项是字,至少 2 项 | 这件事从头到尾分几步,每步一个名字(写短) |  |  |
+| `items[].from` | 必填 | 整数 | 这段时间开始前做完了几步 |  |  |
+| `items[].to` | 必填 | 整数 | 现在做完了几步;和 from 一样 = 没动 |  |  |
+| `items[].why` |  | 字 | 为了什么,印在名字下面 |  |  |
+| `items[].did` |  | 字 | 做了什么 |  |  |
+| `items[].got` |  | 字 | 得到什么(推进了的写) |  |  |
+| `items[].stuck` |  | 字 | 没动的写卡在哪 |  |  |
+
+最小例子:
+
+```json
+{
+  "id": "week",
+  "title": "{=f.period} {=f.n} 件事推了 {=f.moved} 件,{=f.stalled} 件没动",
+  "spec": {
+    "type": "moves",
+    "items": [
+      {"name":"电芯锁价","steps":["口头价","书面价","进合同","锁价函"],"from":3,"to":4,"got":"锁到 6 月底"},
+      {"name":"包装","steps":["设计","打样","跌落","定稿"],"from":1,"to":1,"stuck":"打样厂没复工"}
+    ]
+  }
+}
+```
+
+上面这段画出来的标题:「这周 2 件事推了 1 件,1 件没动」
+
+能取的数:`period` string · `n` number · `moved` number · `stalled` number · `movedNames` […] · `stalledNames` […] · `steps` number · `finished` number · `finishedNames` […] · `top` { name, steps, now } · `stuckAt` [{ name, step }]
+
+图例库里的例子:
+
+- `moves-week`:周报：这周每件事往前走了几步，哪几件没动。标题:「这周 5 件事推了 3 件,一共往前走了 3 步;2 件没动」
+- `moves-day`:日报：今天推了什么，做了什么、得到什么。标题:「今天 3 件事推了 2 件,充电口换料在等样」
+
+### `slips` 说好的日子和做完的日子
+
+| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
+|---|---|---|---|---|---|
+| `today` | 必填 | 日期 YYYY-MM-DD | 今天;没做完的事按它算过了几天 |  |  |
+| `items` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 说好要做完的事,一件一行,按说好的日子排 |  |  |
+| `items[].name` | 必填 | 字 | 事情 |  |  |
+| `items[].who` |  | 字 | 谁做,印在名字下面 |  |  |
+| `items[].plan` | 必填 | 日期 YYYY-MM-DD | 说好哪天做完 |  |  |
+| `items[].done` |  | 日期 YYYY-MM-DD | 哪天做完的;没做完不写 |  |  |
+| `items[].eta` |  | 日期 YYYY-MM-DD | 没做完的:新说的哪天做完;没人给新日子就不写 |  |  |
+
+最小例子:
+
+```json
+{
+  "id": "promised",
+  "title": "说好的 {=f.n} 件,按时 {=f.onTime} 件,{=f.slipped} 件没按时",
+  "spec": {
+    "type": "slips",
+    "today": "2027-02-19",
+    "items": [
+      {"name":"锁价函","plan":"2027-02-18","done":"2027-02-17"},
+      {"name":"第一次试模","plan":"2027-02-19","eta":"2027-02-23"},
+      {"name":"渠道回首批数量","plan":"2027-02-17"}
+    ]
+  }
+}
+```
+
+上面这段画出来的标题:「说好的 3 件,按时 1 件,2 件没按时」
+
+能取的数:`n` number · `today` string · `done` number · `onTime` number · `early` number · `late` number · `lateNames` […] · `moved` number · `movedNames` […] · `lost` number · `lostNames` […] · `open` number · `notDone` number · `slipped` number · `worst` { name, days, to, done } · `slipDays` number
+
+图例库里的例子:
+
+- `slips-week`:周报：上周说好这周做完的，做完没有。标题:「说好这周做完的 6 件,按时 2 件;包装第一版打样推得最远,5 天」
+- `slips-launch`:阶段汇报、周报：一个月里定过的几个日子守住没有。标题:「上线前定的 5 个日子,3 个没守住;安全评审连新日子都没有」
+
+### `trail` 一件事一周一周走到哪
+
+| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
+|---|---|---|---|---|---|
+| `name` |  | 字 | 这件事叫什么,图算出的数里带着它 |  |  |
+| `stages` | 必填 | 数组,每项是字,至少 2 项 | 从头到尾的几步,按顺序,写短 |  |  |
+| `from` |  | 整数 | 第一周开始前已经做完几步 | `0` |  |
+| `weeks` | 必填 | 数组,每项是对象(下面几行),至少 2 项 | 一周一项,按时间排 |  |  |
+| `weeks[].label` | 必填 | 字 | 这一周叫什么,如「2/15 周」 |  |  |
+| `weeks[].at` | 必填 | 整数 | 这一周结束时一共做完了几步 |  |  |
+| `weeks[].plan` |  | 整数 | 计划这一周结束时做完几步(画成虚线) |  |  |
+| `weeks[].note` |  | 字 | 这一周发生了什么,写短 |  |  |
+
+最小例子:
+
+```json
+{
+  "id": "mold",
+  "title": "{=f.name}走了 {=f.weeks} 周,{=f.slow} 周该走没走,比计划慢 {=f.behind} 步",
+  "spec": {
+    "type": "trail",
+    "name": "模具",
+    "stages": ["图纸","钢料","前模","后模","试模"],
+    "weeks": [
+      {"label":"1 周","at":1,"plan":1},
+      {"label":"2 周","at":1,"plan":2},
+      {"label":"3 周","at":3,"plan":4}
+    ]
+  }
+}
+```
+
+上面这段画出来的标题:「模具走了 3 周,1 周该走没走,比计划慢 1 步」
+
+能取的数:`name` string · `weeks` number · `stages` number · `from` number · `at` number · `moved` number · `now` string · `next` string · `flat` number · `flatWeeks` […] · `slow` number · `slowWeeks` […] · `pause` number · `pauseWeeks` […] · `behind` number · `ahead` number · `planNow` string · `first` string · `last` string
+
+图例库里的例子:
+
+- `trail-mold`:周报：一件事走了好几周，哪几周没动，比计划差多少。标题:「模具走了 6 周,做到「后模加工」;2 周该走没走,比计划慢 2 步」
+
+### `blocked` 卡着的事在等谁
+
+| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
+|---|---|---|---|---|---|
+| `today` | 必填 | 日期 YYYY-MM-DD | 今天 |  |  |
+| `items` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 卡着的事,一件一行;按等了多久自动排 |  |  |
+| `items[].name` | 必填 | 字 | 卡着的事 |  |  |
+| `items[].who` | 必填 | 字 | 在等谁 |  |  |
+| `items[].since` | 必填 | 日期 YYYY-MM-DD | 从哪天开始等 |  |  |
+| `items[].need` |  | 日期 YYYY-MM-DD | 最晚哪天要拿到;过了就耽误后面 |  |  |
+| `items[].promised` |  | 日期 YYYY-MM-DD | 对方答应哪天给;没答应就不写(印「没给日期」,垫黄) |  |  |
+| `items[].holds` |  | 字 | 它卡着后面哪件事 |  |  |
+| `items[].next` |  | 字 | 我这边下一步做什么 |  |  |
+
+最小例子:
+
+```json
+{
+  "id": "wait",
+  "title": "{=f.n} 件事卡着,最久的等了 {=f.longest.days} 天,{=f.noDate} 件对方没给日期",
+  "spec": {
+    "type": "blocked",
+    "today": "2027-02-19",
+    "items": [
+      {"name":"首批数量","who":"渠道","since":"2027-02-10","need":"2027-02-26"},
+      {"name":"包装打样","who":"包装厂","since":"2027-02-12","promised":"2027-02-24"}
+    ]
+  }
+}
+```
+
+上面这段画出来的标题:「2 件事卡着,最久的等了 9 天,1 件对方没给日期」
+
+能取的数:`n` number · `longest` { name, who, days, left, promised } · `total` number · `byWho` [{ who, n }] · `whoTop` { who, n } · `people` number · `noDate` number · `noDateNames` […] · `overdue` number · `overdueNames` […] · `dueSoon` { name, who, left, need }
+
+图例库里的例子:
+
+- `blocked-wait`:周报、日报：卡着的事在等谁，等了多久，还剩几天。标题:「4 件事卡着,最久的「首批到底要几台」等了 9 天,2 件对方没给日期」
+
+### `fortnight` 下两周排在哪几天
+
+| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
+|---|---|---|---|---|---|
+| `start` | 必填 | 日期 YYYY-MM-DD | 第一天,一般是下周一 |  |  |
+| `days` |  | 整数 | 画几天 | `14` |  |
+| `today` |  | 日期 YYYY-MM-DD | 今天;落在范围里画一条虚线 |  |  |
+| `off` |  | 数组,每项是日期 YYYY-MM-DD | 放假的日子;周六周日不用写 |  |  |
+| `items` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 一件事一行,按开始的日子排 |  |  |
+| `items[].name` | 必填 | 字 | 事情 |  |  |
+| `items[].who` |  | 字 | 谁做 |  |  |
+| `items[].start` | 必填 | 日期 YYYY-MM-DD | 哪天开始;早于第一天的从第一天画起 |  |  |
+| `items[].end` | 必填 | 日期 YYYY-MM-DD | 哪天做完 |  |  |
+| `items[].status` |  | 取值 | 状态<br>`doing` 已经在做(蓝);`todo` 还没开始(空心) | `"todo"` |  |
+| `items[].out` |  | 字 | 做完那天要交的东西或要开的会,画成菱形,写短 |  |  |
+| `items[].wait` |  | 对象(下面几行) | 要先拿到别人的东西,画成黄点 |  |  |
+| `items[].wait.who` | 必填 | 字 | 等谁 |  |  |
+| `items[].wait.by` | 必填 | 日期 YYYY-MM-DD | 最晚哪天要拿到 |  |  |
+| `items[].wait.what` |  | 字 | 等什么 |  |  |
+
+最小例子:
+
+```json
+{
+  "id": "next",
+  "title": "下两周 {=f.n} 件事,{=f.outs} 样要交,{=f.waits} 件要先等别人",
+  "spec": {
+    "type": "fortnight",
+    "start": "2027-02-22",
+    "items": [
+      {"name":"试模","start":"2027-02-22","end":"2027-02-23","out":"第一次试模"},
+      {
+        "name": "包装打样",
+        "start": "2027-02-24",
+        "end": "2027-03-03",
+        "wait": {"who":"包装厂","by":"2027-02-24"}
+      }
+    ]
+  }
+}
+```
+
+上面这段画出来的标题:「下两周 2 件事,1 样要交,1 件要先等别人」
+
+能取的数:`n` number · `days` number · `start` string · `end` string · `outs` number · `outNames` […] · `firstOut` { name, out, date } · `waits` number · `waitWho` […] · `firstWait` { name, who, what, by } · `peak` { n, date, days } · `people` number
+
+图例库里的例子:
+
+- `fortnight-next`:周报：下两周排在哪几天，哪天要交，哪件要先等人。标题:「下两周 5 件事,5 样要交;2 件要先等别人,最早的是 2 月 24 日」
 
