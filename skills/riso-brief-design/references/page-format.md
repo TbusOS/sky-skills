@@ -122,7 +122,7 @@ data.json ──$calc 算出合计、差值──┐
 | `callout` / `weak` / `note` | `title`、`text` | `weak` 写最弱的一步,`note` 写要记住的 |
 | `list` / `notdone` | `items`、`kind` | 列表;`notdone` 每条 `{ t, why }`,写没做的事和为什么 |
 | `sources` | `items` | 来源清单 |
-| `three` | 无,读顶层 `summary` | 一分钟版三栏:定了什么、谁做什么、还没讲通 |
+| `three` | 无,读顶层 `summary` | 一分钟版三栏:定了什么、谁做什么、还没讲通。纪要、阶段汇报用;多家对比页不用,首屏下面接结论摘要(`summary-writing` 4.1) |
 | `decide` | 无,读顶层 `decide`;可选 `labels` | 要你定的事的展开版 |
 | `flips` | `rows: [{ if, then, by }]` | 什么情况下改主意 |
 | `gates` | `rows: [{ name, pass, status, by }]` | 一道道关:`status` 写 `done` `doing` `todo` `open` |
@@ -146,7 +146,7 @@ data.json ──$calc 算出合计、差值──┐
 
 然后:清单 `{"type": "todos", "rows": {"$data": "todos"}}`;一分钟版 `"summary": {"todo": {"pick": ["cell", "moldList"]}}`,
 小字按实际挑法印「N 条待办里的前 M 条」或「N 条待办里挑了 M 条」(N 只数没做完的);任务图 `"lanes": {"$calc": "byWho(todos)"}`,
-再写 `"to": "2027-01-08"` 画到哪天,超出去的事条尾有箭头。示范页三张和骨架都这么写。
+再写 `"to": "2027-01-08"` 画到哪天,超出去的事条尾有箭头。纪要、阶段汇报两张示范页和骨架都这么写;多家对比页没有一分钟版,只用清单和任务图。
 
 ## 6. figures.json
 

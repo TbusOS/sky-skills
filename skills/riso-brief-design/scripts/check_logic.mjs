@@ -164,8 +164,9 @@ const cases = [
   ['L8 一分钟版「谁做什么」小字照实写', async () => {
     // 改坏:three 块不管挑的是哪几条,一律写「N 条待办里的前 M 条」
     const bad = [], sub = r => text((r.html.match(/<div data-c="b"><h3>[\s\S]*?<\/h3>/) || [''])[0]);
-    const sc = await build(join(PAGES, 'supplier-compare'), () => {}), mm = await build(join(PAGES, 'meeting-minutes'), () => {});
-    if (!/6 条待办里挑了 3 条/.test(sub(sc))) bad.push('对比页挑的是第 1、3、4 条,小字不是「挑了 3 条」:' + sub(sc));
+    // 对比页 2026-12-20 起按 summary-writing 4.1 排,首屏下接结论摘要,不再有一分钟版;「挑了」那一类改用骨架挑第 1、3 条来验
+    const sc = await build(SKEL, (d, f, p) => { p.summary.todo.pick = ['fix', 'sales']; }), mm = await build(join(PAGES, 'meeting-minutes'), () => {});
+    if (!/3 条待办里挑了 2 条/.test(sub(sc))) bad.push('骨架挑的是第 1、3 条,小字不是「挑了 2 条」:' + sub(sc));
     if (!/5 条待办里的前 3 条/.test(sub(mm))) bad.push('纪要页挑的正好是前 3 条,小字不是「前 3 条」:' + sub(mm));
     try { await build(SKEL, (d, f, p) => { p.summary.todo.pick.push('nope'); }); bad.push('挑了不存在的待办 id,构建通过了'); }
     catch (e) { if (!/nope/.test(e.message)) bad.push('报错里没写哪个 id:' + e.message); }

@@ -15,7 +15,7 @@ async function entry(name, kind, meta) {
   return `<a class="rb-card" href="./${name}.html"><span class="k">${kind}</span><span class="q">${strip(page.title)}</span><span class="a">${a}</span><span class="m"><span>${meta}</span><b>${figs.length} 张图 →</b></span></a>`;
 }
 const cards = (await Promise.all([
-  entry('supplier-compare', '多家对比', '同一把尺子 · 公司画像 · 翻转条件'),
+  entry('supplier-compare', '多家对比', '结论摘要 · 同一把尺子 · 我的建议'),
   entry('meeting-minutes', '会议纪要', '谁怎么说 · 时间花在哪 · 待办'),
   entry('stage-report', '阶段汇报', '节点 · 三条线 · 风险'),
 ])).join('');
