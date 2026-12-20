@@ -68,6 +68,7 @@ data.json ──$calc 算出合计、差值──┐
 | `sections` | 是 | 每节 `{ id, nav, kicker, title, legend, blocks }`;`legend: true` 在这一节末尾放本页用到的标记图例 |
 | `counts` | | 首屏那一排条数。不写就自动出:已定几条、要你定几件、还没讲通几条、待办几条 |
 | `kind` `date` `status` | | 顶栏左边的类别、日期,右边的状态签 |
+| `firm` | | 「这一页的话有多硬」统计条放哪:`hero` 首屏(默认)· `end` 页尾 · `off` 不出(顶部和页脚的色条也不出)。周报、日报用 `end` |
 | `final` | | `true` 时整页按「已定」排,答案句的垫黄改绿 |
 | `pageTitle` `description` | | 浏览器标签和分享卡片用 |
 | `footer` | | 页脚几行字 |
@@ -102,7 +103,7 @@ data.json ──$calc 算出合计、差值──┐
 | `{{agree}}` | 带字的小标记;`{{agree!}}` 只要图形 |
 | `**粗**` `==垫黄==` `` `等宽` `` `[字](网址)` | 粗体、垫黄、等宽、链接 |
 
-首屏「这一页的话有多硬」那条横条数的是出处:正文的 `[[…]]`、画像每一行、图里的分级(`assay`、`hardness`、`claims`、`coverage`、`sensitivity`)都算;同一条出处(档和原文都一样)在几处被引用,只算一次。
+「这一页的话有多硬」那条横条默认在首屏,`firm` 可以把它挪到页尾。它数的是出处:正文的 `[[…]]`、画像每一行、图里的分级(`assay`、`hardness`、`claims`、`coverage`、`sensitivity`)都算;同一条出处(档和原文都一样)在几处被引用,只算一次。
 
 标记有三组:进度 `done` `doing` `todo` `none`;核对 `pass` `part` `fail` `ask`;讨论 `agree` `lean` `split` `open`。
 汉字旁的半角逗号、冒号、问号和含汉字的括号,构建时换成全角,写的时候不用管。
