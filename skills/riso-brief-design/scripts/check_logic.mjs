@@ -21,10 +21,14 @@
 //   L11 没有日期的待办在任务图上是「未排期」,不编日期
 //   L12 汇报页出货日一改,最迟拿证日跟着改,答案、合同顺延、关卡、翻转条件说的是同一天
 //   L13 会议议题只是「倾向」不算达成共识:没拍板的时间连倾向一起算
+//   L14 周报改一件事的进度:答案说明、首屏条数、图注里的「几件」一起变(不手写汉字条数)
+//   L15 slips 的边界:当天做完算按时,晚一天算没按时;今天到期还没做完不算拖;改了日子、过期没给新日子各算各的
+//   L16 进度类图型写错(进度往回算、最晚日子早于开始等的日子):构建报错,带图 id
+//   L17 图法库和页面样式里用到的 class、--rb-* 变量都有定义(改名漏一处,图就没颜色,别的检查看不出来)
 //
 // 每条用例的反向验证(把修好的代码改回去,用例必须失败)记在提交说明里;改坏的办法写在每条后面的注释。
 // 退出码:0 全过 · 1 有用例不过 · 2 用法错。
-import { mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -208,6 +212,56 @@ const cases = [
     const ch = Riso.chart({ type: 'agenda', items: [{ name: 'a', minutes: 8, outcome: 'agree' }, { name: 'b', minutes: 15, outcome: 'agree' }, { name: 'c', minutes: 20, outcome: 'open' }, { name: 'd', minutes: 12, outcome: 'lean' }] }), f = ch.facts, bad = [];
     if (f.agreeN !== 2) bad.push(`达成共识的应是 2 个,算出 ${f.agreeN}`);
     if (f.unsettledPct !== 58) bad.push(`没拍板的时间应是 58%(倾向 12 + 待定 20,共 55 分钟),算出 ${f.unsettledPct}%`);
+    return bad;
+  }],
+  ['L14 周报改一件事的进度,说明、条数、图注一起变', async () => {
+    // 改坏:周报 lede / 图注里的条数手写成「这三件」「推了的三件」
+    const r = await build(join(PAGES, 'weekly-report'), (d, f) => { const w = f.find(x => x.id === 'week'); w.spec.items.find(i => i.name === '包装').to = 2; });
+    const all = text(r.html), tally = text((r.html.match(/<p class="rb-tally"[\s\S]*?<\/p>/) || [''])[0]), bad = [];
+    if (!/这四件都拿到了书面的东西/.test(all)) bad.push('说明里推了的件数没变成「四件」');
+    if (!/要等别人的两件/.test(all)) bad.push('说明里没动的件数没变成「两件」');
+    if (!/推进 4 件/.test(tally)) bad.push('答案下那行条数没变成「推进 4 件」:' + tally);
+    if (!/推了的四件都是纸面上的事/.test(fig(r, 'week').caption)) bad.push('图注没变成「推了的四件」');
+    return bad;
+  }],
+  ['L15 说好的日子:按时、晚了、今天到期、改了日子、过期没给新日子', async () => {
+    // 改坏:slips 把当天做完算成晚了(slip >= 0),或者把今天到期没做完算成拖了(T >= p)
+    const f = Riso.chart({ type: 'slips', today: '2027-02-19', items: [
+      { name: '当天做完', plan: '2027-02-19', done: '2027-02-19' }, { name: '晚一天', plan: '2027-02-18', done: '2027-02-19' },
+      { name: '今天到期', plan: '2027-02-19' }, { name: '改了日子', plan: '2027-02-17', eta: '2027-02-20' }, { name: '没给新日子', plan: '2027-02-17' }] }).facts, bad = [];
+    const want = { onTime: 1, late: 1, open: 1, moved: 1, lost: 1, slipped: 3 };
+    for (const [k, v] of Object.entries(want)) if (f[k] !== v) bad.push(`${k} 应是 ${v},算出 ${f[k]}`);
+    if (!f.worst || f.worst.name !== '改了日子' || f.worst.days !== 3) bad.push('推得最远的应是「改了日子」3 天:' + JSON.stringify(f.worst));
+    return bad;
+  }],
+  ['L16 进度类图型写错,构建报错带图 id', async () => {
+    // 改坏:figs-progress.js 的 check 不查 to < from、need < since
+    const bad = [];
+    for (const [what, edit, re] of [
+      ['moves 的进度往回算', (d, f) => { f.find(x => x.id === 'week').spec.items[0].to = 1; }, /图 week.*to/],
+      ['blocked 的最晚日子早于开始等', (d, f) => { f.find(x => x.id === 'wait').spec.items[0].need = '2027-02-01'; }, /图 wait.*need/],
+    ]) {
+      try { await build(join(PAGES, 'weekly-report'), edit); bad.push(`${what}:构建通过了`); } catch (e) { if (!re.test(e.message)) bad.push(`${what}:报错里没有图 id 和字段:${e.message}`); }
+    }
+    return bad;
+  }],
+  ['L17 图里用到的 class、--rb-* 变量都有定义', async () => {
+    // 改坏:改名只改了一半(比如 CSS 里 .fg 改回 .fv,图法库还在用 fg)
+    const css = readFileSync(join(SKILL, 'assets/riso-brief.css'), 'utf8'), bad = [];
+    const defined = new Set([...css.matchAll(/\.rb-svg \.([a-z0-9-]+)\s*\{/g)].map(m => m[1]));
+    // 变量的定义:样式第 1 段,或者 render.mjs 写在元素 style 上的(答案句的 --rb-seg)
+    const rnd = readFileSync(join(HERE, 'render.mjs'), 'utf8');
+    const vars = new Set([...(css + rnd).matchAll(/(--rb-[a-z0-9-]+)\s*:/g)].map(m => m[1]));
+    for (const v of new Set([...css.matchAll(/var\((--rb-[a-z0-9-]+)/g)].map(m => m[1]))) if (!vars.has(v)) bad.push(`样式里用了 ${v},没有定义`);
+    // 画遍所有图例和示范页的图,收集 SVG 里出现的 class
+    const used = new Set(), ALLOW = /^(rb-svg|rb-fig-w|rb-fig-n|rb-mk|w[579]|t[23]|tight|mono|rc)$/;
+    const dirs = [join(SKILL, 'templates/figures'), join(SKILL, 'references/canonical')];
+    for (const d of dirs) for (const f of readdirSync(d).filter(x => /\.(svg|html)$/.test(x))) {
+      const body = readFileSync(join(d, f), 'utf8');
+      for (const m of body.matchAll(/<svg class="rb-svg[\s\S]*?<\/svg>/g)) for (const c of m[0].matchAll(/ class="([^"]+)"/g)) c[1].split(/\s+/).filter(Boolean).forEach(t => used.add(t));
+    }
+    for (const t of used) if (!ALLOW.test(t) && !defined.has(t)) bad.push(`图里用了 class「${t}」,riso-brief.css 里没有 .rb-svg .${t}`);
+    if (!used.has('fg') || /--rb-violet/.test(css)) bad.push('改名没做完:图里没用到 fg,或者样式里还有 --rb-violet');
     return bad;
   }],
 ];
