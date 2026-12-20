@@ -98,7 +98,7 @@
       '  prefers     theme ' + a.prefer.theme + ' · sources ' + a.prefer.noteMode];
   }
 
-  return { style: 'riso-brief', KNOBS: KNOBS, CATS: CATS, LEXICON: LEXICON, shared: SHARED, SCENES: ['minutes', 'compare', 'report'],
+  return { style: 'riso-brief', KNOBS: KNOBS, CATS: CATS, LEXICON: LEXICON, shared: SHARED, SCENES: ['minutes', 'compare', 'report', 'progress'],
     // 两张静止的小样比不出动画快慢
     abSkip: ['pace'],
     fromMeasure: fromMeasure, apply: apply, describe: describe, cssText: cssText };

@@ -1,6 +1,6 @@
 ---
 name: riso-brief-design
-description: "给总结页用的设计风格:会议纪要、调研总结、多家供应商对比、阶段汇报,出成单文件 HTML。首屏把这一页的答案印到最大,要紧字垫黄,右边一整块黄列「要你定的事」;四种专色各管一个意思(钴蓝 = 我方 / 核实,珊瑚 = 对方 / 新听到,荧光黄 = 等人定,紫 = 已定);每句话带出处,六档出处是六种圆点,原文排在页边;数只写在 data.json 一处,首屏、图、表都从那里取。21 种图型、40 张图例,宽窄各画一张,手机上重排不缩小;深色另定一套值。scripts/build_summary.mjs 出页,check_figures.mjs 核对图里的数,check_taste.mjs 验口味参数,export.mjs 导出 SVG / PNG / PDF;接 design-taste(8 个量 2 个选项,越用越懂你)和 design-evolve(规矩自己改,分数涨了才留)。TRIGGER: 总结页 / 纪要页 / 会议纪要做成网页 / 调研总结 / 供应商对比页 / 阶段汇报页 / 要你定的事 / 答案当海报 / 出处分级 / riso brief / riso-brief / brief page / decision memo page。DO NOT TRIGGER: 产品宣传页(anthropic-design、apple-design)、数据看板(atelier-design)、讲原理的图解(graphite-design、primer-design)、新拟态框图(relief-design)。"
+description: "给总结页用的设计风格,出成单文件 HTML。两块:决策类(会议纪要、调研总结、多家供应商对比、阶段汇报,读完要定一件事)和进度类(周报、日报:推了什么、说好的做完没有、卡在谁那里)。首屏把这一页的答案印到最大,要紧字垫黄,右边一整块黄列「要你定的事」;四种专色各管一个意思(钴蓝 = 我方 / 核实,珊瑚 = 对方 / 新听到,荧光黄 = 等人定,紫 = 已定);每句话带出处,六档出处是六种圆点,原文排在页边;数只写在 data.json 一处,首屏、图、表都从那里取。26 种图型、47 张图例(进度类 5 种 7 张),宽窄各画一张,手机上重排不缩小;深色另定一套值。scripts/build_summary.mjs 出页,check_figures.mjs 核对图里的数,check_taste.mjs 验口味参数,export.mjs 导出 SVG / PNG / PDF;接 design-taste(8 个量 2 个选项,越用越懂你)和 design-evolve(规矩自己改,分数涨了才留)。TRIGGER: 总结页 / 纪要页 / 会议纪要做成网页 / 调研总结 / 供应商对比页 / 阶段汇报页 / 周报页 / 日报页 / 周报做成网页 / 进度汇报 / 要你定的事 / 答案当海报 / 出处分级 / riso brief / riso-brief / brief page / decision memo page。DO NOT TRIGGER: 产品宣传页(anthropic-design、apple-design)、数据看板(atelier-design)、讲原理的图解(graphite-design、primer-design)、新拟态框图(relief-design)。"
 last-verified: 2026-12-20
 ---
 
@@ -60,6 +60,7 @@ last-verified: 2026-12-20
 | 会议纪要 `minutes` | 定了什么、谁去做、什么时候 | 已定和没定分开 | 答案句同时写定了的和没谈拢的 | 已定印紫,会后要定的印黄 | `agenda` 时间花在哪、`voices` 谁站哪边 | 把讨论过写成定了;原话不带录音时间 |
 | 多家对比 `compare` | 选哪家、为什么、什么情况下改主意 | 同一把尺子量每家 | 答案句写选谁和最大的那条理由 | 我方查到的蓝,对方说的珊瑚 | `rulers` `matrix` `overrun` `claims` `switch` | 对方口头报价和书面报价写得一样硬 |
 | 阶段汇报、调研总结 `report` | 进度到哪、卡在哪、要什么支持 | 风险和要的支持放前面 | 答案句写到没到、差多少 | 卡住的印珊瑚,要批的印黄 | `milestones` `lanes` `threshold` `hardness` | 只报做了什么,不报还差什么 |
+| 进度类:周报、日报 `progress` | 这段时间推了什么、说好的做完没有、卡在谁那里、接下来做什么 | 按事归类,不按天罗列;每件写做了什么、为了什么、得到什么 | 答案句写推了什么、哪件卡了;黄块放要人定的或正在等人的事 | 这段时间做完的蓝,没动和拖了的珊瑚,在等人的黄 | `moves` `slips` `trail` `blocked` `fortnight`,示范页 `weekly-report` `daily-report` | 按天记流水账;只报做完的,不报说好了却没做完的 |
 
 场景名就是口味记录里的 `--scene`:同一个人看纪要和看对比的口味分开记(第 8 节)。
 
