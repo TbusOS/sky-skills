@@ -758,6 +758,8 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
     specs.forEach(function (f) {
       var host = d.getElementById('fig-' + f.id); if (!host) return;
       var w = $('svg.rb-fig-w', host), nn = $('svg.rb-fig-n', host); if (!w) return;
+      // 页面目录里自己写的图型(figtypes.mjs)不在页面里,现场重画不了:跳过,留着构建时画好的那张
+      if (!R.TYPES[f.spec.type]) return;
       var fig = R.chart(f.spec, opts), tmp = d.createElement('div');
       tmp.innerHTML = R.pair(fig, { id: w.id, label: w.getAttribute('aria-label'), taste: JSON.stringify(opts) });
       w.replaceWith(tmp.firstChild); if (nn) nn.replaceWith(tmp.firstChild); n++;

@@ -12,13 +12,14 @@
 // 输入   templates/src/*.mjs              图例:[{ id, cat, use, title, caption, spec }]
 //        templates/pages/<名字>/          三张示范页:data.json + figures.json + page.json + selfdiff.txt
 //        examples/skeleton/               最小的一页(照着它起一页新的)
+//        examples/custom-figure/          自己写图型(figtypes.mjs)的最小一页
 //        site/riso-brief-design/<名字>/   展示页和图例页的内容(page.mjs + figures.mjs)
 // 输出   templates/figures/<id>.svg       单独能打开的 SVG,跟随系统深浅色
 //        templates/figures/index.json     id、分类、图型、用在哪、标题、说明、尺寸、算出来的数
 //        references/recipes.md            每种图型:要哪些字段、能取哪些数、哪张图例在用
 //        references/canonical/<名字>.html 范例页(审查工具拿它当标准;带自检注释块)
 //        demos/riso-brief-design/*.html   展示页、图例页、三张示范页
-//        examples/skeleton/summary.html   骨架页的成品(单文件)
+//        examples/*/summary.html          骨架页、自己写图型那一页的成品(单文件)
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -92,7 +93,7 @@ function pretty(v, ind = '') {
 function recipes(all) {
   const cats = JSON.parse(readFileSync(join(SKILL, 'templates/categories.json'), 'utf8'));
   const drawn = drawFigures(all, {}, {});
-  let md = `# 图型手册\n\n> 这个文件是 \`scripts/build.mjs\` 生成的,别手改。字段表来自图法库的字段定义(\`assets/figs-*.js\` 里 \`Riso.def\` 的 \`fields\`),\n> 构建时校验图规格用的是同一份;「最小例子」每次构建都真的画一遍,画不出来构建就失败。\n> 共 ${Riso.types.length} 种图型、${all.length} 张图例。\n\n`;
+  let md = `# 图型手册\n\n> 这个文件是 \`scripts/build.mjs\` 生成的,别手改。字段表来自图法库的字段定义(\`assets/figs-*.js\` 里 \`Riso.def\` 的 \`fields\`),\n> 构建时校验图规格用的是同一份;「最小例子」每次构建都真的画一遍,画不出来构建就失败。\n> 共 ${Riso.libTypes.length} 种图型、${all.length} 张图例。\n\n`;
   md += `怎么读这一页:
 
 - **字段**写在 \`figures.json\` 里那张图的 \`spec\` 里。\`items[].name\` 是「\`items\` 数组里每一项的 \`name\`」。
@@ -100,10 +101,12 @@ function recipes(all) {
 - 任何字段都可以写 \`{"$data": "data 里的路径"}\` 取数,或 \`{"$calc": "式子"}\` 现算;取不到值(undefined、NaN、Infinity)构建报错。
 - **能取的数**是画完以后图自己算出来的:正文里写 \`{=fig.<图的 id>.<名字>}\`(id 里的 \`-\` 换成 \`_\`),图自己的标题和说明里写 \`{=f.<名字>}\`。
 - **最小例子**是一整条 \`figures.json\` 里的图,复制进数组就能出图。
+- 这些图型是参考,不是全部能画的东西:库里没有合适的,在页面目录里放 \`figtypes.mjs\` 自己写一个,走同一套构建和检查,
+  写法见 \`page-format.md\` 第 8 节,例子在 \`examples/custom-figure/\`。
 
 `;
   for (const c of cats) {
-    const types = Riso.types.filter(t => Riso.TYPES[t].cat === c.id);
+    const types = Riso.libTypes.filter(t => Riso.TYPES[t].cat === c.id);
     if (!types.length) continue;
     md += `## ${c.zh}:${zh(c.say)}\n\n`;
     for (const t of types) {
@@ -149,8 +152,12 @@ async function site() {
 }
 async function skeleton() {
   // 仓库里的成品链本仓的字体(check_fonts.py 不许仓库页面联网取字);拷出仓库自己出一页时,build_summary.mjs 默认用网络字体
-  const r = await buildSummary(join(SKILL, 'examples/skeleton'), { fonts: '../../assets/fonts.css' });
-  return new Map([[join(SKILL, 'examples/skeleton/summary.html'), r.html]]);
+  const out = new Map();
+  for (const ex of ['skeleton', 'custom-figure']) {
+    const r = await buildSummary(join(SKILL, 'examples', ex), { fonts: '../../assets/fonts.css' });
+    out.set(join(SKILL, 'examples', ex, 'summary.html'), r.html);
+  }
+  return out;
 }
 
 export async function produce(only) {
@@ -180,6 +187,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     }
     const n = [...out.keys()].length;
     if (CHECK) { console.log(changed ? `build --check:${changed} 处不一致(共 ${n} 个产物)。跑一次 node skills/${NAME}/scripts/build.mjs 再提交。` : `build --check:${n} 个产物都和源一致(${templates.length} 张图例)`); process.exit(changed ? 1 : 0); }
-    console.log(`build:${n} 个产物,其中 ${changed} 个有变化 · ${templates.length} 张图例 · ${Riso.types.length} 种图型`);
+    console.log(`build:${n} 个产物,其中 ${changed} 个有变化 · ${templates.length} 张图例 · ${Riso.libTypes.length} 种图型`);
   } catch (e) { console.error('build: ' + (e.stack || e.message || e)); process.exit(1); }
 })();

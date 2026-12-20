@@ -26,7 +26,7 @@ const title = {
   voice: '谁说的：站哪边，凭什么',
   relation: '关系：从谁到谁，归谁',
 };
-const nTypes = Riso.types.length;
+const nTypes = Riso.libTypes.length;
 
 export default {
   file: 'diagrams', kind: '图例库', date: '2026-12-20', status: `${ALL.length} 张图例`,

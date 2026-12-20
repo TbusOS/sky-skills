@@ -70,8 +70,25 @@ export function parseTaste(s) {
 }
 export const figOpts = t => t ? { label: t.labelSize, weight: t.barWeight } : undefined;
 
+// 页面目录里可以放 figtypes.mjs(export default (Riso) => { Riso.def('名字', meta, 画法) }),登记图法库里没有的图型。
+// 它和库里的图型走同一条路:同一个 chart() 画宽窄两张、字段表(给了就查)、标题里的 {=f.名字}、check_figures 对账。
+// 图例只是参考,库里没有更合适的画法时就自己写一个,不必硬套。写法见 references/page-format.md「自己写图型」
+export async function loadFigTypes(dir) {
+  const f = join(dir, 'figtypes.mjs');
+  if (!existsSync(f)) return [];
+  const m = await import(pathToFileURL(f).href + '?t=' + Date.now());
+  const reg = m.default;
+  if (typeof reg !== 'function') throw new Error(`${f} 要 export default 一个函数:(Riso) => { Riso.def(…) }`);
+  const before = new Set(Riso.types), def = Riso.def;
+  // 自己写的图型记上来源文件:同一个文件重复登记(同一进程里出两次页)可以,和库里的重名不行
+  const wrapped = Object.create(Riso);
+  wrapped.def = (name, meta, fn) => def(name, { ...meta, src: f, cat: meta.cat || 'custom' }, fn);
+  reg(wrapped);
+  return Riso.types.filter(t => !before.has(t) || Riso.TYPES[t].src === f);
+}
 export async function loadPageDir(dir) {
   dir = resolve(dir);
+  const figTypes = await loadFigTypes(dir);
   const data = (await load(dir, 'data', true)) || {};
   // data 里的 "$calc": { "路径": "式子" } 按顺序算出来放回 data(合计、上限这些由别的数推出来的量,不手写)
   if (data.$calc) {
@@ -84,7 +101,7 @@ export async function loadPageDir(dir) {
   }
   const rawFigs = (await load(dir, 'figures', true)) || [];
   const rawPage = await load(dir, 'page');
-  return { dir, data, rawFigs, rawPage };
+  return { dir, data, rawFigs, rawPage, figTypes };
 }
 // 取数的顺序:先把图画出来(图规格只引 data),再把图算出的数连同 data 一起给正文用
 export function compose({ data, rawFigs, rawPage }, { taste } = {}) {

@@ -235,8 +235,15 @@
   }
 
   return {
-    def: function (name, meta, fn) { TYPES[name] = { fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w, fields: meta.fields, check: meta.check, rules: meta.rules, eg: meta.eg, note: meta.note }; },
+    // 登记一个图型。图法库自己的图型在加载时登记;页面目录里的 figtypes.mjs 也用它登记自己写的图型
+    // (meta.src 写上是哪个文件)。和图法库重名、或者两个不同的文件起了同一个名字,直接报错
+    def: function (name, meta, fn) {
+      var old = TYPES[name];
+      if (old && (!meta.src || old.src !== meta.src)) throw new Error('图型 ' + name + ' 已经有了' + (old.src ? '(' + old.src + ' 登记的)' : '(图法库自带的)') + ',自己写的图型换个名字');
+      TYPES[name] = { src: meta.src, fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w, fields: meta.fields, check: meta.check, rules: meta.rules, eg: meta.eg, note: meta.note }; },
     get types() { return Object.keys(TYPES); },
+    // 图法库自带的图型(不含页面目录里 figtypes.mjs 自己登记的):数「21 种图型」、生成 recipes.md 用这个
+    get libTypes() { return Object.keys(TYPES).filter(function (k) { return !TYPES[k].src; }); },
     TYPES: TYPES, GRADES: GRADES, GRADE_ORDER: GRADE_ORDER, MARKS: MARKS, MARK_GROUPS: MARK_GROUPS, DEFAULTS: DEFAULTS, WIDE: WIDE, NARROW: NARROW, TYPE_ZH: TYPE_ZH,
     // 字段表里常用的几样,各图型直接拿来用
     F: {

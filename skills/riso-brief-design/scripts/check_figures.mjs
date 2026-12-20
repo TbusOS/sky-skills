@@ -82,6 +82,7 @@ export function defaultTargets() {
   add(join(ROOT, 'demos/riso-brief-design'), /\.html$/);
   add(join(SKILL, 'references/canonical'), /\.html$/);
   add(join(SKILL, 'examples/skeleton'), /\.html$/);
+  add(join(SKILL, 'examples/custom-figure'), /\.html$/);
   add(join(SKILL, 'templates/figures'), /\.svg$/);
   return list;
 }

@@ -20,7 +20,7 @@ const cards = (await Promise.all([
   entry('stage-report', '阶段汇报', '节点 · 三条线 · 风险'),
 ])).join('');
 
-const G = Riso.GRADES, nTypes = Riso.types.length, nFigs = ALL.length, nCats = new Set(ALL.map(f => f.cat)).size;
+const G = Riso.GRADES, nTypes = Riso.libTypes.length, nFigs = ALL.length, nCats = new Set(ALL.map(f => f.cat)).size;
 const gradeLook = { doc: '实心黑', ours: '实心蓝', self: '赭石线圈', relay: '赭石虚线圈', infer: '蓝虚线圈', open: '垫黄' };
 const chip = g => `<span class="rb-ref" data-g="${g}" style="margin-left:0">${Riso.GRADE_ORDER.indexOf(g) + 1}</span> ${gradeLook[g]}`;
 const gradeEg = {
@@ -75,7 +75,7 @@ export default {
   title: '一页总结，怎么让人十秒看到结论，又信得过它？',
   answer: '把答案==印成海报==，|每句话带着出处。',
   lead: `Riso Brief 是给会议纪要、调研总结、多家对比、阶段汇报用的网页风格。首屏只做一件事：把这一页的答案印到最大，旁边一块黄色列出等你定的事。往下每句话都标着是谁说的、算哪一档，图里的数由代码从同一份数据里算出来。**读的人看完首屏就能定，想查再往下翻。**`,
-  meta: [['用在', '会议纪要、调研总结、多家供应商对比、阶段汇报'], ['不用在', '产品宣传页、产品介绍、数据看板、讲原理的图解'], ['怎么出', '一份 data.json 加一份 page.json，一条命令出一页']],
+  meta: [['用在', '会议纪要、调研总结、多家供应商对比、阶段汇报'], ['不用在', '产品宣传页、产品介绍、数据看板、讲原理的图解'], ['怎么出', 'data.json 放数、page.json 放文字，带图再加 figures.json，一条命令出一页']],
   askTitle: '动笔前要你定的 3 件事',
   askNote: '风格管版式和图，这三件事只有写的人能定。',
   cut: '读到这里就知道它长什么样，下面是每一样为什么这么定',
@@ -156,7 +156,7 @@ export default {
       '口味是一个人的偏好，改的是上面那些量。另一件事是风格本身的规矩写得对不对，那一头接的是 design-evolve：固定一份测试内容，改一条规矩，重出一页，四个评审各打三次分取平均，分数涨了才留，不涨就退回去。每一轮都记在 `evolution/ledger.tsv` 里。同一类抱怨在很多人的口味记录里反复出现，说明该改的是默认值，它就成了下一轮的题目。',
     ] },
     { id: 'use', nav: '怎么用', kicker: '怎么用', title: '给内容和数据，一条命令出一页', blocks: [
-      '一页总结是一个目录，里面三个文件：`data.json` 放数，`figures.json` 放图的规格，`page.json` 放文字。文字和图里要用数的地方都写成取数的式子，不手抄。',
+      '一页总结是一个目录：`data.json` 放数，`page.json` 放文字，有图再放一个 `figures.json` 写图的规格。文字和图里要用数的地方都写成取数的式子，不手抄。图法库里没有合适的图型，可以在同一个目录放 `figtypes.mjs` 自己写一个，走同一套出页和检查。',
       { type: 'html', html: `<pre class="rb-term"><span class="c"># 出一页（单文件，样式和图都写在里面）</span>
 node skills/riso-brief-design/scripts/build_summary.mjs 页面目录 -o 总结.html
 <span class="c"># 有哪些块、图型、标记可以用</span>
