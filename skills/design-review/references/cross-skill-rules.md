@@ -233,8 +233,8 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      和 ember 金(27.0)也算成本风格的颜色;深色淡藤黄 #D9C47E 离浅色 29.4,已在 55 以内。淡藤黄只做底色,
      但答案里的要紧字和首屏「要你定的事」都垫它,第一眼认出这个风格靠它:不算它时 supplier-compare 只有 1.43%、图例页 1.56%。
      副作用:灰 --rb-mute #CBC3B2 离淡藤黄 50.1,首屏里几个灰色分隔点也被算进去,量很小,接受。
-     标定:supplier-compare 3.93% / meeting-minutes 6.45% / stage-report 4.25% / index 5.34% / diagrams 4.55%,取最小值的一半。
-     以后加了周报、日报这类新示范页要重标)
+     标定(加进周报、日报以后用七页重量):决策类 supplier-compare 3.93% / meeting-minutes 7.14% / stage-report 4.61%,
+     进度类 weekly-report 6.38% / daily-report 7.03%,展示页 index 5.34% / diagrams 4.7%,取最小值的一半,仍是 1.96%)
    - 实现:Playwright 截图 → pngjs 像素距匹配(tolerance 55,兜住 antialiasing)
 2. **cross-skill-smell**:可见元素的 computed font-family 第一项 / color / bg / fill,若匹配禁忌清单(别 skill 的 signature),warn 一次。
    - sage 禁忌:Fraunces / Poppins / Lora / Space Grotesk / 金色 #c49464 / 橙 #d97757 / glass cyan #22D3EE

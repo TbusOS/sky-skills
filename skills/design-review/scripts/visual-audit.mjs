@@ -531,13 +531,14 @@ const SKILL_SIGNATURES = {
     // 1.43% and diagrams 1.56%. Side effect, accepted: --rb-mute #CBC3B2 sits 50.1 from it,
     // so the few grey separator dots in that region count as well.
     accents: [[62, 92, 118], [168, 87, 58], [234, 213, 143], [143, 169, 191]],
-    threshold: 0.0196,                 // calibrated 2026-12-20 (after the palette change) the way
-                                       // primer's and relief's were: threshold forced to 100% so the
-                                       // warn prints, then the measured top-1440x500 coverage read off
-                                       // the three canonicals and two showcase pages: supplier-compare
-                                       // 3.93% · meeting-minutes 6.45% · stage-report 4.25% · index
-                                       // 5.34% · diagrams 4.55%. min(3.93)/2 = 1.96%. Recalibrate when
-                                       // new canonical pages (weekly / daily report) join. Mirrored in
+    threshold: 0.0196,                 // calibrated 2026-12-20 the way primer's and relief's were:
+                                       // threshold forced to 100% so the warn prints, then the measured
+                                       // top-1440x500 coverage read off all seven pages — the five
+                                       // canonicals (decision: supplier-compare 3.93% · meeting-minutes
+                                       // 7.14% · stage-report 4.61%; progress: weekly-report 6.38% ·
+                                       // daily-report 7.03%) and the two showcase pages (index 5.34% ·
+                                       // diagrams 4.7%). min(3.93)/2 = 1.96%, unchanged from the
+                                       // five-page calibration after the palette change. Mirrored in
                                        // sprint-contract.mjs and cross-skill-rules.md §K.
     // Sibling distances, computed 2026-12-20 from every colour in riso-brief.css (both
     // themes, and the color-mix() tints at the default --rb-tint .14 / .2). Nearest:

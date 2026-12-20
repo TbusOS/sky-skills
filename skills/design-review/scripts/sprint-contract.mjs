@@ -202,8 +202,9 @@ const BRAND = {
     accent: '#3E5C76 / #A8573A',
     name: 'riso-brief indigo + ochre + pale gamboge (宣纸松烟)',
     // 1.96% = visual-audit's threshold 0.0196, recalibrated 2026-12-20 after the palette
-    // change (min of five pages' top-region coverage, halved; the pale-gamboge ground
-    // counts). See the note on the riso-brief block there. Keep the two numbers identical.
+    // change and again when the weekly / daily canonicals joined (min of seven pages'
+    // top-region coverage, halved; the pale-gamboge ground counts). See the note on the
+    // riso-brief block there. Keep the two numbers identical.
     minCoverage: '1.96%',
     howTo: 'the page is grey by default and colour goes only where the reader must look. The first screen is a small question above an oversized answer sentence; to its right the "decide" block (what is waiting for the reader to decide) is printed as one pale-gamboge #EAD58F panel on rice paper #F5F1E8; below them sits the row of counts; across the very top runs the assay strip — the page\'s sources counted into six grades (on record · seen by us · self-reported · relayed · inferred · unconfirmed) and printed as one band. Indigo = our side / verified, ochre = said by the other side / newly heard / needs care; a summary whose first screen shows neither has nothing sourced and nothing to watch, and should say so in words',
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
