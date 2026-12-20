@@ -24,16 +24,17 @@ last-verified: 2026-12-20
 | 读的人看完要定一件事,或者要知道定了什么 | 数据看板:要实时刷新、要筛选,这里的图是静态的 |
 | 内容里有「谁说的」之分:对方口头说的、我们查到的、推断的 | 讲原理的图解:要画机制和比喻,这里只画数 |
 
-## 2. 定死的五样
+## 2. 定死的五样(底线)
 
-五样都在,版式怎么排都还是它;少一样就不是它。色值和理由见 `references/material.md`。
+这五样是底线:五样都在,版式怎么排都还是它;少一样就不是它。色值和理由见 `references/material.md`。
+除了这五样,图型、版式、画法都是默认做法和参考(第 3、5 节),模型判断别的做法更好时可以换,写明理由。
 
 | 样 | 怎么做 | 没有它会怎样 |
 |---|---|---|
 | 答案当海报 | 标题写成这一页回答的问题,下面一句答案印到最大(最大 112px,900 字重),要紧的几个字垫黄 | 读的人要翻到第三屏才知道结论,多数人翻不到 |
 | 颜色就是含义 | 花青 `#3E5C76` 我方 / 核实,赭石 `#A8573A` 对方 / 新听到 / 当心,淡藤黄 `#EAD58F` 等人定(只做底),石绿 `#4E7D6A` 双方都认 / 已定;纸是宣纸色 `#F5F1E8`,别的地方松烟墨的黑白灰 | 颜色变成装饰,读的人得逐个看图例,下一页又要重学一遍 |
-| 出处在页边,长相就是分级 | 正文里一个带编号的小圆点,原文排在右边页边;六档出处六种圆点 | 要么不知道谁说的,要么括号里的出处把正文切碎 |
-| 「要你定的事」单独一块 | 首屏右边一整块黄,每件写建议、谁定、哪天前;已定的那件日期签印绿,全定了整块印绿 | 等人点头的事混在结论里,被当成已经定了 |
+| 出处可查,长相就是分级 | 每句话都查得到是谁说的、算哪一档,出处不打断正文;默认是正文里一个带编号的小圆点,原文排在右边页边,六档出处六种圆点 | 要么不知道谁说的,要么括号里的出处把正文切碎 |
+| 「要你定的事」单独一块 | 首屏一整块黄,只放还等人定的,每件写建议、谁定、哪天前;已定的收在黄块下面,不垫黄;全定了整块印绿 | 等人点头的事混在结论里,被当成已经定了 |
 | 数只有一份 | 首屏、图、表、待办里的数都从 `data.json` 取,图由代码画、标题里的数由图算 | 首屏写 3 条,表里是 4 条;读的人发现一次,整页都不信了 |
 
 ## 3. 放开的
@@ -41,7 +42,8 @@ last-verified: 2026-12-20
 下面这些由内容和读者定,风格不管:
 
 - 节的多少和顺序,要不要目录,正文长短。
-- 用哪几张图,用不用图。图例是例子,不是模板:学的是「图标题写结论、数由图算、颜色按含义上」,不是那 40 张的版式。
+- 用哪几张图,用不用图,怎么画。图例是例子,不是模板:学的是「图标题写结论、数由图算、颜色按含义上」,不是那 40 张的版式。
+  21 种图型里没有合适的,就在页面目录里放 `figtypes.mjs` 自己写一个图型,走同一套出页和检查(`references/page-format.md` 第 8 节,例子 `examples/custom-figure/`)。
 - 首屏的条数选哪几个数。
 - 留白、答案句大小、行宽、正文字号、图中字号、色块粗细、淡色底浓淡、动画快慢、主题、出处放哪。这 10 项按读者口味调,见第 8 节。
 - 页面之外的用法:单张图导出给幻灯片、聊天、文档,整页打印成 PDF。
@@ -65,21 +67,22 @@ last-verified: 2026-12-20
 
 场景名就是口味记录里的 `--scene`:同一个人看纪要和看对比的口味分开记(第 8 节)。
 
-## 5. 谁来画
+## 5. 谁来画:默认用代码
 
-全部用代码画,不用出图模型。
+默认全部用代码画。这是默认做法,不是禁令:模型判断别的做法对这一页更好(比如要放一张实拍照片、一张现成的流程截图),
+可以用,在页面里写明为什么;第 2 节的底线(颜色的意思、数只有一份、出处可查)照样要守。
 
-| 画什么 | 用谁 | 为什么 |
+| 画什么 | 默认用谁 | 为什么 |
 |---|---|---|
-| 21 种图型的图 | 代码(`assets/riso.js` 和 `figs-*.js`) | 每张图都有数,标题里的结论也是算出来的;出图模型会写错字、印错数 |
+| 有数的图 | 代码:图法库(`assets/riso.js` 和 `figs-*.js`)的 21 种图型,或者页面目录里自己写的图型(`figtypes.mjs`) | 每张图都有数,标题里的结论也是算出来的;出图模型会写错字、印错数,检查也没法对账 |
 | 首屏、表、卡片、出处 | 代码(`scripts/render.mjs` 和 `riso-brief.css`) | 一页里的数要和图对得上,只能从同一份数据出 |
-| 照片、地图、产线实景 | 不画 | 现在做不到,写在第 12 节;需要时贴原图,出处标 `ours` |
+| 照片、地图、产线实景 | 贴原图 | 代码画不了;贴的时候出处标 `ours`(我们拍的)或 `doc`(对方给的),写在第 12 节 |
 
 没有插画这一类,所以也没有「代码一版、出图模型一版」的择优。
 
 ## 6. 怎么出一页
 
-一页总结是一个目录,三个文件:`data.json` 放数,`figures.json` 放图的规格,`page.json` 放文字。
+一页总结是一个目录:`data.json` 放数,`page.json` 放文字,有图再放 `figures.json`(图的规格),要自己写图型再放 `figtypes.mjs`。
 文字和图里要用数的地方都写成取数的式子,不手抄。字段说明见 `references/page-format.md`,最小范例 `examples/skeleton/`。
 
 ```bash
@@ -93,6 +96,10 @@ node $R/check_figures.mjs 总结.html                 # 图里该有的点都画
 - 出处:句末写 `[[原文或说明|self]]`,六档是 `doc` `ours` `self` `relay` `infer` `open`。
 - 图怎么选:先看 `references/chart-choices.md`(按要回答的问题选图型),字段和能取的数看 `references/recipes.md`。
 - 示范页的源在 `templates/pages/<页>/`,全量重建 `node $R/build.mjs`。
+- 字体:`build_summary.mjs` 默认链 Google Fonts(`--fonts=cdn`)。国内打不开时回落到系统字体,PingFang SC 最粗只到 Semibold,
+  答案句的 900 字重出不来,首屏的力度会掉一截[推断:依据 `riso-brief.css` 的字体栈,没有断网实测]。
+  要离线看,用 `--fonts=<自己的 fonts.css 路径>` 指到本地的 Noto Sans SC;`--fonts=none` 不链字体。
+  仓库里的 `assets/fonts/` 是按仓库用到的字切的子集,不够一页新内容用,不要拿它当离线字体。
 
 ## 7. 深色另画,不反相
 
@@ -136,7 +143,7 @@ node skills/riso-brief-design/scripts/build_summary.mjs 页面目录 --taste=tas
 正向把每个量改到最小和最大,在浏览器里量上表最后一列,必须一小一大、默认值在中间;出页那条路(`--taste`)也走一遍。
 反向把 11 处实现逐个删掉(样式里不用那个变量、图法库不收那个参数、`apply()` 漏传),对应的量必须报「没变」。
 
-## 9. 风格自己也在改:design-evolve
+## 9. 规矩怎么改:design-evolve(第一轮试了,退回了)
 
 口味管一个人的偏好,改的是第 8 节那些量。风格本身的规矩写得对不对,交给 `design-evolve`:
 
@@ -148,7 +155,12 @@ node skills/riso-brief-design/scripts/build_summary.mjs 页面目录 --taste=tas
 | 记在哪 | `~/.config/sky-skills/taste.jsonl` | `skills/design-review/evolution/ledger.tsv`、`rules.json` |
 
 两边会接上:同一类抱怨(比如「太挤」)在很多人的口味记录里反复出现,说明默认值该改,它就成了下一轮 evolve 的题目。
-评估器的判定标准在 evolve 里一律不动。第一轮的记录见 ledger 里 `riso-brief` 那几行。
+评估器的判定标准在 evolve 里一律不动。
+
+到现在只跑过一轮(2026-12-20),记在 `ledger.tsv` 里 `riso-brief` 那一行:改的是 `threshold` 的百分比按线算(规则
+`rb-threshold-pct-from-line`)。冻结评审插图一轴 3 次平均 76.33 → 76.00,没有涨,**退回了**;3 次评审都指向「尺子不从 0 起」。
+同一天两份人工评审又指出同一张图每行一样长,于是按评审重做了这张图(所有行共用一把从线起的尺,`dos-and-donts` D29)——
+那是评审修改,不是 evolve 留下的,`rules.json` 里那条规则的文字和 D29 对得上,但 ledger 里那一轮的结论仍是退回。
 
 ## 10. 导出
 
@@ -167,7 +179,7 @@ node $E --page 总结.html -o 总结.pdf       # 整页打印成 A4,出处展开
 
 ```bash
 R=skills/riso-brief-design/scripts; D=skills/design-review/scripts
-node $R/build.mjs --check                 # 图例、示范页、展示页是不是最新生成的(51 个产物)
+node $R/build.mjs --check                 # 图例、示范页、展示页、两个例子是不是最新生成的(52 个产物)
 node $R/check_figures.mjs                 # 核对图:点数、印出的数、宽窄成对、不写死色值
 node $R/check_figures.mjs --self-test     # 7 种改坏都要报出来
 node $R/check_taste.mjs --self-test       # 口味参数:改值必变,删实现必报
@@ -177,7 +189,9 @@ python3 $D/check_fonts.py                 # 写了新汉字时:字体子集够�
 bin/design-review --skill=riso-brief demos/riso-brief-design/meeting-minutes.html
 ```
 
-中文用词另跑两张词表和去 AI 味检查(`tech-writing-gate` 的 `check_buzzwords.py --strict`,加 `--rules jargon.tsv` 再跑一次;`tech-writing-style` 的 `check_ai_tone.py`)。
+中文用词另有两张词表和去 AI 味检查(`tech-writing-gate` 的 `check_buzzwords.py --strict`,加 `--rules jargon.tsv` 再跑一次;
+`tech-writing-style` 的 `check_ai_tone.py`)。**这两个检查不在本仓库**,是另一套 skill 里的,装了它们的机器上才有;没有就跳过,
+上面那几条不依赖它们。
 
 ## 12. 现在做不到的
 
@@ -199,6 +213,9 @@ bin/design-review --skill=riso-brief demos/riso-brief-design/meeting-minutes.htm
 | 窄图里基准线穿过行名 | 竖线画了通长 | 每行只画数据那一段 |
 | 新写的汉字显示成系统字体,不报错 | 字体是按仓库用到的字切的子集 | 写完跑 `check_fonts.py`,缺字就重跑 `build_fonts.py` |
 | 标题在不该断的地方换行 | 中文按字断行 | 标题类元素 `word-break:keep-all`,只在标点处换行 |
+| 标题断成「…3」/「个和记录对不上」 | 数字两边留的空格在 keep-all 下也能换行 | 构建时把标题里「数字 + 空格 + 汉字」的空格换成不换行空格(`render.mjs` 的 `keepNum`) |
+| 图标题「外包快 2 个月」,图里是 7 对 4 | 标题取了差的比例最大的那一行,单位写死 | 按行取:`{=f.by.<id>.diff} {=f.by.<id>.unit}`;`check_logic` 那类用例查判断,`check_figures` 只对账 |
+| 首屏「书面 11」,正文说有一条还是口头的 | 录音时间戳被算成一处书面出处 | 时间戳只是位置,不计数;对方在录音里答应的事标 `self` |
 
 ## 14. 文件
 
@@ -212,13 +229,15 @@ assets/taste-lab.js        展示页的口味实验室
 templates/src/*.mjs        40 张图例的源 → templates/figures/*.svg
 templates/pages/           三张示范页的源(data / figures / page)
 examples/skeleton/         最小范例
+examples/custom-figure/    自己写图型(figtypes.mjs)的最小一页
 scripts/build_summary.mjs  出一页
 scripts/build.mjs          全量重建(--check)
 scripts/check_figures.mjs  核对图里的数
 scripts/check_taste.mjs    口味参数验证
+scripts/check_logic.mjs    判断对不对的回归用例
 scripts/export.mjs         导出 SVG / PNG / PDF
 references/material.md     色值和理由
-references/page-format.md  三个文件的字段
+references/page-format.md  几个文件的字段、待办只写一处、自己写图型
 references/chart-choices.md  按问题选图
 references/recipes.md      21 种图型的字段和能取的数(生成的)
 references/directions.md   首屏三个方向的比较
