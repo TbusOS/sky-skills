@@ -91,6 +91,7 @@
     for (var k in VARS) if (t[k] != null) root.style.setProperty(VARS[k][0], t[k] + VARS[k][1]);
     if (t.noteMode) { if (t.noteMode === 'margin') root.removeAttribute('data-notes'); else root.setAttribute('data-notes', t.noteMode); }
     if (t.theme === 'dark' || t.theme === 'light') root.setAttribute('data-theme', t.theme);
+    else if (t.theme === 'auto') root.removeAttribute('data-theme');   // auto = 跟着系统,去掉强制的主题
     var figs = 0;
     if (t.labelSize != null || t.barWeight != null) figs = redraw({ labelSize: t.labelSize != null ? t.labelSize : current.labelSize, barWeight: t.barWeight != null ? t.barWeight : current.barWeight });
     for (var j in t) current[j] = t[j];

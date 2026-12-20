@@ -248,8 +248,12 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 @keyframes rb-swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:no-preference){
   .rb-answer mark::before{transform-origin:left center;animation:rb-swipe calc(.55s*var(--rb-pace)) cubic-bezier(.2,.7,.2,1) calc(.25s*var(--rb-pace)) both}
+  /* 深色下不刷:垫黄的字是近黑的,底色还没刷到的那半秒,字就是深色纸上的深色字,首屏最要紧的几个字看不见(评审 A-s7)。
+     深色下黄底第一帧就在 */
+  :root[data-theme="dark"] .rb-answer mark::before{animation:none}
   .rb-strip i,.rb-assay-bar i{transform-origin:left center;animation:rb-swipe calc(.6s*var(--rb-pace)) cubic-bezier(.2,.7,.2,1) both}
 }
+@media (prefers-reduced-motion:no-preference) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rb-answer mark::before{animation:none}}
 
 /* 正文骨架:左边目录轨,中间正文,右边页边注 */
 .rb-main{display:grid;grid-template-columns:minmax(0,1fr)}
@@ -764,6 +768,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
     for (var k in VARS) if (t[k] != null) root.style.setProperty(VARS[k][0], t[k] + VARS[k][1]);
     if (t.noteMode) { if (t.noteMode === 'margin') root.removeAttribute('data-notes'); else root.setAttribute('data-notes', t.noteMode); }
     if (t.theme === 'dark' || t.theme === 'light') root.setAttribute('data-theme', t.theme);
+    else if (t.theme === 'auto') root.removeAttribute('data-theme');   // auto = 跟着系统,去掉强制的主题
     var figs = 0;
     if (t.labelSize != null || t.barWeight != null) figs = redraw({ labelSize: t.labelSize != null ? t.labelSize : current.labelSize, barWeight: t.barWeight != null ? t.barWeight : current.barWeight });
     for (var j in t) current[j] = t[j];

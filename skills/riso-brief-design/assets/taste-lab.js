@@ -110,11 +110,17 @@
     var a = d.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'riso-brief-taste.jsonl'; a.click();
   });
   $('taste-reset').addEventListener('click', function () { ev = []; save(); $('taste-heard').textContent = ''; render(); });
-  if ($('taste-apply')) $('taste-apply').addEventListener('click', function () { applied = true; d.documentElement.setAttribute('data-taste-on', ''); render(); });
+  // 套口味之前记下页面原来的主题和出处摆法,「恢复默认」时原样放回去。以前撤销时传 theme:'auto',
+  // applyTaste 只认 dark / light,强制过的深色就一直留着(评审 A-s12)
+  var before = null;
+  function snapshot() { var r = d.documentElement; return { theme: r.getAttribute('data-theme'), notes: r.getAttribute('data-notes') }; }
+  function restore(s) { var r = d.documentElement; ['theme', 'notes'].forEach(function (k) { if (s[k] == null) r.removeAttribute('data-' + k); else r.setAttribute('data-' + k, s[k]); }); }
+  if ($('taste-apply')) $('taste-apply').addEventListener('click', function () { if (!applied) before = snapshot(); applied = true; d.documentElement.setAttribute('data-taste-on', ''); render(); });
   if ($('taste-undo')) $('taste-undo').addEventListener('click', function () {
     applied = false; d.documentElement.removeAttribute('data-taste-on');
     var def = {}; for (var k in T.KNOBS) def[k] = T.KNOBS[k].def;
     if (window.RisoPage) RisoPage.applyTaste(T.apply({ knobs: def, cats: { theme: 'auto', noteMode: 'margin' } }).page);
+    if (before) { restore(before); before = null; }
     Array.prototype.forEach.call(d.querySelectorAll('.rb-figure .tp-seal, .rb-figure .tp-pop'), function (n) { n.remove(); });
   });
   Array.prototype.forEach.call(d.querySelectorAll('[data-rb-lang]'), function (b) { b.addEventListener('click', function () { setTimeout(render, 0); }); });
