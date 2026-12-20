@@ -2,7 +2,7 @@
 export default [
   { id: 'voices-meeting', cat: 'voice', use: '会议纪要:每个议题上谁站哪边',
     title: '{=f.topics} 个议题里 {=f.nSplit} 个有分歧:{=f.splitNames[0]}',
-    caption: '行是议题,列是人。蓝 = 赞成桌上的方案,珊瑚 = 反对,空心 = 有保留,短横 = 没表态。{=f.quiet.name}有 {=f.quiet.n} 个议题没说话,定之前要单独问一次。',
+    caption: '行是议题,列是人。蓝 = 赞成桌上的方案,赭石 = 反对,空心 = 有保留,短横 = 没表态。{=f.quiet.name}有 {=f.quiet.n} 个议题没说话,定之前要单独问一次。',
     spec: { type: 'voices', people: [{ name: '陆明远', role: '产品' }, { name: '周见山', role: '采购' }, { name: '沈砚秋', role: '结构' }, { name: '何以宁', role: '质量' }], topics: [
       { name: '南屿和砚池不进下一轮', stances: ['for', 'for', 'for', 'for'], outcome: 'agree' },
       { name: '先只和榆木谈到 1 月 8 日', stances: ['for', 'for', 'hold', null], outcome: 'lean' },
@@ -12,7 +12,7 @@ export default [
     ] } },
   { id: 'voices-review', cat: 'voice', use: '评审会',
     title: '评审的 {=f.topics} 条意见里,{=f.unanimous} 条全票通过',
-    caption: '全是蓝点的行不用再议。要花时间的是有珊瑚点的行。',
+    caption: '全是蓝点的行不用再议。要花时间的是有赭石点的行。',
     spec: { type: 'voices', people: [{ name: '架构' }, { name: '测试' }, { name: '运维' }], topics: [
       { name: '接口先不做版本号', stances: ['for', 'against', 'for'], outcome: 'split' },
       { name: '日志保留 30 天', stances: ['for', 'for', 'for'], outcome: 'agree' },
@@ -20,7 +20,7 @@ export default [
     ] } },
   { id: 'assay-claims', cat: 'voice', use: '几条结论各自有多少依据',
     title: '{=f.n} 条结论里有 {=f.nNoHard} 条没有任何硬依据',
-    caption: '一个方块是一处出处。一排里一个实心方块都没有的结论印珊瑚:它可以写进纪要,不能写进合同。',
+    caption: '一个方块是一处出处。一排里一个实心方块都没有的结论印赭石:它可以写进纪要,不能写进合同。',
     spec: { type: 'assay', items: [
       { name: '榆木的报价最接近上限', grades: ['doc', 'doc', 'self'] },
       { name: '榆木的产能排得下我们的单', grades: ['ours', 'infer', 'self'] },

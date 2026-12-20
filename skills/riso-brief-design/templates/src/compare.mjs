@@ -25,7 +25,7 @@ export default [
     ] } },
   { id: 'rulers-four', cat: 'compare', use: '几家在几个数上各排第几',
     title: '榆木在 {=f.n} 把尺子里有 {=f.pickLeads} 把排最前,但{=f.pickWorst[0]}垫底',
-    caption: '每把尺子都摆成越靠右越好。垫着珊瑚色的一段是过了我们那条线的。圆里的字是哪一家。',
+    caption: '每把尺子都摆成越靠右越好。垫着赭石色的一段是过了我们那条线的。圆里的字是哪一家。',
     spec: { type: 'rulers', cols, rows: [
       { name: '每台报价', unit: '元', better: 'low', limit: 2315, limitLabel: '上限加 5%', values: [2240, 2350, 2420, 2600] },
       { name: '开模费', unit: '万元', better: 'low', limit: 45, limitLabel: '预算', values: [38, 45, 41, 52] },

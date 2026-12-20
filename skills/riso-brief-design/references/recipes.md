@@ -292,7 +292,7 @@
 | `rows[].name` | 必填 | 字 | 量的是什么 |  |  |
 | `rows[].unit` |  | 字 | 单位 |  |  |
 | `rows[].better` | 必填 | 取值 | 哪个方向是好的<br>`low` 越低越好;`high` 越高越好 |  |  |
-| `rows[].limit` |  | 数 | 我们那条线;过线的一段垫珊瑚 |  |  |
+| `rows[].limit` |  | 数 | 我们那条线;过线的一段垫赭石 |  |  |
 | `rows[].limitLabel` |  | 字 | 线叫什么 | `"我们的线"` |  |
 | `rows[].values` | 必填 | 数组,每项是数 | 每一家的数,顺序和 cols 一样 |  |  |
 | `rows[].d` |  | 整数 | 印几位小数 | `0` |  |
@@ -517,7 +517,7 @@
 | 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
 |---|---|---|---|---|---|
 | `today` |  | 日期 YYYY-MM-DD | 今天;给了就画「今天」的位置,并算 daysLeft、next |  |  |
-| `deadline` |  | 对象(下面几行) | 硬期限,画成珊瑚虚线 |  |  |
+| `deadline` |  | 对象(下面几行) | 硬期限,画成赭石虚线 |  |  |
 | `deadline.date` | 必填 | 日期 YYYY-MM-DD | 哪天 |  |  |
 | `deadline.label` |  | 字 | 叫什么 | `"期限"` |  |
 | `items` | 必填 | 数组,每项是对象(下面几行),至少 2 项 | 节点,按日期排,不用自己排 |  |  |
@@ -734,7 +734,7 @@
 | `people[].role` |  | 字 | 角色,印在名字下面 |  |  |
 | `topics` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 议题,一行一个 |  |  |
 | `topics[].name` | 必填 | 字 | 议题,写成桌上的那个方案 |  |  |
-| `topics[].stances` | 必填 | 数组,每项取值 | 每个人的态度,顺序和 people 一样<br>`for` 赞成桌上的方案(蓝);`against` 反对(珊瑚);`hold` 有保留(空心) |  | `null` = 没表态(短横) |
+| `topics[].stances` | 必填 | 数组,每项取值 | 每个人的态度,顺序和 people 一样<br>`for` 赞成桌上的方案(蓝);`against` 反对(赭石);`hold` 有保留(空心) |  | `null` = 没表态(短横) |
 | `topics[].outcome` | 必填 | 取值 | 这个议题最后怎样<br>`agree` 共识;`lean` 倾向;`split` 分歧;`open` 待定 |  |  |
 
 另外要满足:
@@ -845,13 +845,13 @@
 | `cols[].nodes[].id` | 必填 | 字 | 连线用的名字 |  |  |
 | `cols[].nodes[].name` | 必填 | 字 | 印出来的名字 |  |  |
 | `cols[].nodes[].sub` |  | 字 | 名字下面一行小字 |  |  |
-| `cols[].nodes[].side` |  | 取值 | 是谁的;不写 = 第三方(只画灰框)<br>`ours` 我们(蓝);`theirs` 对方(珊瑚框);`open` 还没定(黄) |  |  |
+| `cols[].nodes[].side` |  | 取值 | 是谁的;不写 = 第三方(只画灰框)<br>`ours` 我们(蓝);`theirs` 对方(赭石框);`open` 还没定(黄) |  |  |
 | `cols[].nodes[].single` |  | true / false | 只有这一家可选,节点下面标出来 | `false` |  |
 | `links` | 必填 | 数组,每项是对象(下面几行) | 连线 |  |  |
 | `links[].from` | 必填 | 字 | 起点节点的 id |  |  |
 | `links[].to` | 必填 | 字 | 终点节点的 id |  |  |
 | `links[].label` |  | 字 | 线上的字 |  |  |
-| `links[].weak` |  | true / false | 还不稳的一条,画珊瑚虚线 | `false` |  |
+| `links[].weak` |  | true / false | 还不稳的一条,画赭石虚线 | `false` |  |
 
 另外要满足:
 
@@ -893,7 +893,7 @@
 | `items` | 必填 | 数组,每项是对象(下面几行),至少 1 项 | 每样东西一行 |  |  |
 | `items[].name` | 必填 | 字 | 东西 |  |  |
 | `items[].note` |  | 字 | 名字下面一行小字 |  |  |
-| `items[].owner` | 必填 | 取值 | 归谁<br>`ours` 归我们(蓝);`theirs` 归对方(珊瑚框);`shared` 两边各一份(紫);`open` 没说定(黄) |  |  |
+| `items[].owner` | 必填 | 取值 | 归谁<br>`ours` 归我们(蓝);`theirs` 归对方(赭石框);`shared` 两边各一份(绿);`open` 没说定(黄) |  |  |
 
 最小例子:
 

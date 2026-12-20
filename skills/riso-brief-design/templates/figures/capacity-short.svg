@@ -1,16 +1,20 @@
-<svg class="rb-svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="砚池的空档只有 1,500 台,我们的单还差 1,500 台排不下。珊瑚色的一截是超出它产能的部分。要么它加班,要么我们分两批。" data-pts="3" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+<svg class="rb-svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="砚池的空档只有 1,500 台,我们的单还差 1,500 台排不下。赭石色的一截是超出它产能的部分。要么它加班,要么我们分两批。" data-pts="3" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
 :root{
-  /* 纸和墨 */
-  --rb-paper:#FAFAF7; --rb-card:#FFFFFF;
-  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
-  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
-  /* 三种专色 + 叠出来的一种 */
-  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
-  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
-  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
-  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
-  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
+  /* 宣纸松烟(2026-12-20 换):纸是宣纸色,字是松烟墨;四种颜色的意思不变,饱和度降下来。
+     变量名还是 blue / coral / hi / violet(改名放到后面做),值是:
+     blue = 花青(我方 / 核实)· coral = 赭石(对方 / 新听到 / 当心)· hi = 淡藤黄(等人定,只做底)· violet = 石绿(已定 / 共识) */
+  --rb-paper:#F5F1E8; --rb-card:#FBF9F4;
+  --rb-ink:#22201C; --rb-ink-2:#4D4943; --rb-ink-3:#6B665D;
+  --rb-rule:#E3DCCD; --rb-mute:#CBC3B2; --rb-track:#ECE6DA;
+  /* 三种颜色 + 已定的一种 */
+  --rb-blue:#3E5C76;   --rb-blue-ink:#34506A;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#A8573A;  --rb-coral-ink:#94492F;  --rb-on-coral:#FFFFFF;
+  --rb-hi:#EAD58F;     --rb-hi-ink:#6B5711;     --rb-on-hi:#22201C;
+  --rb-violet:#4E7D6A; --rb-violet-ink:#3D6A57; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad)。
+     新颜色本身灰,.12 混出来的淡底离纸太近(石绿只差 17),提到 .14;淡藤黄按 4 倍混(原来 3.3 倍是给旧配色的荧光黄配的,
+     放在淡藤黄上淡底几乎和纸一个色)。inkLoad 拉满(1.8)时第二档灰在最浓的赭石淡底上 5.63:1 */
+  --rb-tint-base:.14; --rb-hi-mix:400%; --rb-tint-max:1;
   /* 字 */
   --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -27,30 +31,31 @@
 }
 /* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rb-paper:#0C0D11; --rb-card:#17181F;
-  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
-  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
-  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
-  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
-  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --rb-paper:#0C0D11; --rb-card:#17181F;
-  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
-  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
-  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
-  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
-  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }
 /* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
 :root,.rb-scope{
-  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(宣纸松烟这套 .28 时最差是石绿淡底 4.64:1;
+     不封顶 inkLoad 拉满是 .36,会掉到 4.5 以下)。深色的淡藤黄按 0.8 倍混:1 倍时封顶处只剩 4.16:1 */
   --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
   --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
@@ -60,7 +65,7 @@
   --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
 }
 
-/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色赭石淡底上只有 3.38:1,淡色底调浓以后更低 */
 .rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
 
 /* ── 2 figure classes ─────────────────────────────────────────────────── */

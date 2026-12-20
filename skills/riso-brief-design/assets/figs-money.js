@@ -83,7 +83,7 @@
     return { h: h, facts: facts, pts: it.length };
   });
 
-  // ── breakdown:几家的报价一项一项对。每行最右边是「最高比最低多多少」,差得最多的那一行印珊瑚 ──
+  // ── breakdown:几家的报价一项一项对。每行最右边是「最高比最低多多少」,差得最多的那一行印赭石 ──
   // spec: { unit, limit?, cols:[{name, pick?}], rows:[{name, values:[…]}] }
   R.def('breakdown', { zh: '拆开看差在哪一项', en: 'Where the quotes differ', cat: 'money',
     fields: {

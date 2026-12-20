@@ -8,17 +8,21 @@
 
 /* ── 1 tokens ─────────────────────────────────────────────────────────── */
 :root{
-  /* 纸和墨 */
-  --rb-paper:#FAFAF7; --rb-card:#FFFFFF;
-  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
-  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
-  /* 三种专色 + 叠出来的一种 */
-  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
-  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
-  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
-  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
-  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
+  /* 宣纸松烟(2026-12-20 换):纸是宣纸色,字是松烟墨;四种颜色的意思不变,饱和度降下来。
+     变量名还是 blue / coral / hi / violet(改名放到后面做),值是:
+     blue = 花青(我方 / 核实)· coral = 赭石(对方 / 新听到 / 当心)· hi = 淡藤黄(等人定,只做底)· violet = 石绿(已定 / 共识) */
+  --rb-paper:#F5F1E8; --rb-card:#FBF9F4;
+  --rb-ink:#22201C; --rb-ink-2:#4D4943; --rb-ink-3:#6B665D;
+  --rb-rule:#E3DCCD; --rb-mute:#CBC3B2; --rb-track:#ECE6DA;
+  /* 三种颜色 + 已定的一种 */
+  --rb-blue:#3E5C76;   --rb-blue-ink:#34506A;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#A8573A;  --rb-coral-ink:#94492F;  --rb-on-coral:#FFFFFF;
+  --rb-hi:#EAD58F;     --rb-hi-ink:#6B5711;     --rb-on-hi:#22201C;
+  --rb-violet:#4E7D6A; --rb-violet-ink:#3D6A57; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad)。
+     新颜色本身灰,.12 混出来的淡底离纸太近(石绿只差 17),提到 .14;淡藤黄按 4 倍混(原来 3.3 倍是给旧配色的荧光黄配的,
+     放在淡藤黄上淡底几乎和纸一个色)。inkLoad 拉满(1.8)时第二档灰在最浓的赭石淡底上 5.63:1 */
+  --rb-tint-base:.14; --rb-hi-mix:400%; --rb-tint-max:1;
   /* 字 */
   --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -35,30 +39,31 @@
 }
 /* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --rb-paper:#0C0D11; --rb-card:#17181F;
-  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
-  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
-  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
-  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
-  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --rb-paper:#0C0D11; --rb-card:#17181F;
-  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
-  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
-  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
-  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
-  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
-  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-paper:#181715; --rb-card:#211F1C;
+  --rb-ink:#EDE7DB; --rb-ink-2:#BDB6A8; --rb-ink-3:#938C80;
+  --rb-rule:#302D28; --rb-mute:#4C4840; --rb-track:#28251F;
+  --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
+  --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
+  --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
+  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }
 /* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
 :root,.rb-scope{
-  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(宣纸松烟这套 .28 时最差是石绿淡底 4.64:1;
+     不封顶 inkLoad 拉满是 .36,会掉到 4.5 以下)。深色的淡藤黄按 0.8 倍混:1 倍时封顶处只剩 4.16:1 */
   --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
   --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
@@ -68,7 +73,7 @@
   --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
 }
 
-/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色赭石淡底上只有 3.38:1,淡色底调浓以后更低 */
 .rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
 
 /* ── 2 figure classes ─────────────────────────────────────────────────── */
@@ -194,7 +199,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-assay ul{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:500 13px/1.4 var(--rb-sans);color:var(--rb-ink-2)}
 .rb-assay li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .rb-assay li b{font:600 13px/1 var(--rb-mono);color:var(--rb-ink)}
-/* 要你定的事:首屏右半边,整块印荧光黄 —— 黄 = 还等人拍板。全定了以后这一块改印紫 */
+/* 要你定的事:首屏右半边,整块印淡藤黄 —— 黄 = 还等人拍板。全定了以后这一块改印绿 */
 .rb-ask{background:var(--rb-hi);color:var(--rb-on-hi);border-radius:var(--rb-r-lg);padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,34px) clamp(10px,1.4vw,16px)}
 .rb-ask[data-state="decided"]{background:var(--rb-violet);color:var(--rb-on-violet)}
 .rb-ask h2{margin:0;font:900 clamp(18px,1.7vw,22px)/1.2 var(--rb-sans);letter-spacing:-.01em}
@@ -210,7 +215,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-ask .a b{font-weight:700}
 .rb-ask .d{grid-column:2;justify-self:start;font:700 12px/1 var(--rb-sans);background:var(--rb-on-hi);color:var(--rb-hi);padding:6px 8px;border-radius:3px;white-space:nowrap;margin-top:9px}
 .rb-ask[data-state="decided"] .d{background:var(--rb-on-violet);color:var(--rb-violet)}
-/* 黄块里已经定了的那几件:日期签换成紫色「已定」—— 紫 = 已定,和正文里的共识同一个意思 */
+/* 黄块里已经定了的那几件:日期签换成绿色「已定」—— 绿 = 已定,和正文里的共识同一个意思 */
 .rb-ask .d.is-set{background:var(--rb-violet);color:var(--rb-on-violet)}
 .rb-ask[data-state="decided"] .d.is-set{background:var(--rb-on-violet);color:var(--rb-violet)}
 /* 条数:首屏最底下一排,每个都是锚点 */
@@ -227,7 +232,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-cut{display:flex;align-items:center;gap:14px;margin:0;padding:clamp(22px,3vw,34px) 0 0;font:500 12.5px/1 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
 .rb-cut::after{content:"";flex:1;border-top:1px dashed var(--rb-mute)}
 
-/* 会动的只有两处:答案句上那一笔荧光黄从左刷出来,成色条从左长出来。都只在页面刚打开时动一次,停下来就是印好的样子 */
+/* 会动的只有两处:答案句上那一笔淡藤黄从左刷出来,成色条从左长出来。都只在页面刚打开时动一次,停下来就是印好的样子 */
 @keyframes rb-swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:no-preference){
   .rb-answer mark::before{transform-origin:left center;animation:rb-swipe calc(.55s*var(--rb-pace)) cubic-bezier(.2,.7,.2,1) calc(.25s*var(--rb-pace)) both}
@@ -283,7 +288,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-quote .who{display:block;font:700 13.5px/1.4 var(--rb-sans);margin-bottom:6px;color:var(--rb-ink)}
 .rb-quote .who span{font-weight:400;color:var(--rb-ink-3);margin-left:.6em}
 
-/* 提示框:两种。weak = 最弱的一步(印珊瑚),note = 要记住的(印蓝) */
+/* 提示框:两种。weak = 最弱的一步(印赭石),note = 要记住的(印蓝) */
 .rb-callout{margin:calc(var(--rb-gap)*1.3) 0;padding:18px 22px 20px;border-radius:var(--rb-r-lg);background:var(--rb-blue-t)}
 .rb-callout[data-k="weak"]{background:var(--rb-coral-t)}
 .rb-callout h3{margin:0 0 6px;font:900 15px/1.4 var(--rb-sans);display:flex;gap:8px;align-items:center}

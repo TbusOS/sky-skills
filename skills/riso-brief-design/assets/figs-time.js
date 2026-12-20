@@ -8,13 +8,13 @@
   function mdS(s) { var p = String(s).split('-'); return +p[1] + '/' + +p[2]; }
   function iso(d) { return new Date(d * 864e5).toISOString().slice(0, 10); }
 
-  // ── milestones:节点按真实日期摆在一条线上,所以哪一段短一眼看得出;每段写天数,最短的一段印珊瑚 ──
+  // ── milestones:节点按真实日期摆在一条线上,所以哪一段短一眼看得出;每段写天数,最短的一段印赭石 ──
   // spec: { today, deadline?:{date,label}, items:[{date, name, status:'done|doing|todo|risk', who?}] }
   var DATE = function (d, req) { return { t: 'date', req: !!req, d: d }; };
   R.def('milestones', { zh: '一条线上的节点', en: 'Milestones to scale', cat: 'time',
     fields: {
       today: DATE('今天;给了就画「今天」的位置,并算 daysLeft、next'),
-      deadline: { t: 'obj', d: '硬期限,画成珊瑚虚线', f: { date: DATE('哪天', true), label: { t: 'str', d: '叫什么', def: '期限' } } },
+      deadline: { t: 'obj', d: '硬期限,画成赭石虚线', f: { date: DATE('哪天', true), label: { t: 'str', d: '叫什么', def: '期限' } } },
       items: { t: 'arr', req: true, min: 2, d: '节点,按日期排,不用自己排', of: { t: 'obj', d: '一个节点', f: {
         date: DATE('哪天', true), name: { t: 'str', req: true, d: '节点名' },
         status: { t: 'enum', d: '状态', def: 'todo', vals: { done: '过了(实心黑)', doing: '在做(蓝)', todo: '还没到(空心)', risk: '有风险(黄)' } }, who: { t: 'str', d: '谁负责,印在日期后面' } } } }
@@ -62,7 +62,7 @@
       h = y + 108;
     } else {
       // 手机上节点等距排:按真实天数排,短的一段挤在一起放不下字,长的一段又太空。
-      // 段长不再代表天数,所以图里第一行就写明,每一段旁边印天数,最紧的一段印珊瑚
+      // 段长不再代表天数,所以图里第一行就写明,每一段旁边印天数,最紧的一段印赭石
       var xl = 12, gap0 = 74, yy = 44, lw2 = 4 * c.wt, ys = [];
       c.t(0, 14, '手机上节点等距排,段的长短不代表天数,看右边的天数', { size: 12, cls: 't3' });
       it.forEach(function (i, k) { if (k) yy += gap0; ys.push(yy); });
@@ -171,7 +171,7 @@
     var uns = it.filter(function (i) { return i.outcome !== 'agree'; });
     facts.unsettledN = uns.length; facts.unsettledMin = mins(uns); facts.unsettledPct = pct(mins(uns)); facts.unsettledNames = uns.map(function (i) { return i.name; });
     var bh = (c.narrow ? 30 : 40) * c.wt, gap = 3, usable = c.W - gap * (it.length - 1), x = 0, by = 26;
-    // 分歧:一段连续的灰底,时长只表示议题谈了多久;分歧用第二种记号(蓝、珊瑚两个点)表示,不再劈成两半
+    // 分歧:一段连续的灰底,时长只表示议题谈了多久;分歧用第二种记号(蓝、赭石两个点)表示,不再劈成两半
     function pair(cx, cy, r) { c.ci(cx - r * .95, cy, r, 'fb'); c.ci(cx + r * .95, cy, r, 'fc'); }
     function seg(xx, yy, w, hh, o, pt) {
       if (o === 'agree') c.r(xx, yy, w, hh, 'fv', { r: 3, pt: pt });

@@ -5,7 +5,7 @@
   'use strict';
   var G = R.GRADES, ORDER = R.GRADE_ORDER, M = R.MARKS;
 
-  // ── voices:行是议题,列是人。蓝 = 赞成桌上的方案,珊瑚 = 反对,空心 = 有保留,短横 = 没表态 ──
+  // ── voices:行是议题,列是人。蓝 = 赞成桌上的方案,赭石 = 反对,空心 = 有保留,短横 = 没表态 ──
   // spec: { people:[{name, role?}], topics:[{name, stances:['for'|'against'|'hold'|null, …], outcome:'agree|lean|split|open'}] }
   var F = R.F, OUTCOME = { t: 'enum', req: true, d: '这个议题最后怎样', vals: { agree: '共识', lean: '倾向', split: '分歧', open: '待定' } };
   R.def('voices', { zh: '谁在哪件事上站哪边', en: 'Who stood where', cat: 'voice',
@@ -13,7 +13,7 @@
       people: { t: 'arr', req: true, min: 1, d: '到场的人,一人一列', of: { t: 'obj', d: '一个人', f: { name: { t: 'str', req: true, d: '名字' }, role: { t: 'str', d: '角色,印在名字下面' } } } },
       topics: { t: 'arr', req: true, min: 1, d: '议题,一行一个', of: { t: 'obj', d: '一个议题', f: {
         name: { t: 'str', req: true, d: '议题,写成桌上的那个方案' },
-        stances: { t: 'arr', req: true, d: '每个人的态度,顺序和 people 一样', of: { t: 'enum', nul: '没表态(短横)', d: '一个人的态度', vals: { for: '赞成桌上的方案(蓝)', against: '反对(珊瑚)', hold: '有保留(空心)' } } },
+        stances: { t: 'arr', req: true, d: '每个人的态度,顺序和 people 一样', of: { t: 'enum', nul: '没表态(短横)', d: '一个人的态度', vals: { for: '赞成桌上的方案(蓝)', against: '反对(赭石)', hold: '有保留(空心)' } } },
         outcome: OUTCOME } } }
     },
     rules: ['每个议题 stances 的个数和 people 一样多,没表态写 null'],

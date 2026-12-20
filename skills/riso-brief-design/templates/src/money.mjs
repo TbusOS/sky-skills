@@ -34,7 +34,7 @@ export default [
     spec: { type: 'hardness', unit: '万元', items: [{ name: '场地租金', value: 96, grade: 'doc' }, { name: '人员', value: 240, grade: 'doc' }, { name: '设备折旧', value: 58, grade: 'ours' }, { name: '认证和检测', value: 42, grade: 'relay' }, { name: '市场投放', value: 120, grade: 'infer' }, { name: '备用金', value: 30, grade: 'open' }] } },
   { id: 'budget-back', cat: 'money', use: '上限是怎么来的',
     title: '零售价 {=f.price} 元,一刀一刀切完,每台最多能花 {=f.limit} 元',
-    caption: '黑的一段是能花在生产上的钱,灰的是先被切走的。下面一条是榆木的报价,珊瑚色的一小截就是超出来的 {=f.over} 元。',
+    caption: '黑的一段是能花在生产上的钱,灰的是先被切走的。下面一条是榆木的报价,赭石色的一小截就是超出来的 {=f.over} 元。',
     spec: { type: 'budget', unit: '元 / 台', price: { label: '零售价', value: 3500 }, cuts: [{ name: '渠道分成 20%', value: 700 }, { name: '公司要留的毛利', value: 300 }, { name: '售后预留 5%', value: 175 }, { name: '运费和包材', value: 120 }], quote: { name: '榆木报价', value: 2240 } } },
   { id: 'sensitivity-cell', cat: 'money', use: '哪个假设一变,结论就翻',
     title: '{=f.n} 个会变的数里,只有{=f.flippers[0]}够得着那条线',

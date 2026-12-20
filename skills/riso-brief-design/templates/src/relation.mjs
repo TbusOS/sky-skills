@@ -2,7 +2,7 @@
 export default [
   { id: 'flow-supply', cat: 'relation', use: '一台产品里的东西从哪来',
     title: '{=f.nodes} 个环节里有 {=f.nSingle} 个只有一家可选:{=f.singles[0]}',
-    caption: '箭头是「供给」。蓝 = 我们,珊瑚框 = 对方,黄 = 还没定是谁。下面标着「只有这一家」的环节一停,后面全停。',
+    caption: '箭头是「供给」。蓝 = 我们,赭石框 = 对方,黄 = 还没定是谁。下面标着「只有这一家」的环节一停,后面全停。',
     spec: { type: 'flow', cols: [
       { title: '料', nodes: [{ id: 'cell', name: '电芯厂', sub: '榆木指定', side: 'theirs', single: true }, { id: 'pcb', name: '贴片厂', sub: '外发', side: 'theirs' }, { id: 'mold', name: '模具厂', side: 'open' }] },
       { title: '做', nodes: [{ id: 'yumu', name: '榆木', sub: '组装和测试', side: 'theirs' }] },

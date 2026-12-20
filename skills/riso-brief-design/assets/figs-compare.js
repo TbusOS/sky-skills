@@ -105,14 +105,14 @@
     return { h: h, facts: facts, pts: n * nc };
   });
 
-  // ── rulers:每把尺子都摆成「越靠右越好」,各家是尺子上的一个圆点。过了我们那条线的一段垫珊瑚 ──
+  // ── rulers:每把尺子都摆成「越靠右越好」,各家是尺子上的一个圆点。过了我们那条线的一段垫赭石 ──
   // spec: { cols:[{name, pick?}], rows:[{name, unit?, better:'low'|'high', limit?, limitLabel?, values:[…], d?}] }
   R.def('rulers', { zh: '每把尺子上各家排在哪', en: 'Where each stands', cat: 'compare',
     fields: {
       cols: COL,
       rows: { t: 'arr', req: true, min: 1, d: '每把尺子一行', of: { t: 'obj', d: '一把尺子', f: {
         name: { t: 'str', req: true, d: '量的是什么' }, unit: { t: 'str', d: '单位' }, better: F.better,
-        limit: { t: 'num', d: '我们那条线;过线的一段垫珊瑚' }, limitLabel: { t: 'str', d: '线叫什么', def: '我们的线' },
+        limit: { t: 'num', d: '我们那条线;过线的一段垫赭石' }, limitLabel: { t: 'str', d: '线叫什么', def: '我们的线' },
         values: { t: 'arr', req: true, d: '每一家的数,顺序和 cols 一样', of: { t: 'num', d: '数' } }, d: F.d } } }
     },
     rules: ['每一行 values 的个数和 cols 一样多'],

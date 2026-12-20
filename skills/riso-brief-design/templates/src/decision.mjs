@@ -2,7 +2,7 @@
 export default [
   { id: 'switch-yumu', cat: 'decision', use: '结论成立的前提,和前提不成立时改成什么',
     title: '到出货前有 {=f.n} 处可能改道,最早的一处在 {=f.first.when}',
-    caption: '蓝色直线是现在的计划。每个岔口写的是一个「如果」,岔出去的珊瑚线通到另一个安排。岔口按时间排,最左边的最先到。',
+    caption: '蓝色直线是现在的计划。每个岔口写的是一个「如果」,岔出去的赭石线通到另一个安排。岔口按时间排,最左边的最先到。',
     spec: { type: 'switch', main: { label: '和榆木做首批', goal: '4 月 22 日出货' }, forks: [
       { when: '1 月 8 日', if: '电芯的书面报价高于 1,290 元', then: '改和栖川谈,它的总价就比榆木低了' },
       { when: '1 月 8 日', if: '榆木坚持模具归它', then: '加 7 万开模费换栖川,模具归我们' },
@@ -25,7 +25,7 @@ export default [
     ] } },
   { id: 'threshold-crossed', cat: 'decision', use: '已经有条件过线了',
     title: '{=f.nCrossed} 个条件已经过线:{=f.crossed[0]}',
-    caption: '过了线的一行印珊瑚。这张图出现珊瑚色,正文第一句就该写结论要不要改。',
+    caption: '过了线的一行印赭石。这张图出现赭石色,正文第一句就该写结论要不要改。',
     spec: { type: 'threshold', items: [
       { name: '月活', note: '低于它就停掉这条线', value: 4200, limit: 5000, unit: '人', better: 'high' },
       { name: '每单亏损', note: '高于它就涨价', value: 3.2, limit: 4, unit: '元', better: 'low', d: 1 },

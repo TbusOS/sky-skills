@@ -4,7 +4,7 @@
 (function (R) {
   'use strict';
 
-  // ── flow:一列一层,箭头是「供给 / 交给」。蓝 = 我们,珊瑚框 = 对方,黄 = 还没定;只有一家可选的节点下面标出来 ──
+  // ── flow:一列一层,箭头是「供给 / 交给」。蓝 = 我们,赭石框 = 对方,黄 = 还没定;只有一家可选的节点下面标出来 ──
   // spec: { cols:[{title?, nodes:[{id, name, sub?, side?:'ours'|'theirs'|'open', single?}]}], links:[{from, to, label?, weak?}] }
   R.def('flow', { zh: '东西从谁到谁', en: 'Who supplies whom', cat: 'relation',
     fields: {
@@ -12,10 +12,10 @@
         title: { t: 'str', d: '这一层叫什么,印在顶上' },
         nodes: { t: 'arr', req: true, min: 1, d: '这一层的节点', of: { t: 'obj', d: '一个节点', f: {
           id: { t: 'str', req: true, d: '连线用的名字' }, name: { t: 'str', req: true, d: '印出来的名字' }, sub: { t: 'str', d: '名字下面一行小字' },
-          side: { t: 'enum', d: '是谁的;不写 = 第三方(只画灰框)', vals: { ours: '我们(蓝)', theirs: '对方(珊瑚框)', open: '还没定(黄)' } },
+          side: { t: 'enum', d: '是谁的;不写 = 第三方(只画灰框)', vals: { ours: '我们(蓝)', theirs: '对方(赭石框)', open: '还没定(黄)' } },
           single: { t: 'bool', d: '只有这一家可选,节点下面标出来', def: false } } } } } } },
       links: { t: 'arr', req: true, d: '连线', of: { t: 'obj', d: '一条连线', f: {
-        from: { t: 'str', req: true, d: '起点节点的 id' }, to: { t: 'str', req: true, d: '终点节点的 id' }, label: { t: 'str', d: '线上的字' }, weak: { t: 'bool', d: '还不稳的一条,画珊瑚虚线', def: false } } } }
+        from: { t: 'str', req: true, d: '起点节点的 id' }, to: { t: 'str', req: true, d: '终点节点的 id' }, label: { t: 'str', d: '线上的字' }, weak: { t: 'bool', d: '还不稳的一条,画赭石虚线', def: false } } } }
     },
     rules: ['links 的 from / to 要是 nodes 里有的 id'],
     eg: { id: 'chain', title: '{=f.nodes} 个环节里 {=f.nSingle} 个只有一家', spec: { type: 'flow', cols: [{ title: '料', nodes: [{ id: 'cell', name: '电芯厂', side: 'theirs', single: true }] }, { title: '做', nodes: [{ id: 'oem', name: '代工厂', side: 'theirs' }] }, { title: '卖', nodes: [{ id: 'us', name: '我们的仓', side: 'ours' }] }], links: [{ from: 'cell', to: 'oem', label: '电芯' }, { from: 'oem', to: 'us', label: '整机' }] } }
@@ -28,7 +28,7 @@
       weak: s.links.filter(function (l) { return l.weak; }).length, open: ids.filter(function (id) { return byId[id].nd.side === 'open'; }).map(function (id) { return byId[id].nd.name; }) };
     var nc = s.cols.length, maxN = Math.max.apply(null, s.cols.map(function (col) { return col.nodes.length; })), h;
     function box(x, y, w, hh, nd) {
-      // 淡色底上的小字提一档(t2):t3 在深色珊瑚淡底上只有 3.99:1
+      // 淡色底上的小字提一档(t2):t3 在深色赭石淡底上只有 3.38:1
       var cls = nd.side === 'ours' ? 'tob' : '', sub = nd.side === 'ours' ? 'tob' : nd.side === 'theirs' ? 't2' : 't3';
       if (nd.side === 'ours') c.r(x, y, w, hh, 'fb', { r: 6, pt: 1 });
       else if (nd.side === 'theirs') { c.r(x, y, w, hh, 'fct', { r: 6, pt: 1 }); c.r(x + .75, y + .75, w - 1.5, hh - 1.5, 'fn sc', { r: 5.25, sw: 1.5 }); }
@@ -82,7 +82,7 @@
       ours: { t: 'str', d: '我们这边叫什么', def: '我们' }, theirs: { t: 'str', d: '对方叫什么', def: '对方' },
       items: { t: 'arr', req: true, min: 1, d: '每样东西一行', of: { t: 'obj', d: '一样东西', f: {
         name: { t: 'str', req: true, d: '东西' }, note: { t: 'str', d: '名字下面一行小字' },
-        owner: { t: 'enum', req: true, d: '归谁', vals: { ours: '归我们(蓝)', theirs: '归对方(珊瑚框)', shared: '两边各一份(紫)', open: '没说定(黄)' } } } } }
+        owner: { t: 'enum', req: true, d: '归谁', vals: { ours: '归我们(蓝)', theirs: '归对方(赭石框)', shared: '两边各一份(绿)', open: '没说定(黄)' } } } } }
     },
     eg: { id: 'own', title: '{=f.n} 样东西里 {=f.nOpen} 样还没说定', spec: { type: 'owners', theirs: '甲', items: [{ name: '图纸', owner: 'ours' }, { name: '模具', owner: 'open', note: '甲想要' }, { name: '治具', owner: 'theirs' }] } }
   }, function (s, c) {

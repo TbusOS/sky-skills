@@ -192,7 +192,7 @@ B.h3 = (b, c) => `<h3>${c.title(b.text)}</h3>`;
 B.html = b => b.html;
 B.fig = (b, c) => c.figure(b.id, b.caption);
 // 引原话:名字在上,原话原样
-B.quote = (b, c) => (oneOf(b.side, { ours: '我方,引号印蓝', theirs: '对方,引号印珊瑚' }, '块 quote 的 side', true), `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`);
+B.quote = (b, c) => (oneOf(b.side, { ours: '我方,引号印蓝', theirs: '对方,引号印赭石' }, '块 quote 的 side', true), `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`);
 // weak = 最弱的一步;note = 要记住的
 B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h3>${c.title(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h3>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
 B.weak = (b, c) => B.callout({ ...b, kind: 'weak' }, c);
@@ -223,7 +223,7 @@ B.three = (b, c, page, T) => {
   const parts = (arr, order) => order.map(k => [k, (arr || []).filter(i => i.mark === k).length]).filter(x => x[1]).map(([k, v]) => `${MARKS[k].zh} ${v}`).join(' · ');
   return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'v')}${col(bi('谁做什么', 'Who does what'), S.todo, T.todos ? `${T.todos} 条待办里的前 ${(S.todo || []).length} 条` : `${(S.todo || []).length} 条`, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
 };
-// 要你定的事(展开):已有的 → 新听到的 → 建议。没人定之前建议只印淡黄加黑框,定了才印实紫
+// 要你定的事(展开):已有的 → 新听到的 → 建议。没人定之前建议只印淡黄加黑框,定了才印实绿
 // labels:三栏的小标题可以换(默认 已有的 / 新听到的 / 建议 / 不定会怎样)
 B.decide = (b, c, page) => {
   const L = { ...(page.decideLabels || {}), ...(b.labels || {}) }, lab = (k, zhT, enT) => L[k] ? c.inline(L[k]) : bi(zhT, enT);

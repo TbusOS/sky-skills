@@ -34,7 +34,7 @@ export default [
     ] } },
   { id: 'agenda-meeting', cat: 'time', use: '会议纪要:时间花在哪',
     title: '{=f.total} 分钟的会,{=f.longest.minutes} 分钟花在「{=f.longest.name}」上,最后是{=f.longest.outcomeZh}',
-    caption: '上面一条是整场会,一段是一个议题;紫 = 达成共识,紫框 = 只是倾向,灰底带蓝、珊瑚两个点 = 有分歧,黄 = 没定。花得最久的议题没有结论,是这场会最该记住的事。',
+    caption: '上面一条是整场会,一段是一个议题;绿 = 达成共识,绿框 = 只是倾向,灰底带蓝、赭石两个点 = 有分歧,黄 = 没定。花得最久的议题没有结论,是这场会最该记住的事。',
     spec: { type: 'agenda', items: [
       { name: '四家报价过一遍', minutes: 18, outcome: 'agree' }, { name: '要不要先只和榆木谈', minutes: 22, outcome: 'lean' },
       { name: '模具归谁', minutes: 31, outcome: 'split' }, { name: '成本上限放不放', minutes: 12, outcome: 'agree' }, { name: '谁去查诉讼记录', minutes: 7, outcome: 'open' },

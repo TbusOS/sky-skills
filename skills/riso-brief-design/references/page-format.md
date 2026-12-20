@@ -61,7 +61,7 @@ data.json ──$calc 算出合计、差值──┐
 | `sections` | 是 | 每节 `{ id, nav, kicker, title, legend, blocks }`;`legend: true` 在这一节末尾放本页用到的标记图例 |
 | `counts` | | 首屏那一排条数。不写就自动出:已定几条、要你定几件、还没讲通几条、待办几条 |
 | `kind` `date` `status` | | 顶栏左边的类别、日期,右边的状态签 |
-| `final` | | `true` 时整页按「已定」排,答案句的垫黄改紫 |
+| `final` | | `true` 时整页按「已定」排,答案句的垫黄改绿 |
 | `pageTitle` `description` | | 浏览器标签和分享卡片用 |
 | `footer` | | 页脚几行字 |
 | `decideLabels` | | 换掉「已有的 / 新听到的 / 建议 / 不定会怎样」四个小标题 |
@@ -81,8 +81,8 @@ data.json ──$calc 算出合计、差值──┐
 | `ifnot` | 不定会怎样 |
 | `decided` | 已经定了 |
 
-首屏黄块只放还没定的那几件,每件下面一个签写「谁 · 哪天前」;已经定了的收在黄块下面,一件一行小字,带紫色「已定 · 谁」,不垫黄。
-全部 `decided` 以后,首屏只剩一块紫,标题变成「N 件事都定了」。手机上黄块排在答案说明后面、依据和出处横条前面。
+首屏黄块只放还没定的那几件,每件下面一个签写「谁 · 哪天前」;已经定了的收在黄块下面,一件一行小字,带绿色「已定 · 谁」,不垫黄。
+全部 `decided` 以后,首屏只剩一块绿,标题变成「N 件事都定了」。手机上黄块排在答案说明后面、依据和出处横条前面。
 
 答案句下面自动出一行条数(已定、要你定、还没讲通、待办),和首屏最底下那排是同一组数;页面里没有一分钟版就不出前后两项,没有待办就不出待办,每一项链到真有那一块的那一节。
 
@@ -110,7 +110,7 @@ data.json ──$calc 算出合计、差值──┐
 | `h3` | `text` | 节里的小标题 |
 | `fig` | `id`,可选 `caption` 换掉图注 | 放一张 `figures.json` 里的图 |
 | `table` | `head`、`rows`、`note`、`cards` | 表。`head` 里 `{ "t": "价格", "n": true }` 是数字列,右对齐;一行写 `{ cells, pick, warn }`,`pick` 是选中的那行,印淡蓝底加蓝边;`warn` 是要当心或等人定的那行,印淡黄底加黑边;手机上默认变卡片,`cards: false` 不变 |
-| `quote` | `who`、`role`、`text`、`src`、`grade`、`side` | 引原话,`side` 写 `ours`(引号印蓝)或 `theirs`(引号印珊瑚) |
+| `quote` | `who`、`role`、`text`、`src`、`grade`、`side` | 引原话,`side` 写 `ours`(引号印蓝)或 `theirs`(引号印赭石) |
 | `callout` / `weak` / `note` | `title`、`text` | `weak` 写最弱的一步,`note` 写要记住的 |
 | `list` / `notdone` | `items`、`kind` | 列表;`notdone` 每条 `{ t, why }`,写没做的事和为什么 |
 | `sources` | `items` | 来源清单 |

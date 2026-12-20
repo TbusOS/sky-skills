@@ -140,7 +140,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 .vt[data-v="primer"]    { --vbg: #fdfaf3; --vink: #243244; --vacc: #7a5cd6; --vfont: "Fredoka", "Nunito", sans-serif; border: 2.5px solid #243244; }
 .vt[data-v="relief"]    { --vbg: #efe3cd; --vink: #4a4036; --vacc: #ef7a1e; --vfont: "Inter", sans-serif; box-shadow: inset 3px 3px 6px #c9b58f, inset -3px -3px 6px #fffaf0, 0 10px 30px -18px rgba(0,0,0,.8); }
 .vt[data-v="graphite"]  { --vbg: #f6efe2; --vink: #39332c; --vacc: #e2772c; --vfont: "LXGW WenKai GB Screen", "Kaiti SC", cursive; border: 1.6px solid #39332c; border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px; }
-.vt[data-v="riso-brief"] { --vbg: #fafaf7; --vink: #0d0e12; --vacc: linear-gradient(90deg, #2443ff 0 46%, #ff5436 46% 74%, #dfff4f 74%); --vfont: "Noto Sans SC", "PingFang SC", sans-serif; --vr: 4px; }
+.vt[data-v="riso-brief"] { --vbg: #f5f1e8; --vink: #22201c; --vacc: linear-gradient(90deg, #3e5c76 0 46%, #a8573a 46% 74%, #ead58f 74%); --vfont: "Noto Sans SC", "PingFang SC", sans-serif; --vr: 4px; }
 .vt[data-v="atelier"] .vt-btn, .vt[data-v="glass"] .vt-btn { box-shadow: 0 0 10px rgba(255,255,255,.35); }
 
 /* stats band */
@@ -864,8 +864,8 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       s: { bg: '#efe3cd', surf: '#efe3cd', ink: '#4a4036', mut: '#5f5243', acc: '#ef7a1e', accInk: '#9d3f0d', btn: '#ef7a1e', btnInk: '#3a1e06', fd: '"Inter", sans-serif', fb: '"Inter", sans-serif', r: '18px', line: 'rgba(74,64,54,.12)' } },
     { k: 'graphite', en: 'Graphite pencil on warm paper, a few coloured pencils, hand lettering, drawn stroke by stroke.', zh: '暖纸上的石墨线、几支彩铅、手写批注,一笔一笔画出来。', font: 'LXGW WenKai + Lora', pal: ['#f6efe2', '#39332c', '#e2772c', '#3d6db5', '#4c9a5b'],
       s: { bg: '#f6efe2', surf: '#fbf7ee', ink: '#1e1a15', mut: '#574e43', acc: '#e2772c', accInk: '#933d12', btn: '#e2772c', btnInk: '#1e1a15', fd: '"LXGW WenKai GB Screen", "Kaiti SC", cursive', fb: '"Lora", "Noto Serif SC", Georgia, serif', r: '14px', line: 'rgba(57,51,44,.35)' } },
-    { k: 'riso-brief', en: 'Summary pages, grey by default: cobalt for our side, coral for theirs, highlighter under what still waits for a decision, violet where both agree.', zh: '默认是灰的总结页:钴蓝是我方,珊瑚是对方,荧光黄垫在还等人定的事下面,紫是两边都认的。', font: 'Noto Sans SC + IBM Plex Mono', pal: ['#fafaf7', '#0d0e12', '#2443ff', '#ff5436', '#dfff4f', '#6b35e8'],
-      s: { bg: '#fafaf7', surf: '#ffffff', ink: '#0d0e12', mut: '#3a3c46', acc: '#2443ff', accInk: '#1f3be6', btn: '#2443ff', btnInk: '#ffffff', fd: '"Noto Sans SC", "PingFang SC", sans-serif', fb: '"Noto Sans SC", "PingFang SC", sans-serif', r: '4px', line: '#ddddd5' } }
+    { k: 'riso-brief', en: 'Summary pages on rice paper, grey by default: indigo for our side, ochre for theirs, pale yellow under what still waits for a decision, mineral green where both agree.', zh: '宣纸底、默认是灰的总结页:花青是我方,赭石是对方,淡藤黄垫在还等人定的事下面,石绿是两边都认的。', font: 'Noto Sans SC + IBM Plex Mono', pal: ['#f5f1e8', '#22201c', '#3e5c76', '#a8573a', '#ead58f', '#4e7d6a'],
+      s: { bg: '#f5f1e8', surf: '#fbf9f4', ink: '#22201c', mut: '#4d4943', acc: '#3e5c76', accInk: '#34506a', btn: '#3e5c76', btnInk: '#ffffff', fd: '"Noto Sans SC", "PingFang SC", sans-serif', fb: '"Noto Sans SC", "PingFang SC", sans-serif', r: '4px', line: '#e3dccd' } }
   ];
 
   // ── hero: request → prism → twelve voices → judge ──

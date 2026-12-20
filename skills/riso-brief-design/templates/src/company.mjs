@@ -23,7 +23,7 @@ export default [
     spec: { type: 'capacity', unit: '台 / 月', capacity: { value: 34000, label: '按产线推的月产能' }, claimed: { value: 60000 }, booked: { value: 26000, label: '已经排给别人' }, ours: { value: 3000, label: '我们的单' } } },
   { id: 'capacity-short', cat: 'company', use: '排不下的情况',
     title: '砚池的空档只有 {=f.free} 台,我们的单还差 {=f.shortBy} 台排不下',
-    caption: '珊瑚色的一截是超出它产能的部分。要么它加班,要么我们分两批。',
+    caption: '赭石色的一截是超出它产能的部分。要么它加班,要么我们分两批。',
     spec: { type: 'capacity', unit: '台 / 月', capacity: { value: 18000, label: '到厂核过的月产能' }, booked: { value: 16500, label: '已经排给别人' }, ours: { value: 3000, label: '我们的单' } } },
   { id: 'coverage-yumu', cat: 'company', use: '一家公司查到什么程度了',
     title: '榆木的 {=f.total} 条信息里 {=f.hard} 条有依据,最虚的是{=f.weakest.name}',
