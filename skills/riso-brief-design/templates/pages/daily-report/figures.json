@@ -1,0 +1,16 @@
+[
+  { "id": "today",
+    "title": "今天 {=f.n} 件事推了 {=f.moved} 件,往前走了 {=f.steps} 步;{=f.stalledNames[0]}还在等",
+    "caption": "一件事拆成几步,一格一步。黑的是今天之前做完的,蓝的是今天做完的,描珊瑚边的是停住的那一步。",
+    "spec": { "type": "moves", "period": "今天", "items": [
+      { "name": "第一次试模", "why": "试产前把外壳定下来", "steps": ["装模", "打样", "量合缝", "出修模单"], "from": 0, "to": 3, "did": "在榆木打了 {=shots} 套外壳", "got": "{=gapBad} 套左侧合缝超差,最大 {=gapWorst|2} 毫米" },
+      { "name": "送测资料", "why": "{=md(certDocs)}前交给认证机构", "steps": ["清单", "说明书", "电路图", "样机"], "from": 1, "to": 3, "did": "写完说明书,找榆木要到电路图", "got": "只差样机,等试产" },
+      { "name": "包装打样", "why": "{=md(dropTest)}做跌落测试", "steps": ["复工", "打样", "寄样", "跌落"], "from": 0, "to": 2, "did": "青禾复工,打了第一版", "got": "明天寄出" },
+      { "name": "首批数量", "why": "首批的屏按它下单", "steps": ["问渠道", "渠道回话", "写进订单"], "from": 1, "to": 1, "stuck": "罗亦舟还在休假,周见山留了言" } ] } },
+  { "id": "wait",
+    "title": "{=f.n} 件在等外面;{=f.longest.name}等了 {=f.longest.days} 天,离最晚只剩 {=f.longest.left} 天",
+    "caption": "条的长短是从开始等到今天的天数。红竖线是最晚哪天要拿到,虚框是离那天还剩几天。没答应日期的垫黄。",
+    "spec": { "type": "blocked", "today": { "$data": "today" }, "items": [
+      { "name": "首批到底要几台", "who": "罗亦舟(渠道)", "since": "2027-02-10", "need": { "$data": "screenBy" }, "holds": "首批的屏下单", "next": "明天周见山找区域经理" },
+      { "name": "包装打样寄到", "who": "青禾包装", "since": "2027-02-12", "need": { "$data": "dropTest" }, "promised": "2027-02-25", "holds": "跌落测试" } ] } }
+]
