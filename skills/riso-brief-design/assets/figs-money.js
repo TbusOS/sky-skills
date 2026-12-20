@@ -37,7 +37,9 @@
     var maxOver = Math.max.apply(null, it.map(function (i) { return i.over; }).concat([1])), anyUnder = it.some(function (i) { return i.over < 0; });
     var sorted = it.slice().sort(function (a, b) { return a.over - b.over; }), mn = sorted[0], mx = sorted[sorted.length - 1], pick = it.filter(function (i) { return i.pick; })[0] || null;
     var facts = { limit: lim, n: it.length, nOver: it.filter(function (i) { return i.over > 0; }).length, min: mn, max: mx, pick: pick,
-      times: mn.over > 0 ? Math.round(mx.over / mn.over * 10) / 10 : null, pickPct: pick ? Math.round(pick.over / lim * 1000) / 10 : null };
+      times: mn.over > 0 ? Math.round(mx.over / mn.over * 10) / 10 : null, pickPct: pick ? Math.round(pick.over / lim * 1000) / 10 : null,
+      // 总价最多差百分之几(按最低的那家算):拿来和「超出的那一截差几倍」对比
+      spreadPct: Math.round((mx.value - mn.value) / mn.value * 100) };
     var h;
     if (!c.narrow) {
       var top = 74, up = 150, y0 = top + up, sc = up / maxOver, left = 172, colW = (c.W - left) / it.length, bw = Math.min(104, colW * .46) * c.wt, down = anyUnder ? 44 : 0;
@@ -99,7 +101,15 @@
     s.cols.forEach(function (col, k) { if (col.pick) pk = k; });
     var facts = { totals: s.cols.map(function (col, k) { return { name: col.name, total: totals[k], over: s.limit != null ? totals[k] - s.limit : null }; }), big: big,
       low: { name: s.cols[totals.indexOf(tmin)].name, total: tmin }, high: { name: s.cols[totals.indexOf(tmax)].name, total: tmax }, gap: tmax - tmin, gapPct: Math.round((tmax - tmin) / tmin * 1000) / 10,
-      pick: pk >= 0 ? { name: s.cols[pk].name, total: totals[pk], rowsCheapest: rows.filter(function (r) { return r.values[pk] === r.min; }).length } : null, rows: rows.length };
+      pick: pk >= 0 ? { name: s.cols[pk].name, total: totals[pk], rowsCheapest: rows.filter(function (r) { return r.values[pk] === r.min; }).length } : null, rows: rows.length, vs: null };
+    // 建议的那一家和总价最低的另一家逐项比:哪几项省了、哪几项多花了。拆账图要说的就是这个
+    if (pk >= 0 && nc > 1) {
+      var ok = -1; s.cols.forEach(function (_, k) { if (k !== pk && (ok < 0 || totals[k] < totals[ok])) ok = k; });
+      var dd = rows.map(function (r) { return { name: r.name, diff: r.values[ok] - r.values[pk] }; }), sv = dd.filter(function (x) { return x.diff > 0; }), ex = dd.filter(function (x) { return x.diff < 0; });
+      facts.vs = { other: s.cols[ok].name, save: sum(sv, function (x) { return x.diff; }), extra: -sum(ex, function (x) { return x.diff; }), nSave: sv.length, nExtra: ex.length,
+        saveNames: sv.map(function (x) { return x.name; }), extraNames: ex.map(function (x) { return x.name; }),
+        bigSave: sv.slice().sort(function (a, b) { return b.diff - a.diff; })[0] || null, bigExtra: ex.map(function (x) { return { name: x.name, diff: -x.diff }; }).sort(function (a, b) { return b.diff - a.diff; })[0] || null };
+    }
     var h, y;
     if (!c.narrow) {
       var lw = 156, rw = 118, cw = (c.W - lw - rw) / nc, rh = 52, y0 = 40;

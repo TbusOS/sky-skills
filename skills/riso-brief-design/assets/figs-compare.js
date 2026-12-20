@@ -178,18 +178,26 @@
       a: { t: 'obj', req: true, d: '左边一家', f: { name: { t: 'str', req: true, d: '名字' }, pick: { t: 'bool', d: '建议的那一家,印蓝', def: false } } },
       b: { t: 'obj', req: true, d: '右边一家', f: { name: { t: 'str', req: true, d: '名字' } } },
       rows: { t: 'arr', req: true, min: 1, d: '每一项一行', of: { t: 'obj', d: '一项', f: {
+        id: { t: 'str', d: '给这一行起个名字,标题里写 {=f.by.<id>.diff} 取这一行的差;不写就用 name' },
         name: { t: 'str', req: true, d: '比的是什么' }, a: { t: 'num', req: true, d: '左边一家的数' }, b: { t: 'num', req: true, d: '右边一家的数' },
-        unit: { t: 'str', d: '单位' }, better: F.better, d: F.d } } }
+        unit: { t: 'str', d: '单位,中间那句「谁低多少」和标题里都带上' }, better: F.better, d: F.d,
+        words: { t: 'arr', d: '中间那句用的两个字:[数小的一家怎么说, 数大的一家怎么说]。时间写 ["快","慢"],账期写 ["短","长"]', def: ['低', '高'], of: { t: 'str', d: '一个字' } } } } }
     },
+    check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.words && r.words.length !== 2) bad('rows[' + i + '].words', '要正好两个:[数小的说法, 数大的说法]'); }); },
+    note: '标题里要写「哪一项差多少」时,按 id 取那一行:{=f.by.<id>.diff} {=f.by.<id>.unit},别用 aBest / bBest 再拼一个写死的单位(它们是差的比例最大的那一行,不一定是你想说的那一行)。',
     eg: { id: 'h2h', title: '{=f.a} 赢 {=f.aWins} 项,{=f.b} 赢 {=f.bWins} 项', spec: { type: 'versus', a: { name: '甲', pick: true }, b: { name: '乙' }, rows: [{ name: '报价', a: 2240, b: 2350, unit: '元', better: 'low' }, { name: '账期', a: 60, b: 30, unit: '天', better: 'high' }] } }
   }, function (s, c) {
     var rows = s.rows.map(function (r) {
-      var low = r.better === 'low', w = r.a === r.b ? 0 : (low ? r.a < r.b : r.a > r.b) ? 'a' : 'b';
-      return { name: r.name, a: r.a, b: r.b, unit: r.unit || '', d: r.d, win: w, diff: Math.abs(r.a - r.b), pct: Math.round(Math.abs(r.a - r.b) / Math.max(Math.abs(r.a), Math.abs(r.b)) * 100), low: low };
+      var low = r.better === 'low', w = r.a === r.b ? 0 : (low ? r.a < r.b : r.a > r.b) ? 'a' : 'b', ws = r.words || ['低', '高'], wv = w === 'a' ? r.a : r.b, lv = w === 'a' ? r.b : r.a;
+      return { id: r.id || r.name, name: r.name, a: r.a, b: r.b, unit: r.unit || '', d: r.d, win: w, winner: w ? (w === 'a' ? s.a.name : s.b.name) : null,
+        word: w ? (wv < lv ? ws[0] : ws[1]) : '', diff: Math.abs(r.a - r.b), pct: Math.round(Math.abs(r.a - r.b) / (Math.max(Math.abs(r.a), Math.abs(r.b)) || 1) * 100), low: low };
     });
+    // 中间那句:「外包快 3 个月」—— 方向词按行配,单位跟着这一行
+    var say = function (r, unit) { return r.win ? r.winner + r.word + ' ' + c.fmt(r.diff, r.d) + (unit && r.unit ? ' ' + r.unit : '') : '一样'; };
     var aw = rows.filter(function (r) { return r.win === 'a'; }), bw = rows.filter(function (r) { return r.win === 'b'; });
-    var bigB = bw.slice().sort(function (p, q) { return q.pct - p.pct; })[0] || null, bigA = aw.slice().sort(function (p, q) { return q.pct - p.pct; })[0] || null;
-    var facts = { a: s.a.name, b: s.b.name, aWins: aw.length, bWins: bw.length, ties: rows.length - aw.length - bw.length, n: rows.length, aBest: bigA, bBest: bigB, bWinNames: bw.map(function (r) { return r.name; }) };
+    var bigB = bw.slice().sort(function (p, q) { return q.pct - p.pct; })[0] || null, bigA = aw.slice().sort(function (p, q) { return q.pct - p.pct; })[0] || null, by = {};
+    rows.forEach(function (r) { by[r.id] = r; });
+    var facts = { a: s.a.name, b: s.b.name, aWins: aw.length, bWins: bw.length, ties: rows.length - aw.length - bw.length, n: rows.length, aBest: bigA, bBest: bigB, bWinNames: bw.map(function (r) { return r.name; }), aWinNames: aw.map(function (r) { return r.name; }), rows: rows, by: by };
     var acl = s.a.pick ? 'fb' : 'fk', atx = s.a.pick ? ' tb' : '', h, bh = 14 * c.wt;
     if (!c.narrow) {
       var mid = c.W / 2, cw = 184, side = mid - cw / 2 - 86, top = 84, rh = 58;
@@ -201,7 +209,7 @@
         var y = top + i * rh, mx = Math.max(Math.abs(r.a), Math.abs(r.b)) || 1, wa = Math.max(4, side * Math.abs(r.a) / mx), wb = Math.max(4, side * Math.abs(r.b) / mx), cy = y + 30;
         c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1);
         c.t(mid, cy - 3, r.name, { size: c.fs + 1, cls: 'w7', a: 'middle' });
-        c.t(mid, cy + 16, r.win ? (r.win === 'a' ? s.a.name : s.b.name) + (r.low ? '低 ' : '高 ') + c.fmt(r.diff, r.d) + (r.unit ? ' ' + r.unit : '') : '一样', { size: 12, cls: r.win === 'b' ? 'tc w7' : 't3', a: 'middle' });
+        c.t(mid, cy + 16, say(r, true), { size: 12, cls: r.win === 'b' ? 'tc w7' : 't3', a: 'middle' });
         c.r(mid - cw / 2 - wa, cy - bh / 2, wa, bh, r.win === 'a' ? acl : 'fm', { r: 3, pt: 1 });
         c.r(mid + cw / 2, cy - bh / 2, wb, bh, r.win === 'b' ? 'fk' : 'fm', { r: 3, pt: 1 });
         c.num(mid - cw / 2 - wa - 8, cy + 5, r.a, { d: r.d, size: c.fs + 2, cls: r.win === 'a' ? 'w9' + atx : 't2', a: 'end' });
@@ -217,7 +225,7 @@
         var y = top2 + i * rh2, mx = Math.max(Math.abs(r.a), Math.abs(r.b)) || 1;
         c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1);
         c.t(0, y + 24, r.name, { size: c.fs + 1, cls: 'w7' });
-        c.t(c.W, y + 24, r.win ? (r.win === 'a' ? s.a.name : s.b.name) + (r.low ? '低 ' : '高 ') + c.fmt(r.diff, r.d) : '一样', { size: 12, cls: r.win === 'b' ? 'tc w7' : 't3', a: 'end' });
+        c.t(c.W, y + 24, say(r, true), { size: 12, cls: r.win === 'b' ? 'tc w7' : 't3', a: 'end' });
         [['a', s.a.name, r.a], ['b', s.b.name, r.b]].forEach(function (q, j) {
           var yy = y + 44 + j * 20, w = Math.max(4, bwid * Math.abs(q[2]) / mx), win = r.win === q[0];
           c.t(0, yy + 4, q[1], { size: 12, cls: win ? 'w7' + (j === 0 ? atx : '') : 't3' });

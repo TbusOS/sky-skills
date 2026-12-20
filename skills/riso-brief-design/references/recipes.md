@@ -30,11 +30,12 @@
 - `pick`: { name, value, over, pick, note }
 - `times`: number
 - `pickPct`: number
+- `spreadPct`: number
 
 ### `breakdown` 拆开看差在哪一项
 
 - `breakdown-four`:几份报价要逐项对，找出差在哪一项。标题:「差得最多的是电芯:最高的砚池比最低的南屿贵 170 元」
-- `breakdown-two`:两份报价对比。标题:「两家总价只差 6 万,差全在设备上」
+- `breakdown-two`:两份报价对比。标题:「青禾在设备上省了 26 万,另外 2 项又多花 20 万」
 
 字段:
 
@@ -53,6 +54,7 @@
 - `gapPct`: number
 - `pick`: { name, total, rowsCheapest }
 - `rows`: number
+- `vs`: { other, save, extra, nSave, nExtra, saveNames, extraNames, bigSave, bigExtra }
 
 ### `hardness` 这笔账有多硬
 
@@ -165,7 +167,7 @@
 ### `versus` 两家正面比
 
 - `versus-top2`:剩下两家，选一家等于放弃另一家的什么。标题:「榆木赢 4 项,栖川赢 2 项;选榆木,放弃的是电芯锁价」
-- `versus-plan`:两个方案的硬指标。标题:「自建在 2 项上更好,外包快 2 个月」
+- `versus-plan`:两个方案的硬指标。标题:「自建在 2 项上更好,外包上线快 3 个月」
 
 字段:
 
@@ -181,9 +183,12 @@
 - `bWins`: number
 - `ties`: number
 - `n`: number
-- `aBest`: { name, a, b, unit, d, win, diff, pct, low }
-- `bBest`: { name, a, b, unit, d, win, diff, pct, low }
+- `aBest`: { id, name, a, b, unit, d, win, winner, word, diff, pct, low }
+- `bBest`: { id, name, a, b, unit, d, win, winner, word, diff, pct, low }
 - `bWinNames`: […]
+- `aWinNames`: […]
+- `rows`: [{ id, name, a, b, unit, d, win, winner, word, diff, pct, low }]
+- `by`: { 每台报价, 开模费, 首批交期, 电芯锁价, 同类产品, 账期 }
 
 ## 公司画像:对方说的和查得到的差多少
 
