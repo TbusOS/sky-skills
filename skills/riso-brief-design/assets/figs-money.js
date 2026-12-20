@@ -211,7 +211,7 @@
         c.num(c.W, yy + 26, i.value, { size: c.fs + 2, cls: 'w7' + (soft ? ' tc' : ''), a: 'end' });
       }
     });
-    return { h: y + items.length * rh + 2, facts: facts, pts: groups.length + items.length };
+    return { h: y + items.length * rh + 2, facts: facts, pts: groups.length + items.length, grades: items.map(function (i) { return i.grade; }) };
   });
 
   // ── budget:从售价一刀一刀切到「每台最多能花多少」,再把报价摆在它下面 ──
@@ -308,6 +308,6 @@
       c.l(X(base), top - 10, X(base), h, 'sk', 2);
       c.l(X(flip), top - 10, X(flip), h, 'sc', 2, { dash: '5 4' });
     }
-    return { h: h, facts: facts, pts: items.length };
+    return { h: h, facts: facts, pts: items.length, grades: items.filter(function (i) { return i.grade; }).map(function (i) { return i.grade; }) };
   });
 })(typeof module === 'object' && module.exports ? require('./riso.js') : self.Riso);

@@ -95,7 +95,7 @@
       y += rh;
     });
     c.l(0, y, c.W, y, 'sr', 1);
-    return { h: y + 2, facts: facts, pts: facts.sources };
+    return { h: y + 2, facts: facts, pts: facts.sources, grades: [].concat.apply([], it.map(function (i) { return i.grades; })) };
   });
 
   // ── hops:一句话从谁嘴里出来,经过谁,才到我们这。中间每多一个人,就多一道线框 ──

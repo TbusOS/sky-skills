@@ -102,22 +102,31 @@ export function drawFigures(specs, opts = {}, scope = {}) {
     const title = interp(pick(f.raw.title) || '', sc, `图 ${f.id} 的 title`), caption = interp(pick(f.raw.caption ?? f.raw.desc) || '', sc, `图 ${f.id} 的 caption`);
     const unit = interp(pick(f.raw.unit) || '', sc, `图 ${f.id} 的 unit`);
     const taste = opts.taste ? JSON.stringify(opts.taste) : '';
-    return { id: f.id, title, caption, unit, facts: f.facts, fig: f.fig, type: f.fig.type,
+    return { id: f.id, title, caption, unit, facts: f.facts, fig: f.fig, type: f.fig.type, grades: f.fig.grades || [],
       svg: zhHtml(Riso.pair(f.fig, { id: 'f-' + f.id, label: strip(`${title}。${caption}`), taste })) };
   });
 }
 
 // ── 一次渲染的上下文 ──
+// 出处的档写错了直接报错:以前 [[某人说的|oral]] 悄悄算成 doc,首屏那条「有多硬」就虚高了
+export function gradeOf(g, where) {
+  if (g == null || g === '') return 'doc';
+  if (!GRADES[g]) throw new Error(`${where || ''}出处的档写的是「${g}」,能用的:${GRADE_ORDER.map(k => `${k}(${GRADES[k].zh})`).join('、')}`);
+  return g;
+}
 function makeCtx(figs) {
-  const used = new Set(), grades = {}, figById = new Map(figs.map(f => [f.id, f]));
+  const used = new Set(), grades = {}, seen = new Set(), figById = new Map(figs.map(f => [f.id, f]));
   let n = 0;
   const mk = (kind, o = {}) => { used.add(kind); return Riso.mark(kind, o); };
   const chip = (g, inner = '', attrs = '') => `<span class="rb-ref" data-g="${g}"${attrs}>${inner}</span>`;
-  const count = g => { grades[g] = (grades[g] || 0) + 1; };
+  // 首屏「这一页的话有多硬」数的是出处:同一条出处(档 + 原文一样)在几处被引用,只算一次;
+  // 正文、画像、图(assay、hardness、claims、coverage、sensitivity 里的分级)都算
+  const count = (g, key) => { if (key != null) { const k = g + '\u0001' + String(key).replace(/\s+/g, ''); if (seen.has(k)) return; seen.add(k); } grades[g] = (grades[g] || 0) + 1; };
+  const figGrades = f => (f.grades || []).forEach((g, i) => count(g, `fig:${f.id}:${i}`));
   // 出处:正文里一个小圆点编号(样子就是分级),出处进页边;窄屏点它在段落下面展开
   let inNote = 0;
   const src = (text, grade, tail = '') => {
-    const g = GRADES[grade] ? grade : 'doc'; n++; count(g);
+    const g = gradeOf(grade); n++; count(g, text);
     inNote++; const body = inline(text); inNote--;
     return `\u2060<button type="button" class="rb-ref" data-g="${g}" data-src aria-label="出处 ${n}:${GRADES[g].zh}" aria-controls="sn-${n}" aria-expanded="false">${n}</button>${tail}` +
       `<span class="rb-sn" id="sn-${n}" role="note">${chip(g, n)}<span class="g">${bi(GRADES[g].zh, GRADES[g].en)}</span>${body}</span>`;
@@ -125,20 +134,22 @@ function makeCtx(figs) {
   function inline(s) {
     if (s == null) return '';
     s = String(s);
-    s = s.replace(/\[\[((?:[^\]|]|\](?!\]))+?)(?:\|([a-z]+))?\]\]([，。；：、！？）」』]?)/g, (m, t, g, tail) => src(t, g, tail));
+    s = s.replace(/\[\[((?:[^\]|]|\](?!\]))+?)(?:\|([^\]|]*))?\]\]([，。；：、！？）」』]?)/g, (m, t, g, tail) => src(t, g, tail));
     s = s.replace(/\{\{([a-z]+)(!)?\}\}/g, (m, k, bare) => MARKS[k] ? mk(k, bare ? { bare: true } : {}) : m);
     s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/==([^=]+)==/g, '<span class="rb-hl">$1</span>').replace(/`([^`]+)`/g, '<code>$1</code>');
     s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+|#[^)\s]+|\.{1,2}\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
-    s = s.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, t) => { if (!inNote) count('doc'); return `<span class="rb-ts">${t}</span>`; });
+    // 录音时间戳只是「在录音哪个位置」,不是一处出处的档:不计数。要分档就写 [[录音 00:41:05|self]]
+    s = s.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, t) => `<span class="rb-ts">${t}</span>`);
     return s;
   }
   const figure = (id, cap) => {
     const f = figById.get(id);
     if (!f) throw new Error(`没有 id 为 ${id} 的图(图数据里有:${[...figById.keys()].join(' ') || '无'})`);
     const text = cap || f.caption;
+    figGrades(f);
     return `<div class="rb-wide"><figure class="rb-figure" id="fig-${id}" data-type="${f.type}">${f.title ? `<h3 class="rb-fig-t">${inline(f.title)}${f.unit ? `<span class="rb-fig-u">${inline(f.unit)}</span>` : ''}</h3>` : ''}${f.svg}${text ? `<figcaption><span class="rb-rd">${bi('怎么看', 'Read')}</span>${inline(text)}</figcaption>` : ''}</figure></div>`;
   };
-  return { used, grades, mk, chip, count, src, inline, figure, figById, refs: () => n };
+  return { used, grades, mk, chip, count, figGrades, src, inline, figure, figById, refs: () => n };
 }
 
 // ── 各种块 ──
@@ -206,16 +217,19 @@ B.profile = (b, c) => {
   const tally = {};
   const panels = b.panels.map(p => {
     const rows = (p.rows || []).map(r => {
-      const [k, v, g, s] = Array.isArray(r) ? r : [r.k, r.v, r.g, r.src], gg = GRADES[g] ? g : 'open';
-      c.count(gg); tally[gg] = (tally[gg] || 0) + 1;
-      return `<div><dt>${c.inline(k)}</dt><dd${v == null ? ' class="na"' : ''}>${v == null ? bi('没查到', 'Not found') : c.inline(v)}</dd>${c.chip(gg, '', ` data-src role="img" aria-label="${GRADES[gg].zh}${s ? ':' + esc(strip(s)) : ''}" title="${GRADES[gg].zh}${s ? ' · ' + esc(strip(s)) : ''}"`)}</div>`;
+      const [k, v, g, s] = Array.isArray(r) ? r : [r.k, r.v, r.g, r.src], gg = g == null || g === '' ? 'open' : gradeOf(g, `画像「${strip(p.h)}」的「${strip(k)}」:`);
+      c.count(gg, `pf:${k}:${v}:${s}`); tally[gg] = (tally[gg] || 0) + 1;
+      // 值是空的分两种:null = 还没查;false = 查了,没有记录。以前一律印「没查到」,分不出没去查和查了没有
+      const na = v === null || v === false;
+      return `<div><dt>${c.inline(k)}</dt><dd${na ? ' class="na"' : ''}>${v === null ? bi('还没查', 'Not checked') : v === false ? bi('查了,没有', 'Checked: none') : c.inline(v)}</dd>${c.chip(gg, '', ` data-src role="img" aria-label="${GRADES[gg].zh}${s ? ':' + esc(strip(s)) : ''}" title="${GRADES[gg].zh}${s ? ' · ' + esc(strip(s)) : ''}"`)}</div>`;
     }).join('');
     const f = p.fig ? c.figById.get(p.fig) : null;
     if (p.fig && !f) throw new Error(`画像里引用的图 ${p.fig} 不存在`);
+    if (f) c.figGrades(f);
     return `<section class="rb-pf-p"><h4>${c.inline(p.h)}<span>${(p.rows || []).length} ${bi('条', 'items')}</span></h4>${p.say ? `<p class="rb-pf-say"${p.c ? ` data-c="${p.c}"` : ''}>${c.inline(p.say)}</p>` : ''}${f ? `<div class="rb-pf-fig" id="fig-${f.id}" data-type="${f.type}">${f.svg}</div>` : ''}<dl>${rows}</dl></section>`;
   }).join('');
   const total = Object.values(tally).reduce((a, x) => a + x, 0), soft = GRADE_ORDER.filter(g => !GRADES[g].hard).reduce((a, g) => a + (tally[g] || 0), 0);
-  return wide(`<div class="rb-profile"${b.id ? ` id="${b.id}"` : ''}><header class="rb-pf-h"><div><p class="rb-pf-name">${c.inline(b.name)}${b.sub ? ' · ' + c.inline(b.sub) : ''}</p><h3>${c.inline(b.verdict)}</h3></div>${b.tags ? `<div class="rb-pf-tags">${b.tags.map(t => Array.isArray(t) ? `<span class="rb-chip" data-c="${t[1]}">${c.inline(t[0])}</span>` : `<span class="rb-chip">${c.inline(t)}</span>`).join('')}</div>` : ''}</header><div class="rb-pf-g">${panels}</div><footer class="rb-pf-f"><b>${total} ${bi('条信息', 'facts')},${soft} ${bi('条还没有书面或到场的依据', 'not yet backed by paper or a visit')}</b>${GRADE_ORDER.filter(g => tally[g]).map(g => `<span>${c.chip(g)}${bi(GRADES[g].zh, GRADES[g].en)} ${tally[g]}</span>`).join('')}</footer></div>`);
+  return wide(`<div class="rb-profile"${b.id ? ` id="${b.id}"` : ''}><header class="rb-pf-h"><div><p class="rb-pf-name">${c.inline(b.name)}${b.sub ? ' · ' + c.inline(b.sub) : ''}</p><h3>${c.inline(b.verdict)}</h3></div>${b.tags ? `<div class="rb-pf-tags">${b.tags.map(t => Array.isArray(t) ? `<span class="rb-chip" data-c="${t[1]}">${c.inline(t[0])}</span>` : `<span class="rb-chip">${c.inline(t)}</span>`).join('')}</div>` : ''}</header><div class="rb-pf-g">${panels}</div><footer class="rb-pf-f"><b>${total} ${bi('条信息', 'facts')}，${soft} ${bi('条还没有原件或到场的依据', 'not yet backed by a record or a visit')}</b>${GRADE_ORDER.filter(g => tally[g]).map(g => `<span>${c.chip(g)}${bi(GRADES[g].zh, GRADES[g].en)} ${tally[g]}</span>`).join('')}</footer></div>`);
 };
 export const BLOCKS = Object.keys(B);
 
@@ -253,7 +267,7 @@ function assayHtml(grades, total) {
   const ks = GRADE_ORDER.filter(g => grades[g]);
   if (!total) return { strip: '', block: '' };
   const strip = ks.map(g => `<i class="rb-g-${g}" style="flex:${grades[g]}"></i>`).join('');
-  return { strip, block: `<div class="rb-assay" id="assay"><h2>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 条出处`, `${total} sourced claims`)}</h2><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
+  return { strip, block: `<div class="rb-assay" id="assay"><h2>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 处出处,同一处只算一次`, `${total} distinct sources`)}</h2><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
 }
 
 function hero(page, c, T, assay) {

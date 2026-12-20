@@ -45,7 +45,8 @@
       c.num(x0 + Math.max(6, bw * r.found / mx) + 8, y2 + 5, r.found, { size: c.fs + 1, cls: 'w9' });
     });
     c.l(0, h, c.W, h, 'sr', 1);
-    return { h: h + 2, facts: facts, pts: rows.length * 2 };
+    // 对方说的那一条算一处「对方自述」,查到的那一条按它自己的档
+    return { h: h + 2, facts: facts, pts: rows.length * 2, grades: [].concat.apply([], rows.map(function (r) { return ['self', r.grade]; })) };
   });
 
   // ── capacity:它一个月能做多少、已经排给别人多少、我们的单放进去占多大 ──
@@ -109,6 +110,6 @@
       c.t(cx + colW, y + 27, [[String(p.hard), 'w9' + (weak ? ' tc' : '')], ' / ' + p.n + ' 有依据'], { size: c.fs2, cls: 't2', a: 'end' });
     });
     var h = per * rh; c.l(0, h, two ? colW : c.W, h, 'sr', 1); if (two) c.l(colW + 56, (ps.length - per) * rh, c.W, (ps.length - per) * rh, 'sr', 1);
-    return { h: h + 2, facts: facts, pts: total };
+    return { h: h + 2, facts: facts, pts: total, grades: [].concat.apply([], ps.map(function (p) { return p.grades; })) };
   });
 })(typeof module === 'object' && module.exports ? require('./riso.js') : self.Riso);
