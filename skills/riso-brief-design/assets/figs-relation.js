@@ -17,6 +17,7 @@
       links: { t: 'arr', req: true, d: '连线', of: { t: 'obj', d: '一条连线', f: {
         from: { t: 'str', req: true, d: '起点节点的 id' }, to: { t: 'str', req: true, d: '终点节点的 id' }, label: { t: 'str', d: '线上的字' }, weak: { t: 'bool', d: '还不稳的一条,画珊瑚虚线', def: false } } } }
     },
+    rules: ['links 的 from / to 要是 nodes 里有的 id'],
     eg: { id: 'chain', title: '{=f.nodes} 个环节里 {=f.nSingle} 个只有一家', spec: { type: 'flow', cols: [{ title: '料', nodes: [{ id: 'cell', name: '电芯厂', side: 'theirs', single: true }] }, { title: '做', nodes: [{ id: 'oem', name: '代工厂', side: 'theirs' }] }, { title: '卖', nodes: [{ id: 'us', name: '我们的仓', side: 'ours' }] }], links: [{ from: 'cell', to: 'oem', label: '电芯' }, { from: 'oem', to: 'us', label: '整机' }] } }
   }, function (s, c) {
     var byId = {}, inDeg = {}, outDeg = {}, nN = 0;

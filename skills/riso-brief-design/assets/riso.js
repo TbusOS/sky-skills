@@ -235,7 +235,7 @@
   }
 
   return {
-    def: function (name, meta, fn) { TYPES[name] = { fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w, fields: meta.fields, check: meta.check, eg: meta.eg, note: meta.note }; },
+    def: function (name, meta, fn) { TYPES[name] = { fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w, fields: meta.fields, check: meta.check, rules: meta.rules, eg: meta.eg, note: meta.note }; },
     get types() { return Object.keys(TYPES); },
     TYPES: TYPES, GRADES: GRADES, GRADE_ORDER: GRADE_ORDER, MARKS: MARKS, MARK_GROUPS: MARK_GROUPS, DEFAULTS: DEFAULTS, WIDE: WIDE, NARROW: NARROW, TYPE_ZH: TYPE_ZH,
     // 字段表里常用的几样,各图型直接拿来用

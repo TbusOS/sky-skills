@@ -16,6 +16,7 @@
         stances: { t: 'arr', req: true, d: '每个人的态度,顺序和 people 一样', of: { t: 'enum', nul: '没表态(短横)', d: '一个人的态度', vals: { for: '赞成桌上的方案(蓝)', against: '反对(珊瑚)', hold: '有保留(空心)' } } },
         outcome: OUTCOME } } }
     },
+    rules: ['每个议题 stances 的个数和 people 一样多,没表态写 null'],
     check: function (s, bad) { s.topics.forEach(function (t, i) { if (t.stances.length !== s.people.length) bad('topics[' + i + '].stances', '有 ' + t.stances.length + ' 项,people 有 ' + s.people.length + ' 人,要一样多(没表态写 null)'); }); },
     eg: { id: 'stand', title: '{=f.topics} 个议题里 {=f.nSplit} 个有分歧', spec: { type: 'voices', people: [{ name: '陆明远', role: '产品' }, { name: '周见山', role: '采购' }], topics: [{ name: '先只和甲谈', stances: ['for', 'for'], outcome: 'agree' }, { name: '模具归我们', stances: ['hold', 'against'], outcome: 'split' }, { name: '谁去查诉讼', stances: [null, 'against'], outcome: 'open' }] } }
   }, function (s, c) {

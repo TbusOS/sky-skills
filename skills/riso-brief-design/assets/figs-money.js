@@ -92,6 +92,7 @@
       cols: { t: 'arr', req: true, min: 1, d: '每一家一列', of: { t: 'obj', d: '一家', f: { name: { t: 'str', req: true, d: '名字' }, pick: { t: 'bool', d: '建议的那一家,整列垫蓝', def: false } } } },
       rows: { t: 'arr', req: true, min: 1, d: '每一项一行', of: { t: 'obj', d: '一项', f: { name: { t: 'str', req: true, d: '项目名' }, values: { t: 'arr', req: true, d: '每一家这一项的数,顺序和 cols 一样', of: { t: 'num', d: '数' } } } } }
     },
+    rules: ['每一行 values 的个数和 cols 一样多'],
     check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.values.length !== s.cols.length) bad('rows[' + i + '].values', '有 ' + r.values.length + ' 个数,cols 有 ' + s.cols.length + ' 家,要一样多'); }); },
     eg: { id: 'parts', title: '差得最多的是{=f.big.name}', spec: { type: 'breakdown', unit: '元 / 台', cols: [{ name: '甲', pick: true }, { name: '乙' }], rows: [{ name: '电芯', values: [1180, 1150] }, { name: '外壳', values: [260, 300] }] } }
   }, function (s, c) {
@@ -267,6 +268,7 @@
         name: { t: 'str', req: true, d: '会变的是什么' }, low: { t: 'num', d: '最低落到多少' }, high: { t: 'num', d: '最高到多少' },
         down: { t: 'num', d: '比现在的数最多低多少', def: 0 }, up: { t: 'num', d: '比现在的数最多高多少', def: 0 }, grade: F.grade('这个范围有什么依据', false), note: { t: 'str', d: '备注(不印)' } } } }
     },
+    rules: ['每一项要么写 low + high,要么写 down / up(至少一个)'],
     check: function (s, bad) { s.items.forEach(function (i, k) { if ((i.low == null) !== (i.high == null)) bad('items[' + k + ']', 'low 和 high 要一起写'); if (i.low == null && i.down == null && i.up == null) bad('items[' + k + ']', '要写 low + high,或者 down / up'); }); },
     eg: { id: 'swing', title: '只有{=f.flippers[0]}够得着那条线', spec: { type: 'sensitivity', unit: '元 / 台', base: { label: '现在', value: 2240 }, flip: { label: '对手的价', value: 2350 }, items: [{ name: '电芯价', down: 40, up: 160, grade: 'self' }, { name: '返工', up: 60, grade: 'infer' }] } }
   }, function (s, c) {

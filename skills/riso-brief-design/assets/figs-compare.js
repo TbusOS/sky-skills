@@ -18,6 +18,7 @@
         cells: { t: 'arr', req: true, d: '每一家在这个条件上的判断,顺序和 cols 一样', of: { t: 'obj', d: '一格', f: {
           v: { t: 'enum', req: true, d: '判断', vals: V }, t: { t: 'text', d: '格子里的字;不写就印判断的中文名' } } } } } } }
     },
+    rules: ['每一行 cells 的格数和 cols 一样多', '硬条件(must: true)的格子只能是 pass、fail、ask;part 会报错', '标了 pick 的那一家在任何一条硬条件上是 fail,构建报错(推荐和出局不能同时成立)'],
     check: function (s, bad) {
       s.rows.forEach(function (r, i) {
         if (r.cells.length !== s.cols.length) bad('rows[' + i + '].cells', '有 ' + r.cells.length + ' 格,cols 有 ' + s.cols.length + ' 家,要一样多');
@@ -114,6 +115,7 @@
         limit: { t: 'num', d: '我们那条线;过线的一段垫珊瑚' }, limitLabel: { t: 'str', d: '线叫什么', def: '我们的线' },
         values: { t: 'arr', req: true, d: '每一家的数,顺序和 cols 一样', of: { t: 'num', d: '数' } }, d: F.d } } }
     },
+    rules: ['每一行 values 的个数和 cols 一样多'],
     check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.values.length !== s.cols.length) bad('rows[' + i + '].values', '有 ' + r.values.length + ' 个数,cols 有 ' + s.cols.length + ' 家,要一样多'); }); },
     note: '圆点里印的是名字的第一个字;几家名字第一个字相同时分不出来,先把名字改短。',
     eg: { id: 'rank', title: '{=f.pick} 在 {=f.n} 把尺子里有 {=f.pickLeads} 把排最前', spec: { type: 'rulers', cols: [{ name: '甲', pick: true }, { name: '乙' }, { name: '丙' }], rows: [{ name: '报价', unit: '元', better: 'low', limit: 2315, values: [2240, 2350, 2420] }, { name: '账期', unit: '天', better: 'high', values: [60, 30, 45] }] } }
@@ -184,6 +186,7 @@
         unit: { t: 'str', d: '单位,中间那句「谁低多少」和标题里都带上' }, better: F.better, d: F.d,
         words: { t: 'arr', d: '中间那句用的两个字:[数小的一家怎么说, 数大的一家怎么说]。时间写 ["快","慢"],账期写 ["短","长"]', def: ['低', '高'], of: { t: 'str', d: '一个字' } } } } }
     },
+    rules: ['words 要正好两个'],
     check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.words && r.words.length !== 2) bad('rows[' + i + '].words', '要正好两个:[数小的说法, 数大的说法]'); }); },
     note: '标题里要写「哪一项差多少」时,按 id 取那一行:{=f.by.<id>.diff} {=f.by.<id>.unit},别用 aBest / bBest 再拼一个写死的单位(它们是差的比例最大的那一行,不一定是你想说的那一行)。',
     eg: { id: 'h2h', title: '{=f.a} 赢 {=f.aWins} 项,{=f.b} 赢 {=f.bWins} 项', spec: { type: 'versus', a: { name: '甲', pick: true }, b: { name: '乙' }, rows: [{ name: '报价', a: 2240, b: 2350, unit: '元', better: 'low' }, { name: '账期', a: 60, b: 30, unit: '天', better: 'high' }] } }

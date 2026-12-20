@@ -56,30 +56,69 @@ function figures(all) {
 }
 
 // ── recipes.md:每种图型要哪些字段、能取哪些数 ──
-const shape = (v, depth = 0) => {
-  if (Array.isArray(v)) return v.length ? '[' + shape(v[0], depth + 1) + ', …]' : '[]';
-  if (v && typeof v === 'object') return depth > 2 ? '{…}' : '{ ' + Object.keys(v).map(k => k + ': ' + shape(v[k], depth + 1)).join(', ') + ' }';
-  return v === null ? 'null' : typeof v === 'string' ? '"…"' : typeof v;
-};
+// 字段一节从图法库的字段表(Riso.def 的 meta.fields)生成:构建时校验用的是同一份,文档和校验不会说两样。
+// 以前从图例里倒推字段,只看数组第一项、嵌套深了印成 {…},matrix 只剩 cells: [{…}, …],
+// voices 的 stances 能写哪几个值没有地方查,写错了也不报。
 const factShape = v => Array.isArray(v) ? (v.length && typeof v[0] === 'object' && v[0] ? '[{ ' + Object.keys(v[0]).join(', ') + ' }]' : '[…]') : v && typeof v === 'object' ? '{ ' + Object.keys(v).join(', ') + ' }' : typeof v;
+const cell = s => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
+function fieldRows(fields, prefix = '') {
+  const out = [];
+  for (const [k, f] of Object.entries(fields)) {
+    const path = prefix + k, ts = [].concat(f.t);
+    let type = ts.map(t => Riso.TYPE_ZH[t] || t).join(' 或 '), vals = '';
+    if (f.vals) { type = '取值'; vals = Object.entries(f.vals).map(([v, z]) => `\`${v}\` ${z}`).join(';'); }
+    if (ts.includes('arr') && f.of) {
+      if (f.of.vals) { type = '数组,每项取值'; vals = Object.entries(f.of.vals).map(([v, z]) => `\`${v}\` ${z}`).join(';'); }
+      else if (!f.of.f) type = `数组,每项是${[].concat(f.of.t).map(t => Riso.TYPE_ZH[t] || t).join(' 或 ')}`;
+      else type = '数组,每项是对象(下面几行)';
+    }
+    if (ts.includes('obj') && f.f) type = '对象(下面几行)';
+    const nul = f.nul || (f.of && f.of.nul) || '';
+    const def = f.def === undefined ? '' : `\`${JSON.stringify(f.def)}\``;
+    out.push(`| \`${path}\` | ${f.req ? '必填' : ''} | ${type}${f.min ? `,至少 ${f.min} 项` : ''} | ${cell(f.d)}${f.unit ? `(单位 ${f.unit})` : ''}${vals ? '<br>' + cell(vals) : ''} | ${def} | ${nul ? `\`null\` = ${cell(nul)}` : ''} |`);
+    if (ts.includes('obj') && f.f) out.push(...fieldRows(f.f, path + '.'));
+    if (ts.includes('arr') && f.of && f.of.f) out.push(...fieldRows(f.of.f, path + '[].'));
+  }
+  return out;
+}
+// JSON 排成好读的样子:放得下一行(≤ 96 字)的对象和数组就写一行,放不下才拆开
+function pretty(v, ind = '') {
+  const one = JSON.stringify(v);
+  if (one.length + ind.length <= 96 || v === null || typeof v !== 'object') return one;
+  const nx = ind + '  ';
+  if (Array.isArray(v)) return '[\n' + v.map(x => nx + pretty(x, nx)).join(',\n') + '\n' + ind + ']';
+  return '{\n' + Object.entries(v).map(([k, x]) => nx + JSON.stringify(k) + ': ' + pretty(x, nx)).join(',\n') + '\n' + ind + '}';
+}
 function recipes(all) {
   const cats = JSON.parse(readFileSync(join(SKILL, 'templates/categories.json'), 'utf8'));
   const drawn = drawFigures(all, {}, {});
-  let md = `# 图型手册\n\n> 这个文件是 \`scripts/build.mjs\` 从图例库(\`templates/src/*.mjs\`)生成的,别手改。\n> 共 ${Riso.types.length} 种图型、${all.length} 张图例。字段是从图例里读出来的:图例用到的字段这里才有。\n\n`;
-  md += '怎么读这一页:**字段**是写在 `figures.json` 里那张图的 `spec` 里的东西;**能取的数**是画完以后图自己算出来的,\n正文里写 `{=fig.<图的 id>.<名字>}` 取(id 里的 `-` 换成 `_`),图自己的标题和说明里写 `{=f.<名字>}`。\n\n';
+  let md = `# 图型手册\n\n> 这个文件是 \`scripts/build.mjs\` 生成的,别手改。字段表来自图法库的字段定义(\`assets/figs-*.js\` 里 \`Riso.def\` 的 \`fields\`),\n> 构建时校验图规格用的是同一份;「最小例子」每次构建都真的画一遍,画不出来构建就失败。\n> 共 ${Riso.types.length} 种图型、${all.length} 张图例。\n\n`;
+  md += `怎么读这一页:
+
+- **字段**写在 \`figures.json\` 里那张图的 \`spec\` 里。\`items[].name\` 是「\`items\` 数组里每一项的 \`name\`」。
+- 写错了构建直接报错,报错里有图 id、字段路径和能用的值:必填的没写、枚举写了别的值、该写数的写了字、写了表里没有的字段、数是 NaN / Infinity。
+- 任何字段都可以写 \`{"$data": "data 里的路径"}\` 取数,或 \`{"$calc": "式子"}\` 现算;取不到值(undefined、NaN、Infinity)构建报错。
+- **能取的数**是画完以后图自己算出来的:正文里写 \`{=fig.<图的 id>.<名字>}\`(id 里的 \`-\` 换成 \`_\`),图自己的标题和说明里写 \`{=f.<名字>}\`。
+- **最小例子**是一整条 \`figures.json\` 里的图,复制进数组就能出图。
+
+`;
   for (const c of cats) {
     const types = Riso.types.filter(t => Riso.TYPES[t].cat === c.id);
     if (!types.length) continue;
     md += `## ${c.zh}:${zh(c.say)}\n\n`;
     for (const t of types) {
-      const egs = all.map((f, i) => ({ f, d: drawn[i] })).filter(x => x.d.type === t);
-      md += `### \`${t}\` ${Riso.TYPES[t].zh}\n\n`;
-      if (!egs.length) { md += '(图例库里还没有用到这种图型的例子。)\n\n'; continue; }
-      md += egs.map(x => `- \`${x.f.id}\`:${zh(x.f.use)}。标题:「${strip(x.d.title)}」`).join('\n') + '\n\n';
-      const fields = {}; for (const x of egs) for (const [k, v] of Object.entries(x.f.spec)) if (k !== 'type' && !(k in fields)) fields[k] = shape(v, 1);
-      md += '字段:\n\n' + Object.entries(fields).map(([k, v]) => `- \`${k}\`: \`${v}\``).join('\n') + '\n\n';
-      const facts = {}; for (const x of egs) for (const [k, v] of Object.entries(x.d.facts)) if (!(k in facts)) facts[k] = factShape(v);
-      md += '能取的数:\n\n' + Object.entries(facts).map(([k, v]) => `- \`${k}\`: ${v}`).join('\n') + '\n\n';
+      const T = Riso.TYPES[t], egs = all.map((f, i) => ({ f, d: drawn[i] })).filter(x => x.d.type === t);
+      md += `### \`${t}\` ${T.zh}\n\n`;
+      if (T.note) md += zh(T.note) + '\n\n';
+      md += '| 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |\n|---|---|---|---|---|---|\n' + fieldRows(T.fields || {}).join('\n') + '\n\n';
+      if (T.rules && T.rules.length) md += '另外要满足:\n\n' + T.rules.map(r => `- ${zh(r)}`).join('\n') + '\n\n';
+      if (!T.eg) throw new Error(`图型 ${t} 没有最小例子(meta.eg)`);
+      const egDrawn = drawFigures([T.eg], {}, {})[0];
+      md += '最小例子:\n\n```json\n' + pretty(T.eg) + '\n```\n\n';
+      md += `上面这段画出来的标题:「${strip(egDrawn.title)}」\n\n`;
+      const facts = {}; for (const x of [...egs.map(x => x.d), egDrawn]) for (const [k, v] of Object.entries(x.facts)) if (!(k in facts)) facts[k] = factShape(v);
+      md += '能取的数:' + Object.entries(facts).map(([k, v]) => `\`${k}\` ${v}`).join(' · ') + '\n\n';
+      if (egs.length) md += '图例库里的例子:\n\n' + egs.map(x => `- \`${x.f.id}\`:${zh(x.f.use)}。标题:「${strip(x.d.title)}」`).join('\n') + '\n\n';
     }
   }
   return new Map([[join(SKILL, 'references/recipes.md'), md]]);

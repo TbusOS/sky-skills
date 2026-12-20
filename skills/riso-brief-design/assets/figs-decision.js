@@ -80,6 +80,7 @@
         if (i.limit !== 0 && i.scale != null) bad('items[' + k + '].scale', '只在线是 0 时用。线不是 0 时百分比按线算,删掉 scale');
       });
     },
+    rules: ['线(limit)是 0 时必须写 scale;线不是 0 时不许写 scale', '百分比 = 余量 ÷ 线;线是 0 时 = 余量 ÷ scale'],
     note: '所有行共用一把尺(余量占线的百分比),余量差得很远的几行(比如 5% 和 500%)放在一起,小的那行会短到看不清,分成两张图。',
     eg: { id: 'lines', title: '离线最近的是{=f.closest.name},余量只有 {=f.closest.marginPct}%', spec: { type: 'threshold', items: [{ name: '电芯价', value: 1180, limit: 1290, unit: '元', better: 'low' }, { name: '良率', value: 94, limit: 92, unit: '个百分点', better: 'high' }, { name: '试产良率', value: null, limit: 92, unit: '个百分点', better: 'high', when: '3 月 12 日验证' }] } }
   }, function (s, c) {
