@@ -30,7 +30,7 @@ const SKILL = resolve(HERE, '..');
 const ROOT = resolve(SKILL, '../..');
 const NAME = 'riso-brief-design';
 const DEMOS = join(ROOT, 'demos', NAME), SITE = join(ROOT, 'site', NAME);
-export const PAGES = ['supplier-compare', 'meeting-minutes', 'stage-report'];
+export const PAGES = ['supplier-compare', 'meeting-minutes', 'stage-report', 'weekly-report', 'daily-report'];
 
 // ── 图例 ──
 export async function loadTemplates() {
