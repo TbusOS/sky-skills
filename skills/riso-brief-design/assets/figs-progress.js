@@ -369,7 +369,7 @@
     return { h: h, facts: facts, pts: nW };
   });
 
-  // ── blocked:卡着的事一行一件,按等了多久排。条 = 从开始等到今天;红竖线 = 最晚哪天要拿到 ──
+  // ── blocked:卡着的事一行一件,按等了多久排。条 = 从开始等到今天;赭石竖线 = 最晚哪天要拿到 ──
   // 过了那条线的一截印赭石;还没到的那一段画虚框,写还剩几天。右边写在等谁,对方答应哪天给;没答应的垫黄
   // spec: { today, items:[{ name, who, since, need?, promised?, holds?, next? }] }
   function niceDays(m) { var st = m > 42 ? 14 : 7; return { st: st, end: Math.max(st, Math.ceil(m / st) * st) }; }
@@ -408,7 +408,7 @@
     var top = N ? 16 : 30, y = top;
     function ticks(yT) { for (var t = 0; t <= sc.end; t += sc.st) c.t(X(t), yT, t ? t + ' 天' : '0', { size: 11.5, cls: 't3', a: t === 0 ? 'start' : t === sc.end ? 'end' : 'middle' }); }
     if (!N) { c.t(0, 14, '卡着的事', { size: 12, cls: 't3' }); ticks(14); c.t(W - rw, 14, '在等谁', { size: 12, cls: 't3' }); c.t(W, 14, '等了', { size: 12, cls: 't3', a: 'end' }); }
-    else { c.t(0, 12, '条的长短 = 等了几天,红竖线 = 最晚哪天要拿到', { size: 12, cls: 't3' }); y = 22; }
+    else { c.t(0, 12, '条的长短 = 等了几天,赭石竖线 = 最晚哪天要拿到', { size: 12, cls: 't3' }); y = 22; }
     function bar(i, cy) {
       for (var t = sc.st; t < sc.end; t += sc.st) c.l(X(t), cy - 12, X(t), cy + 12, 'sr', 1, { dash: '2 3' });
       c.r(x0, cy - bh / 2, Math.max(3, X(i.wait) - x0), bh, 'fk2', { r: 2, pt: 1 });
