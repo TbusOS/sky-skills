@@ -52,12 +52,9 @@
   });
 
   // ── threshold:每个翻转条件一把尺,线在哪、现在在哪、中间还隔多少。过线的一侧永远在右边,离线最近的排最上 ──
-  // spec: { items:[{name, value, limit, unit?, better:'low'|'high', note?, d?, scale?}] }
-  // 余量和超出的百分比一律按线(limit)算,读者拿图上印的两个数就能重算。scale 只在线是 0 时用
-  // (这时没法按线算,scale 是这把尺子的全长)。线不是 0 还给了 scale 的,不理它:以前照用,
-  // 9 对 4 印成「超过 41.7%」(5/12),页面上没有 12,谁也算不回来
+  // spec: { items:[{name, value, limit, unit?, better:'low'|'high', note?, d?, scale?}] }   余量按 limit 的百分比算;limit 是 0 的给 scale(这把尺子的全长)
   R.def('threshold', { zh: '离那条线还有多远', en: 'Distance to the line', cat: 'decision' }, function (s, c) {
-    var it = s.items.map(function (i) { var low = i.better !== 'high', m = low ? i.limit - i.value : i.value - i.limit; return { name: i.name, value: i.value, limit: i.limit, unit: i.unit || '', note: i.note, d: i.d, low: low, margin: m, marginPct: Math.round(m / (Math.abs(i.limit) || i.scale || Math.abs(i.value) || 1) * 1000) / 10, crossed: m < 0 }; })
+    var it = s.items.map(function (i) { var low = i.better !== 'high', m = low ? i.limit - i.value : i.value - i.limit; return { name: i.name, value: i.value, limit: i.limit, unit: i.unit || '', note: i.note, d: i.d, low: low, margin: m, marginPct: Math.round(m / (i.scale || Math.abs(i.limit) || Math.abs(i.value) || 1) * 1000) / 10, crossed: m < 0 }; })
       .sort(function (a, b) { return a.marginPct - b.marginPct; });
     var safe = it.filter(function (i) { return !i.crossed; }), facts = { n: it.length, nCrossed: it.length - safe.length, crossed: it.filter(function (i) { return i.crossed; }).map(function (i) { return i.name; }), closest: safe[0] || null, farthest: it[it.length - 1], order: it.map(function (i) { return i.name; }) };
     var lw = c.narrow ? 0 : 214, rw = c.narrow ? 0 : 150, x0 = lw + 8, x1 = c.W - rw - 8, rh = c.narrow ? 118 : 84, h = it.length * rh, bh = 12 * c.wt;
