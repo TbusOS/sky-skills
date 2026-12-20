@@ -6,8 +6,32 @@
     "spec": {
       "type": "threshold",
       "items": [
-        { "name": "失败的用例", "note": "说好不超过 {=maxFailed} 条", "value": { "$data": "failed" }, "limit": { "$data": "maxFailed" }, "unit": "条", "better": "low" }
+        {
+          "name": "失败的用例",
+          "note": "说好不超过 {=maxFailed} 条",
+          "value": {
+            "$data": "failed"
+          },
+          "limit": {
+            "$data": "maxFailed"
+          },
+          "unit": "条",
+          "better": "low"
+        }
       ]
+    }
+  },
+  {
+    "id": "who",
+    "title": "{=f.people} 个人 {=f.n} 件事;{=f.nUnscheduled} 件没人领,也还没排期",
+    "caption": "一人一行,和上面的待办清单是同一份数据(data.json 的 todos)。没有日期的事画成虚线小签,不编日期。",
+    "spec": {
+      "type": "lanes",
+      "today": "2027-05-06",
+      "from": "2027-05-06",
+      "lanes": {
+        "$calc": "byWho(todos)"
+      }
     }
   }
 ]

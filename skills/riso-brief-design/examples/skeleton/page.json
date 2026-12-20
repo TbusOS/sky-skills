@@ -24,12 +24,12 @@
   ],
   "summary": {
     "settled": [{ "mark": "agree", "h": "旧版本数据升级那 1 条不挡发版", "t": "只在三年前的版本上出现。" }],
-    "todo": [{ "h": "开发", "t": "5 月 12 日前修完导入崩溃" }, { "h": "测试", "t": "5 月 14 日前把失败的 {=failed} 条重跑一遍" }],
+    "todo": { "pick": ["fix", "rerun"] },
     "open": [{ "mark": "open", "h": "推迟对销售有没有影响", "t": "没有人问过。" }]
   },
   "sections": [
-    { "id": "summary", "nav": "一分钟版", "kicker": "一分钟版", "title": "定了一条,一条没人问过", "legend": true, "blocks": [{ "type": "three" }] },
-    { "id": "decide", "nav": "要你定的事", "kicker": "要你定的 {=n.decide} 件事", "title": "发,还是推迟一周", "blocks": [{ "type": "decide" }] },
+    { "id": "summary", "nav": "一分钟版", "kicker": "一分钟版", "title": "定了{=n.settled|zh}条,{=n.open|zh}条还没人问过", "legend": true, "blocks": [{ "type": "three" }] },
+    { "id": "decide", "nav": "要你定的事", "kicker": "要你定的 {=n.pending} 件事", "title": "发,还是推迟一周", "blocks": [{ "type": "decide" }] },
     { "id": "why", "nav": "依据", "kicker": "依据", "title": "失败的 {=failed} 条里,{=crash[0].n} 条是同一个问题", "blocks": [
       "发版前说好的线是失败用例不超过 {=maxFailed} 条。现在是 {=failed} 条。",
       { "type": "fig", "id": "line" },
@@ -41,11 +41,8 @@
       { "type": "flips", "rows": [{ "if": "5 月 12 日导入崩溃还没修完", "then": "再推一周,并且通知销售", "by": "5 月 12 日" }] }
     ] },
     { "id": "todo", "nav": "谁做什么", "kicker": "接下来", "title": "{=n.todos} 条待办,{=n.unassigned} 条没人领", "blocks": [
-      { "type": "todos", "rows": [
-        { "what": "修导入超过 2 万行会崩的问题", "who": "开发", "when": "5 月 12 日", "status": "doing" },
-        { "what": "把失败的 {=failed} 条重跑一遍", "who": "测试", "when": "5 月 14 日", "status": "todo" },
-        { "what": "问销售:推迟一周有没有已经答应客户的日期", "status": "todo" }
-      ] }
+      { "type": "todos", "rows": { "$data": "todos" } },
+      { "type": "fig", "id": "who" }
     ] },
     { "id": "notdone", "nav": "没做的", "kicker": "没做的", "title": "这一页没有回答的事", "blocks": [
       { "type": "notdone", "items": [{ "t": "没有问销售", "why": "推迟会不会撞上已经答应客户的日期,不知道。" }] },
