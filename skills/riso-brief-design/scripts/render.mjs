@@ -377,7 +377,7 @@ function hero(page, c, T, assay) {
     ${assay.block}
     </div>
   </div>
-  <nav class="rb-counts" style="--n:${counts.length}" aria-label="这一页有什么">${counts.map(k => cell(k, `<b>${num(k)}${k.unit ? `<small>${esc(k.unit)}</small>` : ''}</b><span>${c.inline(k.label)}</span>`)).join('')}</nav>
+  ${counts.length ? `<nav class="rb-counts" style="--n:${counts.length}" aria-label="这一页有什么">${counts.map(k => cell(k, `<b>${num(k)}${k.unit ? `<small>${esc(k.unit)}</small>` : ''}</b><span>${c.inline(k.label)}</span>`)).join('')}</nav>` : ''}
   ${page.cut ? `<p class="rb-cut">${c.inline(page.cut)}</p>` : '<div class="rb-cut" aria-hidden="true"></div>'}
 </div></section>`;
 }
