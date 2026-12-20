@@ -199,18 +199,18 @@ const BRAND = {
     forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#ff5b34 (eclat)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)'],
   },
   'riso-brief': {
-    accent: '#2443FF / #FF5436',
-    name: 'riso-brief cobalt + coral + highlighter',
-    // 1.45% = visual-audit's threshold 0.0145, calibrated 2026-12-20 (min of five
-    // pages' top-region coverage, halved; the highlighter ground counts). See the note
-    // on the riso-brief block there. Keep the two numbers identical.
-    minCoverage: '1.45%',
-    howTo: 'the page is grey by default and colour goes only where the reader must look. The first screen is a small question above an oversized answer sentence; to its right the "decide" block (what is waiting for the reader to decide) is printed as one highlighter-yellow #DFFF4F panel; below them sits the row of counts; across the very top runs the assay strip — the page\'s sources counted into six grades (written · seen by us · self-reported · relayed · inferred · unconfirmed) and printed as one band. Cobalt = our side / verified, coral = said by the other side / newly heard / needs care; a summary whose first screen shows neither has nothing sourced and nothing to watch, and should say so in words',
+    accent: '#3E5C76 / #A8573A',
+    name: 'riso-brief indigo + ochre + pale gamboge (宣纸松烟)',
+    // 1.96% = visual-audit's threshold 0.0196, recalibrated 2026-12-20 after the palette
+    // change (min of five pages' top-region coverage, halved; the pale-gamboge ground
+    // counts). See the note on the riso-brief block there. Keep the two numbers identical.
+    minCoverage: '1.96%',
+    howTo: 'the page is grey by default and colour goes only where the reader must look. The first screen is a small question above an oversized answer sentence; to its right the "decide" block (what is waiting for the reader to decide) is printed as one pale-gamboge #EAD58F panel on rice paper #F5F1E8; below them sits the row of counts; across the very top runs the assay strip — the page\'s sources counted into six grades (on record · seen by us · self-reported · relayed · inferred · unconfirmed) and printed as one band. Indigo = our side / verified, ochre = said by the other side / newly heard / needs care; a summary whose first screen shows neither has nothing sourced and nothing to watch, and should say so in words',
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
-    // eclat flare is omitted on purpose: riso-brief coral #FF5436 sits 7.3 from
-    // #ff5b34, inside the euclidean-22 matcher. Mirrors visual-audit.mjs, which
-    // carries the full distances (computed 2026-12-20 from riso-brief.css).
-    forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)', '#f9922f (relief)'],
+    // eclat flare is listed again since the 2026-12-20 palette change: the old coral
+    // #FF5436 sat 7.3 from #ff5b34, the new ochre sits 85.0. Mirrors visual-audit.mjs,
+    // which carries the full distances (computed from riso-brief.css, both themes).
+    forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)', '#f9922f (relief)', '#ff5b34 (eclat)'],
   },
 };
 
@@ -259,7 +259,7 @@ const DIAGRAM = {
   },
   'riso-brief': {
     tiers: '1240 `rb-wrap` is the working container (860 `rb-wrap rb-wrap--narrow` is for text only) · every figure is drawn twice, a wide drawing and a separately drawn narrow one for phones — a figure is never scaled down and never scrolls sideways on a phone',
-    color: 'Colour is meaning, not category, and the default is grey: cobalt #2443FF = our side / verified · coral #FF5436 = said by the other side / newly heard / needs care · highlighter #DFFF4F = still waiting for a decision / unconfirmed (a ground colour only) · violet #6B35E8 = accepted by both sides / settled. Only what the reader must look at is coloured; a figure coloured by category is the generic-chart tell. A figure is a chart type plus data, drawn by `assets/riso.js` and `assets/figs-*.js`; every number in it is computed from that data, never typed in. All type is Noto Sans SC and IBM Plex Mono: no serif, no script face, no hand-drawn jitter or paper texture. The dark theme has its own values (cobalt #7088FF, coral #FF6A4D, violet #A98BFF on #0C0D11); it is not an inversion.',
+    color: 'Colour is meaning, not category, and the default is grey: rice paper #F5F1E8 and pine-soot ink #22201C, low-saturation colours: indigo #3E5C76 = our side / verified · ochre #A8573A = said by the other side / newly heard / needs care · pale gamboge #EAD58F = still waiting for a decision / unconfirmed (a ground colour only) · mineral green #4E7D6A = accepted by both sides / settled (CSS variable still named --rb-violet). Only what the reader must look at is coloured; a figure coloured by category is the generic-chart tell. A figure is a chart type plus data, drawn by `assets/riso.js` and `assets/figs-*.js`; every number in it is computed from that data, never typed in. All type is Noto Sans SC and IBM Plex Mono: no serif, no script face, no hand-drawn jitter or paper texture. The dark theme has its own values (cobalt #7088FF, coral #FF6A4D, violet #A98BFF on #0C0D11); it is not an inversion.',
   },
 };
 

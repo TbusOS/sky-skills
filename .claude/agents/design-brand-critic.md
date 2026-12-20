@@ -62,16 +62,20 @@ else scores composition, copy, and illustration — stay in your lane.
      `#243244 (ink)` on `#fdfaf3 (paper)`. Ink values are solid, never
      alpha-faded — an alpha-thinned body color is how the contrast checks
      get failed.
-   - riso-brief: `#2443FF (cobalt — our side, verified)`, `#FF5436 (coral —
-     said by the other side, newly heard, needs care)`, `#DFFF4F (highlighter
-     yellow — still waiting for a decision, unconfirmed; a GROUND only,
-     never type or line)`, `#6B35E8 (violet — accepted by both sides,
-     settled)` on `#FAFAF7 (cold-white paper, not cream)`. The page is grey
-     by default and colour goes only where the reader must look. Dark theme
-     has its own values, not an inversion: `#7088FF`, `#FF6A4D`, `#DFFF4F`,
-     `#A98BFF` on `#0C0D11`. A colour used for anything other than its one
-     meaning (a chart coloured by category, violet as decoration) = error;
-     a warm cream ground = error.
+   - riso-brief (「宣纸松烟」palette since 2026-12-20): `#3E5C76 (indigo —
+     our side, verified)`, `#A8573A (ochre — said by the other side, newly
+     heard, needs care)`, `#EAD58F (pale gamboge — still waiting for a
+     decision, unconfirmed; a GROUND only, never type or line)`, `#4E7D6A
+     (mineral green — accepted by both sides, settled)` on `#F5F1E8 (rice
+     paper)` with `#22201C (pine-soot ink)`. All four are low-saturation on
+     purpose. The page is grey by default and colour goes only where the
+     reader must look. Dark theme has its own values, not an inversion:
+     `#8FA9BF`, `#CE7E70`, `#D9C47E`, `#8DB5A3` on `#181715`. The CSS
+     variables are still named --rb-blue / --rb-coral / --rb-hi /
+     --rb-violet. A colour used for anything other than its one meaning (a
+     chart coloured by category, green as decoration) = error; the old
+     saturated cobalt / neon highlighter / violet, or a cold-white ground
+     = error.
    - relief: seven skins chosen by `data-theme`, each with its own surface,
      ink and hot pair. Warm skin: `#efe3cd (surface — page ground AND every
      block, they must be the same colour)`, `#4a4036 (ink)`, `#f9922f →

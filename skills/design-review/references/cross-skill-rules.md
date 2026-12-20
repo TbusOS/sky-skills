@@ -228,11 +228,13 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      controls 1.37% / diagram 1.36% / hardware 1.36%,取最小值的一半)
    - graphite 线 ≥ 0.47%(铅笔线色 #39332c。graphite 定死的是材料不是导航色,第一眼认出它靠暖纸上的线稿。
      2026-10-11 标定:没有 canonical,量四个展示页 index 0.94% / diagrams 1.35% / assets 2.17% / reel 2.17%,取最小值的一半)
-   - riso-brief 钴蓝、珊瑚、荧光黄 ≥ 1.45%(#2443FF、#FF5436、深色主题的蓝 #7088FF、荧光黄 #DFFF4F 都算;深色的珊瑚 #FF6A4D 离浅色珊瑚 31.8,
-     已经在像素匹配的 55 以内,不单列 —— 单列会把 anthropic 橙(离它 41.4)也算成本风格的颜色。荧光黄只做底色,
-     但首屏「要你定的事」整块和答案里的要紧字都垫它,第一眼认出这个风格靠它;离它最近的别家颜色是 primer 的马克黄 #ffd23f,57.5,在 55 以外。
-     2026-12-20 标定:只算蓝和珊瑚时顶区覆盖率 meeting-minutes 0.05%、图例页 0%,取最小值的一半等于 0,定不了;
-     加上荧光黄后 supplier-compare 6.11% / meeting-minutes 8.41% / stage-report 6.75% / index 7.73% / diagrams 2.9%,取最小值的一半)
+   - riso-brief 花青、赭石、淡藤黄 ≥ 1.96%(2026-12-20 换成「宣纸松烟」配色后重新标定。浅色花青 #3E5C76、浅色赭石 #A8573A、
+     淡藤黄 #EAD58F、深色花青 #8FA9BF 都算;深色赭石 #CE7E70 离浅色赭石 76.7,不单列 —— 单列会把 anthropic 橙(离它 28.2)
+     和 ember 金(27.0)也算成本风格的颜色;深色淡藤黄 #D9C47E 离浅色 29.4,已在 55 以内。淡藤黄只做底色,
+     但答案里的要紧字和首屏「要你定的事」都垫它,第一眼认出这个风格靠它:不算它时 supplier-compare 只有 1.43%、图例页 1.56%。
+     副作用:灰 --rb-mute #CBC3B2 离淡藤黄 50.1,首屏里几个灰色分隔点也被算进去,量很小,接受。
+     标定:supplier-compare 3.93% / meeting-minutes 6.45% / stage-report 4.25% / index 5.34% / diagrams 4.55%,取最小值的一半。
+     以后加了周报、日报这类新示范页要重标)
    - 实现:Playwright 截图 → pngjs 像素距匹配(tolerance 55,兜住 antialiasing)
 2. **cross-skill-smell**:可见元素的 computed font-family 第一项 / color / bg / fill,若匹配禁忌清单(别 skill 的 signature),warn 一次。
    - sage 禁忌:Fraunces / Poppins / Lora / Space Grotesk / 金色 #c49464 / 橙 #d97757 / glass cyan #22D3EE
@@ -258,12 +260,13 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      **ember 金和 relief 橙 #dd731a 没有列进去**:graphite 的木色彩铅 #c79d6e 离 ember 金 13.8、橙色彩铅 #e2772c 离 #dd731a 19.1,
      2026-10-11 实测四个展示页都报。lectern 图表蓝留着但最险:graphite 蓝 #3d6db5 离它 23.3,只比 22 多 1.3,四页实测不报
    - riso-brief 禁忌:Fraunces / Instrument Serif / Poppins / Lora / Space Grotesk / Fredoka / anthropic 橙 / apple 蓝 / ember 金 / sage 绿 /
-     glass cyan / lectern 图表蓝 / atelier rose / primer violet / relief 橙 #f9922f。**eclat flare 没有列进去**:
-     riso-brief 的珊瑚 #FF5436 离 eclat flare #ff5b34 只有 7.3,在 22 以内,列进去每页都报。留下的里面最近的是 anthropic 橙:
-     深色主题的珊瑚 #FF6A4D 离它 41.4(2026-12-20 按 riso-brief.css 里的全部色值算的距离,两套主题都算,淡色按默认浓度算)。
-     graphite 线 #39332c 没有任何风格把它列为禁忌,这里也不能加:深色主题的分隔线色 #2B2D38 离它 19.4。
-     风格自己的禁忌另有几条,不由这道检查查:不用手绘感(抖动线、纸纹、手写体);不用宋体;纸是冷白不是米色;
-     颜色只表示它那一种含义,不当分类色和装饰色,荧光黄只做底色;出处不写进句子里的括号,是一个分级的小圆点,文字进页边注;
+     glass cyan / lectern 图表蓝 / atelier rose / primer violet / relief 橙 #f9922f / eclat flare #ff5b34。
+     **eclat flare 2026-12-20 换配色后重新列上**:旧珊瑚 #FF5436 离它只有 7.3,新赭石离它 85.0。留下的里面最近的是
+     ember 金 27.0 和 anthropic 橙 28.2,都是深色赭石 #CE7E70(特意选的:#D08A6C 离 ember 金只有 17.5);再往下是 sage 绿 37.3
+     (深色第三档灰)。距离按 riso-brief.css 里的全部色值算,两套主题都算,淡色按默认浓度算。
+     graphite 线 #39332c 没有任何风格把它列为禁忌,这里也不能加:深色主题的分隔线色 #302D28 离它 11.5。
+     风格自己的禁忌另有几条,不由这道检查查:不用手绘感(抖动线、纸纹、手写体);不用宋体;纸是宣纸色 #F5F1E8,颜色保持低饱和;
+     颜色只表示它那一种含义,不当分类色和装饰色,淡藤黄只做底色;出处不写进句子里的括号,是一个分级的小圆点,文字进页边注;
      图里的数由代码从数据算
 
 **fix playbook**:

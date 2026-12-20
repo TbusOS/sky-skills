@@ -515,40 +515,41 @@ const SKILL_SIGNATURES = {
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Space Grotesk', 'Fredoka'],
   },
   'riso-brief': {
-    name: 'riso-brief cobalt + coral + highlighter',
-    // #2443FF cobalt + #FF5436 coral, plus the dark theme's cobalt #7088FF. The check
-    // also runs under --theme=dark, and dark cobalt sits 102.6 from the light one —
-    // outside the pixel matcher's 55 — so it has to be listed. Dark coral #FF6A4D is
-    // NOT listed: it sits 31.8 from light coral, so the 55 already takes it in, and
-    // listing it would also take in anthropic orange #d97757 (41.4 from it), which
-    // would then count as this style's brand. The highlighter #DFFF4F IS listed: it is
-    // never ink, but it is the ground of the first screen's "decide" block and of the
-    // answer's key words, which is what a reader recognises this style by. Measured
-    // 2026-12-20 without it, the top 1440x500 read meeting-minutes 0.05% and the gallery
-    // page 0% — cobalt and coral appear on the first screen only when something is
-    // sourced or flagged, so a min/2 floor would have been 0. Nearest sibling to it:
-    // primer marker yellow #ffd23f at 57.5, outside the 55.
-    accents: [[36, 67, 255], [255, 84, 54], [112, 136, 255], [223, 255, 79]],
-    threshold: 0.0145,                 // calibrated 2026-12-20 the way primer's and relief's were:
-                                       // threshold forced to 100% so the warn prints, then the
-                                       // measured top-1440x500 coverage read off the three
-                                       // canonicals and two showcase pages: supplier-compare 6.11%
-                                       // · meeting-minutes 8.41% · stage-report 6.75% · index 7.73%
-                                       // · diagrams 2.9%. min(2.9)/2 = 1.45%. Mirrored in
+    name: 'riso-brief indigo + ochre + pale gamboge (宣纸松烟)',
+    // Palette changed 2026-12-20 to「宣纸松烟」(rice paper, pine-soot ink, low saturation).
+    // Same four meanings; only "settled" moved from violet to mineral green. The CSS
+    // variable names are still --rb-blue / --rb-coral / --rb-hi / --rb-violet.
+    // Listed: light indigo #3E5C76, light ochre #A8573A, pale gamboge #EAD58F, and the
+    // dark theme's indigo #8FA9BF (133.5 from the light one, outside the matcher's 55).
+    // Dark ochre #CE7E70 is NOT listed: it sits 76.7 from light ochre, and listing it would
+    // also take in anthropic orange #d97757 (28.2 from it) and ember gold #c49464 (27.0)
+    // as this style's brand. Dark gamboge #D9C47E sits 29.4 from the light one, so the 55
+    // already takes it in. Mineral green #4E7D6A is not listed: on a first screen it only
+    // shows on "decided" chips. Pale gamboge IS listed: it is never ink, but it is the
+    // ground of the answer's key words and of the "decide" block, which is what a reader
+    // recognises this style by. Measured without it, the top 1440x500 read supplier-compare
+    // 1.43% and diagrams 1.56%. Side effect, accepted: --rb-mute #CBC3B2 sits 50.1 from it,
+    // so the few grey separator dots in that region count as well.
+    accents: [[62, 92, 118], [168, 87, 58], [234, 213, 143], [143, 169, 191]],
+    threshold: 0.0196,                 // calibrated 2026-12-20 (after the palette change) the way
+                                       // primer's and relief's were: threshold forced to 100% so the
+                                       // warn prints, then the measured top-1440x500 coverage read off
+                                       // the three canonicals and two showcase pages: supplier-compare
+                                       // 3.93% · meeting-minutes 6.45% · stage-report 4.25% · index
+                                       // 5.34% · diagrams 4.55%. min(3.93)/2 = 1.96%. Recalibrate when
+                                       // new canonical pages (weekly / daily report) join. Mirrored in
                                        // sprint-contract.mjs and cross-skill-rules.md §K.
-    // One sibling accent is OMITTED because riso-brief's own ink sits inside the
-    // matcher's 22 — distances computed 2026-12-20 from every colour in riso-brief.css
-    // (both themes, and the color-mix() tints at the default --rb-tint .12 / .2):
-    //   eclat flare #ff5b34 — riso-brief coral #FF5436 at 7.3 (dark coral #FF6A4D at 29.2)
-    // The closest that stay: anthropic orange 41.4 (dark coral) · primer violet 45.5
-    // (violet #6B35E8) · relief orange 50.4 (dark coral) · sage green 50.6 (dark
-    // --rb-ink-3) · ember gold 61.3 · apple blue 62.3 · lectern blue 64.8 · atelier
-    // rose 76.0 · glass cyan 109.5.
+    // Sibling distances, computed 2026-12-20 from every colour in riso-brief.css (both
+    // themes, and the color-mix() tints at the default --rb-tint .14 / .2). Nearest:
+    // ember gold 27.0 and anthropic orange 28.2 (both to dark ochre #CE7E70 — chosen for
+    // that: #D08A6C would sit 17.5 from ember gold) · sage green 37.3 (dark --rb-ink-3)
+    // · lectern blue 59.9 · atelier rose 59.9 · primer marker yellow 74.9 · relief orange
+    // 80.5 · primer violet 83.1 · eclat flare 85.0 · glass cyan 125.9 · apple blue 127.1.
+    // eclat flare is listed again: the old coral #FF5436 sat 7.3 from it, the new ochre 85.0.
     // graphite line #39332c is listed by no sibling and must not be added here either:
-    // dark --rb-rule #2B2D38 sits 19.4 from it (dark tints: --rb-hi-t 11.5, --rb-ink-t
-    // 15.1, --rb-coral-t 23.0). Note the tints are color-mix() values, which Chromium
-    // reports as color(srgb …) — this check's rgb() pattern never reads them; the
-    // solid tokens are what it sees.
+    // dark --rb-rule #302D28 sits 11.5 from it (dark tints: --rb-ink-t 5.0, --rb-hi-t 7.8).
+    // The tints are color-mix() values, which Chromium reports as color(srgb …) — this
+    // check's rgb() pattern never reads them; the solid tokens are what it sees.
     forbiddenColors: [
       { rgb: [217, 119, 87], note: 'anthropic orange #d97757' },
       { rgb: [0, 113, 227], note: 'apple brand blue #0071E3' },
@@ -559,6 +560,7 @@ const SKILL_SIGNATURES = {
       { rgb: [221, 79, 146], note: 'atelier rose #DD4F92' },
       { rgb: [122, 92, 214], note: 'primer violet #7a5cd6' },
       { rgb: [249, 146, 47], note: 'relief orange #f9922f' },
+      { rgb: [255, 91, 52], note: 'eclat flare #ff5b34' },
     ],
     // Noto Sans SC / IBM Plex Mono are riso-brief's own faces. No serif, script or
     // hand-lettering face belongs on a riso-brief page.
