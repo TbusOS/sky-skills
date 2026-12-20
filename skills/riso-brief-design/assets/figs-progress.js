@@ -56,6 +56,7 @@
         got: { t: 'str', d: '得到什么(推进了的写)' },
         stuck: { t: 'str', d: '没动的写卡在哪' } } } }
     },
+    rules: ['from 在 0 到步数之间;to 不比步数多,也不比 from 小(进度不往回算,返工写进 stuck)'],
     check: function (s, bad) {
       s.items.forEach(function (i, k) {
         if (i.from < 0 || i.from > i.steps.length) bad('items[' + k + '].from', '是 ' + i.from + ',要在 0 到 ' + i.steps.length + ' 之间(一共 ' + i.steps.length + ' 步)');
@@ -153,6 +154,7 @@
         plan: DATE('说好哪天做完', true), done: DATE('哪天做完的;没做完不写'),
         eta: DATE('没做完的:新说的哪天做完;没人给新日子就不写') } } }
     },
+    rules: ['done 和 eta 不同时写;done 不晚于 today'],
     check: function (s, bad) {
       s.items.forEach(function (i, k) {
         if (i.done && i.eta) bad('items[' + k + ']', '写了 done 又写了 eta:做完了就不写 eta');
@@ -262,6 +264,7 @@
         plan: { t: 'int', d: '计划这一周结束时做完几步(画成虚线)' },
         note: { t: 'str', d: '这一周发生了什么,写短' } } } }
     },
+    rules: ['from、每周的 at 和 plan 都在 0 到步数之间;at 一周比一周不小(返工写进 note)'],
     check: function (s, bad) {
       var L = s.stages.length, prev = s.from || 0;
       if (prev < 0 || prev > L) bad('from', '是 ' + prev + ',要在 0 到 ' + L + ' 之间');
@@ -379,6 +382,7 @@
         promised: DATE('对方答应哪天给;没答应就不写(印「没给日期」,垫黄)'),
         holds: { t: 'str', d: '它卡着后面哪件事' }, next: { t: 'str', d: '我这边下一步做什么' } } } }
     },
+    rules: ['since 不晚于 today;need 不早于 since'],
     check: function (s, bad) {
       s.items.forEach(function (i, k) {
         if (day(i.since) > day(s.today)) bad('items[' + k + '].since', '是 ' + i.since + ',晚于 today ' + s.today);
@@ -471,6 +475,7 @@
         out: { t: 'str', d: '做完那天要交的东西或要开的会,画成菱形,写短' },
         wait: { t: 'obj', d: '要先拿到别人的东西,画成黄点', f: { who: { t: 'str', req: true, d: '等谁' }, by: DATE('最晚哪天要拿到', true), what: { t: 'str', d: '等什么' } } } } } }
     },
+    rules: ['days 在 5 到 28 之间;每件事的 end 不早于 start,而且和画的这几天有重叠;wait.by 落在画的这几天里'],
     check: function (s, bad) {
       var a = day(s.start), b = a + (s.days || 14) - 1;
       if ((s.days || 14) < 5 || (s.days || 14) > 28) bad('days', '是 ' + s.days + ',要在 5 到 28 之间');
