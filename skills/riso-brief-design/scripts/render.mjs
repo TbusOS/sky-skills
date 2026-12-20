@@ -170,7 +170,7 @@ B.table = (b, c) => {
     return `<tr${r.pick ? ' class="is-pick"' : r.warn ? ' class="is-warn"' : ''}>${cells.map((v, i) => {
       const sub = v && typeof v === 'object' ? v.sub : null, t = v && typeof v === 'object' ? v.t : v;
       const body = c.inline(t == null ? '—' : t) + (sub ? `<span class="sub">${c.inline(sub)}</span>` : '');
-      return i === 0 ? `<th scope="row">${body}</th>` : `<td${head[i].n ? ' class="n"' : ''} data-l="${esc(strip(head[i].t))}">${body}</td>`;
+      return i === 0 ? `<th scope="row">${body}</th>` : `<td${head[i].n ? ' class="n"' : ''} data-l="${esc(strip(head[i].t))}"><span>${body}</span></td>`;
     }).join('')}</tr>`;
   });
   return wide(`<table class="rb-tbl${b.cards === false ? '' : ' is-cards'}"><thead><tr>${head.map(h => `<th scope="col"${h.n ? ' class="n"' : ''}>${c.inline(h.t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
@@ -244,7 +244,7 @@ function assayHtml(grades, total) {
   const ks = GRADE_ORDER.filter(g => grades[g]);
   if (!total) return { strip: '', block: '' };
   const strip = ks.map(g => `<i class="rb-g-${g}" style="flex:${grades[g]}"></i>`).join('');
-  return { strip, block: `<div class="rb-assay" id="assay"><h3>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 处出处`, `${total} sourced claims`)}</h3><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
+  return { strip, block: `<div class="rb-assay" id="assay"><h3>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 条出处`, `${total} sourced claims`)}</h3><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
 }
 
 function hero(page, c, T, assay) {

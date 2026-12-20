@@ -15,7 +15,8 @@
       weak: s.links.filter(function (l) { return l.weak; }).length, open: ids.filter(function (id) { return byId[id].nd.side === 'open'; }).map(function (id) { return byId[id].nd.name; }) };
     var nc = s.cols.length, maxN = Math.max.apply(null, s.cols.map(function (col) { return col.nodes.length; })), h;
     function box(x, y, w, hh, nd) {
-      var cls = nd.side === 'ours' ? 'tob' : '', sub = nd.side === 'ours' ? 'tob' : 't3';
+      // 淡色底上的小字提一档(t2):t3 在深色珊瑚淡底上只有 3.99:1
+      var cls = nd.side === 'ours' ? 'tob' : '', sub = nd.side === 'ours' ? 'tob' : nd.side === 'theirs' ? 't2' : 't3';
       if (nd.side === 'ours') c.r(x, y, w, hh, 'fb', { r: 6, pt: 1 });
       else if (nd.side === 'theirs') { c.r(x, y, w, hh, 'fct', { r: 6, pt: 1 }); c.r(x + .75, y + .75, w - 1.5, hh - 1.5, 'fn sc', { r: 5.25, sw: 1.5 }); }
       else if (nd.side === 'open') { c.r(x, y, w, hh, 'fy', { r: 6, pt: 1 }); c.r(x + .5, y + .5, w - 1, hh - 1, 'fn sk', { r: 5.5, sw: 1 }); cls = 'toy'; sub = 'toy'; }

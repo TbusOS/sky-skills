@@ -109,7 +109,8 @@ async function site() {
   return out;
 }
 async function skeleton() {
-  const r = await buildSummary(join(SKILL, 'examples/skeleton'), { fonts: 'cdn' });
+  // 仓库里的成品链本仓的字体(check_fonts.py 不许仓库页面联网取字);拷出仓库自己出一页时,build_summary.mjs 默认用网络字体
+  const r = await buildSummary(join(SKILL, 'examples/skeleton'), { fonts: '../../assets/fonts.css' });
   return new Map([[join(SKILL, 'examples/skeleton/summary.html'), r.html]]);
 }
 

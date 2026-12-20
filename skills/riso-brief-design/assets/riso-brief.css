@@ -18,7 +18,7 @@
   --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
   --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
   /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
-  --rb-tint-base:.12; --rb-hi-mix:330%;
+  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
   /* 字 */
   --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -42,7 +42,7 @@
   --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
   --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
   --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
-  --rb-tint-base:.2; --rb-hi-mix:80%;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -53,12 +53,13 @@
   --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
   --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
   --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
-  --rb-tint-base:.2; --rb-hi-mix:80%;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }
 /* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
 :root,.rb-scope{
-  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
   --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
   --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
@@ -66,6 +67,9 @@
   --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
   --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
 }
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
 
 /* ── 2 figure classes ─────────────────────────────────────────────────── */
 .rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
@@ -99,10 +103,13 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-page a:hover{color:var(--rb-blue-ink)}
 .rb-page :focus-visible{outline:2px solid var(--rb-blue);outline-offset:3px;border-radius:2px}
 :where(.rb-page) button{font:inherit;color:inherit;cursor:pointer}
-.rb-page code{font:500 .9em var(--rb-mono);background:var(--rb-ink-t);padding:.1em .35em;border-radius:3px}
+.rb-page code{font:500 .9em var(--rb-mono);color:var(--rb-ink-2);background:var(--rb-ink-t);padding:.1em .35em;border-radius:3px}
 .rb-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 .rb-wrap--narrow{max-width:860px}
 .rb-num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* 标题只在标点和空格处换行:「倾向一 / 条」「原 / 来怎么打算」这种从词中间断开的,读的人要回头拼。
+   一段里没有标点又排不下时,overflow-wrap 照样能断,不会撑出横滚 */
+.rb-page :is(h1,h2,h3,h4,.rb-fig-t,.rb-ask .t){word-break:keep-all;overflow-wrap:anywhere}
 .rb-mono{font-family:var(--rb-mono);font-size:.92em;letter-spacing:0}
 [data-lang="en"] .lang-zh,[data-lang="zh"] .lang-en,html:not([data-lang]) .lang-en{display:none}
 
@@ -412,7 +419,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   .rb-body>*{max-width:min(var(--rb-measure),calc(100% - var(--rb-note-w) - var(--rb-col-gap)))}
 }
 @media (max-width:1179.9px){
-  .rb-topnav{display:flex}
+  /* 窄屏顶栏放不下全部节名:能左右滑,右边缘淡出,看得出后面还有,而不是被按钮切掉半个字 */
+  .rb-topnav{display:flex;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
   .rb-crumb span:nth-child(n+2){display:none}
   /* 没有页边了:出处收起来,点角标在段落下面展开 */
   .rb-sn{float:none;display:none;width:auto;margin:10px 0 6px;background:var(--rb-hi-t)}
@@ -473,7 +481,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-inks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:var(--rb-r-lg);overflow:hidden}
 .rb-ink{padding:22px 22px 24px;min-height:228px;display:flex;flex-direction:column;gap:6px}
 .rb-ink b{font:900 22px/1.2 var(--rb-sans);letter-spacing:-.01em}
-.rb-ink code{background:none;padding:0;font:500 12px/1.4 var(--rb-mono)}
+.rb-ink code{background:none;padding:0;color:inherit;font:500 12px/1.4 var(--rb-mono)}
 .rb-ink span{font:800 15px/1.5 var(--rb-sans);margin-top:auto}
 .rb-ink em{font:500 13px/1.6 var(--rb-sans);font-style:normal}
 .rb-ink[data-c="blue"]{background:var(--rb-blue);color:var(--rb-on-blue)}
@@ -493,7 +501,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-term .c{opacity:.6;font-family:var(--rb-sans)}
 .rb-use{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:calc(var(--rb-gap)*2) 0 calc(var(--rb-gap)*-.4);font:500 13.5px/1.6 var(--rb-sans);color:var(--rb-ink-2)}
 .rb-use code{font-weight:600;color:var(--rb-ink)}
-.rb-lab{display:grid;gap:26px}
+.rb-lab{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .rb-lab-q{margin:0;font:800 18px/1.5 var(--rb-sans);color:var(--rb-ink)}
 .rb-lab-ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .rb-lab-ab button,.rb-lab-mine{display:block;width:100%;text-align:left;background:var(--rb-card);border:1.5px solid var(--rb-rule);border-radius:var(--rb-r-lg);padding:0;overflow:hidden;position:relative}
@@ -508,6 +516,9 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-lab-note{display:block;background:var(--rb-blue-t);border-radius:var(--rb-r-lg);padding:16px 20px 18px;font:400 .94em/1.7 var(--rb-sans)}
 .rb-lab-note b{display:block;color:var(--rb-blue-ink);font-weight:800;margin-bottom:4px}
 .rb-lab-s .rb-svg{display:block;width:100%;height:auto}
+.rb-lab-s.is-narrow{padding:calc(22px*var(--rb-air)) 18px calc(22px*var(--rb-air))}
+.rb-lab-s.is-narrow .rb-lab-ans{font-size:calc(38px*var(--rb-answer-scale))}
+.rb-lab-s.is-narrow .rb-lab-row{grid-template-columns:minmax(0,1fr)}
 .rb-lab-2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .rb-lab-say{display:flex;gap:8px}
 .rb-lab-say input{flex:1;min-width:0;font:400 15px/1.4 var(--rb-sans);color:var(--rb-ink);background:var(--rb-card);border:1.5px solid var(--rb-rule);border-radius:6px;padding:10px 12px}
@@ -530,5 +541,5 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-page .tp-seal{font:800 12px/26px var(--rb-sans);border-radius:50%;background:var(--rb-ink);color:var(--rb-paper);opacity:1;box-shadow:0 0 0 3px var(--rb-hi)}
 .rb-page .tp-pop{font:400 13px/1.6 var(--rb-sans);background:var(--rb-card);color:var(--rb-ink);border:1.5px solid var(--rb-ink);border-radius:var(--rb-r-lg);box-shadow:5px 5px 0 var(--rb-hi)}
 .rb-page .tp-pop h4{font:800 13.5px/1.5 var(--rb-sans)} .rb-page .tp-pop small{font-family:var(--rb-sans)}
-@media (max-width:900px){ .rb-inks{grid-template-columns:repeat(2,minmax(0,1fr))} .rb-cards,.rb-lab-2{grid-template-columns:1fr} .rb-card{min-height:0} }
-@media (max-width:720px){ .rb-lab-ab{grid-template-columns:1fr} .rb-ink{min-height:170px;padding:18px} }
+@media (max-width:900px){ .rb-inks{grid-template-columns:repeat(2,minmax(0,1fr))} .rb-cards,.rb-lab-2{grid-template-columns:minmax(0,1fr)} .rb-card{min-height:0} }
+@media (max-width:720px){ .rb-lab-ab{grid-template-columns:minmax(0,1fr)} .rb-ink{min-height:170px;padding:18px} }

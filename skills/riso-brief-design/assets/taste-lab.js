@@ -36,9 +36,15 @@
       R.svg(fig.narrow, { id: 'lab-' + tag, label: '小样里的图：四项成本各有多硬' }) + '</span></span>';
   }
   function fit() {
-    // 小样按 760px 宽排,再整体缩到按钮的宽度(字和图一起缩,比例不变)
+    // 宽屏:小样按 760px 宽排,再整体缩到按钮的宽度(字和图一起缩,比例不变)。
+    // 窄屏(按钮不到 560px)不缩:缩到手机宽度时图里的字只剩 5px,读不出来,两张也比不出差别。
+    // 改成按按钮的宽度直接排,答案句和留白换一套小的(.is-narrow),量的比例照旧
     Array.prototype.forEach.call(d.querySelectorAll('.rb-lab-s'), function (s) {
-      var w = s.parentNode.clientWidth - 2; if (w > 0) s.style.zoom = Math.min(1, w / 760).toFixed(3);
+      var w = s.parentNode.clientWidth - 2; if (w <= 0) return;
+      var narrow = w < 560;
+      s.classList.toggle('is-narrow', narrow);
+      s.style.width = narrow ? w + 'px' : '';
+      s.style.zoom = narrow ? '' : Math.min(1, w / 760).toFixed(3);
     });
   }
   var fmt = function (v) { return Math.round(v * 1000) / 1000; };

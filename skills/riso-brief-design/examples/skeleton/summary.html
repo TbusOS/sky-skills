@@ -8,7 +8,7 @@
 <meta property="og:title" content="5 月 10 日的版本还发不发 · 周会纪要">
 <meta property="og:description" content="这是一页最小的 Riso Brief，照着它改成你自己的。">
 <script>try{var d=document.documentElement,t=localStorage.getItem('riso-brief-theme'),l=localStorage.getItem('riso-brief-lang');if(t)d.setAttribute('data-theme',t);if(l)d.setAttribute('data-lang',l)}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/fonts.css">
 <style>
 /* riso-brief-design · riso-brief.css
  *
@@ -30,7 +30,7 @@
   --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
   --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
   /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
-  --rb-tint-base:.12; --rb-hi-mix:330%;
+  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
   /* 字 */
   --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -54,7 +54,7 @@
   --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
   --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
   --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
-  --rb-tint-base:.2; --rb-hi-mix:80%;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
@@ -65,12 +65,13 @@
   --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
   --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
   --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
-  --rb-tint-base:.2; --rb-hi-mix:80%;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }
 /* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
 :root,.rb-scope{
-  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
   --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
   --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
@@ -78,6 +79,9 @@
   --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
   --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
 }
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
 
 /* ── 2 figure classes ─────────────────────────────────────────────────── */
 .rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
@@ -111,10 +115,13 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-page a:hover{color:var(--rb-blue-ink)}
 .rb-page :focus-visible{outline:2px solid var(--rb-blue);outline-offset:3px;border-radius:2px}
 :where(.rb-page) button{font:inherit;color:inherit;cursor:pointer}
-.rb-page code{font:500 .9em var(--rb-mono);background:var(--rb-ink-t);padding:.1em .35em;border-radius:3px}
+.rb-page code{font:500 .9em var(--rb-mono);color:var(--rb-ink-2);background:var(--rb-ink-t);padding:.1em .35em;border-radius:3px}
 .rb-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(20px,4vw,48px)}
 .rb-wrap--narrow{max-width:860px}
 .rb-num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* 标题只在标点和空格处换行:「倾向一 / 条」「原 / 来怎么打算」这种从词中间断开的,读的人要回头拼。
+   一段里没有标点又排不下时,overflow-wrap 照样能断,不会撑出横滚 */
+.rb-page :is(h1,h2,h3,h4,.rb-fig-t,.rb-ask .t){word-break:keep-all;overflow-wrap:anywhere}
 .rb-mono{font-family:var(--rb-mono);font-size:.92em;letter-spacing:0}
 [data-lang="en"] .lang-zh,[data-lang="zh"] .lang-en,html:not([data-lang]) .lang-en{display:none}
 
@@ -424,7 +431,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   .rb-body>*{max-width:min(var(--rb-measure),calc(100% - var(--rb-note-w) - var(--rb-col-gap)))}
 }
 @media (max-width:1179.9px){
-  .rb-topnav{display:flex}
+  /* 窄屏顶栏放不下全部节名:能左右滑,右边缘淡出,看得出后面还有,而不是被按钮切掉半个字 */
+  .rb-topnav{display:flex;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:20px}
   .rb-crumb span:nth-child(n+2){display:none}
   /* 没有页边了:出处收起来,点角标在段落下面展开 */
   .rb-sn{float:none;display:none;width:auto;margin:10px 0 6px;background:var(--rb-hi-t)}
@@ -485,7 +493,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-inks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:var(--rb-r-lg);overflow:hidden}
 .rb-ink{padding:22px 22px 24px;min-height:228px;display:flex;flex-direction:column;gap:6px}
 .rb-ink b{font:900 22px/1.2 var(--rb-sans);letter-spacing:-.01em}
-.rb-ink code{background:none;padding:0;font:500 12px/1.4 var(--rb-mono)}
+.rb-ink code{background:none;padding:0;color:inherit;font:500 12px/1.4 var(--rb-mono)}
 .rb-ink span{font:800 15px/1.5 var(--rb-sans);margin-top:auto}
 .rb-ink em{font:500 13px/1.6 var(--rb-sans);font-style:normal}
 .rb-ink[data-c="blue"]{background:var(--rb-blue);color:var(--rb-on-blue)}
@@ -505,7 +513,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-term .c{opacity:.6;font-family:var(--rb-sans)}
 .rb-use{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin:calc(var(--rb-gap)*2) 0 calc(var(--rb-gap)*-.4);font:500 13.5px/1.6 var(--rb-sans);color:var(--rb-ink-2)}
 .rb-use code{font-weight:600;color:var(--rb-ink)}
-.rb-lab{display:grid;gap:26px}
+.rb-lab{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
 .rb-lab-q{margin:0;font:800 18px/1.5 var(--rb-sans);color:var(--rb-ink)}
 .rb-lab-ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .rb-lab-ab button,.rb-lab-mine{display:block;width:100%;text-align:left;background:var(--rb-card);border:1.5px solid var(--rb-rule);border-radius:var(--rb-r-lg);padding:0;overflow:hidden;position:relative}
@@ -520,6 +528,9 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-lab-note{display:block;background:var(--rb-blue-t);border-radius:var(--rb-r-lg);padding:16px 20px 18px;font:400 .94em/1.7 var(--rb-sans)}
 .rb-lab-note b{display:block;color:var(--rb-blue-ink);font-weight:800;margin-bottom:4px}
 .rb-lab-s .rb-svg{display:block;width:100%;height:auto}
+.rb-lab-s.is-narrow{padding:calc(22px*var(--rb-air)) 18px calc(22px*var(--rb-air))}
+.rb-lab-s.is-narrow .rb-lab-ans{font-size:calc(38px*var(--rb-answer-scale))}
+.rb-lab-s.is-narrow .rb-lab-row{grid-template-columns:minmax(0,1fr)}
 .rb-lab-2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .rb-lab-say{display:flex;gap:8px}
 .rb-lab-say input{flex:1;min-width:0;font:400 15px/1.4 var(--rb-sans);color:var(--rb-ink);background:var(--rb-card);border:1.5px solid var(--rb-rule);border-radius:6px;padding:10px 12px}
@@ -542,8 +553,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-page .tp-seal{font:800 12px/26px var(--rb-sans);border-radius:50%;background:var(--rb-ink);color:var(--rb-paper);opacity:1;box-shadow:0 0 0 3px var(--rb-hi)}
 .rb-page .tp-pop{font:400 13px/1.6 var(--rb-sans);background:var(--rb-card);color:var(--rb-ink);border:1.5px solid var(--rb-ink);border-radius:var(--rb-r-lg);box-shadow:5px 5px 0 var(--rb-hi)}
 .rb-page .tp-pop h4{font:800 13.5px/1.5 var(--rb-sans)} .rb-page .tp-pop small{font-family:var(--rb-sans)}
-@media (max-width:900px){ .rb-inks{grid-template-columns:repeat(2,minmax(0,1fr))} .rb-cards,.rb-lab-2{grid-template-columns:1fr} .rb-card{min-height:0} }
-@media (max-width:720px){ .rb-lab-ab{grid-template-columns:1fr} .rb-ink{min-height:170px;padding:18px} }
+@media (max-width:900px){ .rb-inks{grid-template-columns:repeat(2,minmax(0,1fr))} .rb-cards,.rb-lab-2{grid-template-columns:minmax(0,1fr)} .rb-card{min-height:0} }
+@media (max-width:720px){ .rb-lab-ab{grid-template-columns:minmax(0,1fr)} .rb-ink{min-height:170px;padding:18px} }
 
 </style>
 </head>
@@ -562,7 +573,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   <div class="rb-hero-mid"><div>
     <p class="rb-lead">412 条用例里失败 9 条，通过率 97.8%。说好的线是失败不超过 4 条。失败里有 5 条是同一个问题：导入超过 2 万行的表格会崩。<b>这一条不修，老客户升级以后第一件事就会撞上。</b></p>
     <dl class="rb-meta"><dt>整理</dt><dd>林见微，5 月 6 日</dd><dt>依据</dt><dd>5 月 5 日的测试报告，周会录音</dd><dt>没做</dt><dd>没有问销售推迟的影响</dd></dl>
-    <div class="rb-assay" id="assay"><h3><span class="lang-zh">这一页的话有多硬</span><span class="lang-en">How firm this page is</span> · <span class="lang-zh">共 2 处出处</span><span class="lang-en">2 sourced claims</span></h3><div class="rb-assay-bar" role="img" aria-label="书面 1，对方自述 1"><i class="rb-g-doc" style="flex:1"></i><i class="rb-g-self" style="flex:1"></i></div><ul><li><span class="rb-ref" data-g="doc"></span><span class="lang-zh">书面</span><span class="lang-en">Written</span><b>1</b></li><li><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span><b>1</b></li></ul></div>
+    <div class="rb-assay" id="assay"><h3><span class="lang-zh">这一页的话有多硬</span><span class="lang-en">How firm this page is</span> · <span class="lang-zh">共 2 条出处</span><span class="lang-en">2 sourced claims</span></h3><div class="rb-assay-bar" role="img" aria-label="书面 1，对方自述 1"><i class="rb-g-doc" style="flex:1"></i><i class="rb-g-self" style="flex:1"></i></div><ul><li><span class="rb-ref" data-g="doc"></span><span class="lang-zh">书面</span><span class="lang-en">Written</span><b>1</b></li><li><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span><b>1</b></li></ul></div>
   </div><aside class="rb-ask" data-state="proposed" aria-labelledby="ask-h"><h2 id="ask-h"><span class="lang-zh">要你定的 1 件事</span><span class="lang-en">1 decisions for you</span></h2><p class="rb-ask-sub">建议是整理人提的，还没人定。点进去看依据。</p><ol><li><i aria-hidden="true">1</i><a href="#decide-1"><span class="t">按期发，还是推迟到 5 月 17 日</span><span class="a"><span class="lang-zh">建议</span><span class="lang-en">Advice</span>：<b>推迟 7 天，只修两类问题</b></span></a><span class="d">5 月 7 日 <span class="lang-zh">前</span><span class="lang-en"></span></span></li></ol></aside></div>
   <nav class="rb-counts" style="--n:4" aria-label="这一页有什么"><a href="#summary" data-c="v"><b>1<small>条</small></b><span>已经定了</span></a><a href="#decide"><b>1<small>件</small></b><span>要你定</span></a><a href="#summary" data-c="c"><b>1<small>条</small></b><span>还没讲通</span></a><a href="#todo"><b>3<small>条</small></b><span>待办，<em>1 条没人领或没日期</em></span></a></nav>
   <p class="rb-cut"><span class="lang-zh">读到这里够做决定，下面是依据</span><span class="lang-en">Enough to decide. The evidence follows.</span></p>
@@ -588,7 +599,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   <div class="rb-body">
 <p>发版前说好的线是失败用例不超过 4 条。现在是 9 条。</p>
 <div class="rb-wide"><figure class="rb-figure" id="fig-line" data-type="threshold"><h3 class="rb-fig-t">失败的用例比说好的线多 5 条</h3><svg class="rb-svg rb-fig-w" viewBox="0 0 880 86" width="880" height="86" role="img" id="f-line" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="880" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="34" font-size="14" class="w7">失败的用例</text><text x="0" y="54" font-size="12" class="t3">说好不超过 4 条</text><text x="880" y="38" font-size="20" class="w9 tight tc" text-anchor="end" data-v="5">已过线 5<tspan class="w5" font-size="13"> 条</tspan></text><text x="880" y="58" font-size="12" class="t3" text-anchor="end">超过 41.7%</text><rect x="222" y="30" width="500" height="12" rx="3" class="ft"/><rect x="472" y="30" width="250" height="12" rx="3" class="fct"/><rect x="472" y="30" width="131.58" height="12" rx="3" class="fc" data-pt="1"/><line x1="472" y1="20" x2="472" y2="52" class="sk" stroke-width="2.5"/><circle cx="603.58" cy="36" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="603.58" y="20" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="472" y="67" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="722" y="20" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="84" x2="880" y2="84" class="sr" stroke-width="1"/></svg><svg class="rb-svg rb-fig-n" viewBox="0 0 340 106" width="340" height="106" role="img" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="340" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="24" font-size="14" class="w7">失败的用例</text><text x="340" y="25" font-size="15" class="w9 tc" text-anchor="end" data-v="5">已过线 5 条</text><text x="0" y="96" font-size="12" class="t3">说好不超过 4 条</text><rect x="8" y="56" width="324" height="12" rx="3" class="ft"/><rect x="170" y="56" width="162" height="12" rx="3" class="fct"/><rect x="170" y="56" width="85.26" height="12" rx="3" class="fc" data-pt="1"/><line x1="170" y1="46" x2="170" y2="78" class="sk" stroke-width="2.5"/><circle cx="255.26" cy="62" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="255.26" y="46" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="170" y="93" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="332" y="46" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="104" x2="340" y2="104" class="sr" stroke-width="1"/></svg><figcaption><span class="rb-rd"><span class="lang-zh">怎么看</span><span class="lang-en">Read</span></span>竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。</figcaption></figure></div>
-<div class="rb-wide"><table class="rb-tbl is-cards"><thead><tr><th scope="col">失败在哪</th><th scope="col" class="n">条数</th></tr></thead><tbody><tr class="is-warn"><th scope="row">导入超过 2 万行的表格</th><td class="n" data-l="条数">5</td></tr><tr><th scope="row">断网以后恢复同步</th><td class="n" data-l="条数">3</td></tr><tr><th scope="row">旧版本数据升级</th><td class="n" data-l="条数">1</td></tr></tbody></table><p class="rb-tbl-note">合计 9 条。数来自 5 月 5 日的测试报告。</p></div>
+<div class="rb-wide"><table class="rb-tbl is-cards"><thead><tr><th scope="col">失败在哪</th><th scope="col" class="n">条数</th></tr></thead><tbody><tr class="is-warn"><th scope="row">导入超过 2 万行的表格</th><td class="n" data-l="条数"><span>5</span></td></tr><tr><th scope="row">断网以后恢复同步</th><td class="n" data-l="条数"><span>3</span></td></tr><tr><th scope="row">旧版本数据升级</th><td class="n" data-l="条数"><span>1</span></td></tr></tbody></table><p class="rb-tbl-note">合计 9 条。数来自 5 月 5 日的测试报告。</p></div>
 <div class="rb-wide"><ul class="rb-flips"><li><div class="if"><em><span class="lang-zh">如果</span><span class="lang-en">If</span></em>5 月 12 日导入崩溃还没修完</div><div class="arr"><svg viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7H32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M39 7L30 2V12Z" fill="currentColor"/></svg></div><div class="then"><em><span class="lang-zh">那么</span><span class="lang-en">Then</span></em>再推一周，并且通知销售</div><span class="by">5 月 12 日</span></li></ul></div>
   </div>
 </section>
