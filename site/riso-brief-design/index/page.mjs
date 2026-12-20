@@ -44,7 +44,7 @@ const lab = `<div class="rb-lab">
   <div class="rb-lab-ab"><button type="button" id="taste-a" aria-label="选 A"></button><button type="button" id="taste-b" aria-label="选 B"></button></div>
   <div class="rb-lab-2">
     <div>
-      <h4 class="rb-lab-h"><span class="lang-zh">也可以直接说</span><span class="lang-en">Or just say it</span></h4>
+      <h3 class="rb-lab-h"><span class="lang-zh">也可以直接说</span><span class="lang-en">Or just say it</span></h3>
       <p class="rb-lab-hint"><span class="lang-zh">认得「太密」「标题太大」「图里的字太小」「出处太碍事」这一类说法。</span><span class="lang-en">It knows phrases like "too dense", "headline too big", "labels too small".</span></p>
       <div class="rb-lab-say"><input id="taste-say" type="text" aria-label="说一句你的感受"><button type="button" class="rb-btn" id="taste-say-go"><span class="lang-zh">记下</span><span class="lang-en">Record</span></button></div>
       <p class="rb-lab-heard" id="taste-heard" aria-live="polite"></p>

@@ -108,7 +108,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 var(--rb-body)/1.8 var(--rb-sans);
+/* text-wrap:pretty 往下继承:段尾不留一个字或半个数(「…放到」下一行只剩「2,240」那种) */
+body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 var(--rb-body)/1.8 var(--rb-sans);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .rb-page ::selection{background:var(--rb-hi);color:var(--rb-on-hi)}
 .rb-page a{color:inherit;text-decoration-color:var(--rb-blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
@@ -158,10 +159,14 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 /* 字号有两个上限:屏宽的一个比例,和「最长的一段刚好排满一行」。--rb-seg 是最长一段的字数,渲染时算好写在标签上 */
 .rb-answer{margin:clamp(12px,1.6vw,20px) 0 0;font:900 max(26px,min(calc(clamp(40px,7.7vw,112px)*var(--rb-answer-scale)),calc((100vw - 2*clamp(20px,4vw,48px))/var(--rb-seg,10))))/1.08 var(--rb-sans);letter-spacing:-.035em}
 .rb-answer .seg{display:inline-block;white-space:nowrap}
-.rb-answer .pt{margin-right:-.42em}
-.rb-answer .seg:last-child .pt:last-child{margin-right:0}
-.rb-answer mark{background:none;color:inherit;position:relative;z-index:0;padding:0 .05em;margin:0 -.01em}
-.rb-answer mark::before{content:"";position:absolute;inset:.15em 0 .03em;background:var(--rb-hi);z-index:-1;border-radius:.045em}
+/* 答案句里的标点用字体自带的紧排字形(palt):逗号贴住前一个字,只占半个字宽。
+   试过 halt,也是半个字宽,但逗号落在这半格中间,112px 下看着像「天 ,要」。
+   更早是给标点包一层再用负边距收,字形冲出盒子,评审工具量 scrollWidth 算成溢出 */
+.rb-answer{font-feature-settings:"palt"}
+/* 垫黄的那几个字做成 inline-block:行内元素的盒子按字体的上下伸量算,比 1.08 的行高高出四成,
+   黄块会压到下一行字的头顶。inline-block 的盒子就是这一行的行高,黄块只铺满这一行 */
+.rb-answer mark{display:inline-block;background:none;color:inherit;position:relative;z-index:0;padding:0 .05em;margin:0 -.01em}
+.rb-answer mark::before{content:"";position:absolute;inset:0;background:var(--rb-hi);z-index:-1;border-radius:.045em}
 .rb-hero[data-state="proposed"] .rb-answer mark{color:var(--rb-on-hi)}
 .rb-hero[data-state="decided"] .rb-answer mark{color:var(--rb-on-violet)}
 .rb-hero[data-state="decided"] .rb-answer mark::before{background:var(--rb-violet)}
@@ -172,7 +177,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-meta dt{font-weight:700;color:var(--rb-ink);white-space:nowrap}.rb-meta dd{margin:0}
 /* 成色条(带字的那一份) */
 .rb-assay{margin-top:calc(var(--rb-gap)*1.4);max-width:34em}
-.rb-assay h3{margin:0 0 10px;font:700 12.5px/1.3 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
+.rb-assay h2{margin:0 0 10px;font:700 12.5px/1.3 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
 .rb-assay-bar{display:flex;height:12px;gap:2px}
 .rb-assay-bar i{display:block;border-radius:2px;min-width:6px}
 .rb-assay-bar .rb-g-infer,.rb-assay-bar .rb-g-relay{background:none}
@@ -272,8 +277,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 /* 提示框:两种。weak = 最弱的一步(印珊瑚),note = 要记住的(印蓝) */
 .rb-callout{margin:calc(var(--rb-gap)*1.3) 0;padding:18px 22px 20px;border-radius:var(--rb-r-lg);background:var(--rb-blue-t)}
 .rb-callout[data-k="weak"]{background:var(--rb-coral-t)}
-.rb-callout h4{margin:0 0 6px;font:900 15px/1.4 var(--rb-sans);display:flex;gap:8px;align-items:center}
-.rb-callout[data-k="weak"] h4{color:var(--rb-coral-ink)} .rb-callout[data-k="note"] h4{color:var(--rb-blue-ink)}
+.rb-callout h3{margin:0 0 6px;font:900 15px/1.4 var(--rb-sans);display:flex;gap:8px;align-items:center}
+.rb-callout[data-k="weak"] h3{color:var(--rb-coral-ink)} .rb-callout[data-k="note"] h3{color:var(--rb-blue-ink)}
 .rb-callout p{margin:0;color:var(--rb-ink);font-size:.96em}.rb-callout p+p{margin-top:.5em}
 
 /* 图 */
@@ -364,7 +369,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 
 /* 风险 */
 .rb-risks{list-style:none;margin:0;padding:0}
-.rb-risks li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:0 16px;padding:var(--rb-row) 0;border-top:1px solid var(--rb-rule);align-items:baseline}
+/* 最后一栏定宽:写 auto 的话每一行各算各的,中间那栏的右边线一行一个样 */
+.rb-risks li{display:grid;grid-template-columns:84px minmax(0,1fr) 128px;gap:0 16px;padding:var(--rb-row) 0;border-top:1px solid var(--rb-rule);align-items:baseline}
 .rb-risks li:last-child{border-bottom:1px solid var(--rb-rule)}
 .rb-risks .lv{display:flex;gap:3px;align-items:center;font:700 12.5px/1 var(--rb-sans)}
 .rb-risks .lv i{display:block;width:8px;height:16px;border-radius:2px;background:var(--rb-track)}
@@ -457,9 +463,12 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   .rb-pf-p:nth-last-child(-n+3){border-bottom:1px solid var(--rb-rule)} .rb-pf-p:nth-last-child(-n+2){border-bottom:0}
   .rb-flips li{grid-template-columns:1fr;gap:8px 0}.rb-flips .arr{transform:rotate(90deg);width:14px;height:22px;margin-left:8px}.rb-flips .arr svg{width:22px}
 }
-/* 图在手机上换成另画的一张窄版,不是把宽版缩小,也不用横着滑 */
-@media (max-width:720px){
+/* 图在窄屏上换成另画的一张窄版,不是把宽版缩小,也不用横着滑。
+   分界 830:宽版 880 里最小的字 11px,图框窄到 720 以下就不到 9px(768 宽的屏上图框 664,量得 8.3px) */
+@media (max-width:829.9px){
   .rb-fig-w{display:none} .rb-fig-n{display:block;max-width:440px}
+}
+@media (max-width:720px){
   .rb-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rb-counts a{padding:14px 12px 18px 16px;border-top:1px solid var(--rb-rule)}
   .rb-counts a:nth-child(-n+2){border-top:0} .rb-counts a:nth-child(odd){padding-left:0;border-left:0}
@@ -572,11 +581,11 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 <main>
 <section class="rb-hero" id="top" data-state="proposed"><div class="rb-wrap">
   <h1 class="rb-q"><span class="rb-q-tag" aria-hidden="true"><span class="lang-zh">问</span><span class="lang-en">Q</span></span><span>5 月 10 日的版本，还按期发吗？</span></h1>
-  <p class="rb-answer" style="--rb-seg:7"><span class="seg">建议<mark>推迟一周</mark><span class="pt">，</span></span><wbr><span class="seg">先修导入崩溃<span class="pt">。</span></span></p>
+  <p class="rb-answer" style="--rb-seg:7"><span class="seg">建议<mark>推迟一周</mark>，</span><wbr><span class="seg">先修导入崩溃。</span></p>
   <div class="rb-hero-mid"><div>
     <p class="rb-lead">412 条用例里失败 9 条，通过率 97.8%。说好的线是失败不超过 4 条。失败里有 5 条是同一个问题：导入超过 2 万行的表格会崩。<b>这一条不修，老客户升级以后第一件事就会撞上。</b></p>
     <dl class="rb-meta"><dt>整理</dt><dd>林见微，5 月 6 日</dd><dt>依据</dt><dd>5 月 5 日的测试报告，周会录音</dd><dt>没做</dt><dd>没有问销售推迟的影响</dd></dl>
-    <div class="rb-assay" id="assay"><h3><span class="lang-zh">这一页的话有多硬</span><span class="lang-en">How firm this page is</span> · <span class="lang-zh">共 2 条出处</span><span class="lang-en">2 sourced claims</span></h3><div class="rb-assay-bar" role="img" aria-label="书面 1，对方自述 1"><i class="rb-g-doc" style="flex:1"></i><i class="rb-g-self" style="flex:1"></i></div><ul><li><span class="rb-ref" data-g="doc"></span><span class="lang-zh">书面</span><span class="lang-en">Written</span><b>1</b></li><li><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span><b>1</b></li></ul></div>
+    <div class="rb-assay" id="assay"><h2><span class="lang-zh">这一页的话有多硬</span><span class="lang-en">How firm this page is</span> · <span class="lang-zh">共 2 条出处</span><span class="lang-en">2 sourced claims</span></h2><div class="rb-assay-bar" role="img" aria-label="书面 1，对方自述 1"><i class="rb-g-doc" style="flex:1"></i><i class="rb-g-self" style="flex:1"></i></div><ul><li><span class="rb-ref" data-g="doc"></span><span class="lang-zh">书面</span><span class="lang-en">Written</span><b>1</b></li><li><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span><b>1</b></li></ul></div>
   </div><aside class="rb-ask" data-state="proposed" aria-labelledby="ask-h"><h2 id="ask-h"><span class="lang-zh">要你定的 1 件事</span><span class="lang-en">1 decisions for you</span></h2><p class="rb-ask-sub">建议是整理人提的，还没人定。点进去看依据。</p><ol><li><i aria-hidden="true">1</i><a href="#decide-1"><span class="t">按期发，还是推迟到 5 月 17 日</span><span class="a"><span class="lang-zh">建议</span><span class="lang-en">Advice</span>：<b>推迟 7 天，只修两类问题</b></span></a><span class="d">5 月 7 日 <span class="lang-zh">前</span><span class="lang-en"></span></span></li></ol></aside></div>
   <nav class="rb-counts" style="--n:4" aria-label="这一页有什么"><a href="#summary" data-c="v"><b>1<small>条</small></b><span>已经定了</span></a><a href="#decide"><b>1<small>件</small></b><span>要你定</span></a><a href="#summary" data-c="c"><b>1<small>条</small></b><span>还没讲通</span></a><a href="#todo"><b>3<small>条</small></b><span>待办，<em>1 条没人领或没日期</em></span></a></nav>
   <p class="rb-cut"><span class="lang-zh">读到这里够做决定，下面是依据</span><span class="lang-en">Enough to decide. The evidence follows.</span></p>
@@ -601,7 +610,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   <header class="rb-sec-h"><p class="rb-sec-k"><span class="rb-sec-n" aria-hidden="true">03</span>依据</p><h2>失败的 9 条里，5 条是同一个问题</h2></header>
   <div class="rb-body">
 <p>发版前说好的线是失败用例不超过 4 条。现在是 9 条。</p>
-<div class="rb-wide"><figure class="rb-figure" id="fig-line" data-type="threshold"><h3 class="rb-fig-t">失败的用例比说好的线多 5 条</h3><svg class="rb-svg rb-fig-w" viewBox="0 0 880 86" width="880" height="86" role="img" id="f-line" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="880" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="34" font-size="14" class="w7">失败的用例</text><text x="0" y="54" font-size="12" class="t3">说好不超过 4 条</text><text x="880" y="38" font-size="20" class="w9 tight tc" text-anchor="end" data-v="5">已过线 5<tspan class="w5" font-size="13"> 条</tspan></text><text x="880" y="58" font-size="12" class="t3" text-anchor="end">超过 41.7%</text><rect x="222" y="30" width="500" height="12" rx="3" class="ft"/><rect x="472" y="30" width="250" height="12" rx="3" class="fct"/><rect x="472" y="30" width="131.58" height="12" rx="3" class="fc" data-pt="1"/><line x1="472" y1="20" x2="472" y2="52" class="sk" stroke-width="2.5"/><circle cx="603.58" cy="36" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="603.58" y="20" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="472" y="67" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="722" y="20" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="84" x2="880" y2="84" class="sr" stroke-width="1"/></svg><svg class="rb-svg rb-fig-n" viewBox="0 0 340 106" width="340" height="106" role="img" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="340" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="24" font-size="14" class="w7">失败的用例</text><text x="340" y="25" font-size="15" class="w9 tc" text-anchor="end" data-v="5">已过线 5 条</text><text x="0" y="96" font-size="12" class="t3">说好不超过 4 条</text><rect x="8" y="56" width="324" height="12" rx="3" class="ft"/><rect x="170" y="56" width="162" height="12" rx="3" class="fct"/><rect x="170" y="56" width="85.26" height="12" rx="3" class="fc" data-pt="1"/><line x1="170" y1="46" x2="170" y2="78" class="sk" stroke-width="2.5"/><circle cx="255.26" cy="62" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="255.26" y="46" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="170" y="93" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="332" y="46" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="104" x2="340" y2="104" class="sr" stroke-width="1"/></svg><figcaption><span class="rb-rd"><span class="lang-zh">怎么看</span><span class="lang-en">Read</span></span>竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。</figcaption></figure></div>
+<div class="rb-wide"><figure class="rb-figure" id="fig-line" data-type="threshold"><h3 class="rb-fig-t">失败的用例比说好的线多 5 条</h3><svg class="rb-svg rb-fig-w" viewBox="0 0 880 86" width="880" height="86" role="img" id="f-line" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="880" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="34" font-size="14" class="w7">失败的用例</text><text x="0" y="54" font-size="12" class="t3">说好不超过 4 条</text><text x="880" y="38" font-size="20" class="w9 tight tc" text-anchor="end" data-v="5">已过线 5<tspan class="w5" font-size="13"> 条</tspan></text><text x="880" y="58" font-size="12" class="t3" text-anchor="end">超过 41.7%</text><rect x="222" y="30" width="500" height="12" rx="3" class="ft"/><rect x="472" y="30" width="250" height="12" rx="3" class="fct"/><rect x="472" y="30" width="131.58" height="12" rx="3" class="fc" data-pt="1"/><line x1="472" y1="20" x2="472" y2="52" class="sk" stroke-width="2.5"/><circle cx="603.58" cy="36" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="603.58" y="20" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="472" y="67" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="722" y="20" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="84" x2="880" y2="84" class="sr" stroke-width="1"/></svg><svg class="rb-svg rb-fig-n" viewBox="0 0 340 120" width="340" height="120" role="img" aria-label="失败的用例比说好的线多 5 条。竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。" data-pts="2"><line x1="0" y1="0" x2="340" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="24" font-size="14" class="w7">失败的用例</text><text x="340" y="25" font-size="15" class="w9 tc" text-anchor="end" data-v="5">已过线 5 条</text><text x="0" y="110" font-size="12" class="t3">说好不超过 4 条</text><rect x="8" y="56" width="324" height="12" rx="3" class="ft"/><rect x="170" y="56" width="162" height="12" rx="3" class="fct"/><rect x="170" y="56" width="85.26" height="12" rx="3" class="fc" data-pt="1"/><line x1="170" y1="46" x2="170" y2="78" class="sk" stroke-width="2.5"/><circle cx="255.26" cy="62" r="8" class="fcard sc" stroke-width="3" data-pt="1"/><text x="255.26" y="46" font-size="12" class="w7 tc" text-anchor="middle" data-v="9">9</text><text x="170" y="93" font-size="12" class="w7" text-anchor="middle" data-v="4">线 4</text><text x="332" y="46" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="118" x2="340" y2="118" class="sr" stroke-width="1"/></svg><figcaption><span class="rb-rd"><span class="lang-zh">怎么看</span><span class="lang-en">Read</span></span>竖线是发版前说好的线，圆点是现在的数。过了线的一侧垫珊瑚。</figcaption></figure></div>
 <div class="rb-wide"><table class="rb-tbl is-cards"><thead><tr><th scope="col">失败在哪</th><th scope="col" class="n">条数</th></tr></thead><tbody><tr class="is-warn"><th scope="row">导入超过 2 万行的表格</th><td class="n" data-l="条数"><span>5</span></td></tr><tr><th scope="row">断网以后恢复同步</th><td class="n" data-l="条数"><span>3</span></td></tr><tr><th scope="row">旧版本数据升级</th><td class="n" data-l="条数"><span>1</span></td></tr></tbody></table><p class="rb-tbl-note">合计 9 条。数来自 5 月 5 日的测试报告。</p></div>
 <div class="rb-wide"><ul class="rb-flips"><li><div class="if"><em><span class="lang-zh">如果</span><span class="lang-en">If</span></em>5 月 12 日导入崩溃还没修完</div><div class="arr"><svg viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7H32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M39 7L30 2V12Z" fill="currentColor"/></svg></div><div class="then"><em><span class="lang-zh">那么</span><span class="lang-en">Then</span></em>再推一周，并且通知销售</div><span class="by">5 月 12 日</span></li></ul></div>
   </div>

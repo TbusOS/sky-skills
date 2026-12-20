@@ -48,7 +48,7 @@
         if (i.note) c.t(cx, yb + 43, i.note, { size: c.fs2, cls: 't3', a: 'middle' });
       });
       c.l(0, y0, c.W, y0, 'sk', 2);
-      c.t(0, y0 - 40, s.limit.label, { size: c.fs, cls: 't2 w5' });
+      c.t(0, y0 - 46, s.limit.label, { size: c.fs, cls: 't2 w5' });
       c.num(0, y0 - 12, lim, { size: c.fs + 11, cls: 'w9 tight' });
       if (s.unit) c.t(0, y0 + 22, '单位:' + s.unit, { size: c.fs2, cls: 't3' });
     } else {
@@ -143,11 +143,11 @@
       gradeBar(c, x, by, w, bh, g.g, { pt: 1 });
       if (w > (c.narrow ? 52 : 76)) {
         c.t(x, by + bh + 20, G[g.g].zh, { size: c.fs2, cls: 'w7' + (G[g.g].hard ? '' : ' tc') });
-        c.num(x, by + bh + 42, g.sum, { size: c.fs + (c.narrow ? 4 : 7), cls: 'w9 tight' + (G[g.g].hard ? '' : ' tc') });
+        c.num(x, by + bh + 47, g.sum, { size: c.fs + (c.narrow ? 4 : 7), cls: 'w9 tight' + (G[g.g].hard ? '' : ' tc') });
       }
       x += w + gap; if (G[g.g].hard) hx1 = x - gap;
     });
-    var y = by + bh + 64;
+    var y = by + bh + 69;
     if (hx1 > 0 && hx1 < c.W - 4) {
       c.l(0, y, hx1, y, 'sk', 2); c.l(hx1 + gap, y, c.W, y, 'sc', 2);
       var a = '能直接拿去签 ' + facts.hardPct + '%', b = '下单前要换成书面 ' + facts.softPct + '%';

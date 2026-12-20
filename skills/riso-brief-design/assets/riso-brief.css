@@ -96,7 +96,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 var(--rb-body)/1.8 var(--rb-sans);
+/* text-wrap:pretty 往下继承:段尾不留一个字或半个数(「…放到」下一行只剩「2,240」那种) */
+body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 var(--rb-body)/1.8 var(--rb-sans);
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .rb-page ::selection{background:var(--rb-hi);color:var(--rb-on-hi)}
 .rb-page a{color:inherit;text-decoration-color:var(--rb-blue);text-decoration-thickness:1.5px;text-underline-offset:.22em}
@@ -146,10 +147,14 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 /* 字号有两个上限:屏宽的一个比例,和「最长的一段刚好排满一行」。--rb-seg 是最长一段的字数,渲染时算好写在标签上 */
 .rb-answer{margin:clamp(12px,1.6vw,20px) 0 0;font:900 max(26px,min(calc(clamp(40px,7.7vw,112px)*var(--rb-answer-scale)),calc((100vw - 2*clamp(20px,4vw,48px))/var(--rb-seg,10))))/1.08 var(--rb-sans);letter-spacing:-.035em}
 .rb-answer .seg{display:inline-block;white-space:nowrap}
-.rb-answer .pt{margin-right:-.42em}
-.rb-answer .seg:last-child .pt:last-child{margin-right:0}
-.rb-answer mark{background:none;color:inherit;position:relative;z-index:0;padding:0 .05em;margin:0 -.01em}
-.rb-answer mark::before{content:"";position:absolute;inset:.15em 0 .03em;background:var(--rb-hi);z-index:-1;border-radius:.045em}
+/* 答案句里的标点用字体自带的紧排字形(palt):逗号贴住前一个字,只占半个字宽。
+   试过 halt,也是半个字宽,但逗号落在这半格中间,112px 下看着像「天 ,要」。
+   更早是给标点包一层再用负边距收,字形冲出盒子,评审工具量 scrollWidth 算成溢出 */
+.rb-answer{font-feature-settings:"palt"}
+/* 垫黄的那几个字做成 inline-block:行内元素的盒子按字体的上下伸量算,比 1.08 的行高高出四成,
+   黄块会压到下一行字的头顶。inline-block 的盒子就是这一行的行高,黄块只铺满这一行 */
+.rb-answer mark{display:inline-block;background:none;color:inherit;position:relative;z-index:0;padding:0 .05em;margin:0 -.01em}
+.rb-answer mark::before{content:"";position:absolute;inset:0;background:var(--rb-hi);z-index:-1;border-radius:.045em}
 .rb-hero[data-state="proposed"] .rb-answer mark{color:var(--rb-on-hi)}
 .rb-hero[data-state="decided"] .rb-answer mark{color:var(--rb-on-violet)}
 .rb-hero[data-state="decided"] .rb-answer mark::before{background:var(--rb-violet)}
@@ -160,7 +165,7 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 .rb-meta dt{font-weight:700;color:var(--rb-ink);white-space:nowrap}.rb-meta dd{margin:0}
 /* 成色条(带字的那一份) */
 .rb-assay{margin-top:calc(var(--rb-gap)*1.4);max-width:34em}
-.rb-assay h3{margin:0 0 10px;font:700 12.5px/1.3 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
+.rb-assay h2{margin:0 0 10px;font:700 12.5px/1.3 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
 .rb-assay-bar{display:flex;height:12px;gap:2px}
 .rb-assay-bar i{display:block;border-radius:2px;min-width:6px}
 .rb-assay-bar .rb-g-infer,.rb-assay-bar .rb-g-relay{background:none}
@@ -260,8 +265,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 /* 提示框:两种。weak = 最弱的一步(印珊瑚),note = 要记住的(印蓝) */
 .rb-callout{margin:calc(var(--rb-gap)*1.3) 0;padding:18px 22px 20px;border-radius:var(--rb-r-lg);background:var(--rb-blue-t)}
 .rb-callout[data-k="weak"]{background:var(--rb-coral-t)}
-.rb-callout h4{margin:0 0 6px;font:900 15px/1.4 var(--rb-sans);display:flex;gap:8px;align-items:center}
-.rb-callout[data-k="weak"] h4{color:var(--rb-coral-ink)} .rb-callout[data-k="note"] h4{color:var(--rb-blue-ink)}
+.rb-callout h3{margin:0 0 6px;font:900 15px/1.4 var(--rb-sans);display:flex;gap:8px;align-items:center}
+.rb-callout[data-k="weak"] h3{color:var(--rb-coral-ink)} .rb-callout[data-k="note"] h3{color:var(--rb-blue-ink)}
 .rb-callout p{margin:0;color:var(--rb-ink);font-size:.96em}.rb-callout p+p{margin-top:.5em}
 
 /* 图 */
@@ -352,7 +357,8 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
 
 /* 风险 */
 .rb-risks{list-style:none;margin:0;padding:0}
-.rb-risks li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:0 16px;padding:var(--rb-row) 0;border-top:1px solid var(--rb-rule);align-items:baseline}
+/* 最后一栏定宽:写 auto 的话每一行各算各的,中间那栏的右边线一行一个样 */
+.rb-risks li{display:grid;grid-template-columns:84px minmax(0,1fr) 128px;gap:0 16px;padding:var(--rb-row) 0;border-top:1px solid var(--rb-rule);align-items:baseline}
 .rb-risks li:last-child{border-bottom:1px solid var(--rb-rule)}
 .rb-risks .lv{display:flex;gap:3px;align-items:center;font:700 12.5px/1 var(--rb-sans)}
 .rb-risks .lv i{display:block;width:8px;height:16px;border-radius:2px;background:var(--rb-track)}
@@ -445,9 +451,12 @@ body.rb-page{margin:0;background:var(--rb-paper);color:var(--rb-ink);font:400 va
   .rb-pf-p:nth-last-child(-n+3){border-bottom:1px solid var(--rb-rule)} .rb-pf-p:nth-last-child(-n+2){border-bottom:0}
   .rb-flips li{grid-template-columns:1fr;gap:8px 0}.rb-flips .arr{transform:rotate(90deg);width:14px;height:22px;margin-left:8px}.rb-flips .arr svg{width:22px}
 }
-/* 图在手机上换成另画的一张窄版,不是把宽版缩小,也不用横着滑 */
-@media (max-width:720px){
+/* 图在窄屏上换成另画的一张窄版,不是把宽版缩小,也不用横着滑。
+   分界 830:宽版 880 里最小的字 11px,图框窄到 720 以下就不到 9px(768 宽的屏上图框 664,量得 8.3px) */
+@media (max-width:829.9px){
   .rb-fig-w{display:none} .rb-fig-n{display:block;max-width:440px}
+}
+@media (max-width:720px){
   .rb-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rb-counts a{padding:14px 12px 18px 16px;border-top:1px solid var(--rb-rule)}
   .rb-counts a:nth-child(-n+2){border-top:0} .rb-counts a:nth-child(odd){padding-left:0;border-left:0}

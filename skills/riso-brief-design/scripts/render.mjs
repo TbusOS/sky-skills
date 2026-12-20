@@ -153,7 +153,7 @@ B.fig = (b, c) => c.figure(b.id, b.caption);
 // 引原话:名字在上,原话原样
 B.quote = (b, c) => `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`;
 // weak = 最弱的一步;note = 要记住的
-B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h4>${c.inline(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h4>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
+B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h3>${c.inline(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h3>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
 B.weak = (b, c) => B.callout({ ...b, kind: 'weak' }, c);
 B.note = (b, c) => B.callout({ ...b, kind: 'note' }, c);
 B.list = (b, c) => {
@@ -236,7 +236,7 @@ const FULLW = { ',': '，', '.': '。', ';': '；', ':': '：', '!': '！', '?':
 // 答案句里夹着 == 和 | 两种记号,汉字旁的半角标点先在这里换成全角(整页最后那一遍换不到记号旁边的)
 const answerZh = s => String(s).replace(/(?<=[\u2e80-\u9fff](?:==)?)[,.;:!?](?!\d)/g, m => FULLW[m]);
 function answerHtml(s, c) {
-  return answerZh(s).split('|').map(seg => `<span class="seg">${c.inline(seg).replace(/<span class="rb-hl">([^<]*)<\/span>/g, '<mark>$1</mark>').replace(new RegExp(`([${PT}])(?=[^<>]*(?:<|$))`, 'g'), '<span class="pt">$1</span>')}</span>`).join('<wbr>');
+  return answerZh(s).split('|').map(seg => `<span class="seg">${c.inline(seg).replace(/<span class="rb-hl">([^<]*)<\/span>/g, '<mark>$1</mark>')}</span>`).join('<wbr>');
 }
 // 答案句最长的一段有几个字宽(标点收紧过,按 0.6 个字算),留 4% 的余量
 const segLen = s => Math.round(Math.max(...answerZh(s).split('|').map(seg => { const a = [...strip(seg)]; return a.reduce((w, ch, i) => w + (PT.includes(ch) && i < a.length - 1 ? .6 : ch.charCodeAt(0) > 0x2e7f ? 1 : .58), 0); })) * 100) / 100;
@@ -244,7 +244,7 @@ function assayHtml(grades, total) {
   const ks = GRADE_ORDER.filter(g => grades[g]);
   if (!total) return { strip: '', block: '' };
   const strip = ks.map(g => `<i class="rb-g-${g}" style="flex:${grades[g]}"></i>`).join('');
-  return { strip, block: `<div class="rb-assay" id="assay"><h3>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 条出处`, `${total} sourced claims`)}</h3><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
+  return { strip, block: `<div class="rb-assay" id="assay"><h2>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 条出处`, `${total} sourced claims`)}</h2><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
 }
 
 function hero(page, c, T, assay) {

@@ -1,6 +1,6 @@
 ---
 name: design-taste
-description: "所有设计风格 skill 共用的口味学习(越用越懂你):记下这个人挑了哪张、说了什么(「字太小」「太花」)、留下或删掉了哪张、审查器查出什么、给过哪些喜欢的参考图,算出下次画图用的参数,并能逐条解释每个参数是被哪几条记录推到现在的。按场景分开记(技术图爱淡、壁纸爱浓互不干扰);在一个风格里说的「字太小」会以半份分量影响其他风格的字号;从参考图量留白和颜色数;画上留一方小印,点开看出处。各风格只写一个参数表 assets/taste-profile.js 就能接入(目前接了 graphite)。命令行 scripts/taste.mjs --style=<风格>。TRIGGER: 越用越懂你 / 口味学习 / 记住我的喜好 / 按我的口味画 / taste profile / 学我的审美 / 参考图学风格 / 这张为什么画成这样 / 新设计风格接口味学习。DO NOT TRIGGER: 页面审查打分(design-review)、某个风格具体怎么画(各风格 skill)。"
+description: "所有设计风格 skill 共用的口味学习(越用越懂你):记下这个人挑了哪张、说了什么(「字太小」「太花」)、留下或删掉了哪张、审查器查出什么、给过哪些喜欢的参考图,算出下次画图用的参数,并能逐条解释每个参数是被哪几条记录推到现在的。按场景分开记(技术图爱淡、壁纸爱浓互不干扰);在一个风格里说的「字太小」会以半份分量影响其他风格的字号;从参考图量留白和颜色数;画上留一方小印,点开看出处。各风格只写一个参数表 assets/taste-profile.js 就能接入(目前接了 graphite、riso-brief)。命令行 scripts/taste.mjs --style=<风格>。TRIGGER: 越用越懂你 / 口味学习 / 记住我的喜好 / 按我的口味画 / taste profile / 学我的审美 / 参考图学风格 / 这张为什么画成这样 / 新设计风格接口味学习。DO NOT TRIGGER: 页面审查打分(design-review)、某个风格具体怎么画(各风格 skill)。"
 ---
 
 # design-taste:所有设计风格共用的口味学习
@@ -9,7 +9,7 @@ description: "所有设计风格 skill 共用的口味学习(越用越懂你):�
 留下了这张删掉了那张、审查器说手机上字太小、拿来一张自己喜欢的画。
 这个 skill 把这些反应记进一份本机日志,下次画图前算出该用的参数;每个参数都能查到是被哪几条记录推过去的。
 
-它只管「学到什么、怎么解释」,不管怎么画:画法在各风格 skill 里(目前是 `graphite-design`)。
+它只管「学到什么、怎么解释」,不管怎么画:画法在各风格 skill 里(目前是 `graphite-design`、`riso-brief-design`)。
 
 ## 1. 怎么用
 
@@ -27,7 +27,10 @@ node $T --self-test                                     # 模拟读者 + 故意�
 ```
 
 - `--scene=<组>`:风格在参数表里写了 `SCENES` 才能用(`node $T styles` 列出来),不带就是「整体口味」。
-  graphite 没分场景组;引擎的场景算法由自测里的假风格 `testink` 验证。
+  graphite 没分场景组;riso-brief 分三组:`minutes` 会议纪要、`compare` 多家对比、`report` 阶段汇报和调研总结。
+  引擎的场景算法由自测里的假风格 `testink` 验证。
+- 一个风格的参数表写了某个量,不等于页面真的用了它。riso-brief 用 `skills/riso-brief-design/scripts/check_taste.mjs --self-test`
+  逐个验:把每个量改到两头,浏览器里量得出变化;再把实现逐个删掉,对应的量必须报「没变」。新接入的风格照这个写一份。
 - 日志:`~/.config/sky-skills/taste.jsonl`(`SKY_TASTE_DIR` 可改),所有风格共用一份,每条写明风格和场景,只在本机,不发到任何地方。
   graphite 以前的 `graphite-taste.jsonl` 照读、不改写。`--file=<路径>` 用另一份日志(某个项目、某个团队)。
 - 展示页上的口味实验室用的是同一个引擎(浏览器里加载 `assets/shared.js`、`assets/taste-core.js` 和风格的 `taste-profile.js`),

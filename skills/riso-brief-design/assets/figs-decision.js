@@ -57,13 +57,13 @@
     var it = s.items.map(function (i) { var low = i.better !== 'high', m = low ? i.limit - i.value : i.value - i.limit; return { name: i.name, value: i.value, limit: i.limit, unit: i.unit || '', note: i.note, d: i.d, low: low, margin: m, marginPct: Math.round(m / (i.scale || Math.abs(i.limit) || Math.abs(i.value) || 1) * 1000) / 10, crossed: m < 0 }; })
       .sort(function (a, b) { return a.marginPct - b.marginPct; });
     var safe = it.filter(function (i) { return !i.crossed; }), facts = { n: it.length, nCrossed: it.length - safe.length, crossed: it.filter(function (i) { return i.crossed; }).map(function (i) { return i.name; }), closest: safe[0] || null, farthest: it[it.length - 1], order: it.map(function (i) { return i.name; }) };
-    var lw = c.narrow ? 0 : 214, rw = c.narrow ? 0 : 150, x0 = lw + 8, x1 = c.W - rw - 8, rh = c.narrow ? 104 : 84, h = it.length * rh, bh = 12 * c.wt;
+    var lw = c.narrow ? 0 : 214, rw = c.narrow ? 0 : 150, x0 = lw + 8, x1 = c.W - rw - 8, rh = c.narrow ? 118 : 84, h = it.length * rh, bh = 12 * c.wt;
     it.forEach(function (i, k) {
       var y = k * rh, cy = y + (c.narrow ? 62 : 36), span = Math.max(Math.abs(i.margin) * 1.9, Math.abs(i.limit) * .02), a = i.limit - span, b = i.limit + span;
       var X = function (v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return x0 + (i.low ? t : 1 - t) * (x1 - x0); }, xl = X(i.limit), xv = X(i.value), hot = !i.crossed && i === safe[0];
       c.l(0, y, c.W, y, k === 0 ? 'sk' : 'sr', k === 0 ? 1.5 : 1);
       var gap = i.crossed ? '已过线 ' + c.fmt(-i.margin, i.d) : '还差 ' + c.fmt(i.margin, i.d);
-      if (c.narrow) { c.t(0, y + 24, i.name, { size: c.fs + 1, cls: 'w7' }); c.t(c.W, y + 25, gap + (i.unit ? ' ' + i.unit : ''), { size: c.fs + 2, cls: 'w9' + (i.crossed ? ' tc' : ''), a: 'end', v: Math.abs(i.margin) }); if (i.note) c.t(0, y + 96, i.note, { size: 12, cls: 't3' }); }
+      if (c.narrow) { c.t(0, y + 24, i.name, { size: c.fs + 1, cls: 'w7' }); c.t(c.W, y + 25, gap + (i.unit ? ' ' + i.unit : ''), { size: c.fs + 2, cls: 'w9' + (i.crossed ? ' tc' : ''), a: 'end', v: Math.abs(i.margin) }); if (i.note) c.t(0, y + 110, i.note, { size: 12, cls: 't3' }); }
       else {
         c.t(0, cy - 2, i.name, { size: c.fs + 1, cls: 'w7' }); if (i.note) c.t(0, cy + 18, i.note, { size: 12, cls: 't3' });
         c.t(c.W, cy + 2, [gap, i.unit ? [' ' + i.unit, 'w5', c.fs] : ''], { size: c.fs + 7, cls: 'w9 tight' + (i.crossed ? ' tc' : ''), a: 'end', v: Math.abs(i.margin) });

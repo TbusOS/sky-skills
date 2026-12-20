@@ -25,7 +25,7 @@
         c.t(0, y1 + 5, r.name, { size: c.fs + 2, cls: 'w7' });
         if (r.unit) c.t(0, y1 + 25, r.unit, { size: c.fs2, cls: 't3' });
         c.t(c.W, y1 + 16, gap, { size: r.off ? c.fs + 15 : c.fs + 1, cls: r.off ? 'w9 tc tight' : 't3', a: 'end', v: r.off ? Math.abs(r.pct) : null });
-        if (r.off) c.t(c.W, y1 + 36, '查到的比说的' + (r.pct < 0 ? '少' : '多'), { size: 12, cls: 't3', a: 'end' });
+        if (r.off) c.t(c.W, y1 + 40, '查到的比说的' + (r.pct < 0 ? '少' : '多'), { size: 12, cls: 't3', a: 'end' });
       }
       c.t(lw, y1 + 4.5, r.r.claim.label || '对方自述', { size: 12, cls: 'tc w5' });
       R.gradeBar(c, x0, y1 - bh / 2, Math.max(6, bw * r.claim / mx), bh, 'self', { pt: 1 });
