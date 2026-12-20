@@ -84,6 +84,11 @@ const TARGET = {
   // figures (templates/figures) and four generated showcase pages, so there is
   // no canonical page-type to count. Empty on purpose, not forgotten.
   graphite: [],
+  // overprint draws SUMMARY pages, so its page-types are kinds of summary: one
+  // that compares several suppliers on one ruler, and the minutes of one
+  // meeting. Research / stage / interview summaries reuse the same blocks and
+  // get a canonical when one is written.
+  overprint: ['supplier-compare', 'meeting-minutes'],
 };
 
 function parseArgs(argv) {

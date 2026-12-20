@@ -9,7 +9,7 @@
 //
 // Usage:
 //   node skills/design-review/scripts/sprint-contract.mjs \
-//     --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief> \
+//     --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|overprint> \
 //     --page=<pricing|landing|docs-home|feature-deep|any-other-type>
 //
 // Unknown page-types are accepted: the contract borrows structure from
@@ -25,7 +25,7 @@ import process from 'node:process';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
 
-const VALID_SKILLS = ['anthropic', 'apple', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief'];
+const VALID_SKILLS = ['anthropic', 'apple', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief', 'overprint'];
 const VALID_PAGES = ['pricing', 'landing', 'docs-home', 'feature-deep'];
 
 // Unknown page-types are not rejected — they borrow structure from the
@@ -198,6 +198,19 @@ const BRAND = {
     // Mirrors visual-audit.mjs's relief block, which carries the full numbers.
     forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#ff5b34 (eclat)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)'],
   },
+  overprint: {
+    accent: '#1f4fd8 / #f2553d',
+    name: 'overprint indigo + vermilion',
+    // 0.02% is visual-audit's placeholder floor (0.0002), NOT a calibrated value —
+    // see the note on the overprint block there. Keep the two numbers identical.
+    minCoverage: '0.02%',
+    howTo: 'the first screen carries both inks without decoration: the "decide" cards (indigo = already settled, vermilion = newly heard, the purple card overprinted between them = the advice), the vermilion highlight under the key words of the h1, and the indigo / purple KPI numerals. A summary whose first screen shows no vermilion has nothing left to decide, and should say so in words',
+    forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
+    // eclat flare and graphite line are omitted on purpose: overprint vermilion
+    // #f2553d sits 16.9 from #ff5b34 and dark --op-b-tint #40241f sits 21.0 from
+    // #39332c, both inside the euclidean-22 matcher. Mirrors visual-audit.mjs.
+    forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)', '#f9922f (relief)'],
+  },
 };
 
 // Per-skill diagram sizing + color-presence contract (mirror of each skill's
@@ -243,6 +256,10 @@ const DIAGRAM = {
     tiers: '900 `relief-wrap relief-wrap--narrow` is for text only · 1180 `relief-wrap` (the working tier, ≤18 labels) · 1360 `relief-wrap relief-wrap--wide` (**MUST when ≥20 labels or ≥4 cols**); a figure too dense for 1360 is split, never shrunk below 9px',
     color: 'Depth is the legend, colour is not: raised = a thing that exists, sunken = a place you cannot reach / a condition / a groove. Block fill MUST equal the page ground — a separately filled block loses its relief. Links are sunken grooves with a paired drop-shadow. Colour is spent on the hot accent (badge, rail, the one block that must jump out) and the deep blocks; a figure coloured by category is the generic-diagram tell.',
   },
+  overprint: {
+    tiers: '1120 `op-wrap` is the only container · running text keeps a 36em measure and leaves a 300px margin column for sources (`.op-sn`) · every figure and table breaks out to the full wrap through `.op-wide` · on a phone a figure keeps its drawn size and scrolls sideways inside `.op-pan` — type is never scaled below 9px',
+    color: 'Ink is meaning, not category: black = a fact as stated · indigo = our side / settled / in our favour · vermilion = the other side / newly heard / needs care · purple (the two overprinted) = accepted by both sides and nothing else. There is no fourth hue: certainty is carried by the screen (solid · dots · flat tint · empty frame · dashed). Never set type on solid vermilion (use `--op-b-ink`). A figure is a spec — chart type plus numbers — drawn by `assets/plate.js`; every number in the figure and in its caption is computed from that data, never typed in. No hand-drawn jitter, paper texture or script faces.',
+  },
 };
 
 function parseArgs(argv) {
@@ -279,7 +296,7 @@ sprint-contract.mjs — generate a contract for a new page
 
 Usage:
   node skills/design-review/scripts/sprint-contract.mjs \\
-    --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief> \\
+    --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|overprint> \\
     --page=<pricing|landing|docs-home|feature-deep|any-other-type> \\
     [--format=md|json]
 

@@ -62,6 +62,7 @@ const ROSTER = {
   'primer-design': 'design',
   'relief-design': 'design',
   'graphite-design': 'design',
+  'overprint-design': 'design',
 
   'design-review': 'harness',
   'design-planner': 'harness',

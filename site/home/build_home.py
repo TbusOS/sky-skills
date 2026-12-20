@@ -34,7 +34,7 @@ def install_rows():
 
 
 DESIGN = ['anthropic-design', 'apple-design', 'ember-design', 'sage-design', 'glass-design',
-          'eclat-design', 'lectern-design', 'atelier-design', 'primer-design', 'relief-design', 'graphite-design']
+          'eclat-design', 'lectern-design', 'atelier-design', 'primer-design', 'relief-design', 'graphite-design', 'overprint-design']
 DREL = ['design-review', 'design-planner', 'design-evolve']
 
 S = {
@@ -138,6 +138,10 @@ S = {
    'Graphite pencil on warm paper, a few coloured pencils, hand lettering, drawn stroke by stroke in story order. 37 figures (32 animated) from code; scenes and film stills from an image model; frame-exact video export, and a taste log that learns what you pick.',
    '暖纸上的石墨铅笔线、几支彩铅、手写批注,按讲故事的顺序一笔一笔画出来。37 张代码画的图例(32 张会动),场景和电影画面交给出图模型;能逐帧导出视频,还会记住你挑了哪张、慢慢调成你的口味。',
    DREL + ['design-taste', 'explain-ladder', 'wechat-video-publisher'], [('demos/graphite-design/index.html', 'Skill page', '介绍页'), ('demos/graphite-design/diagrams.html', 'Figure gallery', '图例库'), ('demos/graphite-design/reel.html', 'Sample reel', '短片样片'), ('demos/graphite-design/assets.html', 'Assets', '素材')]),
+ 'overprint-design': ('des', 'Ov', 'overprint', 'Voice', '风格',
+   'Summary pages in three inks: black for facts, indigo for our side and what is settled, vermilion for the other side and what needs care, and the purple where they overprint for what both accept. Sources go in the margin, one set of marks grades every statement, and each figure is drawn from data, with its caption numbers computed too.',
+   '给总结页用的三色套印:墨印事实,靛印我方和已定的,朱印对方和要当心的,两色叠出的紫是两边都认的。出处进页边,一套标记给每句话分级,图由数据画,图注里的数也是算出来的。',
+   DREL + ['design-taste', 'explain-ladder'], [('demos/overprint-design/index.html', 'Skill page', '介绍页'), ('demos/overprint-design/diagrams.html', 'Figure gallery', '图例库'), ('demos/overprint-design/supplier-compare.html', 'Supplier comparison', '三家供应商对比'), ('demos/overprint-design/meeting-minutes.html', 'Meeting minutes', '会议纪要')]),
  'explain-ladder': ('sys', 'El', 'ladder', 'Explain', '讲解',
    'Pick the form before you write: text < diagram < page < video. STE writing with an on / off switch, ASCII diagrams, throwaway pages rebuilt byte for byte, and video only after a yes.',
    '先选形式再动笔:文字 < 图 < 网页 < 视频。STE 写法带开关、ASCII 图、能逐字节重建的看懂就扔页,视频要点头才做。',

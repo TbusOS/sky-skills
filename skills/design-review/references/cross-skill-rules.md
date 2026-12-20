@@ -228,6 +228,9 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      controls 1.37% / diagram 1.36% / hardware 1.36%,取最小值的一半)
    - graphite 线 ≥ 0.47%(铅笔线色 #39332c。graphite 定死的是材料不是导航色,第一眼认出它靠暖纸上的线稿。
      2026-10-11 标定:没有 canonical,量四个展示页 index 0.94% / diagrams 1.35% / assets 2.17% / reel 2.17%,取最小值的一半)
+   - overprint 靛和朱 ≥ 0.02%(#1f4fd8 和 #f2553d 两色都算。首屏的「要你定的事」卡片、标题下的朱笔划线、大数字上都有。
+     **这个值还没标定**,只是抓「一点油墨都没有」的地板;等两张示范页和两个展示页定稿后,按 primer、relief 的办法量顶区覆盖率、取最小值的一半,
+     再同步改 `visual-audit.mjs` 和 `sprint-contract.mjs`)
    - 实现:Playwright 截图 → pngjs 像素距匹配(tolerance 55,兜住 antialiasing)
 2. **cross-skill-smell**:可见元素的 computed font-family 第一项 / color / bg / fill,若匹配禁忌清单(别 skill 的 signature),warn 一次。
    - sage 禁忌:Fraunces / Poppins / Lora / Space Grotesk / 金色 #c49464 / 橙 #d97757 / glass cyan #22D3EE
@@ -252,6 +255,12 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      eclat flare / lectern 图表蓝 / atelier rose / primer violet / relief 橙 #f9922f。**Lora 不列**:它是 graphite 自己的正文字体。
      **ember 金和 relief 橙 #dd731a 没有列进去**:graphite 的木色彩铅 #c79d6e 离 ember 金 13.8、橙色彩铅 #e2772c 离 #dd731a 19.1,
      2026-10-11 实测四个展示页都报。lectern 图表蓝留着但最险:graphite 蓝 #3d6db5 离它 23.3,只比 22 多 1.3,四页实测不报
+   - overprint 禁忌:Fraunces / Instrument Serif / Poppins / Lora / Space Grotesk / Fredoka / anthropic 橙 / apple 蓝 / ember 金 / sage 绿 /
+     glass cyan / lectern 图表蓝 / atelier rose / primer violet / relief 橙 #f9922f。**eclat flare 和 graphite 线没有列进去**:
+     overprint 的朱 #f2553d 离 eclat flare 16.9,深色主题的朱平网 #40241f 离 graphite 线 21.0,都在 22 以内,列进去每页都报
+     (2026-12-20 按 overprint.css 里的全部色值算的距离)。风格自己的禁忌另有六条,不由这道检查查:不用手绘感(抖动线、纸纹、手写体);
+     不加第四种彩色,深浅靠网点和平网;朱实地上不压字;出处和分级不写进句子里的括号,进页边注和标记;图里的数由代码从数据算;
+     紫只表示「两边都认」,不当装饰色
 
 **fix playbook**:
 - brand 不可见 → nav 给品牌 tint 背景,hero 加品牌色 kicker,CTA 用品牌色

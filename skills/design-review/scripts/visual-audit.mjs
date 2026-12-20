@@ -497,6 +497,37 @@ const SKILL_SIGNATURES = {
     // Lora is graphite's own body face (--g-body), so it is not listed here.
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Space Grotesk', 'Fredoka'],
   },
+  overprint: {
+    name: 'overprint indigo + vermilion',
+    accents: [[31, 79, 216], [242, 85, 61]],   // #1f4fd8 + #f2553d — the two spot inks. Both are
+                                               // listed because the identity is the PAIR (and the
+                                               // purple where they overprint), never one of them.
+    threshold: 0.0002,                 // NOT calibrated yet: a floor that only catches "no ink at
+                                       // all". Calibrate the way primer's and relief's were (force
+                                       // the warn to print, read the top-1440x500 coverage of the
+                                       // two canonicals and both showcase pages, take min/2) once
+                                       // those pages stop changing, and mirror the number into
+                                       // sprint-contract.mjs and cross-skill-rules.md §K.
+    // Two sibling accents are OMITTED because overprint's own inks sit inside the
+    // matcher's 22 — distances computed 2026-12-20 from every colour in overprint.css:
+    //   eclat flare #ff5b34   — overprint vermilion #f2553d at 16.9
+    //   graphite line #39332c — overprint dark --op-b-tint #40241f at 21.0
+    // The closest that stays is anthropic orange: dark vermilion #ff8468 sits at 43.6.
+    forbiddenColors: [
+      { rgb: [217, 119, 87], note: 'anthropic orange #d97757' },
+      { rgb: [0, 113, 227], note: 'apple brand blue #0071E3' },
+      { rgb: [196, 148, 100], note: 'ember gold #c49464' },
+      { rgb: [151, 176, 119], note: 'sage brand green #97B077' },
+      { rgb: [34, 211, 238], note: 'glass aurora cyan #22D3EE' },
+      { rgb: [47, 91, 176], note: 'lectern blue #2f5bb0' },
+      { rgb: [221, 79, 146], note: 'atelier rose #DD4F92' },
+      { rgb: [122, 92, 214], note: 'primer violet #7a5cd6' },
+      { rgb: [249, 146, 47], note: 'relief orange #f9922f' },
+    ],
+    // Noto Sans SC / Noto Serif SC / IBM Plex Mono are overprint's own faces. No script
+    // or hand-lettering face belongs on an overprint page.
+    forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
+  },
 };
 
 function detectSkill(target, html) {
