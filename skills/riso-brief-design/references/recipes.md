@@ -399,7 +399,7 @@
 | `rows[].found` | 必填 | 对象(下面几行) | 我们查到的 |  |  |
 | `rows[].found.value` | 必填 | 数 | 数 |  |  |
 | `rows[].found.grade` | 必填 | 取值 | 查到的这个数有什么依据<br>`doc` 原文;`ours` 我方所见;`self` 对方自述;`relay` 转述;`infer` 推断;`open` 待确认 |  |  |
-| `rows[].found.label` |  | 字 | 叫什么,如「社保记录」 |  |  |
+| `rows[].found.label` |  | 字 | 叫什么,如「社保记录」;四个字以内,手机上这一栏只有 62 像素 |  |  |
 | `rows[].scope` |  | 字 | 两个数的口径不同(年份、范围、对象不一样)时写一句为什么,这一行只摆出来不判「对得上 / 对不上」,比如「自报的是 2026 年全员,社保是 2025 年参保的」 |  |  |
 
 最小例子:
@@ -676,7 +676,7 @@
 
 上面这段画出来的标题:「有 2 处可能改道,最早在 1 月 8 日」
 
-能取的数:`n` number · `first` { when, if, then } · `whens` […]
+能取的数:`n` number · `first` { when, if, then } · `whens` […] · `nFirst` number
 
 图例库里的例子:
 

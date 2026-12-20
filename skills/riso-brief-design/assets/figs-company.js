@@ -15,7 +15,7 @@
       rows: { t: 'arr', req: true, min: 1, d: '每个数一行', of: { t: 'obj', d: '一个数', f: {
         name: { t: 'str', req: true, d: '比的是什么' }, unit: { t: 'str', d: '单位' },
         claim: { t: 'obj', req: true, d: '对方说的(画成线框)', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '对方自述' } } },
-        found: { t: 'obj', req: true, d: '我们查到的', f: { value: { t: 'num', req: true, d: '数' }, grade: F.grade('查到的这个数有什么依据'), label: { t: 'str', d: '叫什么,如「社保记录」' } } },
+        found: { t: 'obj', req: true, d: '我们查到的', f: { value: { t: 'num', req: true, d: '数' }, grade: F.grade('查到的这个数有什么依据'), label: { t: 'str', d: '叫什么,如「社保记录」;四个字以内,手机上这一栏只有 62 像素' } } },
         scope: { t: 'str', d: '两个数的口径不同(年份、范围、对象不一样)时写一句为什么,这一行只摆出来不判「对得上 / 对不上」,比如「自报的是 2026 年全员,社保是 2025 年参保的」' } } } }
     },
     note: '只有时间、对象、范围都相同的两个数才判对得上、对不上;口径不同的写 scope,不判。',

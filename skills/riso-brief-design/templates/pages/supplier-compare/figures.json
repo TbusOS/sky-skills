@@ -77,12 +77,12 @@
       { "name": "书面锁价", "a": 0, "b": 90, "unit": "天", "better": "high", "words": ["短", "长"] },
       { "name": "做过的同类产品", "a": { "$calc": "similar[0]" }, "b": { "$calc": "similar[1]" }, "unit": "款", "better": "high", "words": ["少", "多"] } ] } },
   { "id": "claims",
-    "title": "榆木自己说的 {=f.n} 个数,{=f.nOff} 个和查到的对不上",
-    "caption": "上面一条是对方说的,下面一条是我们查到或看到的,差在 {=f.tolerance}% 以内算对得上。差得最多的是{=f.worst.name}:说 {=f.worst.claim} 人,社保记录上是 {=f.worst.found} 人。",
+    "title": "榆木说的 {=f.n} 个数,{=f.nScope} 个和查到的口径不同;能比的 {=f.nCompared} 个里 {=f.nOff} 个对不上",
+    "caption": "上面一条是对方说的,下面一条是我们查到或看到的,差在 {=f.tolerance}% 以内算对得上。口径不同的两行只摆出来,不判。能比的里面差得最多的是{=f.worst.name}:说 {=f.worst.claim} {=f.worst.unit},按开着的产线推是 {=f.worst.found} {=f.worst.unit},推算本身也要核。",
     "spec": { "type": "claims", "rows": [
-      { "name": "员工人数", "unit": "人", "claim": { "value": { "$data": "yumu.staffSaid" } }, "found": { "value": { "$data": "yumu.staffFound" }, "grade": "doc", "label": "社保记录" } },
-      { "name": "在开的产线", "unit": "条", "claim": { "value": { "$data": "yumu.linesSaid" } }, "found": { "value": { "$data": "yumu.linesSeen" }, "grade": "ours", "label": "到厂数的" } },
-      { "name": "月产能", "unit": "台", "claim": { "value": { "$data": "yumu.capSaid" } }, "found": { "value": { "$data": "yumu.capFound" }, "grade": "infer", "label": "按产线推的" } },
+      { "name": "员工人数", "unit": "人", "claim": { "value": { "$data": "yumu.staffSaid" } }, "found": { "value": { "$data": "yumu.staffFound" }, "grade": "doc", "label": "社保记录" }, "scope": "自报的是 2026 年全员,社保记录是 2025 年参保的人" },
+      { "name": "产线", "unit": "条", "claim": { "value": { "$data": "yumu.linesSaid" } }, "found": { "value": { "$data": "yumu.linesSeen" }, "grade": "ours", "label": "当天开着" }, "scope": "说的是一共几条,数的是到厂那天开着几条" },
+      { "name": "月产能", "unit": "台", "claim": { "value": { "$data": "yumu.capSaid" } }, "found": { "value": { "$data": "yumu.capFound" }, "grade": "infer", "label": "按线推算" } },
       { "name": "厂房面积", "unit": "平方米", "claim": { "value": { "$data": "yumu.areaSaid" } }, "found": { "value": { "$data": "yumu.areaFound" }, "grade": "doc", "label": "产权登记" } } ] } },
   { "id": "capacity",
     "title": "我们的单只占榆木产能的 {=f.share}%,排得下,但说话不重",
@@ -97,7 +97,7 @@
       { "name": "测试治具", "owner": "theirs", "note": "榆木自己做的" }, { "name": "认证证书", "owner": "open", "note": "以谁的名义申请还没定" },
       { "name": "电芯供货关系", "owner": "theirs" }, { "name": "生产工艺文件", "owner": "shared" } ] } },
   { "id": "switch",
-    "title": "到出货前有 {=f.n} 处可能改道,最早的两处都在 {=f.first.when}",
+    "title": "到出货前有 {=f.n} 处可能改道,最早的 {=f.nFirst} 处在 {=f.first.when}",
     "caption": "蓝色直线是现在的计划。每个岔口是一个「如果」,岔出去的赭石线通到另一个安排。岔口按时间排。",
     "spec": { "type": "switch", "main": { "label": "和榆木做首批", "goal": "4 月 22 日出货" }, "forks": [
       { "when": "1 月 8 日", "if": "电芯的书面报价高于 {=cellFlip} 元", "then": "改和栖川谈,它的总价就比榆木低了" },
@@ -118,12 +118,7 @@
       { "date": "2027-02-19", "name": "模具第一次试模", "status": "todo", "who": "沈砚秋" }, { "date": "2027-03-12", "name": "试产 200 台", "status": "todo", "who": "何以宁" },
       { "date": "2027-03-30", "name": "认证拿证", "status": "risk" }, { "date": { "$data": "ship" }, "name": "首批出货", "status": "todo" } ] } },
   { "id": "lanes",
-    "title": "到 1 月 8 日,{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事,还有 {=f.unowned} 件没人领",
-    "caption": "一人一行。同一行里叠了两层,就是这个人同一段时间有两件事。黄色的一行还没有人领。",
-    "spec": { "type": "lanes", "today": { "$data": "today" }, "lanes": [
-      { "who": "周见山", "tasks": [{ "name": "拿电芯书面报价和锁价函", "start": "2026-12-22", "end": "2027-01-08", "status": "doing" }, { "name": "谈模具归属", "start": "2026-12-28", "end": "2027-01-08" }] },
-      { "who": "沈砚秋", "tasks": [{ "name": "对模具清单", "start": "2026-12-22", "end": "2026-12-30", "status": "doing" }] },
-      { "who": "何以宁", "tasks": [{ "name": "查出货不良记录", "start": "2026-12-24", "end": "2027-01-06" }] },
-      { "who": "梁知夏", "tasks": [{ "name": "和栖川保持联系", "start": "2026-12-22", "end": "2027-01-08", "status": "doing" }] },
-      { "who": null, "tasks": [{ "name": "查诉讼记录", "start": "2026-12-22", "end": "2027-01-08" }] } ] } }
+    "title": "到 1 月 8 日,{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事;{=f.unowned} 件没人领,{=f.nUnscheduled} 件没排期",
+    "caption": "一人一行,和上面的待办清单是同一份数据。同一行里叠了两层,就是这个人同一段时间有两件事。图画到 1 月 8 日,超出去的事条尾有箭头,写着到哪天;没有日期的事画成虚线小签。",
+    "spec": { "type": "lanes", "today": { "$data": "today" }, "to": "2027-01-08", "lanes": { "$calc": "byWho(todos)" } } }
 ]

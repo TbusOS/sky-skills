@@ -15,7 +15,7 @@
     },
     eg: { id: 'turns', title: '有 {=f.n} 处可能改道,最早在 {=f.first.when}', spec: { type: 'switch', main: { label: '和甲做首批', goal: '4 月 22 日出货' }, forks: [{ when: '1 月 8 日', if: '书面报价高于 1,290 元', then: '改和乙谈' }, { when: '3 月 12 日', if: '试产良率低于 92%', then: '首批推到 5 月' }] } }
   }, function (s, c) {
-    var fk = s.forks, n = fk.length, facts = { n: n, first: fk[0] ? { when: fk[0].when, 'if': fk[0]['if'], then: fk[0].then } : null, whens: fk.map(function (f) { return f.when; }) }, h, lw = 5 * c.wt;
+    var fk = s.forks, n = fk.length, facts = { n: n, first: fk[0] ? { when: fk[0].when, 'if': fk[0]['if'], then: fk[0].then } : null, whens: fk.map(function (f) { return f.when; }), nFirst: fk.filter(function (f) { return fk[0] && f.when === fk[0].when; }).length }, h, lw = 5 * c.wt;
     if (!c.narrow) {
       var y = 70, xs = 190, xe = c.W - 150, colW = (xe - xs) / n, tw = colW - 30, hs = fk.map(function (f) { return c.wrap(f['if'], c.fs + 1, tw).length * 21 + c.wrap(f.then, c.fs + 1, tw, true).length * 21 + 60; }), mh = Math.max.apply(null, hs);
       c.l(0, y, c.W - 16, y, 'sb', lw); c.pa('M' + c.W + ' ' + y + 'l-18 -10v20Z', 'fb');
