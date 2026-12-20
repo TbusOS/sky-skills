@@ -1,0 +1,87 @@
+<svg class="rb-svg" viewBox="0 0 880 380" width="880" height="380" role="img" aria-label="下两周 5 件事,5 样要交;2 件要先等别人,最早的是 2 月 24 日。一天一列,周末窄、垫灰。蓝条是已经在做的,空心条是还没开始的。黑菱形是那天要交的东西,黄点是那天之前要先拿到别人的东西。最下面一行是每天同时在做几件,最挤的那天加粗。" data-pts="12" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>下两周 5 件事,5 样要交;2 件要先等别人,最早的是 2 月 24 日</title><text x="204" y="14" font-size="12" class="t2"><tspan class="w7">第 1 周</tspan> 2/22–2/26</text><text x="544" y="14" font-size="12" class="t2"><tspan class="w7">第 2 周</tspan> 3/1–3/5</text><text x="229.11" y="34" font-size="12" class="w7 t2" text-anchor="middle">一</text><text x="229.11" y="50" font-size="11.5" class="t3" text-anchor="middle">22</text><text x="287.33" y="34" font-size="12" class="w7 t2" text-anchor="middle">二</text><text x="287.33" y="50" font-size="11.5" class="t3" text-anchor="middle">23</text><text x="345.55" y="34" font-size="12" class="w7 t2" text-anchor="middle">三</text><text x="345.55" y="50" font-size="11.5" class="t3" text-anchor="middle">24</text><text x="403.77" y="34" font-size="12" class="w7 t2" text-anchor="middle">四</text><text x="403.77" y="50" font-size="11.5" class="t3" text-anchor="middle">25</text><text x="461.99" y="34" font-size="12" class="w7 t2" text-anchor="middle">五</text><text x="461.99" y="50" font-size="11.5" class="t3" text-anchor="middle">26</text><text x="503.32" y="34" font-size="11" class="t3" text-anchor="middle">六</text><text x="527.77" y="34" font-size="11" class="t3" text-anchor="middle">日</text><text x="569.11" y="34" font-size="12" class="w7 t2" text-anchor="middle">一</text><text x="569.11" y="50" font-size="11.5" class="t3" text-anchor="middle">1</text><text x="627.33" y="34" font-size="12" class="w7 t2" text-anchor="middle">二</text><text x="627.33" y="50" font-size="11.5" class="t3" text-anchor="middle">2</text><text x="685.55" y="34" font-size="12" class="w7 t2" text-anchor="middle">三</text><text x="685.55" y="50" font-size="11.5" class="t3" text-anchor="middle">3</text><text x="743.77" y="34" font-size="12" class="w7 t2" text-anchor="middle">四</text><text x="743.77" y="50" font-size="11.5" class="t3" text-anchor="middle">4</text><text x="801.99" y="34" font-size="12" class="w7 t2" text-anchor="middle">五</text><text x="801.99" y="50" font-size="11.5" class="t3" text-anchor="middle">5</text><text x="843.32" y="34" font-size="11" class="t3" text-anchor="middle">六</text><text x="867.77" y="34" font-size="11" class="t3" text-anchor="middle">日</text><text x="0" y="34" font-size="12" class="t3">事情 · 谁做</text><rect x="491.1" y="58" width="24.45" height="324" class="ft"/><rect x="515.55" y="58" width="24.45" height="324" class="ft"/><rect x="831.1" y="58" width="24.45" height="324" class="ft"/><rect x="855.55" y="58" width="24.45" height="324" class="ft"/><line x1="540" y1="4" x2="540" y2="382" class="sk3" stroke-width="1.5"/><line x1="0" y1="58" x2="880" y2="58" class="sk" stroke-width="1.5"/><text x="0" y="80" font-size="14" class="w7">滑块和试模</text><text x="0" y="98" font-size="12" class="t3">沈砚秋</text><rect x="203" y="77" width="110.44" height="18" rx="3" class="fb" data-pt="1"/><path d="M212 81L207 86L212 91" class="fn sp rc" stroke-width="1.8"/><path d="M313.43835616438355 78L321.43835616438355 86L313.43835616438355 94L305.43835616438355 86Z" class="fk" data-pt="1"/><text x="326.44" y="90.5" font-size="12" class="w7">第一次试模</text><line x1="0" y1="114" x2="880" y2="114" class="sr" stroke-width="1"/><text x="0" y="136" font-size="14" class="w7">修模</text><text x="0" y="154" font-size="12" class="t3">沈砚秋</text><rect x="320.19" y="133.75" width="507.16" height="16.5" rx="3" class="fcard sk" stroke-width="1.5" data-pt="1"/><path d="M828.0958904109589 134L836.0958904109589 142L828.0958904109589 150L820.0958904109589 142Z" class="fk" data-pt="1"/><text x="309.44" y="146.5" font-size="12" class="w7" text-anchor="end">修模回样</text><line x1="0" y1="170" x2="880" y2="170" class="sr" stroke-width="1"/><text x="0" y="192" font-size="14" class="w7">包装打样和跌落</text><text x="0" y="210" font-size="12" class="t3">何以宁</text><rect x="320.19" y="199.75" width="390.72" height="16.5" rx="3" class="fcard sk" stroke-width="1.5" data-pt="1"/><path d="M711.6575342465753 200L719.6575342465753 208L711.6575342465753 216L703.6575342465753 208Z" class="fk" data-pt="1"/><circle cx="345.55" cy="208" r="7.5" class="fy" data-pt="1"/><circle cx="345.55" cy="208" r="7" class="fn sk" stroke-width="1.3"/><text x="724.66" y="212.5" font-size="12" class="w7">跌落测试</text><rect x="227.69" y="177" width="126.86" height="20" rx="3" class="fy"/><text x="234.69" y="190.5" font-size="11" class="w7 toy">等青禾 · 打样 · 2/24 前</text><line x1="0" y1="230" x2="880" y2="230" class="sr" stroke-width="1"/><text x="0" y="252" font-size="14" class="w7">首批的屏下单</text><text x="0" y="270" font-size="12" class="t3">何以宁</text><rect x="203" y="259" width="285.1" height="18" rx="3" class="fb" data-pt="1"/><path d="M488.0958904109589 260L496.0958904109589 268L488.0958904109589 276L480.0958904109589 268Z" class="fk" data-pt="1"/><circle cx="461.99" cy="268" r="7.5" class="fy" data-pt="1"/><circle cx="461.99" cy="268" r="7" class="fn sk" stroke-width="1.3"/><text x="501.1" y="272.5" font-size="12" class="w7">下单</text><rect x="322.13" y="237" width="148.86" height="20" rx="3" class="fy"/><text x="329.13" y="250.5" font-size="11" class="w7 toy">等渠道 · 首批数量 · 2/26 前</text><line x1="0" y1="290" x2="880" y2="290" class="sr" stroke-width="1"/><text x="0" y="312" font-size="14" class="w7">整理送测资料</text><text x="0" y="330" font-size="12" class="t3">梁知夏</text><rect x="543.75" y="309.75" width="283.6" height="16.5" rx="3" class="fcard sk" stroke-width="1.5" data-pt="1"/><path d="M828.0958904109589 310L836.0958904109589 318L828.0958904109589 326L820.0958904109589 318Z" class="fk" data-pt="1"/><text x="533" y="322.5" font-size="12" class="w7" text-anchor="end">资料交机构</text><line x1="0" y1="346" x2="880" y2="346" class="sk" stroke-width="1.5"/><text x="0" y="370" font-size="12" class="t3">同时在做几件</text><text x="229.11" y="370" font-size="12" class="t3" text-anchor="middle" data-v="2">2</text><text x="287.33" y="370" font-size="12" class="t3" text-anchor="middle" data-v="2">2</text><text x="345.55" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="403.77" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="461.99" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="569.11" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="627.33" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="685.55" y="370" font-size="15" class="w9" text-anchor="middle" data-v="3">3</text><text x="743.77" y="370" font-size="12" class="t3" text-anchor="middle" data-v="2">2</text><text x="801.99" y="370" font-size="12" class="t3" text-anchor="middle" data-v="2">2</text></svg>

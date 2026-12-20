@@ -1,0 +1,87 @@
+<svg class="rb-svg" viewBox="0 0 880 409" width="880" height="409" role="img" aria-label="模具走了 6 周,做到「后模加工」;2 周该走没走,比计划慢 2 步。横着一周一格,竖着是这件事的几步。实线是做完到哪一步,虚线是计划到哪一步。平的一段是那一周一步都没做完:计划里也停的印灰(春节),计划要走却没走的印珊瑚。右边的括号是最后一周差了几步。" data-pts="6" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>模具走了 6 周,做到「后模加工」;2 周该走没走,比计划慢 2 步</title><line x1="156" y1="273" x2="802" y2="273" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="277" font-size="12" class="t3" text-anchor="end">图纸定稿</text><line x1="156" y1="238" x2="802" y2="238" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="242" font-size="12" class="t3" text-anchor="end">钢料到厂</text><line x1="156" y1="203" x2="802" y2="203" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="207" font-size="12" class="t3" text-anchor="end">前模加工</text><line x1="156" y1="168" x2="802" y2="168" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="172" font-size="12" class="w7" text-anchor="end">后模加工</text><line x1="156" y1="133" x2="802" y2="133" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="137" font-size="12" class="t3" text-anchor="end">滑块和顶出</text><line x1="156" y1="98" x2="802" y2="98" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="102" font-size="12" class="t3" text-anchor="end">第一次试模</text><line x1="156" y1="63" x2="802" y2="63" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="67" font-size="12" class="t3" text-anchor="end">修模</text><line x1="156" y1="28" x2="802" y2="28" class="sr" stroke-width="1" stroke-dasharray="2 3"/><text x="138" y="32" font-size="12" class="t3" text-anchor="end">封样</text><text x="138" y="312" font-size="12" class="t3" text-anchor="end">还没开始</text><line x1="156" y1="308" x2="802" y2="308" class="sk" stroke-width="1.5"/><text x="0" y="12" font-size="12" class="t3">做完了哪一步</text><path d="M156 308H209.83333333333334V273H317.5V238H425.1666666666667V203H532.8333333333334V168H640.5V168H748.1666666666667V98H802" class="fn sk3 rc" stroke-width="2" stroke-dasharray="6 5"/><line x1="156" y1="308" x2="209.83" y2="308" class="sk rc" stroke-width="3.5"/><line x1="209.83" y1="308" x2="209.83" y2="273" class="sk rc" stroke-width="3.5"/><line x1="209.83" y1="273" x2="317.5" y2="273" class="sk rc" stroke-width="3.5"/><line x1="317.5" y1="273" x2="317.5" y2="238" class="sk rc" stroke-width="3.5"/><line x1="317.5" y1="238" x2="425.17" y2="238" class="sc rc" stroke-width="3.5"/><text x="371.33" y="228" font-size="12" class="w7 tc" text-anchor="middle">没动</text><line x1="425.17" y1="238" x2="532.83" y2="238" class="sk rc" stroke-width="3.5"/><line x1="532.83" y1="238" x2="532.83" y2="168" class="sk rc" stroke-width="3.5"/><line x1="532.83" y1="168" x2="640.5" y2="168" class="sm rc" stroke-width="3.5"/><text x="586.67" y="158" font-size="12" class="w5 t3" text-anchor="middle">计划停</text><line x1="640.5" y1="168" x2="748.17" y2="168" class="sc rc" stroke-width="3.5"/><text x="694.33" y="158" font-size="12" class="w7 tc" text-anchor="middle">没动</text><circle cx="209.83" cy="273" r="6.5" class="fk" data-pt="1"/><circle cx="317.5" cy="238" r="6.5" class="fk" data-pt="1"/><circle cx="425.17" cy="238" r="6.5" class="fcard sc" stroke-width="2.5" data-pt="1"/><circle cx="532.83" cy="168" r="6.5" class="fk" data-pt="1"/><circle cx="640.5" cy="168" r="6.5" class="fcard sk3" stroke-width="2.5" data-pt="1"/><circle cx="748.17" cy="168" r="6.5" class="fcard sc" stroke-width="2.5" data-pt="1"/><line x1="818" y1="98" x2="818" y2="168" class="sc" stroke-width="2.5"/><line x1="813" y1="98" x2="823" y2="98" class="sc" stroke-width="2"/><line x1="813" y1="168" x2="823" y2="168" class="sc" stroke-width="2"/><text x="828" y="130" font-size="12" class="w7 tc">慢</text><text x="828" y="147" font-size="13" class="tc" data-v="2"><tspan class="w9">2</tspan> 步</text><text x="209.83" y="330" font-size="12" class="t2" text-anchor="middle">1/11 周</text><text x="209.83" y="349" font-size="12" class="t3" text-anchor="middle">意向书签了,图纸</text><text x="209.83" y="365" font-size="12" class="t3" text-anchor="middle">定稿</text><text x="317.5" y="330" font-size="12" class="t2" text-anchor="middle">1/18 周</text><text x="317.5" y="349" font-size="12" class="t3" text-anchor="middle">钢料到厂</text><text x="425.17" y="330" font-size="12" class="t2" text-anchor="middle">1/25 周</text><text x="425.17" y="349" font-size="12" class="t3" text-anchor="middle">前模加工到一半</text><text x="532.83" y="330" font-size="12" class="t2" text-anchor="middle">2/1 周</text><text x="532.83" y="349" font-size="12" class="t3" text-anchor="middle">节前赶完前后模</text><text x="640.5" y="330" font-size="12" class="t2" text-anchor="middle">2/8 周</text><text x="640.5" y="349" font-size="12" class="t3" text-anchor="middle">春节停工</text><text x="748.17" y="330" font-size="12" class="w7" text-anchor="middle">2/15 周</text><text x="748.17" y="349" font-size="12" class="t2" text-anchor="middle">2/17 才复工,滑块</text><text x="748.17" y="365" font-size="12" class="t2" text-anchor="middle">差两天</text><line x1="0" y1="395" x2="16" y2="395" class="sk rc" stroke-width="3"/><text x="22" y="399" font-size="12" class="t2">实际做完几步</text><line x1="112" y1="395" x2="128" y2="395" class="sc rc" stroke-width="3"/><text x="134" y="399" font-size="12" class="t2">该走没走</text><line x1="200" y1="395" x2="216" y2="395" class="sm rc" stroke-width="3"/><text x="222" y="399" font-size="12" class="t2">计划里就停</text><line x1="300" y1="395" x2="316" y2="395" class="sk3 rc" stroke-width="2" stroke-dasharray="5 4"/><text x="322" y="399" font-size="12" class="t2">计划</text></svg>

@@ -1,7 +1,7 @@
 # 图型手册
 
 > 这个文件是 `scripts/build.mjs` 从图例库(`templates/src/*.mjs`)生成的,别手改。
-> 共 21 种图型、40 张图例。字段是从图例里读出来的:图例用到的字段这里才有。
+> 共 26 种图型、47 张图例。字段是从图例里读出来的:图例用到的字段这里才有。
 
 怎么读这一页:**字段**是写在 `figures.json` 里那张图的 `spec` 里的东西;**能取的数**是画完以后图自己算出来的,
 正文里写 `{=fig.<图的 id>.<名字>}` 取(id 里的 `-` 换成 `_`),图自己的标题和说明里写 `{=f.<名字>}`。
@@ -480,4 +480,139 @@
 - `openNames`: […]
 - `theirsNames`: […]
 - `oursNames`: […]
+
+## 进度:推了什么，说好的做完没有，卡在谁那里
+
+### `moves` 每件事往前走了几步
+
+- `moves-week`:周报：这周每件事往前走了几步，哪几件没动。标题:「这周 5 件事推了 3 件,一共往前走了 3 步;2 件没动」
+- `moves-day`:日报：今天推了什么，做了什么、得到什么。标题:「今天 3 件事推了 2 件,充电口换料在等样」
+
+字段:
+
+- `period`: `"…"`
+- `items`: `[{ name: "…", why: "…", steps: ["…", …], from: number, to: number, got: "…" }, …]`
+
+能取的数:
+
+- `period`: string
+- `n`: number
+- `moved`: number
+- `stalled`: number
+- `movedNames`: […]
+- `stalledNames`: […]
+- `steps`: number
+- `finished`: number
+- `finishedNames`: […]
+- `top`: { name, steps, now }
+- `stuckAt`: [{ name, step }]
+
+### `slips` 说好的日子和做完的日子
+
+- `slips-week`:周报：上周说好这周做完的，做完没有。标题:「说好这周做完的 6 件,按时 2 件;包装第一版打样推得最远,5 天」
+- `slips-launch`:阶段汇报、周报：一个月里定过的几个日子守住没有。标题:「上线前定的 5 个日子,3 个没守住;安全评审连新日子都没有」
+
+字段:
+
+- `today`: `"…"`
+- `items`: `[{ name: "…", who: "…", plan: "…", done: "…" }, …]`
+
+能取的数:
+
+- `n`: number
+- `today`: string
+- `done`: number
+- `onTime`: number
+- `early`: number
+- `late`: number
+- `lateNames`: […]
+- `moved`: number
+- `movedNames`: […]
+- `lost`: number
+- `lostNames`: […]
+- `open`: number
+- `notDone`: number
+- `slipped`: number
+- `worst`: { name, days, to, done }
+- `slipDays`: number
+
+### `trail` 一件事一周一周走到哪
+
+- `trail-mold`:周报：一件事走了好几周，哪几周没动，比计划差多少。标题:「模具走了 6 周,做到「后模加工」;2 周该走没走,比计划慢 2 步」
+
+字段:
+
+- `name`: `"…"`
+- `stages`: `["…", …]`
+- `weeks`: `[{ label: "…", at: number, plan: number, note: "…" }, …]`
+
+能取的数:
+
+- `name`: string
+- `weeks`: number
+- `stages`: number
+- `from`: number
+- `at`: number
+- `moved`: number
+- `now`: string
+- `next`: string
+- `flat`: number
+- `flatWeeks`: […]
+- `slow`: number
+- `slowWeeks`: […]
+- `pause`: number
+- `pauseWeeks`: […]
+- `behind`: number
+- `ahead`: number
+- `planNow`: string
+- `first`: string
+- `last`: string
+
+### `blocked` 卡着的事在等谁
+
+- `blocked-wait`:周报、日报：卡着的事在等谁，等了多久，还剩几天。标题:「4 件事卡着,最久的「首批到底要几台」等了 9 天,2 件对方没给日期」
+
+字段:
+
+- `today`: `"…"`
+- `items`: `[{ name: "…", who: "…", since: "…", need: "…", holds: "…", next: "…" }, …]`
+
+能取的数:
+
+- `n`: number
+- `longest`: { name, who, days, left, promised }
+- `total`: number
+- `byWho`: [{ who, n }]
+- `whoTop`: { who, n }
+- `people`: number
+- `noDate`: number
+- `noDateNames`: […]
+- `overdue`: number
+- `overdueNames`: […]
+- `dueSoon`: { name, who, left, need }
+
+### `fortnight` 下两周排在哪几天
+
+- `fortnight-next`:周报：下两周排在哪几天，哪天要交，哪件要先等人。标题:「下两周 5 件事,5 样要交;2 件要先等别人,最早的是 2 月 24 日」
+
+字段:
+
+- `start`: `"…"`
+- `today`: `"…"`
+- `items`: `[{ name: "…", who: "…", start: "…", end: "…", status: "…", out: "…" }, …]`
+
+能取的数:
+
+- `n`: number
+- `days`: number
+- `start`: string
+- `end`: string
+- `outs`: number
+- `outNames`: […]
+- `firstOut`: { name, out, date }
+- `waits`: number
+- `waitWho`: […]
+- `firstWait`: { name, who, what, by }
+- `peak`: { n, date, days }
+- `people`: number
 

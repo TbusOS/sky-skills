@@ -1,0 +1,87 @@
+<svg class="rb-svg" viewBox="0 0 880 369" width="880" height="369" role="img" aria-label="4 件事卡着,最久的「首批到底要几台」等了 9 天,2 件对方没给日期。条的长短是从开始等到今天的天数。红竖线是最晚哪天要拿到,虚框是离那天还剩的几天,过了的那一截印珊瑚。没答应日期的垫黄。" data-pts="4" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%; --rb-tint-max:1;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  /* 浓淡有上限:深色纸上淡色底调得太浓,第二档灰字就压不住了(.28 时最差 4.97:1,口味 inkLoad 拉满是 .36、只剩 3.98:1) */
+  --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* 铺了淡色底的块里不用第三档灰,改指第二档:第三档灰在深色珊瑚淡底上只有 3.99:1,淡色底调浓以后更低 */
+.rb-sn,.rb-callout,.rb-tbl tr.is-pick,.rb-tbl tr.is-warn,.rb-chip,.rb-dc-flow .adv,.rb-todos li.is-warn,.rb-lab-note,.rb-lab-log{--rb-ink-3:var(--rb-ink-2)}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>4 件事卡着,最久的「首批到底要几台」等了 9 天,2 件对方没给日期</title><text x="0" y="14" font-size="12" class="t3">卡着的事</text><text x="254" y="14" font-size="11.5" class="t3">0</text><text x="397.33" y="14" font-size="11.5" class="t3" text-anchor="middle">7 天</text><text x="540.67" y="14" font-size="11.5" class="t3" text-anchor="middle">14 天</text><text x="684" y="14" font-size="11.5" class="t3" text-anchor="end">21 天</text><text x="708" y="14" font-size="12" class="t3">在等谁</text><text x="880" y="14" font-size="12" class="t3" text-anchor="end">等了</text><line x1="0" y1="30" x2="880" y2="30" class="sk" stroke-width="1.5"/><text x="0" y="54" font-size="14" class="w7">首批到底要几台</text><text x="0" y="75" font-size="13"><tspan class="t3 w5">卡着</tspan><tspan class="t2"> 试产物料的数量</tspan></text><text x="0" y="93" font-size="13"><tspan class="t3 w5">下一步</tspan><tspan class="t2"> 周一周见山再打一次电话</tspan></text><line x1="397.33" y1="52" x2="397.33" y2="76" class="sr" stroke-width="1" stroke-dasharray="2 3"/><line x1="540.67" y1="52" x2="540.67" y2="76" class="sr" stroke-width="1" stroke-dasharray="2 3"/><rect x="254" y="57" width="184.29" height="14" rx="2" class="fk2" data-pt="1"/><rect x="439.29" y="57.75" width="142.33" height="12.5" rx="2" class="fn sk3" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="581.62" y1="51" x2="581.62" y2="77" class="sc" stroke-width="2.5"/><text x="581.62" y="47" font-size="11.5" class="w7 tc" text-anchor="middle">最晚 2/26</text><text x="581.62" y="92" font-size="12" class="w5 t2" text-anchor="middle" data-v="7">还剩 <tspan class="w9">7</tspan> 天</text><text x="708" y="55" font-size="14"><tspan class="t3 w5">等 </tspan><tspan class="w7">罗亦舟(渠道)</tspan></text><text x="880" y="56" font-size="19" class="tight" text-anchor="end" data-v="9"><tspan class="w9">9</tspan><tspan class="w5" font-size="12"> 天</tspan></text><rect x="708" y="61.5" width="60" height="20.5" rx="3" class="fy"/><text x="715" y="75.5" font-size="11.5" class="w7 toy">没给日期</text><line x1="0" y1="115" x2="880" y2="115" class="sr" stroke-width="1"/><text x="0" y="139" font-size="14" class="w7">包装第一版打样</text><text x="0" y="160" font-size="13"><tspan class="t3 w5">卡着</tspan><tspan class="t2"> 跌落测试</tspan></text><line x1="397.33" y1="137" x2="397.33" y2="161" class="sr" stroke-width="1" stroke-dasharray="2 3"/><line x1="540.67" y1="137" x2="540.67" y2="161" class="sr" stroke-width="1" stroke-dasharray="2 3"/><rect x="254" y="142" width="143.33" height="14" rx="2" class="fk2" data-pt="1"/><rect x="398.33" y="142.75" width="203.76" height="12.5" rx="2" class="fn sk3" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="602.1" y1="136" x2="602.1" y2="162" class="sc" stroke-width="2.5"/><text x="602.1" y="132" font-size="11.5" class="w7 tc" text-anchor="middle">最晚 3/1</text><text x="602.1" y="177" font-size="12" class="w5 t2" text-anchor="middle" data-v="10">还剩 <tspan class="w9">10</tspan> 天</text><text x="708" y="140" font-size="14"><tspan class="t3 w5">等 </tspan><tspan class="w7">青禾包装</tspan></text><text x="880" y="141" font-size="19" class="tight" text-anchor="end" data-v="7"><tspan class="w9">7</tspan><tspan class="w5" font-size="12"> 天</tspan></text><text x="708" y="163" font-size="12" class="t2">答应 2 月 24 日给</text><line x1="0" y1="199" x2="880" y2="199" class="sr" stroke-width="1"/><text x="0" y="223" font-size="14" class="w7">滑块加工完</text><text x="0" y="244" font-size="13"><tspan class="t3 w5">卡着</tspan><tspan class="t2"> 第一次试模</tspan></text><line x1="397.33" y1="221" x2="397.33" y2="245" class="sr" stroke-width="1" stroke-dasharray="2 3"/><line x1="540.67" y1="221" x2="540.67" y2="245" class="sr" stroke-width="1" stroke-dasharray="2 3"/><rect x="254" y="226" width="40.95" height="14" rx="2" class="fk2" data-pt="1"/><rect x="295.95" y="226.75" width="60.43" height="12.5" rx="2" class="fn sk3" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="356.38" y1="220" x2="356.38" y2="246" class="sc" stroke-width="2.5"/><text x="356.38" y="216" font-size="11.5" class="w7 tc" text-anchor="middle">最晚 2/22</text><text x="356.38" y="261" font-size="12" class="w5 t2" text-anchor="middle" data-v="3">还剩 <tspan class="w9">3</tspan> 天</text><text x="708" y="224" font-size="14"><tspan class="t3 w5">等 </tspan><tspan class="w7">榆木</tspan></text><text x="880" y="225" font-size="19" class="tight" text-anchor="end" data-v="2"><tspan class="w9">2</tspan><tspan class="w5" font-size="12"> 天</tspan></text><text x="708" y="247" font-size="12" class="t2">答应 2 月 22 日给</text><line x1="0" y1="283" x2="880" y2="283" class="sr" stroke-width="1"/><text x="0" y="307" font-size="14" class="w7">低温测试放不放到出货后</text><text x="0" y="328" font-size="13"><tspan class="t3 w5">卡着</tspan><tspan class="t2"> 认证送测的项目单</tspan></text><line x1="397.33" y1="305" x2="397.33" y2="329" class="sr" stroke-width="1" stroke-dasharray="2 3"/><line x1="540.67" y1="305" x2="540.67" y2="329" class="sr" stroke-width="1" stroke-dasharray="2 3"/><rect x="254" y="310" width="20.48" height="14" rx="2" class="fk2" data-pt="1"/><rect x="275.48" y="310.75" width="101.38" height="12.5" rx="2" class="fn sk3" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="376.86" y1="304" x2="376.86" y2="330" class="sc" stroke-width="2.5"/><text x="376.86" y="300" font-size="11.5" class="w7 tc" text-anchor="middle">最晚 2/24</text><text x="376.86" y="345" font-size="12" class="w5 t2" text-anchor="middle" data-v="5">还剩 <tspan class="w9">5</tspan> 天</text><text x="708" y="308" font-size="14"><tspan class="t3 w5">等 </tspan><tspan class="w7">陆明远</tspan></text><text x="880" y="309" font-size="19" class="tight" text-anchor="end" data-v="1"><tspan class="w9">1</tspan><tspan class="w5" font-size="12"> 天</tspan></text><rect x="708" y="314.5" width="60" height="20.5" rx="3" class="fy"/><text x="715" y="328.5" font-size="11.5" class="w7 toy">没给日期</text><line x1="0" y1="367" x2="880" y2="367" class="sr" stroke-width="1"/></svg>
