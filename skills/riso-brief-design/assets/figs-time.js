@@ -91,9 +91,12 @@
         else if (t.status === 'doing') c.r(xa, by, w, bh, 'fb', { r: 3, pt: 1 });
         else c.r(xa + .75, by + .75, w - 1.5, bh - 1.5, 'fcard sk', { r: 2.5, sw: 1.5, pt: 1 });
         var tw = c.tw(t.name, 12, true), inside = tw + 14 < w, tcl = none ? 'toy' : t.status === 'done' ? 'tp' : t.status === 'doing' ? 'tob' : '';
+        // 条里放不下字:先放条的右边(不能压到同一层后面那一条),再不行窄图放条下面、宽图放条左边
+        var next = l.tasks.filter(function (o) { return o !== t && o.row === t.row && o.a >= t.a; }).map(function (o) { return X(o.a); }),
+          room = Math.min.apply(null, next.concat([c.W])) - 8;
         if (inside) c.t(xa + 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w7 ' + tcl });
+        else if (xb + 7 + tw <= room) c.t(xb + 7, by + bh / 2 + 4.3, t.name, { size: c.narrow ? 11.5 : 12, cls: 'w5' });
         else if (c.narrow) c.t(Math.min(xa, c.W - tw), by + bh + 13, t.name, { size: 11.5, cls: 'w5' });
-        else if (xb + 8 + tw < c.W) c.t(xb + 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w5' });
         else c.t(xa - 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w5', a: 'end' });
       });
       y += lh;

@@ -239,8 +239,17 @@
       c.num(X(i.low) - 6, cy + 4.5, i.low, { size: c.fs2, cls: 't3', a: 'end' });
       c.num(X(i.high) + 6, cy + 4.5, i.high, { size: c.fs2, cls: hot ? 'w7 tc' : 't3' });
     });
-    c.l(X(base), top - 10, X(base), h, 'sk', 2);
-    c.l(X(flip), top - 10, X(flip), h, 'sc', 2, { dash: '5 4' });
+    if (c.narrow) {
+      // 窄图的名字在条的上一行,通长的竖线会从名字中间穿过去:只画在每一行放条的那一段
+      items.forEach(function (i, k) {
+        var y = top + k * rh;
+        c.l(X(base), y + 26, X(base), y + rh, 'sk', 2);
+        c.l(X(flip), y + 26, X(flip), y + rh, 'sc', 2, { dash: '5 4' });
+      });
+    } else {
+      c.l(X(base), top - 10, X(base), h, 'sk', 2);
+      c.l(X(flip), top - 10, X(flip), h, 'sc', 2, { dash: '5 4' });
+    }
     return { h: h, facts: facts, pts: items.length };
   });
 })(typeof module === 'object' && module.exports ? require('./riso.js') : self.Riso);

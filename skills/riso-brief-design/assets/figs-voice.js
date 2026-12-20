@@ -13,11 +13,13 @@
     var split = s.topics.filter(function (t) { return t.outcome === 'split'; }), facts = { topics: s.topics.length, people: np, nSplit: split.length, splitNames: split.map(function (t) { return t.name; }), nOpen: s.topics.filter(function (t) { return t.outcome === 'open'; }).length,
       nAgree: s.topics.filter(function (t) { return t.outcome === 'agree'; }).length, quiet: quiet && quiet.n ? quiet : null, against: against && against.n ? against : null,
       unanimous: s.topics.filter(function (t) { return t.stances.every(function (x) { return x === 'for'; }); }).length };
-    function dot(x, y, st, r) {
-      if (st === 'for') c.ci(x, y, r, 'fb', { pt: 1, k: st });
-      else if (st === 'against') c.ci(x, y, r, 'fc', { pt: 1, k: st });
-      else if (st === 'hold') c.ci(x, y, r - 1, 'fcard sk', { sw: 2, pt: 1, k: st });
-      else c.l(x - 6, y, x + 6, y, 'sm', 2, { pt: 1, k: 'none' });
+    // legend = 图例里的样子,不是数据点,不带 data-pt(check_figures.mjs 按 data-pt 数点,图例算进去就多 4 个)
+    function dot(x, y, st, r, legend) {
+      var pt = legend ? 0 : 1;
+      if (st === 'for') c.ci(x, y, r, 'fb', { pt: pt, k: st });
+      else if (st === 'against') c.ci(x, y, r, 'fc', { pt: pt, k: st });
+      else if (st === 'hold') c.ci(x, y, r - 1, 'fcard sk', { sw: 2, pt: pt, k: st });
+      else c.l(x - 6, y, x + 6, y, 'sm', 2, { pt: pt, k: 'none' });
     }
     function outcome(x, y, o, a) {
       var w = c.tw(M[o].zh, c.fs, true), x0 = a === 'end' ? x - w - 20 : x;
@@ -40,7 +42,7 @@
         outcome(c.W, y + rh / 2 + 5, t.outcome, 'end');
       });
       y = top + s.topics.length * rh; c.l(0, y, c.W, y, 'sr', 1);
-      var lx = 0, ly = y + 26; [['for', '赞成桌上的方案'], ['against', '反对'], ['hold', '有保留'], [null, '没表态']].forEach(function (q) { dot(lx + 8, ly - 4, q[0], 7); c.t(lx + 22, ly, q[1], { size: 12, cls: 't2' }); lx += 22 + c.tw(q[1], 12) + 22; });
+      var lx = 0, ly = y + 26; [['for', '赞成桌上的方案'], ['against', '反对'], ['hold', '有保留'], [null, '没表态']].forEach(function (q) { dot(lx + 8, ly - 4, q[0], 7, true); c.t(lx + 22, ly, q[1], { size: 12, cls: 't2' }); lx += 22 + c.tw(q[1], 12) + 22; });
       h = ly + 10;
     } else {
       var cw2 = c.W / np; y = 0;
@@ -53,7 +55,7 @@
         y = yy + 22;
       });
       c.l(0, y, c.W, y, 'sr', 1);
-      var lx2 = 0; [['for', '赞成'], ['against', '反对'], ['hold', '有保留'], [null, '没表态']].forEach(function (q) { dot(lx2 + 7, y + 20, q[0], 6); c.t(lx2 + 18, y + 24, q[1], { size: 12, cls: 't2' }); lx2 += 18 + c.tw(q[1], 12) + 14; });
+      var lx2 = 0; [['for', '赞成'], ['against', '反对'], ['hold', '有保留'], [null, '没表态']].forEach(function (q) { dot(lx2 + 7, y + 20, q[0], 6, true); c.t(lx2 + 18, y + 24, q[1], { size: 12, cls: 't2' }); lx2 += 18 + c.tw(q[1], 12) + 14; });
       h = y + 34;
     }
     return { h: h, facts: facts, pts: s.topics.length * np };

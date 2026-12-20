@@ -118,6 +118,8 @@
         c.t(o.x, yy + 4.5, col.name.charAt(0), { size: 12.5, cls: 'w7' + (col.pick ? ' tob' : bad ? ' tc' : ''), a: 'middle' });
         // 正好压在线上的点:数字挪到线的左边,不让线从数字中间穿过去
         var onLine = r.limit != null && !o.lv && Math.abs(o.x - xl) < 9;
+        // 抬起来的点和底下那个点一样大(并列):数只在底下写一次
+        if (o.lv && order.some(function (p) { return !p.lv && p.v === o.v; })) return;
         c.num(onLine ? o.x - 7 : o.x, o.lv ? yy - 17 : yy + 29, o.v, { d: r.d, size: 12, cls: col.pick ? 'w7 tb' : bad ? 'tc' : 't2', a: onLine ? 'end' : 'middle' });
       });
     });
