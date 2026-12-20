@@ -8,7 +8,17 @@
 
   // ── claims:同一件事,对方说的一条,查到的一条,上下摆。差得超过容差的,右边印出差多少 ──
   // spec: { tolerance?:10, rows:[{name, unit?, claim:{value, label?}, found:{value, grade, label}}] }
-  R.def('claims', { zh: '自述对记录', en: 'Claimed vs on record', cat: 'company' }, function (s, c) {
+  var F = R.F, VAL = function (d) { return { t: 'obj', req: true, d: d, f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '这一条叫什么' } } }; };
+  R.def('claims', { zh: '自述对记录', en: 'Claimed vs on record', cat: 'company',
+    fields: {
+      tolerance: { t: 'num', d: '差在百分之几以内算对得上', def: 10, unit: '%' },
+      rows: { t: 'arr', req: true, min: 1, d: '每个数一行', of: { t: 'obj', d: '一个数', f: {
+        name: { t: 'str', req: true, d: '比的是什么' }, unit: { t: 'str', d: '单位' },
+        claim: { t: 'obj', req: true, d: '对方说的(画成线框)', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '对方自述' } } },
+        found: { t: 'obj', req: true, d: '我们查到的', f: { value: { t: 'num', req: true, d: '数' }, grade: F.grade('查到的这个数有什么依据'), label: { t: 'str', d: '叫什么,如「社保记录」' } } } } } }
+    },
+    eg: { id: 'said', title: '{=f.n} 个数里 {=f.nOff} 个对不上', spec: { type: 'claims', rows: [{ name: '员工人数', unit: '人', claim: { value: 1200 }, found: { value: 1150, grade: 'doc', label: '社保记录' } }, { name: '月产能', unit: '台', claim: { value: 60000 }, found: { value: 34000, grade: 'infer', label: '按产线推的' } }] } }
+  }, function (s, c) {
     var tol = s.tolerance == null ? 10 : s.tolerance;
     var rows = s.rows.map(function (r) { var pct = Math.round((r.found.value - r.claim.value) / r.claim.value * 100); return { name: r.name, unit: r.unit || '', claim: r.claim.value, found: r.found.value, pct: pct, off: Math.abs(pct) > tol, grade: r.found.grade, r: r }; });
     var offs = rows.filter(function (r) { return r.off; }), worst = rows.slice().sort(function (a, b) { return Math.abs(b.pct) - Math.abs(a.pct); })[0];
@@ -40,7 +50,16 @@
 
   // ── capacity:它一个月能做多少、已经排给别人多少、我们的单放进去占多大 ──
   // spec: { unit, capacity:{value, label?, grade?}, claimed?:{value, label?}, booked:{value, label?}, ours:{value, label?} }
-  R.def('capacity', { zh: '我们的单占它多大', en: 'Our share of their line', cat: 'company' }, function (s, c) {
+  R.def('capacity', { zh: '我们的单占它多大', en: 'Our share of their line', cat: 'company',
+    fields: {
+      unit: { t: 'str', req: true, d: '单位,如「台 / 月」' },
+      capacity: { t: 'obj', req: true, d: '它的产能(我们认的那个数)', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '查到的月产能' }, grade: F.grade('这个数有什么依据', false) } },
+      claimed: { t: 'obj', d: '它自己说的产能,画成虚线框', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '对方自述产能' } } },
+      booked: { t: 'obj', req: true, d: '已经排给别人的', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '已经排给别人' } } },
+      ours: { t: 'obj', req: true, d: '我们的单', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '我们的单' } } }
+    },
+    eg: { id: 'share', title: '我们的单占它产能的 {=f.share}%', spec: { type: 'capacity', unit: '台 / 月', capacity: { value: 34000 }, booked: { value: 26000 }, ours: { value: 3000 } } }
+  }, function (s, c) {
     var cap = s.capacity.value, booked = s.booked.value, ours = s.ours.value, free = cap - booked, short = Math.max(0, ours - free), claimed = s.claimed ? s.claimed.value : null;
     var facts = { capacity: cap, booked: booked, ours: ours, free: free, share: Math.round(ours / cap * 1000) / 10, freeShare: free > 0 ? Math.round(ours / free * 100) : null, fits: short === 0, shortBy: short,
       left: Math.max(0, free - ours), claimed: claimed, claimGapPct: claimed ? Math.round((cap - claimed) / claimed * 100) : null, bookedPct: Math.round(booked / cap * 100) };
@@ -71,7 +90,13 @@
 
   // ── coverage:六个方面,每条信息一个方块,方块的样子是它的出处。哪一行全是线框,哪一行就只是听来的 ──
   // spec: { panels:[{name, grades:['doc','self',…]}] }
-  R.def('coverage', { zh: '六个方面各查到多少', en: 'What is backed, by area', cat: 'company' }, function (s, c) {
+  R.def('coverage', { zh: '六个方面各查到多少', en: 'What is backed, by area', cat: 'company',
+    fields: {
+      panels: { t: 'arr', req: true, min: 1, d: '每个方面一行(工商、规模、工厂……)', of: { t: 'obj', d: '一个方面', f: {
+        name: { t: 'str', req: true, d: '方面' }, grades: { t: 'arr', req: true, min: 1, d: '这个方面每条信息的出处分级,一条一个方块', of: F.grade('一条信息的出处') } } } }
+    },
+    eg: { id: 'depth', title: '{=f.total} 条信息里 {=f.hard} 条有依据', spec: { type: 'coverage', panels: [{ name: '工商', grades: ['doc', 'doc'] }, { name: '规模', grades: ['self', 'doc'] }, { name: '风险', grades: ['open'] }] } }
+  }, function (s, c) {
     var ps = s.panels.map(function (p) { var gs = p.grades.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }), hard = gs.filter(function (g) { return G[g].hard; }).length; return { name: p.name, grades: gs, n: gs.length, hard: hard, soft: gs.length - hard, ratio: gs.length ? hard / gs.length : 0 }; });
     var total = ps.reduce(function (a, p) { return a + p.n; }, 0), hard = ps.reduce(function (a, p) { return a + p.hard; }, 0), weakest = ps.slice().sort(function (a, b) { return a.ratio - b.ratio || b.n - a.n; })[0];
     var facts = { total: total, hard: hard, soft: total - hard, hardPct: Math.round(hard / total * 100), weakest: weakest, noHard: ps.filter(function (p) { return p.hard === 0; }).map(function (p) { return p.name; }), panels: ps, n: ps.length };

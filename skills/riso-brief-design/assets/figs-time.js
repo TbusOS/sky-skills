@@ -10,7 +10,17 @@
 
   // ── milestones:节点按真实日期摆在一条线上,所以哪一段短一眼看得出;每段写天数,最短的一段印珊瑚 ──
   // spec: { today, deadline?:{date,label}, items:[{date, name, status:'done|doing|todo|risk', who?}] }
-  R.def('milestones', { zh: '一条线上的节点', en: 'Milestones to scale', cat: 'time' }, function (s, c) {
+  var DATE = function (d, req) { return { t: 'date', req: !!req, d: d }; };
+  R.def('milestones', { zh: '一条线上的节点', en: 'Milestones to scale', cat: 'time',
+    fields: {
+      today: DATE('今天;给了就画「今天」的位置,并算 daysLeft、next'),
+      deadline: { t: 'obj', d: '硬期限,画成珊瑚虚线', f: { date: DATE('哪天', true), label: { t: 'str', d: '叫什么', def: '期限' } } },
+      items: { t: 'arr', req: true, min: 2, d: '节点,按日期排,不用自己排', of: { t: 'obj', d: '一个节点', f: {
+        date: DATE('哪天', true), name: { t: 'str', req: true, d: '节点名' },
+        status: { t: 'enum', d: '状态', def: 'todo', vals: { done: '过了(实心黑)', doing: '在做(蓝)', todo: '还没到(空心)', risk: '有风险(黄)' } }, who: { t: 'str', d: '谁负责,印在日期后面' } } } }
+    },
+    eg: { id: 'road', title: '离期限还有 {=f.daysLeft} 天,最紧的一段 {=f.tightest.days} 天', spec: { type: 'milestones', today: '2027-01-04', deadline: { date: '2027-04-30', label: '渠道要货' }, items: [{ date: '2027-01-08', name: '签意向书', status: 'doing' }, { date: '2027-03-12', name: '试产' }, { date: '2027-04-22', name: '出货' }] } }
+  }, function (s, c) {
     var it = s.items.map(function (i) { return { name: i.name, date: i.date, d: day(i.date), status: i.status || 'todo', who: i.who }; }).sort(function (a, b) { return a.d - b.d; });
     var today = s.today ? day(s.today) : null, dl = s.deadline ? day(s.deadline.date) : null, segs = [];
     for (var k = 1; k < it.length; k++) segs.push({ from: it[k - 1].name, to: it[k].name, days: it[k].d - it[k - 1].d, i: k });
@@ -60,7 +70,17 @@
 
   // ── lanes:一人一行,事情是一条横条。同一个人同时压着两条,或者有一条没人领,都直接看得见 ──
   // spec: { today?, lanes:[{who, tasks:[{name, start, end, status?:'done|doing|todo'}]}] }   who 留空 = 没人领
-  R.def('lanes', { zh: '谁在什么时候做什么', en: 'Who is on what, when', cat: 'time' }, function (s, c) {
+  R.def('lanes', { zh: '谁在什么时候做什么', en: 'Who is on what, when', cat: 'time',
+    fields: {
+      today: DATE('今天;给了就画一条虚线'),
+      lanes: { t: 'arr', req: true, min: 1, d: '一人一行', of: { t: 'obj', d: '一个人', f: {
+        who: { t: 'str', req: true, nul: '没人领(这一行垫黄)', d: '谁' },
+        tasks: { t: 'arr', req: true, min: 1, d: '这个人手上的事', of: { t: 'obj', d: '一件事', f: {
+          name: { t: 'str', req: true, d: '事情(条上印的字,写短)' }, start: DATE('哪天开始', true), end: DATE('哪天结束', true),
+          status: { t: 'enum', d: '状态', def: 'todo', vals: { done: '做完了(实心黑)', doing: '在做(蓝)', todo: '还没开始(空心)' } } } } } } } }
+    },
+    eg: { id: 'who', title: '{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事', spec: { type: 'lanes', today: '2026-12-22', lanes: [{ who: '周见山', tasks: [{ name: '拿书面报价', start: '2026-12-22', end: '2027-01-08', status: 'doing' }, { name: '谈模具', start: '2026-12-28', end: '2027-01-08' }] }, { who: null, tasks: [{ name: '查诉讼', start: '2026-12-22', end: '2027-01-08' }] }] } }
+  }, function (s, c) {
     var lo = Infinity, hi = -Infinity, nT = 0;
     var lanes = s.lanes.map(function (l) {
       var ts = l.tasks.map(function (t) { var a = day(t.start), b = day(t.end); lo = Math.min(lo, a); hi = Math.max(hi, b); nT++; return { name: t.name, a: a, b: b, status: t.status || 'todo', row: 0 }; }).sort(function (p, q) { return p.a - q.a; });
@@ -109,7 +129,15 @@
 
   // ── agenda:会一共开了多久,每个议题占一段;段的颜色是它最后有没有结论 ──
   // spec: { unit?:'分钟', items:[{name, minutes, outcome:'agree|lean|split|open'}] }
-  R.def('agenda', { zh: '会上的时间花在哪', en: 'Where the meeting went', cat: 'time' }, function (s, c) {
+  R.def('agenda', { zh: '会上的时间花在哪', en: 'Where the meeting went', cat: 'time',
+    fields: {
+      unit: { t: 'str', d: '时间的单位', def: '分钟' },
+      items: { t: 'arr', req: true, min: 1, d: '议题,按开会的顺序', of: { t: 'obj', d: '一个议题', f: {
+        name: { t: 'str', req: true, d: '议题' }, minutes: { t: 'num', req: true, d: '谈了多久' },
+        outcome: { t: 'enum', req: true, d: '最后怎样', vals: { agree: '共识', lean: '倾向(还没拍板)', split: '分歧', open: '待定' } } } } }
+    },
+    eg: { id: 'time', title: '{=f.total} 分钟的会,{=f.longest.minutes} 分钟花在「{=f.longest.name}」上', spec: { type: 'agenda', items: [{ name: '报价', minutes: 16, outcome: 'agree' }, { name: '模具归谁', minutes: 33, outcome: 'split' }, { name: '谁去查诉讼', minutes: 8, outcome: 'open' }] } }
+  }, function (s, c) {
     var M = R.MARKS, it = s.items, total = it.reduce(function (a, i) { return a + i.minutes; }, 0), longest = it.slice().sort(function (a, b) { return b.minutes - a.minutes; })[0];
     var un = it.filter(function (i) { return i.outcome === 'split' || i.outcome === 'open'; }), unM = un.reduce(function (a, i) { return a + i.minutes; }, 0);
     var facts = { total: total, n: it.length, longest: { name: longest.name, minutes: longest.minutes, outcome: longest.outcome, outcomeZh: M[longest.outcome].zh, pct: Math.round(longest.minutes / total * 100) },

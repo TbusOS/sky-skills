@@ -1,11 +1,13 @@
 // 图例:比较。
 const cols = [{ name: '榆木', pick: true }, { name: '栖川' }, { name: '砚池' }, { name: '南屿' }];
+// 硬条件的判断由数和阈值算,不手填:超上限的百分比一改,过没过跟着改
+const overPct = [1.6, 6.6, 9.8, 17.9], capPct = 8;
 export default [
   { id: 'matrix-four', cat: 'compare', use: '多家用同一组条件筛',
     title: '{=f.rows} 个条件对下来,{=f.out[0].name}和{=f.out[1].name}各有一条硬条件过不了',
     caption: '硬条件上有一个「不满足」,这一家就出局,别的条件再好也不看。黄色问号是还没核实的,一共 {=f.nAsk} 处。',
     spec: { type: 'matrix', cols, rows: [
-      { name: '每台成本', need: '不超过上限 5%', must: true, cells: [{ v: 'pass', t: '超 1.6%' }, { v: 'part', t: '超 6.6%' }, { v: 'fail', t: '超 9.8%' }, { v: 'fail', t: '超 17.9%' }] },
+      { name: '每台成本', need: `超上限不到 ${capPct}%`, must: true, cells: overPct.map(p => ({ v: p < capPct ? 'pass' : 'fail', t: `超 ${p}%` })) },
       { name: '首批交期', need: '4 月 30 日前出货', must: true, cells: [{ v: 'pass', t: '4 月 22 日' }, { v: 'pass', t: '4 月 28 日' }, { v: 'ask', t: '没给日期' }, { v: 'pass', t: '4 月 15 日' }] },
       { name: '起订量', need: '3,000 台能接', cells: [{ v: 'pass', t: '2,000 台起' }, { v: 'pass', t: '3,000 台起' }, { v: 'part', t: '5,000 台起,可谈' }, { v: 'pass', t: '1,000 台起' }] },
       { name: '模具归属', need: '我们出钱,模具归我们', cells: [{ v: 'ask', t: '想要模具,还没谈' }, { v: 'pass', t: '归我们' }, { v: 'pass', t: '归我们' }, { v: 'part', t: '共有' }] },
@@ -17,7 +19,7 @@ export default [
     caption: '没有硬条件刷人的时候,这张图只负责把差别摆出来,选哪个要看下面那张尺子。',
     spec: { type: 'matrix', pickLabel: '倾向', cols: [{ name: '自建', pick: true }, { name: '外包' }], rows: [
       { name: '半年内上线', cells: [{ v: 'part', t: '要 7 个月' }, { v: 'pass', t: '4 个月' }] },
-      { name: '数据留在自己手里', must: true, cells: [{ v: 'pass' }, { v: 'part', t: '合同里能写,执行难查' }] },
+      { name: '数据留在自己手里', must: true, cells: [{ v: 'pass' }, { v: 'ask', t: '合同里能写,执行难查' }] },
       { name: '三年总花费不超 300 万', cells: [{ v: 'pass', t: '约 260 万' }, { v: 'ask', t: '第二年起的价格没报' }] },
       { name: '现有团队接得住', cells: [{ v: 'part', t: '要招 2 个人' }, { v: 'pass' }] },
     ] } },

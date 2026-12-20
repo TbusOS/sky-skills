@@ -134,17 +134,71 @@
     return c;
   }
 
-  // 画一张图:宽窄各一遍。返回 { type, wide:{w,h,body}, narrow:{…}, facts, pts }
+  // ── 字段校验 ──
+  // 每种图型登记时带一张字段表(meta.fields),画之前按它查一遍。没有这一步,写错的值会悄悄落进画法里
+  // 最后那个 else:voices 的 stances 写成 "agree",那个人就被画成「没表态」,图看着正常,内容是错的。
+  // 字段表也是 references/recipes.md 的来源(build.mjs 从它生成),文档和校验用的是同一份。
+  //
+  // 一个字段:{ t, req, d, def, unit, nul, vals, of, f, min }
+  //   t    类型:str(字) text(字或数) num(数) int(整数) bool date(YYYY-MM-DD) enum arr obj,
+  //        也可以写成数组表示几种都行,如 ['bool','str']
+  //   req  必填   d 说明   def 不写时的默认   unit 单位   min 数组至少几项
+  //   nul  允许写 null,值是 null 的意思(没有 nul 就不许 null)
+  //   vals 枚举的取值和意思 { 值: 说明 }   of 数组里每一项的字段   f 对象的子字段
+  var TYPE_ZH = { str: '字', text: '字或数', num: '数', int: '整数', bool: 'true / false', date: '日期 YYYY-MM-DD', enum: '取值见右', arr: '数组', obj: '对象' };
+  function isDate(v) { if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false; var p = v.split('-'), d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return d.getUTCMonth() === +p[1] - 1 && d.getUTCDate() === +p[2]; }
+  function show(v) { return v === undefined ? 'undefined' : typeof v === 'number' ? String(v) : JSON.stringify(v); }
+  function enumList(vals) { return Object.keys(vals).map(function (k) { return k + '(' + vals[k] + ')'; }).join('、'); }
+  function checkVal(v, f, path) {
+    if (v === undefined) { if (f.req) throw new Error('缺 ' + path + '(必填:' + f.d + ')'); return; }
+    if (v === null) { if (f.nul) return; throw new Error(path + ' 是 null。' + (f.req ? '这一项必填' : '不写就删掉这一项,不要写 null') + '(' + f.d + ')'); }
+    var ts = [].concat(f.t), ok = ts.some(function (t) {
+      if (t === 'num' || t === 'int') return typeof v === 'number';
+      if (t === 'str') return typeof v === 'string';
+      if (t === 'text') return typeof v === 'string' || typeof v === 'number';
+      if (t === 'bool') return typeof v === 'boolean';
+      if (t === 'date') return typeof v === 'string';
+      if (t === 'enum') return typeof v === 'string';
+      if (t === 'arr') return Array.isArray(v);
+      if (t === 'obj') return v && typeof v === 'object' && !Array.isArray(v);
+      return true;
+    });
+    if (!ok) throw new Error(path + ' 写的是 ' + show(v) + ',要写' + ts.map(function (t) { return TYPE_ZH[t]; }).join('或') + '(' + f.d + ')');
+    if (typeof v === 'number' && !isFinite(v)) throw new Error(path + ' 是 ' + v + ',不是一个能画的数。多半是 $calc 里除了 0 或取了不存在的项(' + f.d + ')');
+    if (ts.indexOf('int') >= 0 && ts.indexOf('num') < 0 && typeof v === 'number' && !Number.isInteger(v)) throw new Error(path + ' 写的是 ' + v + ',要写整数(' + f.d + ')');
+    if (ts.indexOf('date') >= 0 && typeof v === 'string' && ts.indexOf('str') < 0 && !isDate(v)) throw new Error(path + ' 写的是 ' + show(v) + ',日期要写成 2027-01-08 这样(' + f.d + ')');
+    if (f.vals && typeof v === 'string' && !Object.prototype.hasOwnProperty.call(f.vals, v)) throw new Error(path + ' 写的是 ' + show(v) + ',能用的值:' + enumList(f.vals) + (f.nul ? '、null(' + f.nul + ')' : ''));
+    if (Array.isArray(v)) {
+      if (f.min && v.length < f.min) throw new Error(path + ' 至少要 ' + f.min + ' 项,现在 ' + v.length + ' 项(' + f.d + ')');
+      if (f.of) v.forEach(function (x, i) { checkVal(x, f.of, path + '[' + i + ']'); });
+    } else if (v && typeof v === 'object' && f.f) checkObj(v, f.f, path);
+  }
+  function checkObj(o, fields, path, extra) {
+    for (var k in o) if (!Object.prototype.hasOwnProperty.call(fields, k) && !(extra && extra[k]))
+      throw new Error((path ? path + ' 里' : '') + '不认识的字段 ' + k + '(能用的:' + Object.keys(fields).join('、') + ')');
+    for (var j in fields) checkVal(o[j], fields[j], path ? path + '.' + j : j);
+  }
+  function validate(spec) {
+    var T = TYPES[spec.type];
+    if (!T.fields) return;
+    checkObj(spec, T.fields, '', { type: 1, w: 1 });
+    if (T.check) T.check(spec, function (path, msg) { throw new Error(path + ' ' + msg); });
+  }
+
+  // 画一张图:宽窄各一遍。返回 { type, wide:{w,h,body}, narrow:{…}, facts, pts, grades }
+  // grades = 这张图里画了哪些出处分级(assay、hardness、claims、coverage、sensitivity 有),首屏统计出处时算进去
   function chart(spec, opts) {
+    if (!spec || typeof spec !== 'object') throw new Error('图的 spec 不是一个对象');
     var T = TYPES[spec.type];
     if (!T) throw new Error('没有叫 ' + spec.type + ' 的图型(有:' + Object.keys(TYPES).join(' ') + ')');
+    try { validate(spec); } catch (e) { throw new Error('图型 ' + spec.type + ':' + e.message); }
     var o = { label: (opts && opts.label) || DEFAULTS.label, weight: (opts && opts.weight) || DEFAULTS.weight };
     function one(W, narrow) {
       var c = canvas(W, narrow, o), res = T.fn(spec, c) || {};
-      return { w: W, h: Math.ceil(res.h), body: c.out.join(''), facts: res.facts || {}, pts: res.pts || 0 };
+      return { w: W, h: Math.ceil(res.h), body: c.out.join(''), facts: res.facts || {}, pts: res.pts || 0, grades: res.grades || [] };
     }
     var wide = one(spec.w || T.w || WIDE, false), narrow = one(NARROW, true);
-    return { type: spec.type, wide: wide, narrow: narrow, facts: wide.facts, pts: wide.pts, opts: o };
+    return { type: spec.type, wide: wide, narrow: narrow, facts: wide.facts, pts: wide.pts, grades: wide.grades, opts: o };
   }
   // 包成 <svg>。part 是 chart().wide 或 .narrow;o: id label cls taste(写进 data-taste)
   function svg(part, o) {
@@ -179,9 +233,15 @@
   }
 
   return {
-    def: function (name, meta, fn) { TYPES[name] = { fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w }; },
+    def: function (name, meta, fn) { TYPES[name] = { fn: fn, zh: meta.zh, en: meta.en, cat: meta.cat, w: meta.w, fields: meta.fields, check: meta.check, eg: meta.eg, note: meta.note }; },
     get types() { return Object.keys(TYPES); },
-    TYPES: TYPES, GRADES: GRADES, GRADE_ORDER: GRADE_ORDER, MARKS: MARKS, MARK_GROUPS: MARK_GROUPS, DEFAULTS: DEFAULTS, WIDE: WIDE, NARROW: NARROW,
-    chart: chart, svg: svg, pair: pair, mark: mark, fmt: fmt, tw: tw, wrap: wrap, esc: esc
+    TYPES: TYPES, GRADES: GRADES, GRADE_ORDER: GRADE_ORDER, MARKS: MARKS, MARK_GROUPS: MARK_GROUPS, DEFAULTS: DEFAULTS, WIDE: WIDE, NARROW: NARROW, TYPE_ZH: TYPE_ZH,
+    // 字段表里常用的几样,各图型直接拿来用
+    F: {
+      grade: function (d, req) { var v = {}; GRADE_ORDER.forEach(function (g) { v[g] = GRADES[g].zh; }); return { t: 'enum', req: req !== false, d: d || '出处分级', vals: v }; },
+      better: { t: 'enum', req: true, d: '哪个方向是好的', vals: { low: '越低越好', high: '越高越好' } },
+      d: { t: 'int', d: '印几位小数', def: 0 }
+    },
+    chart: chart, svg: svg, pair: pair, mark: mark, fmt: fmt, tw: tw, wrap: wrap, esc: esc, isDate: isDate
   };
 });

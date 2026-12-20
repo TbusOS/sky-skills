@@ -74,7 +74,8 @@ export function interp(s, scope, where) {
   if (typeof s !== 'string' || s.indexOf('{=') < 0) return s;
   return s.replace(/\{=([^}|]+)(?:\|([^}]+))?\}/g, (m, expr, f) => {
     const v = calc(expr, scope, where);
-    if (v === undefined || v === null || (typeof v === 'number' && isNaN(v))) throw new Error(`${where || ''} 里的 ${m} 没有值(数据里没有这一项)`);
+    if (v === undefined || v === null) throw new Error(`${where || ''} 里的 ${m} 没有值(数据里没有这一项)`);
+    if (typeof v === 'number' && !Number.isFinite(v)) throw new Error(`${where || ''} 里的 ${m} 算出来是 ${v}(取不到值,或者除了 0)`);
     return fmtVal(v, f);
   });
 }
@@ -88,9 +89,10 @@ export function interpDeep(v, scope, where) {
 
 // 把图规格画出来。title / caption 里的 {=f.x} 取这张图自己算出来的数
 export function drawFigures(specs, opts = {}, scope = {}) {
-  const figs = (specs || []).map(f => {
-    if (!f.id) throw new Error('图缺 id');
-    const fig = Riso.chart(f.spec || f, opts.taste);
+  const figs = (specs || []).map((f, i) => {
+    if (!f.id) throw new Error(`第 ${i + 1} 张图缺 id`);
+    let fig;
+    try { fig = Riso.chart(f.spec || f, opts.taste); } catch (e) { throw new Error(`图 ${f.id}:${e.message}`); }
     return { id: f.id, raw: f, fig, facts: fig.facts };
   });
   const figScope = Object.fromEntries(figs.map(f => [f.id.replace(/-/g, '_'), f.facts]));
@@ -141,6 +143,13 @@ function makeCtx(figs) {
 
 // ── 各种块 ──
 const B = {};
+// 块里的枚举字段写错了直接报错。以前 risks 的 level 写错报「Cannot read properties of undefined (reading '0')」,
+// gates 的 status 写错悄悄当成「还没开始」
+function oneOf(v, vals, where, optional) {
+  if (v == null && optional) return v;
+  if (!Object.prototype.hasOwnProperty.call(vals, v)) throw new Error(`${where} 写的是 ${JSON.stringify(v)},能用的值:${Object.entries(vals).map(([k, z]) => `${k}(${z})`).join('、')}`);
+  return v;
+}
 const wide = s => `<div class="rb-wide">${s}</div>`;
 const none = () => `<span class="none">${bi('未指定', 'Unassigned')}</span>`;
 const ARROW = '<svg viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7H32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M39 7L30 2V12Z" fill="currentColor"/></svg>';
@@ -151,7 +160,7 @@ B.h3 = (b, c) => `<h3>${c.inline(b.text)}</h3>`;
 B.html = b => b.html;
 B.fig = (b, c) => c.figure(b.id, b.caption);
 // 引原话:名字在上,原话原样
-B.quote = (b, c) => `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`;
+B.quote = (b, c) => (oneOf(b.side, { ours: '我方,引号印蓝', theirs: '对方,引号印珊瑚' }, '块 quote 的 side', true), `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`);
 // weak = 最弱的一步;note = 要记住的
 B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h3>${c.inline(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h3>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
 B.weak = (b, c) => B.callout({ ...b, kind: 'weak' }, c);
@@ -187,11 +196,11 @@ B.three = (b, c, page, T) => {
 B.decide = (b, c, page) => { const L = { ...(page.decideLabels || {}), ...(b.labels || {}) }, lab = (k, zhT, enT) => L[k] ? c.inline(L[k]) : bi(zhT, enT); return wide(`<div class="rb-decide">${(b.items || page.decide || []).map((d, i) => `<article class="rb-dc" id="decide-${i + 1}"><div class="rb-dc-n" aria-hidden="true">${i + 1}</div><div><div class="rb-dc-h"><h3>${c.inline(d.title)}</h3><span class="who">${d.decided ? bi('已定', 'Decided') : `${c.inline(d.who || '')} ${bi('定', 'decides')}${d.by ? ' · ' + c.inline(d.by) + ' ' + bi('前', '') : ''}`}</span></div><div class="rb-dc-flow"><div class="had"><em>${lab('had', '已有的', 'What we had')}</em>${c.inline(d.had)}</div><div class="heard"><em>${lab('heard', '新听到的', 'What we heard')}</em>${c.inline(d.heard)}</div><div class="adv${d.decided ? ' is-set' : ''}"><em>${d.decided ? bi('定了', 'Decided') : lab('advice', '建议', 'Advice')}${d.adviser ? ' · ' + c.inline(d.adviser) + (d.decided ? '' : ' ' + bi('提', '')) : ''}</em>${c.inline(d.advice)}${d.ifnot ? `<span class="ifnot">${lab('ifnot', '不定会怎样', 'If left open')}：${c.inline(d.ifnot)}</span>` : ''}</div></div></div></article>`).join('')}</div>`); };
 B.flips = (b, c) => wide(`<ul class="rb-flips">${b.rows.map(r => `<li><div class="if"><em>${bi('如果', 'If')}</em>${c.inline(r.if)}</div><div class="arr">${ARROW}</div><div class="then"><em>${bi('那么', 'Then')}</em>${c.inline(r.then)}</div>${r.by ? `<span class="by">${c.inline(r.by)}</span>` : '<span></span>'}</li>`).join('')}</ul>`);
 const GATE = { done: ['done', '过了', 'Passed'], doing: ['doing', '在验', 'In progress'], todo: ['todo', '还没开始', 'Not started'], open: ['none', '没人领', 'Unassigned'] };
-B.gates = (b, c) => wide(`<ol class="rb-gates">${b.rows.map(r => { const g = GATE[r.status] || GATE.todo; return `<li data-s="${GATE[r.status] ? r.status : 'todo'}"><span class="st">${c.mk(g[0], { bare: true })}${bi(g[1], g[2])}${r.by ? ' · ' + c.inline(r.by) : ''}</span><b>${c.inline(r.name)}</b>${r.pass ? `${bi('怎么算过', 'Passes when')}：${c.inline(r.pass)}` : ''}</li>`; }).join('')}</ol>`);
+B.gates = (b, c) => wide(`<ol class="rb-gates">${b.rows.map((r, i) => { const g = GATE[oneOf(r.status, { done: '过了', doing: '在验', todo: '还没开始', open: '没人领' }, `块 gates 的 rows[${i}].status`, true) || 'todo']; return `<li data-s="${r.status || 'todo'}"><span class="st">${c.mk(g[0], { bare: true })}${bi(g[1], g[2])}${r.by ? ' · ' + c.inline(r.by) : ''}</span><b>${c.inline(r.name)}</b>${r.pass ? `${bi('怎么算过', 'Passes when')}：${c.inline(r.pass)}` : ''}</li>`; }).join('')}</ol>`);
 // 待办:没人领或没日期的那一行垫黄
-B.todos = (b, c) => wide(`<ul class="rb-todos">${b.rows.map(r => { const s = r.status || 'todo', warn = !r.who || !r.when; return `<li data-s="${s}"${warn ? ' class="is-warn"' : ''}>${c.mk(warn && s === 'todo' ? 'none' : s, { bare: true })}<span class="what">${c.inline(r.what)}${r.note ? `<span class="sub">${c.inline(r.note)}</span>` : ''}</span><span class="who">${r.who ? c.inline(r.who) : none()}</span><span class="when">${r.when ? c.inline(r.when) : none()}</span></li>`; }).join('')}</ul>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
+B.todos = (b, c) => wide(`<ul class="rb-todos">${b.rows.map((r, i) => { const s = oneOf(r.status, { done: '做完了', doing: '在做', todo: '还没开始' }, `块 todos 的 rows[${i}].status`, true) || 'todo', warn = !r.who || !r.when; return `<li data-s="${s}"${warn ? ' class="is-warn"' : ''}>${c.mk(warn && s === 'todo' ? 'none' : s, { bare: true })}<span class="what">${c.inline(r.what)}${r.note ? `<span class="sub">${c.inline(r.note)}</span>` : ''}</span><span class="who">${r.who ? c.inline(r.who) : none()}</span><span class="when">${r.when ? c.inline(r.when) : none()}</span></li>`; }).join('')}</ul>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
 const LV = { high: ['高', 'High', 0], mid: ['中', 'Mid', 1], low: ['低', 'Low', 2] };
-B.risks = (b, c) => wide(`<ul class="rb-risks">${b.rows.slice().sort((x, y) => LV[x.level][2] - LV[y.level][2]).map(r => `<li data-l="${r.level}"><span class="lv"><i></i><i></i><i></i><span>${bi(LV[r.level][0], LV[r.level][1])}</span></span><div><b>${c.inline(r.name)}</b><span class="d">${c.inline(r.desc || '')}</span></div><span class="cost">${r.cost != null ? c.inline(String(r.cost)) : ''}${r.costNote ? `<small>${c.inline(r.costNote)}</small>` : ''}</span></li>`).join('')}</ul>`);
+B.risks = (b, c) => wide(`<ul class="rb-risks">${b.rows.map((r, i) => oneOf(r.level, { high: '高', mid: '中', low: '低' }, `块 risks 的 rows[${i}].level`) && r).sort((x, y) => LV[x.level][2] - LV[y.level][2]).map(r => `<li data-l="${r.level}"><span class="lv"><i></i><i></i><i></i><span>${bi(LV[r.level][0], LV[r.level][1])}</span></span><div><b>${c.inline(r.name)}</b><span class="d">${c.inline(r.desc || '')}</span></div><span class="cost">${r.cost != null ? c.inline(String(r.cost)) : ''}${r.costNote ? `<small>${c.inline(r.costNote)}</small>` : ''}</span></li>`).join('')}</ul>`);
 // 公司画像:一句结论 + 六格(工商 / 规模 / 工厂 / 能力 / 客户 / 风险)。每条后面的小圆点是出处分级,鼠标停上去看出处
 B.profile = (b, c) => {
   const tally = {};

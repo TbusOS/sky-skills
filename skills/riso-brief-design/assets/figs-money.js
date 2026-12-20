@@ -20,7 +20,19 @@
 
   // ── overrun:只画超出上限的那一截。总价差 15% 看不出来,超出的那一截差 11 倍 ──
   // spec: { limit:{label,value}, unit, pickLabel?, items:[{name, value, pick?, note?}] }
-  R.def('overrun', { zh: '超出上限多少', en: 'Over the ceiling', cat: 'money' }, function (s, c) {
+  var F = R.F;
+  R.def('overrun', { zh: '超出上限多少', en: 'Over the ceiling', cat: 'money',
+    fields: {
+      limit: { t: 'obj', req: true, d: '那条上限', f: { label: { t: 'str', req: true, d: '上限叫什么,印在线旁边' }, value: { t: 'num', req: true, d: '上限的数' } } },
+      unit: { t: 'str', d: '单位,宽图左下印「单位:…」' },
+      pickLabel: { t: 'str', d: '建议那一家头上的小签', def: '建议' },
+      items: { t: 'arr', req: true, min: 1, d: '每一家一项', of: { t: 'obj', d: '一家', f: {
+        name: { t: 'text', req: true, d: '名字' }, value: { t: 'num', req: true, d: '它的数(总价)' },
+        pick: { t: 'bool', d: '是不是建议的那一家', def: false }, note: { t: 'str', d: '名字下面一行小字' } } } }
+    },
+    note: '只适合「几家都超了,看谁超得少」。有人在上限以下时,线下那一截画得很短(最多 44 像素),省 10 元和省 50 元看不出差别;都在上限以下时换 rulers。',
+    eg: { id: 'over', title: '{=f.nOver} 家超上限,{=f.min.name}超得最少', spec: { type: 'overrun', unit: '元 / 台', limit: { label: '成本上限', value: 2205 }, items: [{ name: '甲', value: 2240, pick: true }, { name: '乙', value: 2350 }] } }
+  }, function (s, c) {
     var lim = s.limit.value, it = s.items.map(function (i) { return { name: i.name, value: i.value, over: i.value - lim, pick: !!i.pick, note: i.note }; });
     var maxOver = Math.max.apply(null, it.map(function (i) { return i.over; }).concat([1])), anyUnder = it.some(function (i) { return i.over < 0; });
     var sorted = it.slice().sort(function (a, b) { return a.over - b.over; }), mn = sorted[0], mx = sorted[sorted.length - 1], pick = it.filter(function (i) { return i.pick; })[0] || null;
@@ -71,7 +83,16 @@
 
   // ── breakdown:几家的报价一项一项对。每行最右边是「最高比最低多多少」,差得最多的那一行印珊瑚 ──
   // spec: { unit, limit?, cols:[{name, pick?}], rows:[{name, values:[…]}] }
-  R.def('breakdown', { zh: '拆开看差在哪一项', en: 'Where the quotes differ', cat: 'money' }, function (s, c) {
+  R.def('breakdown', { zh: '拆开看差在哪一项', en: 'Where the quotes differ', cat: 'money',
+    fields: {
+      unit: { t: 'str', d: '单位,只写进说明,图上不印' },
+      limit: { t: 'num', d: '上限;给了就在合计下面印「超上限 / 低于上限」' },
+      cols: { t: 'arr', req: true, min: 1, d: '每一家一列', of: { t: 'obj', d: '一家', f: { name: { t: 'str', req: true, d: '名字' }, pick: { t: 'bool', d: '建议的那一家,整列垫蓝', def: false } } } },
+      rows: { t: 'arr', req: true, min: 1, d: '每一项一行', of: { t: 'obj', d: '一项', f: { name: { t: 'str', req: true, d: '项目名' }, values: { t: 'arr', req: true, d: '每一家这一项的数,顺序和 cols 一样', of: { t: 'num', d: '数' } } } } }
+    },
+    check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.values.length !== s.cols.length) bad('rows[' + i + '].values', '有 ' + r.values.length + ' 个数,cols 有 ' + s.cols.length + ' 家,要一样多'); }); },
+    eg: { id: 'parts', title: '差得最多的是{=f.big.name}', spec: { type: 'breakdown', unit: '元 / 台', cols: [{ name: '甲', pick: true }, { name: '乙' }], rows: [{ name: '电芯', values: [1180, 1150] }, { name: '外壳', values: [260, 300] }] } }
+  }, function (s, c) {
     var nc = s.cols.length, rows = s.rows.map(function (r) { var mn = Math.min.apply(null, r.values), mx = Math.max.apply(null, r.values); return { name: r.name, values: r.values, min: mn, max: mx, spread: mx - mn, maxName: s.cols[r.values.indexOf(mx)].name, minName: s.cols[r.values.indexOf(mn)].name }; });
     var totals = s.cols.map(function (_, k) { return sum(rows, function (r) { return r.values[k]; }); }), gmax = Math.max.apply(null, rows.map(function (r) { return r.max; }));
     var big = rows.slice().sort(function (a, b) { return b.spread - a.spread; })[0], tmin = Math.min.apply(null, totals), tmax = Math.max.apply(null, totals), pk = -1;
@@ -131,7 +152,14 @@
 
   // ── hardness:一个总数里,多少写在纸上,多少只是嘴上说的或者我们猜的 ──
   // spec: { unit, items:[{name, value, grade, note?}] }  grade: doc ours self relay infer open
-  R.def('hardness', { zh: '这笔账有多硬', en: 'How firm the number is', cat: 'money' }, function (s, c) {
+  R.def('hardness', { zh: '这笔账有多硬', en: 'How firm the number is', cat: 'money',
+    fields: {
+      unit: { t: 'str', d: '单位,只写进说明,图上不印' },
+      items: { t: 'arr', req: true, min: 1, d: '总数拆成的每一项', of: { t: 'obj', d: '一项', f: {
+        name: { t: 'str', req: true, d: '项目名' }, value: { t: 'num', req: true, d: '这一项的数' }, grade: F.grade('这一项的数有什么依据'), note: { t: 'str', d: '条后面一行小字(只在宽图)' } } } }
+    },
+    eg: { id: 'firm', title: '{=f.total} 元里有原件的占 {=f.hardPct}%', spec: { type: 'hardness', unit: '元 / 台', items: [{ name: '电芯', value: 1180, grade: 'self' }, { name: '外壳', value: 260, grade: 'doc' }, { name: '包装', value: 90, grade: 'infer' }] } }
+  }, function (s, c) {
     var items = s.items.slice().sort(function (a, b) { return ORDER.indexOf(a.grade) - ORDER.indexOf(b.grade) || b.value - a.value; });
     var total = sum(items, function (i) { return i.value; }), groups = ORDER.map(function (g) { var l = items.filter(function (i) { return i.grade === g; }); return { g: g, items: l, sum: sum(l, function (i) { return i.value; }) }; }).filter(function (g) { return g.items.length; });
     var hard = sum(groups.filter(function (g) { return G[g.g].hard; }), function (g) { return g.sum; }), softItems = items.filter(function (i) { return !G[i.grade].hard; });
@@ -178,7 +206,16 @@
 
   // ── budget:从售价一刀一刀切到「每台最多能花多少」,再把报价摆在它下面 ──
   // spec: { unit, price:{label,value}, cuts:[{name,value}], limitLabel?, quote:{name,value} }
-  R.def('budget', { zh: '从售价倒推能花多少', en: 'What the price allows', cat: 'money' }, function (s, c) {
+  R.def('budget', { zh: '从售价倒推能花多少', en: 'What the price allows', cat: 'money',
+    fields: {
+      unit: { t: 'str', d: '单位,只写进说明,图上不印' },
+      price: { t: 'obj', req: true, d: '起点(售价)', f: { label: { t: 'str', req: true, d: '叫什么' }, value: { t: 'num', req: true, d: '数' } } },
+      cuts: { t: 'arr', req: true, min: 1, d: '一刀一刀切走的钱,从左到右', of: { t: 'obj', d: '一刀', f: { name: { t: 'str', req: true, d: '切的是什么' }, value: { t: 'num', req: true, d: '切走多少' } } } },
+      limitLabel: { t: 'str', d: '切完剩下那一段叫什么', def: '成本上限' },
+      quote: { t: 'obj', req: true, d: '摆在下面比的报价', f: { name: { t: 'str', req: true, d: '叫什么' }, value: { t: 'num', req: true, d: '数' } } }
+    },
+    eg: { id: 'cap', title: '每台最多能花 {=f.limit} 元', spec: { type: 'budget', unit: '元 / 台', price: { label: '零售价', value: 3500 }, cuts: [{ name: '渠道分成', value: 700 }, { name: '毛利', value: 300 }], quote: { name: '甲的报价', value: 2240 } } }
+  }, function (s, c) {
     var price = s.price.value, cut = sum(s.cuts, function (x) { return x.value; }), lim = price - cut, q = s.quote.value, over = q - lim;
     var facts = { price: price, cut: cut, limit: lim, quote: q, over: over, overPct: Math.round(over / lim * 1000) / 10, n: s.cuts.length };
     var sc = c.W / price, bh = (c.narrow ? 30 : 40) * c.wt, y = c.narrow ? 46 : 34 + s.cuts.length * 18, xl = lim * sc, x = xl, h;
@@ -211,7 +248,18 @@
 
   // ── sensitivity:每一项可能落在哪一段。哪一条够得着那条线,结论就可能翻 ──
   // spec: { unit, base:{label,value}, flip:{label,value}, items:[{name, low, high, grade?} 或 {name, down, up, grade?}] }
-  R.def('sensitivity', { zh: '哪个数一动结论就翻', en: 'Which number flips it', cat: 'money' }, function (s, c) {
+  R.def('sensitivity', { zh: '哪个数一动结论就翻', en: 'Which number flips it', cat: 'money',
+    fields: {
+      unit: { t: 'str', d: '单位,只写进说明,图上不印' },
+      base: { t: 'obj', req: true, d: '现在的数(实线)', f: { label: { t: 'str', req: true, d: '叫什么' }, value: { t: 'num', req: true, d: '数' } } },
+      flip: { t: 'obj', req: true, d: '碰到就翻的那条线(虚线)', f: { label: { t: 'str', req: true, d: '叫什么' }, value: { t: 'num', req: true, d: '数' } } },
+      items: { t: 'arr', req: true, min: 1, d: '会变的每一项;范围写 low + high,或写 down / up(相对现在的数往下、往上各多少)', of: { t: 'obj', d: '一项', f: {
+        name: { t: 'str', req: true, d: '会变的是什么' }, low: { t: 'num', d: '最低落到多少' }, high: { t: 'num', d: '最高到多少' },
+        down: { t: 'num', d: '比现在的数最多低多少', def: 0 }, up: { t: 'num', d: '比现在的数最多高多少', def: 0 }, grade: F.grade('这个范围有什么依据', false), note: { t: 'str', d: '备注(不印)' } } } }
+    },
+    check: function (s, bad) { s.items.forEach(function (i, k) { if ((i.low == null) !== (i.high == null)) bad('items[' + k + ']', 'low 和 high 要一起写'); if (i.low == null && i.down == null && i.up == null) bad('items[' + k + ']', '要写 low + high,或者 down / up'); }); },
+    eg: { id: 'swing', title: '只有{=f.flippers[0]}够得着那条线', spec: { type: 'sensitivity', unit: '元 / 台', base: { label: '现在', value: 2240 }, flip: { label: '对手的价', value: 2350 }, items: [{ name: '电芯价', down: 40, up: 160, grade: 'self' }, { name: '返工', up: 60, grade: 'infer' }] } }
+  }, function (s, c) {
     var base = s.base.value, flip = s.flip.value;
     // 每一项可以直接给 low / high,也可以给 down / up(相对现在这个数往下、往上各多少)
     var items = s.items.map(function (i) { return { name: i.name, grade: i.grade, note: i.note, low: i.low != null ? i.low : base - (i.down || 0), high: i.high != null ? i.high : base + (i.up || 0) }; }).sort(function (a, b) { return (b.high - b.low) - (a.high - a.low); });

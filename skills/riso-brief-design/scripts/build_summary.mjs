@@ -23,11 +23,24 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const SKILL = resolve(HERE, '..');
 export const CDN_FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">';
 
-// 图规格里的 {"$data":"a.b"} 换成 data 里的值
-const refData = (v, data, where) => {
+// 算出来的值里不许有「取不到」:undefined、NaN、Infinity 一律报错,写明在哪、原式子是什么。
+// 不拦的话,取不到的数会一路进到图里:threshold 拿到 NaN 照样画,nCrossed 算成 0,读的人看到的是「没有过线」
+export function assertFinite(v, where, expr) {
+  const bad = (p, x) => { throw new Error(`${where}${p} 是 ${x === undefined ? 'undefined' : String(x)}:式子 ${expr} 取不到值(数据里没有这一项,或者除了 0)`); };
+  const walk = (x, p) => {
+    if (x === undefined) bad(p, x);
+    if (typeof x === 'number' && !Number.isFinite(x)) bad(p, x);
+    if (Array.isArray(x)) x.forEach((y, i) => walk(y, `${p}[${i}]`));
+    else if (x && typeof x === 'object') for (const [k, y] of Object.entries(x)) walk(y, `${p}.${k}`);
+  };
+  walk(v, '');
+  return v;
+}
+// 图规格(和 page)里的 {"$data":"a.b"} 换成 data 里的值,{"$calc":"式子"} 换成算出来的值
+export const refData = (v, data, where) => {
   if (Array.isArray(v)) return v.map((x, i) => refData(x, data, `${where}[${i}]`));
   if (v && typeof v === 'object') {
-    if (typeof v.$calc === 'string' && Object.keys(v).length === 1) return calc(v.$calc, data, where);
+    if (typeof v.$calc === 'string' && Object.keys(v).length === 1) return assertFinite(calc(v.$calc, data, where), where, v.$calc);
     if (typeof v.$data === 'string' && Object.keys(v).length === 1) {
       const got = v.$data.split('.').reduce((o, k) => (o == null ? o : o[k]), data);
       if (got === undefined) throw new Error(`${where} 要的 $data "${v.$data}" 在 data 里没有`);
@@ -65,7 +78,7 @@ export async function loadPageDir(dir) {
     for (const [path, expr] of Object.entries(data.$calc)) {
       const ks = path.split('.'), last = ks.pop();
       const host = ks.reduce((o, k) => (o[k] ??= {}), data);
-      host[last] = calc(expr, data, `data.$calc["${path}"]`);
+      host[last] = assertFinite(calc(expr, data, `data.$calc["${path}"]`), `data.$calc["${path}"]`, expr);
     }
     delete data.$calc;
   }
@@ -75,7 +88,11 @@ export async function loadPageDir(dir) {
 }
 // 取数的顺序:先把图画出来(图规格只引 data),再把图算出的数连同 data 一起给正文用
 export function compose({ data, rawFigs, rawPage }, { taste } = {}) {
-  const specs = refData(rawFigs, data, 'figures').map(f => ({ ...f, spec: interpDeep(f.spec, data, `图 ${f.id}`) }));
+  const specs = (rawFigs || []).map((f, i) => {
+    const where = `图 ${f && f.id ? f.id : '#' + (i + 1)}`;
+    const g = refData(f, data, where);
+    return { ...g, spec: interpDeep(g.spec, data, `${where} 的 spec`) };
+  });
   const figs = drawFigures(specs, { taste: figOpts(taste) }, data);
   const scope = { ...data, fig: Object.fromEntries(figs.map(f => [f.id.replace(/-/g, '_'), f.facts])) };
   // 条数也能在文字里取:{=n.todos} {=n.unassigned} …

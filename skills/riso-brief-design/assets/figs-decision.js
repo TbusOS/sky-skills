@@ -6,7 +6,15 @@
 
   // ── switch:现在的计划是一条直线;每个「如果」是线上的一个岔口,岔出去通到另一个安排 ──
   // spec: { main:{label, goal?}, forks:[{when, if, then}] }
-  R.def('switch', { zh: '计划在哪几处会改道', en: 'Where the plan can turn', cat: 'decision' }, function (s, c) {
+  var F = R.F;
+  R.def('switch', { zh: '计划在哪几处会改道', en: 'Where the plan can turn', cat: 'decision',
+    fields: {
+      main: { t: 'obj', req: true, d: '现在的计划(蓝色直线)', f: { label: { t: 'str', req: true, d: '计划是什么' }, goal: { t: 'str', d: '线的终点写什么,如「4 月 22 日出货」' } } },
+      forks: { t: 'arr', req: true, min: 1, d: '岔口,按时间排', of: { t: 'obj', d: '一个岔口', f: {
+        when: { t: 'str', req: true, d: '什么时候到这个岔口,如「1 月 8 日」' }, if: { t: 'str', req: true, d: '如果……' }, then: { t: 'str', req: true, d: '就改成……' } } } }
+    },
+    eg: { id: 'turns', title: '有 {=f.n} 处可能改道,最早在 {=f.first.when}', spec: { type: 'switch', main: { label: '和甲做首批', goal: '4 月 22 日出货' }, forks: [{ when: '1 月 8 日', if: '书面报价高于 1,290 元', then: '改和乙谈' }, { when: '3 月 12 日', if: '试产良率低于 92%', then: '首批推到 5 月' }] } }
+  }, function (s, c) {
     var fk = s.forks, n = fk.length, facts = { n: n, first: fk[0] ? { when: fk[0].when, 'if': fk[0]['if'], then: fk[0].then } : null, whens: fk.map(function (f) { return f.when; }) }, h, lw = 5 * c.wt;
     if (!c.narrow) {
       var y = 70, xs = 190, xe = c.W - 150, colW = (xe - xs) / n, tw = colW - 30, hs = fk.map(function (f) { return c.wrap(f['if'], c.fs + 1, tw).length * 21 + c.wrap(f.then, c.fs + 1, tw, true).length * 21 + 60; }), mh = Math.max.apply(null, hs);
@@ -53,7 +61,15 @@
 
   // ── threshold:每个翻转条件一把尺,线在哪、现在在哪、中间还隔多少。过线的一侧永远在右边,离线最近的排最上 ──
   // spec: { items:[{name, value, limit, unit?, better:'low'|'high', note?, d?, scale?}] }   余量按 limit 的百分比算;limit 是 0 的给 scale(这把尺子的全长)
-  R.def('threshold', { zh: '离那条线还有多远', en: 'Distance to the line', cat: 'decision' }, function (s, c) {
+  R.def('threshold', { zh: '离那条线还有多远', en: 'Distance to the line', cat: 'decision',
+    fields: {
+      items: { t: 'arr', req: true, min: 1, d: '每条线一行', of: { t: 'obj', d: '一条线', f: {
+        name: { t: 'str', req: true, d: '量的是什么' }, value: { t: 'num', req: true, d: '现在的数' }, limit: { t: 'num', req: true, d: '那条线' },
+        unit: { t: 'str', d: '单位' }, better: F.better, note: { t: 'str', d: '名字下面一行小字,写过线了会怎样' }, d: F.d,
+        scale: { t: 'num', d: '线是 0 时这把尺子的全长(余量的百分比按它算)' } } } }
+    },
+    eg: { id: 'lines', title: '离线最近的是{=f.closest.name}', spec: { type: 'threshold', items: [{ name: '电芯价', value: 1180, limit: 1290, unit: '元', better: 'low' }, { name: '良率', value: 94, limit: 92, unit: '个百分点', better: 'high' }] } }
+  }, function (s, c) {
     var it = s.items.map(function (i) { var low = i.better !== 'high', m = low ? i.limit - i.value : i.value - i.limit; return { name: i.name, value: i.value, limit: i.limit, unit: i.unit || '', note: i.note, d: i.d, low: low, margin: m, marginPct: Math.round(m / (i.scale || Math.abs(i.limit) || Math.abs(i.value) || 1) * 1000) / 10, crossed: m < 0 }; })
       .sort(function (a, b) { return a.marginPct - b.marginPct; });
     var safe = it.filter(function (i) { return !i.crossed; }), facts = { n: it.length, nCrossed: it.length - safe.length, crossed: it.filter(function (i) { return i.crossed; }).map(function (i) { return i.name; }), closest: safe[0] || null, farthest: it[it.length - 1], order: it.map(function (i) { return i.name; }) };

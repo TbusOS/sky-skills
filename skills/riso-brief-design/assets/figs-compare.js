@@ -7,7 +7,32 @@
 
   // ── matrix:每一行是一个条件,每一列是一家。硬条件上有一个「不满足」,这一家就出局 ──
   // spec: { cols:[{name, pick?}], pickLabel?, rows:[{name, need?, must?, cells:[{v:'pass|part|fail|ask', t?}]}] }
-  R.def('matrix', { zh: '同一把尺子逐条对', en: 'One ruler, every vendor', cat: 'compare' }, function (s, c) {
+  var F = R.F, COL = { t: 'arr', req: true, min: 1, d: '每一家一列', of: { t: 'obj', d: '一家', f: { name: { t: 'str', req: true, d: '名字' }, pick: { t: 'bool', d: '建议的那一家', def: false } } } };
+  R.def('matrix', { zh: '同一把尺子逐条对', en: 'One ruler, every vendor', cat: 'compare',
+    fields: {
+      cols: COL,
+      pickLabel: { t: 'str', d: '建议那一家名字旁的小签', def: '建议' },
+      rows: { t: 'arr', req: true, min: 1, d: '每个条件一行', of: { t: 'obj', d: '一个条件', f: {
+        name: { t: 'str', req: true, d: '条件名' }, need: { t: 'str', d: '要求写成什么样(名字下面一行小字)' },
+        must: { t: 'bool', d: '硬条件:有一家不满足,这一家就出局', def: false },
+        cells: { t: 'arr', req: true, d: '每一家在这个条件上的判断,顺序和 cols 一样', of: { t: 'obj', d: '一格', f: {
+          v: { t: 'enum', req: true, d: '判断', vals: V }, t: { t: 'text', d: '格子里的字;不写就印判断的中文名' } } } } } } }
+    },
+    check: function (s, bad) {
+      s.rows.forEach(function (r, i) {
+        if (r.cells.length !== s.cols.length) bad('rows[' + i + '].cells', '有 ' + r.cells.length + ' 格,cols 有 ' + s.cols.length + ' 家,要一样多');
+        // 硬条件只分过、不过、没核实;「部分满足」在硬条件上等于没说过没过
+        if (r.must) r.cells.forEach(function (cell, k) { if (cell.v === 'part') bad('rows[' + i + '].cells[' + k + '].v', '是 part,硬条件只能写 pass、fail、ask(没核实)。确有例外,把它改成普通条件,另写批准条件和批准人'); });
+      });
+      s.cols.forEach(function (col, k) {
+        if (!col.pick) return;
+        var out = s.rows.filter(function (r) { return r.must && r.cells[k].v === 'fail'; })[0];
+        if (out) bad('cols[' + k + ']', '「' + col.name + '」标了建议(pick),但在硬条件「' + out.name + '」上不满足,已经出局。改判断,或者别再建议它');
+      });
+    },
+    note: '判断 v 可以写 {"$calc": "式子"} 由数据和阈值算出来,别手填:数一改,判断跟着改。',
+    eg: { id: 'screen', title: '{=f.rows} 个条件,{=f.nOut} 家出局', spec: { type: 'matrix', cols: [{ name: '甲', pick: true }, { name: '乙' }], rows: [{ name: '每台成本', need: '超上限不到 8%', must: true, cells: [{ v: 'pass', t: '超 1.6%' }, { v: 'fail', t: '超 9.8%' }] }, { name: '模具归属', cells: [{ v: 'ask', t: '还没谈' }, { v: 'part', t: '共有' }] }] } }
+  }, function (s, c) {
     var nc = s.cols.length, cols = s.cols.map(function (col, k) {
       var o = { name: col.name, pick: !!col.pick, pass: 0, part: 0, fail: 0, ask: 0, out: false, outBy: null };
       s.rows.forEach(function (r) { var v = r.cells[k].v; o[v]++; if (r.must && v === 'fail' && !o.out) { o.out = true; o.outBy = r.name; } });
@@ -80,7 +105,18 @@
 
   // ── rulers:每把尺子都摆成「越靠右越好」,各家是尺子上的一个圆点。过了我们那条线的一段垫珊瑚 ──
   // spec: { cols:[{name, pick?}], rows:[{name, unit?, better:'low'|'high', limit?, limitLabel?, values:[…], d?}] }
-  R.def('rulers', { zh: '每把尺子上各家排在哪', en: 'Where each stands', cat: 'compare' }, function (s, c) {
+  R.def('rulers', { zh: '每把尺子上各家排在哪', en: 'Where each stands', cat: 'compare',
+    fields: {
+      cols: COL,
+      rows: { t: 'arr', req: true, min: 1, d: '每把尺子一行', of: { t: 'obj', d: '一把尺子', f: {
+        name: { t: 'str', req: true, d: '量的是什么' }, unit: { t: 'str', d: '单位' }, better: F.better,
+        limit: { t: 'num', d: '我们那条线;过线的一段垫珊瑚' }, limitLabel: { t: 'str', d: '线叫什么', def: '我们的线' },
+        values: { t: 'arr', req: true, d: '每一家的数,顺序和 cols 一样', of: { t: 'num', d: '数' } }, d: F.d } } }
+    },
+    check: function (s, bad) { s.rows.forEach(function (r, i) { if (r.values.length !== s.cols.length) bad('rows[' + i + '].values', '有 ' + r.values.length + ' 个数,cols 有 ' + s.cols.length + ' 家,要一样多'); }); },
+    note: '圆点里印的是名字的第一个字;几家名字第一个字相同时分不出来,先把名字改短。',
+    eg: { id: 'rank', title: '{=f.pick} 在 {=f.n} 把尺子里有 {=f.pickLeads} 把排最前', spec: { type: 'rulers', cols: [{ name: '甲', pick: true }, { name: '乙' }, { name: '丙' }], rows: [{ name: '报价', unit: '元', better: 'low', limit: 2315, values: [2240, 2350, 2420] }, { name: '账期', unit: '天', better: 'high', values: [60, 30, 45] }] } }
+  }, function (s, c) {
     var nc = s.cols.length, pk = -1; s.cols.forEach(function (col, k) { if (col.pick) pk = k; });
     var rows = s.rows.map(function (r) {
       var low = r.better === 'low', good = function (a, b) { return low ? a < b : a > b; };
@@ -137,7 +173,16 @@
 
   // ── versus:两家正面比。每一行谁好,条就印实;中间写好多少 ──
   // spec: { a:{name, pick?}, b:{name}, rows:[{name, a, b, unit?, better:'low'|'high', d?}] }
-  R.def('versus', { zh: '两家正面比', en: 'Head to head', cat: 'compare' }, function (s, c) {
+  R.def('versus', { zh: '两家正面比', en: 'Head to head', cat: 'compare',
+    fields: {
+      a: { t: 'obj', req: true, d: '左边一家', f: { name: { t: 'str', req: true, d: '名字' }, pick: { t: 'bool', d: '建议的那一家,印蓝', def: false } } },
+      b: { t: 'obj', req: true, d: '右边一家', f: { name: { t: 'str', req: true, d: '名字' } } },
+      rows: { t: 'arr', req: true, min: 1, d: '每一项一行', of: { t: 'obj', d: '一项', f: {
+        name: { t: 'str', req: true, d: '比的是什么' }, a: { t: 'num', req: true, d: '左边一家的数' }, b: { t: 'num', req: true, d: '右边一家的数' },
+        unit: { t: 'str', d: '单位' }, better: F.better, d: F.d } } }
+    },
+    eg: { id: 'h2h', title: '{=f.a} 赢 {=f.aWins} 项,{=f.b} 赢 {=f.bWins} 项', spec: { type: 'versus', a: { name: '甲', pick: true }, b: { name: '乙' }, rows: [{ name: '报价', a: 2240, b: 2350, unit: '元', better: 'low' }, { name: '账期', a: 60, b: 30, unit: '天', better: 'high' }] } }
+  }, function (s, c) {
     var rows = s.rows.map(function (r) {
       var low = r.better === 'low', w = r.a === r.b ? 0 : (low ? r.a < r.b : r.a > r.b) ? 'a' : 'b';
       return { name: r.name, a: r.a, b: r.b, unit: r.unit || '', d: r.d, win: w, diff: Math.abs(r.a - r.b), pct: Math.round(Math.abs(r.a - r.b) / Math.max(Math.abs(r.a), Math.abs(r.b)) * 100), low: low };

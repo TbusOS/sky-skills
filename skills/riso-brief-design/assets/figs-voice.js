@@ -7,7 +7,18 @@
 
   // ── voices:行是议题,列是人。蓝 = 赞成桌上的方案,珊瑚 = 反对,空心 = 有保留,短横 = 没表态 ──
   // spec: { people:[{name, role?}], topics:[{name, stances:['for'|'against'|'hold'|null, …], outcome:'agree|lean|split|open'}] }
-  R.def('voices', { zh: '谁在哪件事上站哪边', en: 'Who stood where', cat: 'voice' }, function (s, c) {
+  var F = R.F, OUTCOME = { t: 'enum', req: true, d: '这个议题最后怎样', vals: { agree: '共识', lean: '倾向', split: '分歧', open: '待定' } };
+  R.def('voices', { zh: '谁在哪件事上站哪边', en: 'Who stood where', cat: 'voice',
+    fields: {
+      people: { t: 'arr', req: true, min: 1, d: '到场的人,一人一列', of: { t: 'obj', d: '一个人', f: { name: { t: 'str', req: true, d: '名字' }, role: { t: 'str', d: '角色,印在名字下面' } } } },
+      topics: { t: 'arr', req: true, min: 1, d: '议题,一行一个', of: { t: 'obj', d: '一个议题', f: {
+        name: { t: 'str', req: true, d: '议题,写成桌上的那个方案' },
+        stances: { t: 'arr', req: true, d: '每个人的态度,顺序和 people 一样', of: { t: 'enum', nul: '没表态(短横)', d: '一个人的态度', vals: { for: '赞成桌上的方案(蓝)', against: '反对(珊瑚)', hold: '有保留(空心)' } } },
+        outcome: OUTCOME } } }
+    },
+    check: function (s, bad) { s.topics.forEach(function (t, i) { if (t.stances.length !== s.people.length) bad('topics[' + i + '].stances', '有 ' + t.stances.length + ' 项,people 有 ' + s.people.length + ' 人,要一样多(没表态写 null)'); }); },
+    eg: { id: 'stand', title: '{=f.topics} 个议题里 {=f.nSplit} 个有分歧', spec: { type: 'voices', people: [{ name: '陆明远', role: '产品' }, { name: '周见山', role: '采购' }], topics: [{ name: '先只和甲谈', stances: ['for', 'for'], outcome: 'agree' }, { name: '模具归我们', stances: ['hold', 'against'], outcome: 'split' }, { name: '谁去查诉讼', stances: [null, 'against'], outcome: 'open' }] } }
+  }, function (s, c) {
     var np = s.people.length, quiet = s.people.map(function (p, k) { return { name: p.name, n: s.topics.filter(function (t) { return t.stances[k] == null; }).length }; }).sort(function (a, b) { return b.n - a.n; })[0];
     var against = s.people.map(function (p, k) { return { name: p.name, n: s.topics.filter(function (t) { return t.stances[k] === 'against'; }).length }; }).sort(function (a, b) { return b.n - a.n; })[0];
     var split = s.topics.filter(function (t) { return t.outcome === 'split'; }), facts = { topics: s.topics.length, people: np, nSplit: split.length, splitNames: split.map(function (t) { return t.name; }), nOpen: s.topics.filter(function (t) { return t.outcome === 'open'; }).length,
@@ -63,7 +74,13 @@
 
   // ── assay:每条结论后面一排方块,一个方块是一处出处,样子是它的分级。一排全是线框的结论,先别拿去用 ──
   // spec: { items:[{name, grades:['doc','self',…]}] }
-  R.def('assay', { zh: '每条结论站在什么上面', en: 'What each claim rests on', cat: 'voice' }, function (s, c) {
+  R.def('assay', { zh: '每条结论站在什么上面', en: 'What each claim rests on', cat: 'voice',
+    fields: {
+      items: { t: 'arr', req: true, min: 1, d: '每条结论一行', of: { t: 'obj', d: '一条结论', f: {
+        name: { t: 'str', req: true, d: '结论' }, grades: { t: 'arr', req: true, min: 1, d: '这条结论的每处出处,一处一个方块', of: F.grade('一处出处') } } } }
+    },
+    eg: { id: 'rests', title: '{=f.n} 条结论里有 {=f.nNoHard} 条没有硬依据', spec: { type: 'assay', items: [{ name: '甲的报价最低', grades: ['doc', 'doc'] }, { name: '甲能锁价 90 天', grades: ['self'] }] } }
+  }, function (s, c) {
     var it = s.items.map(function (i) { var gs = i.grades.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); }), hard = gs.filter(function (g) { return G[g].hard; }).length; return { name: i.name, grades: gs, n: gs.length, hard: hard }; });
     var none = it.filter(function (i) { return i.hard === 0; }), facts = { n: it.length, nNoHard: none.length, noHard: none.map(function (i) { return i.name; }), solid: it.filter(function (i) { return i.hard >= 2; }).length, one: it.filter(function (i) { return i.hard === 1; }).length,
       sources: it.reduce(function (a, i) { return a + i.n; }, 0), weakest: it.slice().sort(function (a, b) { return a.hard - b.hard || a.n - b.n; })[0] };
@@ -83,7 +100,15 @@
 
   // ── hops:一句话从谁嘴里出来,经过谁,才到我们这。中间每多一个人,就多一道线框 ──
   // spec: { us?:'我们', items:[{claim, hops:[{who, side?:'theirs'|'third'}]}] }   hops 从最初说这话的人排到传给我们的人
-  R.def('hops', { zh: '一句话转了几道手', en: 'How many hands it passed', cat: 'voice' }, function (s, c) {
+  R.def('hops', { zh: '一句话转了几道手', en: 'How many hands it passed', cat: 'voice',
+    fields: {
+      us: { t: 'str', d: '最后听到的人,画在最右边', def: '我们' },
+      items: { t: 'arr', req: true, min: 1, d: '每句话一行', of: { t: 'obj', d: '一句话', f: {
+        claim: { t: 'str', req: true, d: '那句话' },
+        hops: { t: 'arr', req: true, min: 1, d: '从最初说这话的人,排到传给我们的人', of: { t: 'obj', d: '经手的一个人', f: { who: { t: 'str', req: true, d: '谁' } } } } } } }
+    },
+    eg: { id: 'hands', title: '{=f.n} 句话里 {=f.nFar} 句不是当面听到的', spec: { type: 'hops', items: [{ claim: '电芯 1,180 元', hops: [{ who: '电芯厂' }, { who: '甲的销售' }] }, { claim: '排期留到 1 月 15 日', hops: [{ who: '乙的销售' }] }] } }
+  }, function (s, c) {
     var us = s.us || '我们', it = s.items.map(function (i) { return { claim: i.claim, hops: i.hops, layers: i.hops.length - 1 }; });
     var far = it.filter(function (i) { return i.layers >= 1; }), facts = { n: it.length, nDirect: it.length - far.length, nFar: far.length, farNames: far.map(function (i) { return i.claim; }), farthest: it.slice().sort(function (a, b) { return b.layers - a.layers; })[0] };
     var lw = c.narrow ? 0 : 270, y = 0, ph = 28, fsz = 12.5;

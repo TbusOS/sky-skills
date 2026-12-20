@@ -45,10 +45,10 @@
     "title": "{=f.rows} 个条件对下来,{=f.out[0].name}和{=f.out[1].name}卡在成本这条硬条件上",
     "caption": "硬条件上有一个「不满足」,这一家就出局,别的条件再好也不看。黄色问号是还没核实的,一共 {=f.nAsk} 处,其中 {=f.pick.ask} 处在榆木这一列。",
     "spec": { "type": "matrix", "cols": { "$calc": "names.map((n, k) => ({ name: n, pick: k === 0 }))" }, "rows": [
-      { "name": "每台成本", "need": "超上限不到 {=softCap}%", "must": true, "cells": [
-        { "v": "pass", "t": "超 {=overPct[0]|1}%" }, { "v": "part", "t": "超 {=overPct[1]|1}%" }, { "v": "fail", "t": "超 {=overPct[2]|1}%" }, { "v": "fail", "t": "超 {=overPct[3]|1}%" }] },
-      { "name": "首批交期", "need": "下单后 {=leadMax} 天内", "must": true, "cells": [
-        { "v": "pass", "t": "{=leadDays[0]} 天" }, { "v": "pass", "t": "{=leadDays[1]} 天" }, { "v": "ask", "t": "口头说 {=leadDays[2]} 天,没写进报价单" }, { "v": "pass", "t": "{=leadDays[3]} 天" }] },
+      { "name": "每台成本", "need": "超上限不到 {=softCap}%", "must": true,
+        "cells": { "$calc": "overPct.map(p => ({ v: p < softCap ? 'pass' : 'fail', t: '超 ' + p.toFixed(1) + '%' }))" } },
+      { "name": "首批交期", "need": "下单后 {=leadMax} 天内", "must": true,
+        "cells": { "$calc": "leadDays.map((d, k) => ({ v: d > leadMax ? 'fail' : leadSrc[k] === 'doc' ? 'pass' : 'ask', t: (leadSrc[k] === 'doc' ? '' : '口头说 ') + d + ' 天' }))" } },
       { "name": "开模费", "need": "预算 {=moldBudget} 万以内", "cells": [
         { "v": "pass", "t": "{=mold[0]} 万" }, { "v": "pass", "t": "{=mold[1]} 万" }, { "v": "pass", "t": "{=mold[2]} 万" }, { "v": "fail", "t": "{=mold[3]} 万" }] },
       { "name": "模具归属", "need": "我们出钱,模具归我们", "cells": [
