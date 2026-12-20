@@ -519,14 +519,20 @@ const SKILL_SIGNATURES = {
     // outside the pixel matcher's 55 — so it has to be listed. Dark coral #FF6A4D is
     // NOT listed: it sits 31.8 from light coral, so the 55 already takes it in, and
     // listing it would also take in anthropic orange #d97757 (41.4 from it), which
-    // would then count as this style's brand. The highlighter #DFFF4F is not an accent
-    // here: it is a ground colour (the "decide" block), never ink.
-    accents: [[36, 67, 255], [255, 84, 54], [112, 136, 255]],
-    threshold: 0.0002,                 // NOT calibrated yet: a floor that only catches "no ink at
-                                       // all". Calibrate the way primer's and relief's were (force
-                                       // the warn to print, read the top-1440x500 coverage of the
-                                       // three canonicals and the showcase pages, take min/2) once
-                                       // those pages stop changing, and mirror the number into
+    // would then count as this style's brand. The highlighter #DFFF4F IS listed: it is
+    // never ink, but it is the ground of the first screen's "decide" block and of the
+    // answer's key words, which is what a reader recognises this style by. Measured
+    // 2026-12-20 without it, the top 1440x500 read meeting-minutes 0.05% and the gallery
+    // page 0% — cobalt and coral appear on the first screen only when something is
+    // sourced or flagged, so a min/2 floor would have been 0. Nearest sibling to it:
+    // primer marker yellow #ffd23f at 57.5, outside the 55.
+    accents: [[36, 67, 255], [255, 84, 54], [112, 136, 255], [223, 255, 79]],
+    threshold: 0.0145,                 // calibrated 2026-12-20 the way primer's and relief's were:
+                                       // threshold forced to 100% so the warn prints, then the
+                                       // measured top-1440x500 coverage read off the three
+                                       // canonicals and two showcase pages: supplier-compare 6.11%
+                                       // · meeting-minutes 8.41% · stage-report 6.75% · index 7.73%
+                                       // · diagrams 2.9%. min(2.9)/2 = 1.45%. Mirrored in
                                        // sprint-contract.mjs and cross-skill-rules.md §K.
     // One sibling accent is OMITTED because riso-brief's own ink sits inside the
     // matcher's 22 — distances computed 2026-12-20 from every colour in riso-brief.css

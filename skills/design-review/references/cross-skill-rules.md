@@ -228,10 +228,11 @@ Task(subagent_type='design-critic'))。输出 0-100 分 + 7 维度分解 +
      controls 1.37% / diagram 1.36% / hardware 1.36%,取最小值的一半)
    - graphite 线 ≥ 0.47%(铅笔线色 #39332c。graphite 定死的是材料不是导航色,第一眼认出它靠暖纸上的线稿。
      2026-10-11 标定:没有 canonical,量四个展示页 index 0.94% / diagrams 1.35% / assets 2.17% / reel 2.17%,取最小值的一半)
-   - riso-brief 钴蓝和珊瑚 ≥ 0.02%(#2443FF 和 #FF5436 两色都算,深色主题的蓝 #7088FF 也算;深色的珊瑚 #FF6A4D 离浅色珊瑚 31.8,
-     已经在像素匹配的 55 以内,不单列 —— 单列会把 anthropic 橙(离它 41.4)也算成本风格的颜色。荧光黄 #DFFF4F 是底色,不计入。
-     **这个值还没标定**,只是抓「一点颜色都没有」的地板;等三张示范页和展示页定稿后,按 primer、relief 的办法量顶区覆盖率、取最小值的一半,
-     再同步改 `visual-audit.mjs` 和 `sprint-contract.mjs`)
+   - riso-brief 钴蓝、珊瑚、荧光黄 ≥ 1.45%(#2443FF、#FF5436、深色主题的蓝 #7088FF、荧光黄 #DFFF4F 都算;深色的珊瑚 #FF6A4D 离浅色珊瑚 31.8,
+     已经在像素匹配的 55 以内,不单列 —— 单列会把 anthropic 橙(离它 41.4)也算成本风格的颜色。荧光黄只做底色,
+     但首屏「要你定的事」整块和答案里的要紧字都垫它,第一眼认出这个风格靠它;离它最近的别家颜色是 primer 的马克黄 #ffd23f,57.5,在 55 以外。
+     2026-12-20 标定:只算蓝和珊瑚时顶区覆盖率 meeting-minutes 0.05%、图例页 0%,取最小值的一半等于 0,定不了;
+     加上荧光黄后 supplier-compare 6.11% / meeting-minutes 8.41% / stage-report 6.75% / index 7.73% / diagrams 2.9%,取最小值的一半)
    - 实现:Playwright 截图 → pngjs 像素距匹配(tolerance 55,兜住 antialiasing)
 2. **cross-skill-smell**:可见元素的 computed font-family 第一项 / color / bg / fill,若匹配禁忌清单(别 skill 的 signature),warn 一次。
    - sage 禁忌:Fraunces / Poppins / Lora / Space Grotesk / 金色 #c49464 / 橙 #d97757 / glass cyan #22D3EE

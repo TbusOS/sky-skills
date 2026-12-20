@@ -201,9 +201,10 @@ const BRAND = {
   'riso-brief': {
     accent: '#2443FF / #FF5436',
     name: 'riso-brief cobalt + coral + highlighter',
-    // 0.02% is visual-audit's placeholder floor (0.0002), NOT a calibrated value —
-    // see the note on the riso-brief block there. Keep the two numbers identical.
-    minCoverage: '0.02%',
+    // 1.45% = visual-audit's threshold 0.0145, calibrated 2026-12-20 (min of five
+    // pages' top-region coverage, halved; the highlighter ground counts). See the note
+    // on the riso-brief block there. Keep the two numbers identical.
+    minCoverage: '1.45%',
     howTo: 'the page is grey by default and colour goes only where the reader must look. The first screen is a small question above an oversized answer sentence; to its right the "decide" block (what is waiting for the reader to decide) is printed as one highlighter-yellow #DFFF4F panel; below them sits the row of counts; across the very top runs the assay strip — the page\'s sources counted into six grades (written · seen by us · self-reported · relayed · inferred · unconfirmed) and printed as one band. Cobalt = our side / verified, coral = said by the other side / newly heard / needs care; a summary whose first screen shows neither has nothing sourced and nothing to watch, and should say so in words',
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
     // eclat flare is omitted on purpose: riso-brief coral #FF5436 sits 7.3 from
