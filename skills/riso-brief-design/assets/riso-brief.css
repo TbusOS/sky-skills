@@ -158,7 +158,27 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-hero[data-state="proposed"] .rb-answer mark{color:var(--rb-on-hi)}
 .rb-hero[data-state="decided"] .rb-answer mark{color:var(--rb-on-violet)}
 .rb-hero[data-state="decided"] .rb-answer mark::before{background:var(--rb-violet)}
-.rb-hero-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5.6vw,76px);margin-top:clamp(26px,3.4vw,46px);align-items:start}
+/* 答案下面一行条数:和首屏最底下那排是同一组数,桌面 1440×900 的第一屏里就能看到 */
+.rb-tally{margin:clamp(14px,1.6vw,20px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:500 15px/1.5 var(--rb-sans);color:var(--rb-ink-2)}
+.rb-tally a,.rb-tally div{color:inherit;text-decoration:none;white-space:nowrap}
+.rb-tally a:hover{color:var(--rb-ink);text-decoration:underline;text-underline-offset:.2em}
+.rb-tally b{font:900 1.3em/1 var(--rb-sans);color:var(--rb-ink);letter-spacing:-.02em}
+.rb-tally [data-c="v"] b{color:var(--rb-violet-ink)} .rb-tally [data-c="c"] b{color:var(--rb-coral-ink)}
+.rb-tally .sep{color:var(--rb-mute)}
+/* 首屏中段:宽屏左边说明和依据、右边黄块;窄屏顺序是 说明 → 黄块 → 依据,黄块在手机第一屏里 */
+.rb-hero-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lead ask" "meta ask";grid-template-rows:auto 1fr;column-gap:clamp(32px,5.6vw,76px);row-gap:0;margin-top:clamp(26px,3.4vw,46px);align-items:start}
+.rb-hero-mid.no-ask{grid-template-areas:"lead ." "meta ."}
+.rb-hm-lead{grid-area:lead}.rb-hm-ask{grid-area:ask}.rb-hm-meta{grid-area:meta}
+/* 黄块下面:已经定了的几件,不垫黄 */
+.rb-ask-set{margin-top:16px}
+.rb-ask-set h3{margin:0 0 4px;font:700 12.5px/1.3 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
+.rb-ask-set ol{list-style:none;margin:0;padding:0}
+.rb-ask-set li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:10px;padding:9px 0;border-top:1px solid var(--rb-rule);align-items:start}
+.rb-ask-set .n{font:600 12px/1.7 var(--rb-mono);color:var(--rb-ink-3)}
+.rb-ask-set a{display:block;color:inherit;text-decoration:none;font:400 13.5px/1.55 var(--rb-sans);color:var(--rb-ink-2)}
+.rb-ask-set a b{display:block;font:700 14px/1.45 var(--rb-sans);color:var(--rb-ink)}
+.rb-ask-set a:hover b{text-decoration:underline;text-underline-offset:.18em}
+.rb-ask-set .d{font:700 11.5px/1 var(--rb-sans);background:var(--rb-violet);color:var(--rb-on-violet);padding:5px 7px;border-radius:3px;white-space:nowrap;margin-top:2px}
 .rb-lead{margin:0;font:400 clamp(17px,1.55vw,20px)/1.75 var(--rb-sans);color:var(--rb-ink-2);max-width:28em;text-wrap:pretty}
 .rb-lead b{color:var(--rb-ink);font-weight:700}
 .rb-meta{margin:calc(var(--rb-gap)*1.1) 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font:400 13.5px/1.6 var(--rb-sans);color:var(--rb-ink-2);max-width:34em}
@@ -180,22 +200,23 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-ask h2{margin:0;font:900 clamp(18px,1.7vw,22px)/1.2 var(--rb-sans);letter-spacing:-.01em}
 .rb-ask-sub{margin:6px 0 0;font:500 13px/1.5 var(--rb-sans);opacity:.74}
 .rb-ask ol{list-style:none;margin:calc(var(--rb-gap)*.8) 0 0;padding:0}
-.rb-ask li{display:grid;grid-template-columns:clamp(34px,3.4vw,48px) minmax(0,1fr) auto;column-gap:10px;padding:calc(var(--rb-row)*1.05) 0;border-top:1.5px solid currentColor;align-items:start}
+/* 谁定、哪天前的签放在事项下面一行:放右边一栏会把标题挤成两行 */
+.rb-ask li{display:grid;grid-template-columns:clamp(34px,3.4vw,48px) minmax(0,1fr);column-gap:10px;padding:calc(var(--rb-row)*1.05) 0;border-top:1.5px solid currentColor;align-items:start}
 .rb-ask li>i{font:900 clamp(26px,2.8vw,38px)/1 var(--rb-sans);font-style:normal;letter-spacing:-.04em}
 .rb-ask li a{text-decoration:none;color:inherit;display:block}
 .rb-ask li a:hover .t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .rb-ask .t{display:block;font:900 clamp(17px,1.6vw,21px)/1.35 var(--rb-sans)}
 .rb-ask .a{display:block;font:400 14.5px/1.6 var(--rb-sans);margin-top:3px;opacity:.86}
 .rb-ask .a b{font-weight:700}
-.rb-ask .d{font:700 12px/1 var(--rb-sans);background:var(--rb-on-hi);color:var(--rb-hi);padding:6px 8px;border-radius:3px;white-space:nowrap;margin-top:5px}
+.rb-ask .d{grid-column:2;justify-self:start;font:700 12px/1 var(--rb-sans);background:var(--rb-on-hi);color:var(--rb-hi);padding:6px 8px;border-radius:3px;white-space:nowrap;margin-top:9px}
 .rb-ask[data-state="decided"] .d{background:var(--rb-on-violet);color:var(--rb-violet)}
 /* 黄块里已经定了的那几件:日期签换成紫色「已定」—— 紫 = 已定,和正文里的共识同一个意思 */
 .rb-ask .d.is-set{background:var(--rb-violet);color:var(--rb-on-violet)}
 .rb-ask[data-state="decided"] .d.is-set{background:var(--rb-on-violet);color:var(--rb-violet)}
 /* 条数:首屏最底下一排,每个都是锚点 */
 .rb-counts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--rb-rule)}
-.rb-counts a{display:block;padding:18px 20px 24px 22px;text-decoration:none;color:inherit;border-left:1px solid var(--rb-rule);position:relative}
-.rb-counts a:first-child{padding-left:0;border-left:0}
+.rb-counts>*{display:block;padding:18px 20px 24px 22px;text-decoration:none;color:inherit;border-left:1px solid var(--rb-rule);position:relative}
+.rb-counts>:first-child{padding-left:0;border-left:0}
 .rb-counts a::after{content:"↓";position:absolute;right:16px;top:20px;font:500 14px/1 var(--rb-mono);color:var(--rb-ink-3);opacity:0;transform:translateY(-4px);transition:all calc(.18s*var(--rb-pace))}
 .rb-counts a:hover::after{opacity:1;transform:none}
 .rb-counts b{display:block;font:900 clamp(38px,4.6vw,60px)/1 var(--rb-sans);letter-spacing:-.045em}
@@ -443,7 +464,8 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 :root[data-notes="off"] .rb-sn.is-open{float:none;display:block;width:auto;margin:10px 0 6px;background:var(--rb-hi-t)}
 
 @media (max-width:860px){
-  .rb-hero-mid{grid-template-columns:1fr}
+  .rb-hero-mid,.rb-hero-mid.no-ask{grid-template-columns:1fr;grid-template-areas:"lead" "ask" "meta";grid-template-rows:auto;row-gap:24px}
+  .rb-hm-meta>:first-child{margin-top:0}
   .rb-three{grid-template-columns:1fr;gap:28px}
   .rb-dc-flow{grid-template-columns:1fr;gap:16px 0}
   .rb-pf-g{grid-template-columns:1fr 1fr}
@@ -458,15 +480,15 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 }
 @media (max-width:720px){
   .rb-counts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .rb-counts a{padding:14px 12px 18px 16px;border-top:1px solid var(--rb-rule)}
-  .rb-counts a:nth-child(-n+2){border-top:0} .rb-counts a:nth-child(odd){padding-left:0;border-left:0}
+  .rb-counts>*{padding:14px 12px 18px 16px;border-top:1px solid var(--rb-rule)}
+  .rb-counts>:nth-child(-n+2){border-top:0} .rb-counts>:nth-child(odd){padding-left:0;border-left:0}
   .rb-status,.rb-crumb{display:none}
   .rb-answer .seg{display:block;white-space:normal} .rb-answer wbr{display:none}
   .rb-pf-g{grid-template-columns:1fr}.rb-pf-p,.rb-pf-p:nth-child(3n){border-right:0!important;border-bottom:1px solid var(--rb-rule)!important}.rb-pf-p:last-child{border-bottom:0!important}
   .rb-pf-h{grid-template-columns:1fr}.rb-pf-tags{justify-content:flex-start}
   .rb-todos li{grid-template-columns:22px minmax(0,1fr) auto;row-gap:4px}.rb-todos .what{grid-column:2/4}.rb-todos .who{grid-column:2}.rb-todos .when{grid-column:3}
   .rb-risks li{grid-template-columns:1fr auto;row-gap:4px}.rb-risks li>div{grid-column:1/3;grid-row:2}
-  .rb-ask li{grid-template-columns:34px minmax(0,1fr)}.rb-ask .d{grid-column:2;justify-self:start;margin-top:8px}
+  .rb-ask li{grid-template-columns:34px minmax(0,1fr)}
   .rb-dc{grid-template-columns:1fr}.rb-dc-n{font-size:34px;margin-bottom:6px}
   /* 表格:一行一张卡 */
   .rb-tbl.is-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

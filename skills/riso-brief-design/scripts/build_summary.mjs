@@ -137,6 +137,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const out = oi >= 0 ? resolve(a[oi + 1]) : join(resolve(dir), (r.page.file || 'summary') + '.html');
     writeFileSync(out, r.html);
     const T = r.tally;
-    console.log(`${out}  ${(r.html.length / 1024).toFixed(0)} KB · ${r.figures.length} 张图 · ${r.refs} 处出处 · 要你定 ${T.decide} 件 · 待办 ${T.todos} 条(${T.unassigned} 条没人领或没日期)`);
+    console.log(`${out}  ${(r.html.length / 1024).toFixed(0)} KB · ${r.figures.length} 张图 · ${r.refs} 处出处 · 要你定 ${T.pending} 件(决策题共 ${T.decide} 件,已定 ${T.decided} 件)· 待办 ${T.todosOpen} 条没做完(${T.unassigned} 条没人领或没日期)`);
+    for (const w of r.warnings || []) console.error(`  注意:${w}`);
   } catch (e) { console.error('build_summary: ' + (e.message || e)); process.exit(1); } })();
 }
