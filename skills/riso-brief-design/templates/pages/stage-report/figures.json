@@ -7,7 +7,7 @@
       { "date": "2027-03-12", "name": "试产 200 台", "status": "done" }, { "date": { "$data": "certNow" }, "name": "认证拿证", "status": "risk" },
       { "date": { "$data": "ship" }, "name": "首批出货", "status": "todo" } ] } },
   { "id": "lines",
-    "title": "三条线都守住了,离得最近的是{=f.closest.name}",
+    "title": "{=f.nCrossed ? f.crossed.join('、') + '已经过线' : '良率和成本在线内'};认证按机构说的最早日期算{=certSlack >= 0 ? ',离最迟拿证的 ' + md(certLatest) + '还剩 ' + certSlack + ' 天' : ',也已经晚了 ' + (-certSlack) + ' 天'}",
     "caption": "每一行是下单前要守住的一条线:竖线是线,圆点是现在的位置,蓝色一段是余量。过线的一侧在右边,离线最近的排最上面。",
     "spec": { "type": "threshold", "items": [
       { "name": "试产良率", "note": "低于 {=yieldMin}% 就不下单", "value": { "$data": "yieldNow" }, "limit": { "$data": "yieldMin" }, "unit": "个百分点", "better": "high", "d": 0 },
