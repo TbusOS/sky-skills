@@ -171,6 +171,7 @@ node $R/build.mjs --check                 # 图例、示范页、展示页是不
 node $R/check_figures.mjs                 # 核对图:点数、印出的数、宽窄成对、不写死色值
 node $R/check_figures.mjs --self-test     # 7 种改坏都要报出来
 node $R/check_taste.mjs --self-test       # 口味参数:改值必变,删实现必报
+node $R/check_logic.mjs --self-test       # 判断对不对:决策计数、等于阈值、过线、余量长短、改一个数全页跟着变、写错报错
 node $D/check_objective.mjs --themes=dark,light demos/riso-brief-design/index.html   # 每页都跑
 python3 $D/check_fonts.py                 # 写了新汉字时:字体子集够不够(要 fontTools)
 bin/design-review --skill=riso-brief demos/riso-brief-design/meeting-minutes.html
