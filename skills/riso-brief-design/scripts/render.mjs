@@ -409,9 +409,9 @@ ${(s.blocks || []).map(b => block(b, c, page, T)).join('\n')}${s.legend ? '\n<!-
   // 先整页画一遍,数出每一档出处各有几处;再正式画(首屏的成色条要用这些数)
   const dry = makeCtx(figs); hero(page, dry, T, { strip: '', block: '' }); body(dry);
   const total = Object.values(dry.grades).reduce((a, x) => a + x, 0), assay = assayHtml(dry.grades, total);
-  // 「这一页的话有多硬」放哪:hero 首屏(默认)· end 页尾 · off 不出。周报、日报这类进度页用 end:
-  // 读者先要知道这段时间推了什么,出处统计放首屏会抢掉判断的位置(summary-writing 第 2 节)
-  const where = page.firm || 'hero';
+  // 「这一页的话有多硬」放哪:end 页尾(默认)· hero 首屏 · off 不出。默认放页尾:
+  // 出处要能查,但首屏留给判断,出处统计放首屏会抢掉判断的位置(summary-writing 第 2 节)
+  const where = page.firm || 'end';
   if (!['hero', 'end', 'off'].includes(where)) throw new Error(`page.json 的 firm 只能是 hero / end / off,写的是 ${JSON.stringify(page.firm)}`);
   const heroAssay = where === 'hero' ? assay : { strip: assay.strip, block: '' };
   const endAssay = where === 'end' && assay.block ? `\n<section class="rb-sec rb-sec-assay" id="firm-tally"><div class="rb-body">${assay.block}</div></section>` : '';

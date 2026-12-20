@@ -109,6 +109,6 @@ riso-brief 一页是三个文件:`data.json` 放数,`page.json` 放文字,`figur
 | `next[]`(全局和各节合起来) | `data.json` 的 `todos`(`who` `by` 字段),页面里 `{"type": "todos", "rows": {"$data": "todos"}}` |
 | `open[]` | 最后一节「待确认」,一个 `list` 块 |
 | `figures_spec.json` | `figures.json`:按 riso-brief `references/chart-choices.md` 把 `chart` 翻成图型,数用 `{"$data": …}` 取 |
-| 场景是周报、日报 | `page.json` 加 `"firm": "end"`,出处统计条放页尾 |
+| 出处统计条放哪 | `page.json` 的 `firm` 默认 `end`(页尾),不用写;要放首屏写 `hero` |
 
 画完再跑一次 `check_content.py 页面.html --sources sources.md`:转写时漏了判断、把待确认又撒回正文,这一步能看出来。
