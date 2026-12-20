@@ -3,7 +3,7 @@
 //
 //   node check_figures.mjs                  查本 skill 的全部成品(示范页、展示页、图例页、骨架页、40 张单独的 SVG)
 //   node check_figures.mjs <页面.html|图.svg> …   只查给的文件
-//   node check_figures.mjs --self-test      反向验证:把好页面故意改坏四种,每种都必须报出来;好页面必须过
+//   node check_figures.mjs --self-test      反向验证:把好页面故意改坏 7 种(四项各至少一种),每种都必须报出来;好页面必须过
 //
 // 为什么要有:图是代码按数据画的,画法里的一个 if 写错,点就少画一个、数就印成别的,页面照样好看,
 // 截图和对比度检查都看不出来。这里不看样子,只对账,四项:
@@ -95,7 +95,7 @@ function run(files) {
   return { fails: all, nFig, nPts, nV };
 }
 
-// ── 反向验证:四种改坏的办法,各自对应的那一项必须报;没改的必须全过 ──
+// ── 反向验证:7 种改坏的办法(F1–F4 各至少一种),各自对应的那一项必须报;没改的必须全过 ──
 function selfTest() {
   const page = join(ROOT, 'demos/riso-brief-design/supplier-compare.html');
   if (!existsSync(page)) { console.error('自测要用 demos/riso-brief-design/supplier-compare.html,先跑 build.mjs'); process.exit(2); }

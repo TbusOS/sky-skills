@@ -38,7 +38,9 @@ export default {
   meta: [['怎么用', '在 figures.json 里写上图型和数据，正文里用图的 id 引它'], ['字段', '每种图要哪些字段、能算出哪些数，见 references/recipes.md'], ['数据', '图例里的公司、人名、价格都是编的']],
   cut: '下面按类排，一类一节',
   counts: CATS.map(c => ({ value: ALL.filter(f => f.cat === c.id).length, unit: '张', label: c.zh, to: '#' + c.id })),
-  sections: CATS.map(c => ({ id: c.id, nav: c.zh, kicker: `${c.zh} · ${ALL.filter(f => f.cat === c.id).length} 张`, title: title[c.id], blocks: [
+  sections: CATS.map((c, ci) => ({ id: c.id, nav: c.zh, kicker: `${c.zh} · ${ALL.filter(f => f.cat === c.id).length} 张`, title: title[c.id], blocks: [
+    // 图例库是查阅用的,一张图一个小标题是为了好找;告诉去 AI 味检查这一页按查阅型看
+    ...(ci === 0 ? [{ type: 'html', html: '<!-- ai-ok-file:AT8 图例库,一张图一个小标题是为了按图型查找 -->' }] : []),
     `这一类回答的问题：${ask[c.id]}。`,
     ...ALL.filter(f => f.cat === c.id).flatMap(f => [
       { type: 'html', html: `<p class="rb-use rb-wide"><code>${f.id}</code><span>${f.use}</span></p>` },
