@@ -21,8 +21,8 @@
 /* ── 1 tokens ─────────────────────────────────────────────────────────── */
 :root{
   /* 宣纸松烟(2026-12-20 换):纸是宣纸色,字是松烟墨;四种颜色的意思不变,饱和度降下来。
-     变量名还是 blue / coral / hi / violet(改名放到后面做),值是:
-     blue = 花青(我方 / 核实)· coral = 赭石(对方 / 新听到 / 当心)· hi = 淡藤黄(等人定,只做底)· violet = 石绿(已定 / 共识) */
+     变量名按旧名留着 blue / coral / hi,只有「已定」那一种改了名(紫换成绿,名字跟着改成 green):
+     blue = 花青(我方 / 核实)· coral = 赭石(对方 / 新听到 / 当心)· hi = 淡藤黄(等人定,只做底)· green = 石绿(已定 / 共识) */
   --rb-paper:#F5F1E8; --rb-card:#FBF9F4;
   --rb-ink:#22201C; --rb-ink-2:#4D4943; --rb-ink-3:#6B665D;
   --rb-rule:#E3DCCD; --rb-mute:#CBC3B2; --rb-track:#ECE6DA;
@@ -30,7 +30,7 @@
   --rb-blue:#3E5C76;   --rb-blue-ink:#34506A;   --rb-on-blue:#FFFFFF;
   --rb-coral:#A8573A;  --rb-coral-ink:#94492F;  --rb-on-coral:#FFFFFF;
   --rb-hi:#EAD58F;     --rb-hi-ink:#6B5711;     --rb-on-hi:#22201C;
-  --rb-violet:#4E7D6A; --rb-violet-ink:#3D6A57; --rb-on-violet:#FFFFFF;
+  --rb-green:#4E7D6A; --rb-green-ink:#3D6A57; --rb-on-green:#FFFFFF;
   /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad)。
      新颜色本身灰,.12 混出来的淡底离纸太近(石绿只差 17),提到 .14;淡藤黄按 4 倍混(原来 3.3 倍是给旧配色的荧光黄配的,
      放在淡藤黄上淡底几乎和纸一个色)。inkLoad 拉满(1.8)时第二档灰在最浓的赭石淡底上 5.63:1 */
@@ -57,7 +57,7 @@
   --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
   --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
   --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
-  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
+  --rb-green:#8DB5A3; --rb-green-ink:#A0C3B3; --rb-on-green:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }}
@@ -68,7 +68,7 @@
   --rb-blue:#8FA9BF;   --rb-blue-ink:#A2B8CB;   --rb-on-blue:#181715;
   --rb-coral:#CE7E70;  --rb-coral-ink:#DB9C80;  --rb-on-coral:#181715;
   --rb-hi:#D9C47E;     --rb-hi-ink:#D9C47E;     --rb-on-hi:#181715;
-  --rb-violet:#8DB5A3; --rb-violet-ink:#A0C3B3; --rb-on-violet:#181715;
+  --rb-green:#8DB5A3; --rb-green-ink:#A0C3B3; --rb-on-green:#181715;
   --rb-tint-base:.2; --rb-hi-mix:80%; --rb-tint-max:.28;
   color-scheme:dark;
 }
@@ -79,7 +79,7 @@
   --rb-tint:min(calc(var(--rb-tint-base)*var(--rb-tint-k)),var(--rb-tint-max));
   --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
-  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-green-t:color-mix(in srgb,var(--rb-green) calc(var(--rb-tint)*100%),var(--rb-card));
   --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
   --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
   --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
@@ -92,17 +92,17 @@
 .rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
 .rb-svg text{fill:var(--rb-ink);font-weight:400}
 .rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
-.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
-.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tg{fill:var(--rb-green-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tog{fill:var(--rb-on-green)}
 .rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
 .rb-svg .mono{font-family:var(--rb-mono)}
 .rb-svg .tight{letter-spacing:-.03em}
 .rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
 .rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
-.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
-.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fg{fill:var(--rb-green)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fgt{fill:var(--rb-green-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
 .rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
-.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sg{stroke:var(--rb-green)} .rb-svg .sn{stroke:none}
 .rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
 .rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
 /* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
@@ -152,7 +152,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-topnav a.is-on{background:var(--rb-ink);color:var(--rb-paper)}
 .rb-tools{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
 .rb-status{font:600 12px/1 var(--rb-mono);background:var(--rb-hi);color:var(--rb-on-hi);padding:7px 9px;border-radius:3px;white-space:nowrap}
-.rb-status[data-s="final"]{background:var(--rb-violet);color:var(--rb-on-violet)}
+.rb-status[data-s="final"]{background:var(--rb-green);color:var(--rb-on-green)}
 .rb-tool{appearance:none;border:1px solid var(--rb-rule);background:transparent;height:30px;min-width:30px;padding:0 9px;border-radius:99px;font:700 12px/1 var(--rb-sans);color:var(--rb-ink-2);display:inline-grid;place-items:center}
 .rb-tool:hover{border-color:var(--rb-ink);color:var(--rb-ink)}
 .rb-tool svg{width:14px;height:14px;display:block}
@@ -173,14 +173,14 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-answer mark{display:inline-block;background:none;color:inherit;position:relative;z-index:0;padding:0 .05em;margin:0 -.01em}
 .rb-answer mark::before{content:"";position:absolute;inset:0;background:var(--rb-hi);z-index:-1;border-radius:.045em}
 .rb-hero[data-state="proposed"] .rb-answer mark{color:var(--rb-on-hi)}
-.rb-hero[data-state="decided"] .rb-answer mark{color:var(--rb-on-violet)}
-.rb-hero[data-state="decided"] .rb-answer mark::before{background:var(--rb-violet)}
+.rb-hero[data-state="decided"] .rb-answer mark{color:var(--rb-on-green)}
+.rb-hero[data-state="decided"] .rb-answer mark::before{background:var(--rb-green)}
 /* 答案下面一行条数:和首屏最底下那排是同一组数,桌面 1440×900 的第一屏里就能看到 */
 .rb-tally{margin:clamp(14px,1.6vw,20px) 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font:500 15px/1.5 var(--rb-sans);color:var(--rb-ink-2)}
 .rb-tally a,.rb-tally div{color:inherit;text-decoration:none;white-space:nowrap}
 .rb-tally a:hover{color:var(--rb-ink);text-decoration:underline;text-underline-offset:.2em}
 .rb-tally b{font:900 1.3em/1 var(--rb-sans);color:var(--rb-ink);letter-spacing:-.02em}
-.rb-tally [data-c="v"] b{color:var(--rb-violet-ink)} .rb-tally [data-c="c"] b{color:var(--rb-coral-ink)}
+.rb-tally [data-c="g"] b{color:var(--rb-green-ink)} .rb-tally [data-c="c"] b{color:var(--rb-coral-ink)}
 .rb-tally .sep{color:var(--rb-mute)}
 /* 首屏中段:宽屏左边说明和依据、右边黄块;窄屏顺序是 说明 → 黄块 → 依据,黄块在手机第一屏里 */
 .rb-hero-mid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lead ask" "meta ask";grid-template-rows:auto 1fr;column-gap:clamp(32px,5.6vw,76px);row-gap:0;margin-top:clamp(26px,3.4vw,46px);align-items:start}
@@ -195,7 +195,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-ask-set a{display:block;color:inherit;text-decoration:none;font:400 13.5px/1.55 var(--rb-sans);color:var(--rb-ink-2)}
 .rb-ask-set a b{display:block;font:700 14px/1.45 var(--rb-sans);color:var(--rb-ink)}
 .rb-ask-set a:hover b{text-decoration:underline;text-underline-offset:.18em}
-.rb-ask-set .d{font:700 11.5px/1 var(--rb-sans);background:var(--rb-violet);color:var(--rb-on-violet);padding:5px 7px;border-radius:3px;white-space:nowrap;margin-top:2px}
+.rb-ask-set .d{font:700 11.5px/1 var(--rb-sans);background:var(--rb-green);color:var(--rb-on-green);padding:5px 7px;border-radius:3px;white-space:nowrap;margin-top:2px}
 .rb-lead{margin:0;font:400 clamp(17px,1.55vw,20px)/1.75 var(--rb-sans);color:var(--rb-ink-2);max-width:28em;text-wrap:pretty}
 .rb-lead b{color:var(--rb-ink);font-weight:700}
 .rb-meta{margin:calc(var(--rb-gap)*1.1) 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font:400 13.5px/1.6 var(--rb-sans);color:var(--rb-ink-2);max-width:34em}
@@ -213,7 +213,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-assay li b{font:600 13px/1 var(--rb-mono);color:var(--rb-ink)}
 /* 要你定的事:首屏右半边,整块印淡藤黄 —— 黄 = 还等人拍板。全定了以后这一块改印绿 */
 .rb-ask{background:var(--rb-hi);color:var(--rb-on-hi);border-radius:var(--rb-r-lg);padding:clamp(20px,2.4vw,30px) clamp(20px,2.6vw,34px) clamp(10px,1.4vw,16px)}
-.rb-ask[data-state="decided"]{background:var(--rb-violet);color:var(--rb-on-violet)}
+.rb-ask[data-state="decided"]{background:var(--rb-green);color:var(--rb-on-green)}
 .rb-ask h2{margin:0;font:900 clamp(18px,1.7vw,22px)/1.2 var(--rb-sans);letter-spacing:-.01em}
 .rb-ask-sub{margin:6px 0 0;font:500 13px/1.5 var(--rb-sans);opacity:.74}
 .rb-ask ol{list-style:none;margin:calc(var(--rb-gap)*.8) 0 0;padding:0}
@@ -226,10 +226,10 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-ask .a{display:block;font:400 14.5px/1.6 var(--rb-sans);margin-top:3px;opacity:.86}
 .rb-ask .a b{font-weight:700}
 .rb-ask .d{grid-column:2;justify-self:start;font:700 12px/1 var(--rb-sans);background:var(--rb-on-hi);color:var(--rb-hi);padding:6px 8px;border-radius:3px;white-space:nowrap;margin-top:9px}
-.rb-ask[data-state="decided"] .d{background:var(--rb-on-violet);color:var(--rb-violet)}
+.rb-ask[data-state="decided"] .d{background:var(--rb-on-green);color:var(--rb-green)}
 /* 黄块里已经定了的那几件:日期签换成绿色「已定」—— 绿 = 已定,和正文里的共识同一个意思 */
-.rb-ask .d.is-set{background:var(--rb-violet);color:var(--rb-on-violet)}
-.rb-ask[data-state="decided"] .d.is-set{background:var(--rb-on-violet);color:var(--rb-violet)}
+.rb-ask .d.is-set{background:var(--rb-green);color:var(--rb-on-green)}
+.rb-ask[data-state="decided"] .d.is-set{background:var(--rb-on-green);color:var(--rb-green)}
 /* 条数:首屏最底下一排,每个都是锚点 */
 .rb-counts{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--rb-rule)}
 .rb-counts>*{display:block;padding:18px 20px 24px 22px;text-decoration:none;color:inherit;border-left:1px solid var(--rb-rule);position:relative}
@@ -240,7 +240,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-counts b small{font:700 .32em/1 var(--rb-sans);letter-spacing:0;margin-left:.3em;color:var(--rb-ink-2)}
 .rb-counts span{display:block;font:500 14px/1.45 var(--rb-sans);color:var(--rb-ink-2);margin-top:9px}
 .rb-counts span em{font-style:normal;font-weight:700;color:var(--rb-coral-ink)}
-.rb-counts [data-c="v"] b{color:var(--rb-violet-ink)} .rb-counts [data-c="c"] b{color:var(--rb-coral-ink)} .rb-counts [data-c="b"] b{color:var(--rb-blue-ink)}
+.rb-counts [data-c="g"] b{color:var(--rb-green-ink)} .rb-counts [data-c="c"] b{color:var(--rb-coral-ink)} .rb-counts [data-c="b"] b{color:var(--rb-blue-ink)}
 .rb-cut{display:flex;align-items:center;gap:14px;margin:0;padding:clamp(22px,3vw,34px) 0 0;font:500 12.5px/1 var(--rb-sans);letter-spacing:.06em;color:var(--rb-ink-3)}
 .rb-cut::after{content:"";flex:1;border-top:1px dashed var(--rb-mute)}
 
@@ -334,13 +334,13 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-tbl-note{margin:10px 0 0;font:400 13px/1.6 var(--rb-sans);color:var(--rb-ink-3)}
 .rb-chip{display:inline-flex;align-items:center;gap:6px;font:700 12.5px/1 var(--rb-sans);padding:5px 8px 5px 7px;border-radius:99px;background:var(--rb-ink-t);color:var(--rb-ink);white-space:nowrap}
 .rb-chip[data-c="b"]{background:var(--rb-blue-t);color:var(--rb-blue-ink)} .rb-chip[data-c="c"]{background:var(--rb-coral-t);color:var(--rb-coral-ink)}
-.rb-chip[data-c="y"]{background:var(--rb-hi);color:var(--rb-on-hi)} .rb-chip[data-c="v"]{background:var(--rb-violet-t);color:var(--rb-violet-ink)}
+.rb-chip[data-c="y"]{background:var(--rb-hi);color:var(--rb-on-hi)} .rb-chip[data-c="g"]{background:var(--rb-green-t);color:var(--rb-green-ink)}
 .rb-chip[data-c="k"]{background:var(--rb-ink);color:var(--rb-paper)}
 
 /* 一分钟版:定了什么 / 谁做什么 / 还没讲通。三栏顶上的线就是它的墨色 */
 .rb-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .rb-three>div{border-top:3px solid var(--rb-ink);padding-top:14px}
-.rb-three>div[data-c="v"]{border-top-color:var(--rb-violet)} .rb-three>div[data-c="b"]{border-top-color:var(--rb-blue)} .rb-three>div[data-c="y"]{border-top-color:var(--rb-hi)}
+.rb-three>div[data-c="g"]{border-top-color:var(--rb-green)} .rb-three>div[data-c="b"]{border-top-color:var(--rb-blue)} .rb-three>div[data-c="y"]{border-top-color:var(--rb-hi)}
 .rb-three h3{margin:0;font:900 20px/1.3 var(--rb-sans);display:flex;align-items:baseline;gap:10px}
 .rb-three h3 span{font:500 12.5px/1.3 var(--rb-sans);color:var(--rb-ink-3)}
 .rb-three ol{list-style:none;margin:10px 0 0;padding:0}
@@ -363,7 +363,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-dc-flow .heard{border-top-color:var(--rb-coral)} .rb-dc-flow .heard em{color:var(--rb-coral-ink)}
 .rb-dc-flow .adv{border-top:0;background:var(--rb-hi-t);box-shadow:inset 0 0 0 1.5px var(--rb-ink);border-radius:var(--rb-r-lg);padding:14px 18px 16px;color:var(--rb-ink);font-weight:500}
 .rb-dc-flow .adv em{color:var(--rb-ink)}
-.rb-dc-flow .adv.is-set{background:var(--rb-violet);box-shadow:none;color:var(--rb-on-violet)} .rb-dc-flow .adv.is-set em{color:inherit}
+.rb-dc-flow .adv.is-set{background:var(--rb-green);box-shadow:none;color:var(--rb-on-green)} .rb-dc-flow .adv.is-set em{color:inherit}
 .rb-dc-flow .adv .ifnot{display:block;margin-top:8px;font:400 13px/1.6 var(--rb-sans);opacity:.78}
 .rb-dc-flow b{color:var(--rb-ink);font-weight:700}
 
@@ -542,7 +542,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 .rb-ink[data-c="blue"]{background:var(--rb-blue);color:var(--rb-on-blue)}
 .rb-ink[data-c="coral"]{background:var(--rb-coral);color:var(--rb-on-coral)}
 .rb-ink[data-c="hi"]{background:var(--rb-hi);color:var(--rb-on-hi)}
-.rb-ink[data-c="violet"]{background:var(--rb-violet);color:var(--rb-on-violet)}
+.rb-ink[data-c="green"]{background:var(--rb-green);color:var(--rb-on-green)}
 .rb-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .rb-card{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;background:var(--rb-card);border:1px solid var(--rb-rule);border-radius:var(--rb-r-lg);color:inherit;text-decoration:none;min-height:250px;transition:border-color calc(.15s*var(--rb-pace)),transform calc(.15s*var(--rb-pace))}
 .rb-card:hover{border-color:var(--rb-ink);transform:translateY(-2px)}
@@ -614,7 +614,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 <section class="rb-hero" id="top" data-state="proposed"><div class="rb-wrap">
   <h1 class="rb-q"><span class="rb-q-tag" aria-hidden="true"><span class="lang-zh">问</span><span class="lang-en">Q</span></span><span>5 月 10 日的版本，还按期发吗？</span></h1>
   <p class="rb-answer" style="--rb-seg:7"><span class="seg">建议<mark>推迟一周</mark>，</span><wbr><span class="seg">先修导入崩溃。</span></p>
-  <p class="rb-tally" aria-label="这一页的条数"><a href="#summary" data-c="v">已定 <b>1</b> 条</a><span class="sep" aria-hidden="true">·</span><a href="#decide">要你定 <b>1</b> 件</a><span class="sep" aria-hidden="true">·</span><a href="#summary" data-c="c">还没讲通 <b>1</b> 条</a><span class="sep" aria-hidden="true">·</span><a href="#todo">待办 <b>3</b> 条</a></p>
+  <p class="rb-tally" aria-label="这一页的条数"><a href="#summary" data-c="g">已定 <b>1</b> 条</a><span class="sep" aria-hidden="true">·</span><a href="#decide">要你定 <b>1</b> 件</a><span class="sep" aria-hidden="true">·</span><a href="#summary" data-c="c">还没讲通 <b>1</b> 条</a><span class="sep" aria-hidden="true">·</span><a href="#todo">待办 <b>3</b> 条</a></p>
   <div class="rb-hero-mid">
     <div class="rb-hm-lead"><p class="rb-lead">412 条用例里失败 9 条，通过率 97.8%。说好的线是失败不超过 4 条。失败里有 5 条是同一个问题：导入超过 2 万行的表格会崩。<b>这一条不修，老客户升级以后第一件事就会撞上。</b></p></div>
     <div class="rb-hm-ask"><aside class="rb-ask" data-state="proposed" aria-labelledby="ask-h"><h2 id="ask-h"><span class="lang-zh">要你定的 1 件事</span><span class="lang-en">1 decisions for you</span></h2><p class="rb-ask-sub">建议是整理人提的，还没人拍板。点进去看依据。</p><ol><li><i aria-hidden="true">1</i><a href="#decide-1"><span class="t">按期发，还是推迟到 5 月 17 日</span><span class="a"><span class="lang-zh">建议</span><span class="lang-en">Advice</span>：<b>推迟 7 天，只修两类问题</b></span></a><span class="d">产品负责人 · 5 月 7 日 <span class="lang-zh">前</span><span class="lang-en"></span></span></li></ol></aside></div>
@@ -623,7 +623,7 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
     <div class="rb-assay" id="assay"><h2><span class="lang-zh">这一页的话有多硬</span><span class="lang-en">How firm this page is</span> · <span class="lang-zh">共 2 处出处，同一处只算一次</span><span class="lang-en">2 distinct sources</span></h2><div class="rb-assay-bar" role="img" aria-label="原文 1，对方自述 1"><i class="rb-g-doc" style="flex:1"></i><i class="rb-g-self" style="flex:1"></i></div><ul><li><span class="rb-ref" data-g="doc"></span><span class="lang-zh">原文</span><span class="lang-en">On record</span><b>1</b></li><li><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span><b>1</b></li></ul></div>
     </div>
   </div>
-  <nav class="rb-counts" style="--n:4" aria-label="这一页有什么"><a href="#summary" data-c="v"><b>1<small>条</small></b><span>已经定了</span></a><a href="#decide"><b>1<small>件</small></b><span>要你定</span></a><a href="#summary" data-c="c"><b>1<small>条</small></b><span>还没讲通</span></a><a href="#todo"><b>3<small>条</small></b><span>待办，<em>1 条没人领或没日期</em></span></a></nav>
+  <nav class="rb-counts" style="--n:4" aria-label="这一页有什么"><a href="#summary" data-c="g"><b>1<small>条</small></b><span>已经定了</span></a><a href="#decide"><b>1<small>件</small></b><span>要你定</span></a><a href="#summary" data-c="c"><b>1<small>条</small></b><span>还没讲通</span></a><a href="#todo"><b>3<small>条</small></b><span>待办，<em>1 条没人领或没日期</em></span></a></nav>
   <div class="rb-cut" aria-hidden="true"></div>
 </div></section>
 <div class="rb-wrap rb-main">
@@ -632,8 +632,8 @@ body.rb-page{text-wrap:pretty;margin:0;background:var(--rb-paper);color:var(--rb
 <section class="rb-sec" id="summary">
   <header class="rb-sec-h"><p class="rb-sec-k"><span class="rb-sec-n" aria-hidden="true">01</span>一分钟版</p><h2>定了一条，一条还没人问过</h2></header>
   <div class="rb-body">
-<div class="rb-wide"><div class="rb-three"><div data-c="v"><h3><span class="lang-zh">定了什么</span><span class="lang-en">Settled</span><span>共识 1</span></h3><ol><li><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="共识" data-mark="agree"><circle cx="8" cy="8" r="6" class="fv"/></svg><span><b>旧版本数据升级那 1 条不挡发版</b>：只在三年前的版本上出现。</span></li></ol></div><div data-c="b"><h3><span class="lang-zh">谁做什么</span><span class="lang-en">Who does what</span><span>3 条待办里的前 2 条</span></h3><ol><li><span></span><span><b>开发</b>：5 月 12 日前修导入超过 2 万行会崩的问题</span></li><li><span></span><span><b>测试</b>：5 月 14 日前把失败的 9 条重跑一遍</span></li></ol></div><div data-c="y"><h3><span class="lang-zh">还没讲通</span><span class="lang-en">Still open</span><span>待定 1</span></h3><ol><li><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="待定" data-mark="open"><circle cx="8" cy="8" r="6" class="fy"/><circle cx="8" cy="8" r="5.4" class="fn sk" stroke-width="1.2"/></svg><span><b>推迟对销售有没有影响</b>：没有人问过。</span></li></ol></div></div></div>
-<div class="rb-legend" aria-label="本页用到的标记"><span><b><span class="lang-zh">出处</span><span class="lang-en">Source</span></b><i><span class="rb-ref" data-g="doc"></span><span class="lang-zh">原文</span><span class="lang-en">On record</span></i><i><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span></i></span><span><b><span class="lang-zh">会上的话</span><span class="lang-en">In the room</span></b><i><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="共识" data-mark="agree"><circle cx="8" cy="8" r="6" class="fv"/></svg><span class="lang-zh">共识</span><span class="lang-en">Agreed</span></i><i><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="待定" data-mark="open"><circle cx="8" cy="8" r="6" class="fy"/><circle cx="8" cy="8" r="5.4" class="fn sk" stroke-width="1.2"/></svg><span class="lang-zh">待定</span><span class="lang-en">Open</span></i></span></div>
+<div class="rb-wide"><div class="rb-three"><div data-c="g"><h3><span class="lang-zh">定了什么</span><span class="lang-en">Settled</span><span>共识 1</span></h3><ol><li><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="共识" data-mark="agree"><circle cx="8" cy="8" r="6" class="fg"/></svg><span><b>旧版本数据升级那 1 条不挡发版</b>：只在三年前的版本上出现。</span></li></ol></div><div data-c="b"><h3><span class="lang-zh">谁做什么</span><span class="lang-en">Who does what</span><span>3 条待办里的前 2 条</span></h3><ol><li><span></span><span><b>开发</b>：5 月 12 日前修导入超过 2 万行会崩的问题</span></li><li><span></span><span><b>测试</b>：5 月 14 日前把失败的 9 条重跑一遍</span></li></ol></div><div data-c="y"><h3><span class="lang-zh">还没讲通</span><span class="lang-en">Still open</span><span>待定 1</span></h3><ol><li><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="待定" data-mark="open"><circle cx="8" cy="8" r="6" class="fy"/><circle cx="8" cy="8" r="5.4" class="fn sk" stroke-width="1.2"/></svg><span><b>推迟对销售有没有影响</b>：没有人问过。</span></li></ol></div></div></div>
+<div class="rb-legend" aria-label="本页用到的标记"><span><b><span class="lang-zh">出处</span><span class="lang-en">Source</span></b><i><span class="rb-ref" data-g="doc"></span><span class="lang-zh">原文</span><span class="lang-en">On record</span></i><i><span class="rb-ref" data-g="self"></span><span class="lang-zh">对方自述</span><span class="lang-en">Their claim</span></i></span><span><b><span class="lang-zh">会上的话</span><span class="lang-en">In the room</span></b><i><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="共识" data-mark="agree"><circle cx="8" cy="8" r="6" class="fg"/></svg><span class="lang-zh">共识</span><span class="lang-en">Agreed</span></i><i><svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="待定" data-mark="open"><circle cx="8" cy="8" r="6" class="fy"/><circle cx="8" cy="8" r="5.4" class="fn sk" stroke-width="1.2"/></svg><span class="lang-zh">待定</span><span class="lang-en">Open</span></i></span></div>
   </div>
 </section>
 <section class="rb-sec" id="decide">

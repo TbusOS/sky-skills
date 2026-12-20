@@ -226,8 +226,8 @@
     else if (kind === 'todo') c.r(1.75, 1.75, 12.5, 12.5, 'fn sk3', { r: 2.5, sw: 1.5 });
     else if (kind === 'none') { c.r(1, 1, 14, 14, 'fy', { r: 3 }); c.r(1.5, 1.5, 13, 13, 'fn sk', { r: 2.6, sw: 1 }); c.t(8, 12, '?', { size: 11, cls: 'w9 toy', a: 'middle' }); }
     else if (kind === 'pass' || kind === 'part' || kind === 'fail' || kind === 'ask') c.verdict(8, 8, kind, 7);
-    else if (kind === 'agree') c.ci(8, 8, 6, 'fv');
-    else if (kind === 'lean') { c.ci(8, 8, 5.25, 'fn sv', { sw: 1.5 }); c.pa('M8 2.75A5.25 5.25 0 0 0 8 13.25Z', 'fv'); }
+    else if (kind === 'agree') c.ci(8, 8, 6, 'fg');
+    else if (kind === 'lean') { c.ci(8, 8, 5.25, 'fn sg', { sw: 1.5 }); c.pa('M8 2.75A5.25 5.25 0 0 0 8 13.25Z', 'fg'); }
     else if (kind === 'split') { c.ci(4.6, 8, 3.6, 'fb'); c.ci(11.4, 8, 3.6, 'fc'); }
     else if (kind === 'open') { c.ci(8, 8, 6, 'fy'); c.ci(8, 8, 5.4, 'fn sk', { sw: 1.2 }); }
     b = '<svg class="rb-svg rb-mk" viewBox="0 0 16 16" width="16" height="16" role="img" aria-label="' + esc(m.zh) + '" data-mark="' + kind + '">' + c.out.join('') + '</svg>';

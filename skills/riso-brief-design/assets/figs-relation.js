@@ -102,7 +102,7 @@
       else if (i.owner === 'theirs') { var xt = xo + 2 * zw; c.r(xt, cy - ph / 2, pw, ph, 'fct', { r: 13, pt: 1 }); c.r(xt + .75, cy - ph / 2 + .75, pw - 1.5, ph - 1.5, 'fn sc', { r: 12.25, sw: 1.5 }); }
       else if (i.owner === 'open') { var xm = xo + zw; c.r(xm, cy - ph / 2, pw, ph, 'fy', { r: 13, pt: 1 }); c.r(xm + .5, cy - ph / 2 + .5, pw - 1, ph - 1, 'fn sk', { r: 12.5, sw: 1 }); c.t(xm + pw / 2, cy + 4.5, '?', { size: 13, cls: 'w9 toy', a: 'middle' }); }
       // 两边各一份:左右两栏各一颗绿签,不画一条横穿中间「没说定」那一栏的长条(那样像也算没说定)
-      else { [xo, xo + 2 * zw].forEach(function (xx, j) { c.r(xx, cy - ph / 2, pw, ph, 'fv', { r: 13, pt: j === 0 ? 1 : 0 }); c.t(xx + pw / 2, cy + 4.5, '各一份', { size: 12, cls: 'w7 tov', a: 'middle' }); }); }
+      else { [xo, xo + 2 * zw].forEach(function (xx, j) { c.r(xx, cy - ph / 2, pw, ph, 'fg', { r: 13, pt: j === 0 ? 1 : 0 }); c.t(xx + pw / 2, cy + 4.5, '各一份', { size: 12, cls: 'w7 tog', a: 'middle' }); }); }
     });
     c.l(0, h, lw + zw - 4, h, 'sr', 1); c.l(lw + 2 * zw + 4, h, c.W, h, 'sr', 1);
     return { h: h + 2, facts: facts, pts: it.length };

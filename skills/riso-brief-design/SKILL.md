@@ -11,7 +11,7 @@ last-verified: 2026-12-20
 
 出处:名字借自孔版印刷(Risograph)「专色少、一种颜色一个活」的规矩,纸纹、套色错位、网点都没有用。
 配色是 2026-12-20 换的「宣纸松烟」:原来的钴蓝、珊瑚、荧光黄绿、紫饱和度太高,换成低饱和的花青、赭石、淡藤黄、石绿,
-每种颜色的意思不变(以前「已定」是紫,现在是石绿)。CSS 变量名暂时还叫 `--rb-blue` `--rb-coral` `--rb-hi` `--rb-violet`。
+每种颜色的意思不变(以前「已定」是紫,现在是石绿)。CSS 变量名:`--rb-blue`(花青)、`--rb-coral`(赭石)、`--rb-hi`(淡藤黄)沿用旧名,「已定」那一种改名为 `--rb-green`(石绿)。
 版式是 2026-12-20 比过三个首屏方向后定的,比较记录在 `references/directions.md`。
 字体 Noto Sans SC、IBM Plex Mono,都是 SIL OFL 1.1。
 展示页 `demos/riso-brief-design/index.html`,图例页 `diagrams.html`,三张示范页在同一目录。

@@ -35,8 +35,8 @@
     }
     function outcome(x, y, o, a) {
       var w = c.tw(M[o].zh, c.fs, true), x0 = a === 'end' ? x - w - 20 : x;
-      if (o === 'agree') c.ci(x0 + 7, y - 4.5, 6, 'fv');
-      else if (o === 'lean') { c.ci(x0 + 7, y - 4.5, 5.25, 'fn sv', { sw: 1.5 }); c.pa('M' + (x0 + 7) + ' ' + (y - 9.75) + 'a5.25 5.25 0 0 0 0 10.5Z', 'fv'); }
+      if (o === 'agree') c.ci(x0 + 7, y - 4.5, 6, 'fg');
+      else if (o === 'lean') { c.ci(x0 + 7, y - 4.5, 5.25, 'fn sg', { sw: 1.5 }); c.pa('M' + (x0 + 7) + ' ' + (y - 9.75) + 'a5.25 5.25 0 0 0 0 10.5Z', 'fg'); }
       else if (o === 'split') { c.ci(x0 + 3.6, y - 4.5, 3.6, 'fb'); c.ci(x0 + 10.4, y - 4.5, 3.6, 'fc'); }
       else { c.ci(x0 + 7, y - 4.5, 6, 'fy'); c.ci(x0 + 7, y - 4.5, 5.4, 'fn sk', { sw: 1.2 }); }
       c.t(x0 + 20, y, M[o].zh, { size: c.fs, cls: o === 'split' || o === 'open' ? 'w7' : 't2' });

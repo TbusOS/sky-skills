@@ -517,8 +517,8 @@ const SKILL_SIGNATURES = {
   'riso-brief': {
     name: 'riso-brief indigo + ochre + pale gamboge (宣纸松烟)',
     // Palette changed 2026-12-20 to「宣纸松烟」(rice paper, pine-soot ink, low saturation).
-    // Same four meanings; only "settled" moved from violet to mineral green. The CSS
-    // variable names are still --rb-blue / --rb-coral / --rb-hi / --rb-violet.
+    // Same four meanings; only "settled" moved from violet to mineral green, and its CSS
+    // variable was renamed to --rb-green (--rb-blue / --rb-coral / --rb-hi keep their names).
     // Listed: light indigo #3E5C76, light ochre #A8573A, pale gamboge #EAD58F, and the
     // dark theme's indigo #8FA9BF (133.5 from the light one, outside the matcher's 55).
     // Dark ochre #CE7E70 is NOT listed: it sits 76.7 from light ochre, and listing it would

@@ -253,7 +253,7 @@ B.three = (b, c, page, T) => {
   } else sub = `列了 ${todo.length} 条` + (open.length ? `,共 ${open.length} 条待办` : '');
   const col = (title, items, cnt, ink) => `<div data-c="${ink}"><h3>${title}<span>${cnt}</span></h3><ol>${(items || []).map(i => `<li>${i.mark ? c.mk(i.mark, { bare: true }) : '<span></span>'}<span><b>${c.inline(i.h)}</b>${i.t ? '：' + c.inline(i.t) : ''}</span></li>`).join('')}</ol></div>`;
   const parts = (arr, order) => order.map(k => [k, (arr || []).filter(i => i.mark === k).length]).filter(x => x[1]).map(([k, v]) => `${MARKS[k].zh} ${v}`).join(' · ');
-  return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'v')}${col(bi('谁做什么', 'Who does what'), todo, sub, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
+  return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'g')}${col(bi('谁做什么', 'Who does what'), todo, sub, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
 };
 // 要你定的事(展开):已有的 → 新听到的 → 建议。没人定之前建议只印淡黄加黑框,定了才印实绿
 // labels:三栏的小标题可以换(默认 已有的 / 新听到的 / 建议 / 不定会怎样)
@@ -348,7 +348,7 @@ function hero(page, c, T, assay) {
   const allSet = T.decide > 0 && T.pending === 0, state = page.final || allSet ? 'decided' : 'proposed';
   const S = page.summary, toThree = secWith(page, 'three'), toDecide = secWith(page, 'decide'), toTodo = secWith(page, 'todos');
   const counts = page.counts || [
-    ...(S ? [{ value: T.settled, unit: '条', short: '已定', label: '已经定了' + (T.lean ? `,另有 <em>${T.lean} 条只是倾向</em>` : ''), to: toThree, c: 'v' }] : []),
+    ...(S ? [{ value: T.settled, unit: '条', short: '已定', label: '已经定了' + (T.lean ? `,另有 <em>${T.lean} 条只是倾向</em>` : ''), to: toThree, c: 'g' }] : []),
     ...(T.decide ? [{ value: T.pending, unit: '件', short: '要你定', label: T.pending ? '要你定' + (T.decided ? `,已定 ${T.decided} 件` : '') : `要定的 ${T.decide} 件都定了`, to: toDecide || '#top' }] : []),
     ...(S ? [{ value: T.open, unit: '条', short: '还没讲通', label: '还没讲通' + (T.split ? `,其中 ${T.split} 条有分歧` : ''), to: toThree, c: 'c' }] : []),
     ...(T.todos ? [{ value: T.todosOpen, unit: '条', short: '待办', label: '待办' + (T.done ? `,另 ${T.done} 条做完了` : '') + (T.unassigned ? `,<em>${T.unassigned} 条没人领或没日期</em>` : ''), to: toTodo }] : []),

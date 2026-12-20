@@ -126,15 +126,17 @@ page **feels** like a `<skill>-design <page_type>` page:
      hot `.relief-badge` above the h1 and `.relief-rail` under the lede;
      data-structure figures carry their source beside them
      (`.relief-codefig`: code sunken, figure raised).
-   - riso-brief: grey by default, colour only where the reader must look,
-     and each colour means one thing — cobalt = our side / verified, coral =
-     said by the other side / newly heard / needs care, highlighter yellow
-     (a ground only) = still waiting for a decision / unconfirmed, violet =
-     accepted by both / settled. The first section (`.rb-hero`) is a small
-     question above an oversized answer sentence, with the "decide" block
-     printed as one highlighter panel to its right and a row of counts
+   - riso-brief (「宣纸松烟」palette: rice paper, pine-soot ink, low
+     saturation): grey by default, colour only where the reader must look,
+     and each colour means one thing — indigo = our side / verified, ochre =
+     said by the other side / newly heard / needs care, pale gamboge yellow
+     (a ground only) = still waiting for a decision / unconfirmed, mineral
+     green = accepted by both / settled. The first section (`.rb-hero`) is a
+     small question above an oversized answer sentence, with the "decide"
+     block printed as one pale-yellow panel holding only what is still
+     pending, a one-line count strip under the answer and a row of counts
      below. The source of each statement is a small numbered dot whose look
-     is its grade (written / seen by us / self-reported / relayed / inferred
+     is its grade (on record / seen by us / self-reported / relayed / inferred
      / unconfirmed), with the source text in the margin, never in brackets
      inside a sentence; a strip across the top of the page counts every
      source into those six grades. Each chart is drawn twice, wide and

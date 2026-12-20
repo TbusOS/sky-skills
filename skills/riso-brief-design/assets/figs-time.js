@@ -186,8 +186,8 @@
     // 分歧:一段连续的灰底,时长只表示议题谈了多久;分歧用第二种记号(蓝、赭石两个点)表示,不再劈成两半
     function pair(cx, cy, r) { c.ci(cx - r * .95, cy, r, 'fb'); c.ci(cx + r * .95, cy, r, 'fc'); }
     function seg(xx, yy, w, hh, o, pt) {
-      if (o === 'agree') c.r(xx, yy, w, hh, 'fv', { r: 3, pt: pt });
-      else if (o === 'lean') { c.r(xx, yy, w, hh, 'fvt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sv', { r: 2.5, sw: 1.5 }); }
+      if (o === 'agree') c.r(xx, yy, w, hh, 'fg', { r: 3, pt: pt });
+      else if (o === 'lean') { c.r(xx, yy, w, hh, 'fgt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sg', { r: 2.5, sw: 1.5 }); }
       else if (o === 'split') { c.r(xx, yy, w, hh, 'fkt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sk', { r: 2.5, sw: 1.5 }); }
       else { c.r(xx, yy, w, hh, 'fy', { r: 3, pt: pt }); c.r(xx + .5, yy + .5, w - 1, hh - 1, 'fn sk', { r: 2.6, sw: 1 }); }
     }
@@ -195,7 +195,7 @@
     it.forEach(function (i, k) {
       var w = Math.max(8, usable * i.minutes / total), cx = x + w / 2, cy = by + bh / 2, sp = i.outcome === 'split';
       seg(x, by, w, bh, i.outcome, 1);
-      if (w > (sp ? 44 : 30)) c.t(sp ? cx - 9 : cx, cy + 4.5, String(k + 1), { size: 12.5, cls: 'w9 ' + (i.outcome === 'agree' ? 'tov' : i.outcome === 'open' ? 'toy' : i.outcome === 'lean' ? 'tv' : ''), a: 'middle' });
+      if (w > (sp ? 44 : 30)) c.t(sp ? cx - 9 : cx, cy + 4.5, String(k + 1), { size: 12.5, cls: 'w9 ' + (i.outcome === 'agree' ? 'tog' : i.outcome === 'open' ? 'toy' : i.outcome === 'lean' ? 'tg' : ''), a: 'middle' });
       if (sp) pair(w > 44 ? cx + 11 : cx, cy, 4.6);
       x += w + gap;
     });

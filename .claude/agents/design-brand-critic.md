@@ -71,8 +71,8 @@ else scores composition, copy, and illustration — stay in your lane.
      purpose. The page is grey by default and colour goes only where the
      reader must look. Dark theme has its own values, not an inversion:
      `#8FA9BF`, `#CE7E70`, `#D9C47E`, `#8DB5A3` on `#181715`. The CSS
-     variables are still named --rb-blue / --rb-coral / --rb-hi /
-     --rb-violet. A colour used for anything other than its one meaning (a
+     variables are --rb-blue / --rb-coral / --rb-hi (old names kept)
+     and --rb-green. A colour used for anything other than its one meaning (a
      chart coloured by category, green as decoration) = error; the old
      saturated cobalt / neon highlighter / violet, or a cold-white ground
      = error.
