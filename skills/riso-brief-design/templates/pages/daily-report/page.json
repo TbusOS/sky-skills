@@ -15,10 +15,10 @@
   ],
   "askTitle": "最该盯的 {=n.pending} 件,在等渠道",
   "askNote": "不用你回,知道卡在这就行。{=md(screenBy)}还没有数,我按下面写的办。",
-  "decideLabels": { "had": "原来说好的", "heard": "现在的情况", "advice": "我打算", "ifnot": "26 日还没数会怎样" },
+  "decideLabels": { "had": "原来说好的", "heard": "现在的情况", "advice": "我打算", "ifnot": "{=md(screenBy)}还没数会怎样" },
   "counts": [
     { "value": "{=fig.today.moved}", "unit": "件", "short": "今天推进", "label": "今天往前走了", "to": "#today", "c": "b" },
-    { "value": "{=n.todos}", "unit": "件", "short": "明天做", "label": "明天要做", "to": "#tomorrow" },
+    { "value": "{=n.todosOpen}", "unit": "件", "short": "明天做", "label": "明天要做", "to": "#tomorrow" },
     { "value": "{=fig.wait.n}", "unit": "件", "short": "在等外面", "label": "在等外面,最久的 {=fig.wait.longest.days} 天", "to": "#stuck", "c": "c" }
   ],
   "decide": [
@@ -26,9 +26,9 @@
       "had": "1 月渠道说首批 {=units} 台,4 月 30 日要货[[渠道 1 月 6 日的邮件|doc]]。",
       "heard": "罗亦舟 2 月 10 日说要和区域重新对一遍数量,之后休假,一直没回[[罗亦舟微信,2 月 10 日|self]]。",
       "advice": "明天周见山直接找区域经理问;{=md(screenBy)}还没有数,先按 {=units} 台给屏下单。",
-      "short": "明天找区域经理,26 日没数就按 {=units} 台下单",
+      "short": "明天找区域经理,{=md(screenBy)}没数就按 {=units} 台下单",
       "who": "罗亦舟", "by": "{=md(screenBy)}",
-      "ifnot": "屏的交期七周,26 日不下单,{=md(ship)}出不了货。" }
+      "ifnot": "屏的交期{=screenLeadWeeks|zh}周,{=md(screenBy)}不下单,{=md(ship)}出不了货。" }
   ],
   "sections": [
     { "id": "today", "nav": "今天", "kicker": "今天 · 2 月 23 日", "title": "{=fig.today.moved} 件往前走了,{=fig.today.top.name}走得最远", "blocks": [
@@ -39,11 +39,7 @@
     ] },
     { "id": "tomorrow", "nav": "明天", "kicker": "明天", "title": "和榆木定修模方案", "blocks": [
       "**修模定下来,试产的日子才算稳。**榆木的模具师傅说修一次要 {=fixDays} 天[[榆木模具师傅,今天下午|self]]。明天定下来,{=md(fixDone)}改完,离 {=md(trialPlan)}试产还有 {=fixSpare} 天。",
-      { "type": "todos", "rows": [
-        { "what": "和榆木定修模方案:改哪里,几天改完", "who": "梁知夏、沈砚秋", "when": "2 月 24 日", "status": "todo" },
-        { "what": "找区域经理问首批数量", "who": "周见山", "when": "2 月 24 日", "status": "todo" },
-        { "what": "包装样到了先做一次跌落", "who": "梁知夏", "when": "2 月 25 日", "status": "todo" }
-      ] }
+      { "type": "todos", "rows": { "$data": "todos" } }
     ] },
     { "id": "stuck", "nav": "卡在哪", "kicker": "卡在哪", "title": "首批数量等了 {=fig.wait.longest.days} 天", "blocks": [
       { "type": "fig", "id": "wait" },
