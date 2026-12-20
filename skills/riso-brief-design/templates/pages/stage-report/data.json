@@ -18,18 +18,31 @@
   "deadline": "2027-04-30",
   "ship": "2027-04-22",
   "certPlan": "2027-03-30",
-  "certNow": "2027-04-08",
+  "certEarliest": "2027-04-08",
   "certNeed": 10,
   "units": 3000,
+  "cellFlip": 1290,
+  "cellQuoted": 1180,
+  "assemblyQuoted": 190,
+  "hardPctDec": 43,
+  "todos": [
+    { "id": "caseRe", "what": "拿到改模后的外壳回样,量合缝", "who": "沈砚秋", "due": "2027-03-22", "status": "doing" },
+    { "id": "cert", "what": "每周一问一次认证进度", "who": "何以宁", "when": "到拿证为止", "status": "doing" },
+    { "id": "clause", "what": "把「拿不到证就顺延」谈进合同", "note": "等陆明远定", "who": "周见山", "due": "2027-03-19", "status": "todo" },
+    { "id": "channel", "what": "和渠道确认 4 月 30 日是不是真的不能晚", "who": "梁知夏", "due": "2027-03-18", "status": "todo" },
+    { "id": "archive", "what": "试产报告归档", "who": "何以宁", "due": "2027-03-13", "status": "done" }
+  ],
   "$calc": {
     "total": "sum(quote.map(q => q.value))",
     "over": "total - limit",
     "badN": "sum(bad.map(b => b.n))",
     "good": "trial - badN",
     "yieldNow": "round(good / trial * 100, 1)",
-    "certLate": "days(certPlan, certNow)",
-    "certGap": "days(certNow, ship)",
+    "certLate": "days(certPlan, certEarliest)",
+    "certGap": "days(certEarliest, ship)",
     "certLatest": "addDays(ship, -certNeed)",
-    "certSlack": "days(certNow, certLatest)"
+    "certSlack": "days(certEarliest, certLatest)",
+    "costCap": "round(limit * 1.01)",
+    "costRoom": "costCap - total"
   }
 }

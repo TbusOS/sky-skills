@@ -1,10 +1,10 @@
 [
   { "id": "line",
-    "title": "{=f.n} 个节点过了 {=f.done} 个;认证改到 4 月 8 日,离出货只剩 {=certGap} 天",
-    "caption": "黑的是过了的,黄的是有风险的。节点按真实日期摆。出货到渠道要货之间的余量还是 {=f.slackDays} 天,没有动;压缩的是认证和出货之间的那一段。",
+    "title": "{=f.n} 个节点过了 {=f.done} 个;认证最早 {=md(certEarliest)}拿证,离出货只剩 {=certGap} 天",
+    "caption": "黑的是过了的,黄的是有风险的。节点按真实日期摆。认证那个节点用的是机构说的最早日期,不是承诺。出货到渠道要货之间的余量还是 {=f.slackDays} 天,没有动;压缩的是认证和出货之间的那一段。",
     "spec": { "type": "milestones", "today": { "$data": "today" }, "deadline": { "date": { "$data": "deadline" }, "label": "渠道要货" }, "items": [
       { "date": "2027-01-08", "name": "签意向书", "status": "done" }, { "date": "2027-02-23", "name": "第一次试模", "status": "done" },
-      { "date": "2027-03-12", "name": "试产 200 台", "status": "done" }, { "date": { "$data": "certNow" }, "name": "认证拿证", "status": "risk" },
+      { "date": "2027-03-12", "name": "试产 200 台", "status": "done" }, { "date": { "$data": "certEarliest" }, "name": "认证拿证(最早)", "status": "risk" },
       { "date": { "$data": "ship" }, "name": "首批出货", "status": "todo" } ] } },
   { "id": "lines",
     "title": "{=f.nCrossed ? f.crossed.join('、') + '已经过线' : '良率和成本在线内'};认证按机构说的最早日期算{=certSlack >= 0 ? ',离最迟拿证的 ' + md(certLatest) + '还剩 ' + certSlack + ' 天' : ',也已经晚了 ' + (-certSlack) + ' 天'}",
@@ -12,9 +12,9 @@
     "spec": { "type": "threshold", "items": [
       { "name": "试产良率", "note": "低于 {=yieldMin}% 就不下单", "value": { "$data": "yieldNow" }, "limit": { "$data": "yieldMin" }, "unit": "个百分点", "better": "high", "d": 0 },
       { "name": "每台成本", "note": "1 月 8 日定的:最多超上限 1%", "value": { "$data": "total" }, "limit": { "$calc": "round(limit * 1.01)" }, "unit": "元", "better": "low" },
-      { "name": "认证到出货的间隔", "note": "贴标和装箱至少要 {=certNeed} 天", "value": { "$calc": "+certGap" }, "limit": { "$data": "certNeed" }, "unit": "天", "better": "high" } ] } },
+      { "name": "认证到出货的间隔", "note": "按机构说的最早日期算;贴标和装箱至少要 {=certNeed} 天", "value": { "$calc": "+certGap" }, "limit": { "$data": "certNeed" }, "unit": "天", "better": "high" } ] } },
   { "id": "hard",
-    "title": "报价里写在纸上的,从 12 月的 43% 到了现在的 {=f.hardPct}%",
-    "caption": "12 月榆木的报价里,最大的一项电芯只是口头说的。现在五项里四项进了合同,只有「{=f.softTop.name}」的 {=f.soft} 元还是我们自己推的。",
+    "title": "报价里写在纸上的,从 12 月的 {=hardPctDec}% 到了现在的 {=f.hardPct}%",
+    "caption": "12 月榆木的报价里,最大的一项电芯只是口头说的。现在 {=f.n} 项里 {=f.nHard} 项进了合同,只有「{=f.softTop.name}」的 {=f.soft} 元还是我们自己推的。",
     "spec": { "type": "hardness", "unit": "元 / 台", "hardLabel": "写进了合同", "softLabel": "还是我们推的", "items": { "$data": "quote" } } }
 ]

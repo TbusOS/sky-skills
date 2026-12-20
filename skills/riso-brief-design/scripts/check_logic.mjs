@@ -84,7 +84,7 @@ const cases = [
   }],
   ['L3 认证晚于最迟日期:不出现「都守住了」,标题说过线', async () => {
     // 改坏:汇报页那张图的标题换回手写的「三条线都守住了,离得最近的是…」
-    const r = await build(join(PAGES, 'stage-report'), d => { d.certNow = '2027-04-14'; });
+    const r = await build(join(PAGES, 'stage-report'), d => { d.certEarliest = '2027-04-14'; });
     const all = text(r.html), title = fig(r, 'lines').title, bad = [];
     if (/都守住了/.test(all)) bad.push('页面上还有「都守住了」');
     if (!/已经过线/.test(title)) bad.push('余量图标题没说过线:' + title);

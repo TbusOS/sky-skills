@@ -2,61 +2,56 @@
   "file": "stage-report",
   "kind": "阶段汇报",
   "date": "2027-03-15",
-  "status": "建议下单,等你定",
+  "status": "建议有条件下单,等你定",
   "pageTitle": "便携电源试产阶段汇报",
-  "description": "试产 200 台良率 94%,够下首批的单;认证比计划晚 9 天,是现在唯一的风险。",
+  "description": "试产 {=trial} 台良率 {=yieldNow|0}%,够下首批的单;认证机构说最早 {=md(certEarliest)}出证,最迟 {=md(certLatest)}必须拿到,这是现在唯一的风险。",
   "title": "试产做完了,首批 {=units} 台的单现在能下吗?",
-  "answer": "==能下。==|认证晚了 {=certLate} 天,要盯。",
-  "lead": "试产 {=trial} 台,良品 {=good} 台,良率 {=yieldNow|0}%,过了 {=yieldMin}% 的线。每台成本落在 {=total} 元,比上限多 {=over} 元,在 1 月 8 日定的范围里。**唯一没按计划走的是认证:拿证从 3 月 30 日推到 4 月 8 日,离出货只剩 {=certGap} 天。**",
+  "answer": "==有条件==能下,|{=md(certLatest)}前必须拿证。",
+  "lead": "试产 {=trial} 台,良品 {=good} 台,良率 {=yieldNow|0}%,过了 {=yieldMin}% 的线。预计每台成本 {=total} 元,其中合同锁定 {=fig.hard.hard} 元,另有 {=fig.hard.soft} 元是我们估的。**认证机构说最早 {=md(certEarliest)}出证,没有承诺;出货前至少要 {=certNeed} 天贴标装箱,所以最迟 {=md(certLatest)}要拿到,最多只剩 {=certSlack} 天缓冲。**",
   "meta": [
     ["整理", "梁知夏,3 月 15 日"],
     ["依据", "试产报告、合同、认证机构 3 月 13 日的邮件"],
     ["没做", "没有做跌落和高温以外的可靠性测试"]
   ],
-  "askNote": "只有这一件要你定,3 月 19 日前。",
   "decide": [
     { "title": "首批的单现在下,还是等拿到证再下",
       "had": "原计划 3 月 16 日下单,3 月 30 日拿证,4 月 22 日出货。",
       "heard": "认证机构说补测的那一项排到 4 月初,最快 4 月 8 日出证[[认证机构邮件,3 月 13 日|doc]]。榆木说 3 月 19 日前不下单,4 月 22 日就出不了货[[榆木项目经理电话,3 月 14 日|self]]。",
-      "advice": "现在下。合同里加一条:4 月 15 日拿不到证,出货顺延,不算我们违约。",
-      "short": "现在下,合同加一条拿不到证就顺延",
+      "advice": "现在下。合同里加一条:{=md(certLatest)}前拿不到证,出货顺延,不算我们违约。",
+      "short": "现在下,合同加一条 {=md(certLatest)}前拿不到证就顺延",
       "adviser": "梁知夏", "who": "陆明远", "by": "3 月 19 日",
-      "ifnot": "等到 4 月 8 日再下单,出货要到 5 月中,赶不上 4 月 30 日渠道要货。" }
+      "ifnot": "等拿到证再下单,出货要到 5 月中,赶不上 {=md(deadline)}渠道要货。" }
   ],
   "summary": {
     "settled": [
       { "mark": "agree", "h": "良率过线", "t": "{=trial} 台里良品 {=good} 台,{=yieldNow|0}%,线是 {=yieldMin}%。" },
-      { "mark": "agree", "h": "成本定在 {=total} 元", "t": "电芯价进了合同,锁到 6 月底。" },
+      { "mark": "agree", "h": "合同锁定 {=fig.hard.hard} 元", "t": "电芯价进了合同,锁到 6 月底;另有{=fig.hard.softTop.name} {=fig.hard.soft} 元是估的。" },
       { "mark": "agree", "h": "模具归我们", "t": "合同第 6 条,可以搬走。" }
     ],
-    "todo": [
-      { "h": "沈砚秋", "t": "3 月 22 日前拿到改模后的外壳回样" },
-      { "h": "何以宁", "t": "每周一问一次认证进度,到 4 月 8 日" },
-      { "h": "周见山", "t": "陆明远定了以后,把顺延条款谈进合同" }
-    ],
+    "todo": { "pick": ["caseRe", "cert", "clause"] },
     "open": [
-      { "mark": "open", "h": "认证哪天能拿到", "t": "机构说最快 4 月 8 日,没有承诺。" },
+      { "mark": "open", "h": "认证哪天能拿到", "t": "机构说最早 {=md(certEarliest)},没有承诺;最迟 {=md(certLatest)}要拿到。" },
       { "mark": "open", "h": "外壳改模以后合缝行不行", "t": "要等 3 月 22 日的回样。" }
     ]
   },
   "sections": [
-    { "id": "summary", "nav": "一分钟版", "kicker": "一分钟版", "title": "三件事落定了,两件还悬着", "legend": true, "blocks": [
+    { "id": "summary", "nav": "一分钟版", "kicker": "一分钟版", "title": "{=n.settled|zh}件事落定了,{=n.open|zh}件还悬着", "legend": true, "blocks": [
       { "type": "three" }
     ] },
-    { "id": "decide", "nav": "要你定的事", "kicker": "要你定的 {=n.decide} 件事", "title": "现在下单,还是等证", "blocks": [
+    { "id": "decide", "nav": "要你定的事", "kicker": "要你定的 {=n.pending} 件事", "title": "现在下单,还是等证", "blocks": [
       { "type": "decide" }
     ] },
-    { "id": "progress", "nav": "做到哪了", "kicker": "做到哪了", "title": "五个节点过了三个,晚的是认证", "blocks": [
+    { "id": "progress", "nav": "做到哪了", "kicker": "做到哪了", "title": "{=fig.line.n|zh}个节点过了{=fig.line.done|zh}个,悬着的是认证", "blocks": [
       "试模比计划晚了 4 天,试产追了回来,按原定的 3 月 12 日做完。认证是试产以后才出的问题:送测的样机有一项辐射值超了,改了屏蔽罩重新送,补测排到 4 月初[[认证机构邮件,3 月 13 日|doc]]。",
       { "type": "fig", "id": "line" },
       { "type": "gates", "rows": [
-        { "name": "电芯价落到纸上", "pass": "书面报价不高于 1,290 元,锁价 90 天", "status": "done", "by": "1 月 7 日" },
+        { "name": "电芯价落到纸上", "pass": "书面报价不高于 {=cellFlip} 元,锁价 90 天", "status": "done", "by": "1 月 7 日" },
         { "name": "模具归我们", "pass": "合同里写明归属,可以搬走", "status": "done", "by": "1 月 8 日" },
         { "name": "试产良率", "pass": "{=trial} 台里良品不少于 {=yieldMin}%", "status": "done", "by": "3 月 12 日" },
-        { "name": "认证拿证", "pass": "出货前 {=certNeed} 天拿到", "status": "doing", "by": "4 月 8 日" }
+        { "name": "认证拿证", "pass": "出货前 {=certNeed} 天拿到,也就是 {=md(certLatest)}前", "status": "doing", "by": "{=md(certLatest)}" }
       ] }
     ] },
-    { "id": "trial", "nav": "试产", "kicker": "试产结果", "title": "{=trial} 台里 {=badN} 台不良,一半以上是同一个毛病", "blocks": [
+    { "id": "trial", "nav": "试产", "kicker": "试产结果", "title": "{=trial} 台里 {=badN} 台不良,{=pct(bad[0].n, badN)}% 是同一个毛病", "blocks": [
       "不良的 {=badN} 台里,{=bad[0].n} 台是外壳合缝超差,出在同一副模具的同一个位置[[试产报告第 3 页,何以宁 3 月 13 日签字|doc]]。这是模具的问题,不是装配的问题,改模能解决;改之前的良率已经过线,所以不挡下单。",
       { "type": "table", "head": ["不良现象", { "t": "台数", "n": true }, { "t": "占试产", "n": true }, "怎么处理"], "rows": [
         { "cells": ["{=bad[0].name}", "{=bad[0].n}", "{=bad[0].n/trial*100|1}%", "{=bad[0].fix}"], "warn": true },
@@ -65,29 +60,24 @@
       ], "note": "合计 {=badN} 台,良率 {=yieldNow|0}%。数来自试产报告。" },
       { "type": "fig", "id": "lines" }
     ] },
-    { "id": "money", "nav": "钱", "kicker": "钱", "title": "每台 {=total} 元,这一次是写在合同里的", "blocks": [
-      "12 月选厂的时候,榆木的第一名有一半以上站在一句口头的话上。1 月 7 日电芯的书面报价到了,{=quote[0].value} 元,比口头报的还低 15 元;组装费谈下来 13 元。合起来每台 {=total} 元,比上限多 {=over} 元,陆明远 1 月 8 日同意[[1 月 8 日会议纪要第 2 条|doc]]。",
+    { "id": "money", "nav": "钱", "kicker": "钱", "title": "合同锁定 {=fig.hard.hard} 元,另估 {=fig.hard.soft} 元", "blocks": [
+      "12 月选厂的时候,榆木的第一名有一半以上站在一句口头的话上。1 月 7 日电芯的书面报价到了,{=quote[0].value} 元,比口头报的还低 {=cellQuoted - quote[0].value} 元;组装费谈下来 {=assemblyQuoted - quote[3].value} 元。合起来预计每台 {=total} 元,比上限多 {=over} 元,陆明远 1 月 8 日同意最多超上限 1%,也就是 {=costCap} 元[[1 月 8 日会议纪要第 2 条|doc]]。",
+      "其中写进合同的是 {=fig.hard.hard} 元;{=fig.hard.softTop.name}的 {=fig.hard.soft} 元是我们按上一款推的[[沈砚秋按上一款的分摊比例推算|infer]]。离 {=costCap} 元只剩 {=costRoom} 元:这一项只要超过 {=fig.hard.soft + costRoom} 元,就要回来重新核成本,梁知夏盯。",
       { "type": "fig", "id": "hard" }
     ] },
-    { "id": "risk", "nav": "风险", "kicker": "风险", "title": "一个高的,两个低的", "blocks": [
+    { "id": "risk", "nav": "风险", "kicker": "风险", "title": "{=n.high|zh}个高的,{=n.low|zh}个低的", "blocks": [
       { "type": "risks", "rows": [
         { "level": "high", "name": "认证再晚", "desc": "补测再不过,拿证要到 4 月下旬,出货赶不上渠道要货。", "cost": "晚 2 到 3 周", "costNote": "整理人估的" },
         { "level": "low", "name": "改模以后合缝还是不行", "desc": "要再改一次,多一周。首批可以先用加严全检顶着。", "cost": "多 1 周" },
         { "level": "low", "name": "电芯锁价到期", "desc": "锁到 6 月底。首批用不到那时候,第二批要重新谈。", "cost": "首批不受影响" }
       ] },
       { "type": "flips", "rows": [
-        { "if": "4 月 15 日还没拿到证", "then": "出货顺延,先和渠道说晚两周", "by": "4 月 15 日" },
+        { "if": "{=md(certLatest)}还没拿到证", "then": "出货顺延,先和渠道说晚两周", "by": "{=md(certLatest)}" },
         { "if": "3 月 22 日的回样合缝还是超差", "then": "首批加严全检,同时再改一次模", "by": "3 月 22 日" }
       ] }
     ] },
-    { "id": "todo", "nav": "谁做什么", "kicker": "接下来", "title": "{=n.todos} 条待办,都有人领", "blocks": [
-      { "type": "todos", "rows": [
-        { "what": "拿到改模后的外壳回样,量合缝", "who": "沈砚秋", "when": "3 月 22 日", "status": "doing" },
-        { "what": "每周一问一次认证进度", "who": "何以宁", "when": "到 4 月 8 日", "status": "doing" },
-        { "what": "把「拿不到证就顺延」谈进合同", "note": "等陆明远定", "who": "周见山", "when": "3 月 19 日", "status": "todo" },
-        { "what": "和渠道确认 4 月 30 日是不是真的不能晚", "who": "梁知夏", "when": "3 月 18 日", "status": "todo" },
-        { "what": "试产报告归档", "who": "何以宁", "when": "3 月 13 日", "status": "done" }
-      ] }
+    { "id": "todo", "nav": "谁做什么", "kicker": "接下来", "title": "还有 {=n.todosOpen} 条待办没做完,{=n.done} 条做完了", "blocks": [
+      { "type": "todos", "rows": { "$data": "todos" } }
     ] },
     { "id": "notdone", "nav": "没做的", "kicker": "没做的和来源", "title": "这一页没有回答的事", "blocks": [
       { "type": "notdone", "items": [
