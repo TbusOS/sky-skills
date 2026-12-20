@@ -14,7 +14,7 @@ export default [
     caption: '同样的画法也能画「一件事经过谁」。汇进来的箭头最多的那一格,就是最容易堵的地方。',
     spec: { type: 'flow', cols: [
       { title: '提', nodes: [{ id: 'a', name: '采购', side: 'ours' }, { id: 'b', name: '项目', side: 'ours' }] },
-      { title: '审', nodes: [{ id: 'c', name: '财务', sub: '只有一个人', side: 'ours', single: true }] },
+      { title: '审', nodes: [{ id: 'c', name: '财务', side: 'ours', single: '只有一个人能批' }] },
       { title: '付', nodes: [{ id: 'd', name: '出纳', side: 'ours' }] },
     ], links: [{ from: 'a', to: 'c', label: '付款单' }, { from: 'b', to: 'c', label: '验收单' }, { from: 'c', to: 'd', label: '批' }] } },
   { id: 'owners-yumu', cat: 'relation', use: '换一家厂的时候,哪些带得走',

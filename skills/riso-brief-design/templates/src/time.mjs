@@ -9,7 +9,7 @@ export default [
       { date: '2027-03-30', name: '认证拿证', status: 'risk' }, { date: '2027-04-22', name: '首批 3,000 台出货', status: 'todo' },
     ] } },
   { id: 'milestones-review', cat: 'time', use: '阶段汇报:做到哪一步了',
-    title: '{=f.n} 个节点过了 {=f.done} 个,下一个是 {=f.next.date} 的「{=f.next.name}」',
+    title: '{=f.n} 个节点过了 {=f.done} 个,下一个是 {=f.next.date}的「{=f.next.name}」',
     caption: '黑的是过了的,蓝的是正在做的,空心是还没到的。',
     spec: { type: 'milestones', today: '2027-03-01', items: [
       { date: '2027-01-11', name: '立项', status: 'done' }, { date: '2027-01-29', name: '方案评审', status: 'done' }, { date: '2027-02-22', name: '样机', status: 'done' },

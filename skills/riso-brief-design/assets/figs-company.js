@@ -15,19 +15,25 @@
       rows: { t: 'arr', req: true, min: 1, d: '每个数一行', of: { t: 'obj', d: '一个数', f: {
         name: { t: 'str', req: true, d: '比的是什么' }, unit: { t: 'str', d: '单位' },
         claim: { t: 'obj', req: true, d: '对方说的(画成线框)', f: { value: { t: 'num', req: true, d: '数' }, label: { t: 'str', d: '叫什么', def: '对方自述' } } },
-        found: { t: 'obj', req: true, d: '我们查到的', f: { value: { t: 'num', req: true, d: '数' }, grade: F.grade('查到的这个数有什么依据'), label: { t: 'str', d: '叫什么,如「社保记录」' } } } } } }
+        found: { t: 'obj', req: true, d: '我们查到的', f: { value: { t: 'num', req: true, d: '数' }, grade: F.grade('查到的这个数有什么依据'), label: { t: 'str', d: '叫什么,如「社保记录」' } } },
+        scope: { t: 'str', d: '两个数的口径不同(年份、范围、对象不一样)时写一句为什么,这一行只摆出来不判「对得上 / 对不上」,比如「自报的是 2026 年全员,社保是 2025 年参保的」' } } } }
     },
+    note: '只有时间、对象、范围都相同的两个数才判对得上、对不上;口径不同的写 scope,不判。',
     eg: { id: 'said', title: '{=f.n} 个数里 {=f.nOff} 个对不上', spec: { type: 'claims', rows: [{ name: '员工人数', unit: '人', claim: { value: 1200 }, found: { value: 1150, grade: 'doc', label: '社保记录' } }, { name: '月产能', unit: '台', claim: { value: 60000 }, found: { value: 34000, grade: 'infer', label: '按产线推的' } }] } }
   }, function (s, c) {
     var tol = s.tolerance == null ? 10 : s.tolerance;
-    var rows = s.rows.map(function (r) { var pct = Math.round((r.found.value - r.claim.value) / r.claim.value * 100); return { name: r.name, unit: r.unit || '', claim: r.claim.value, found: r.found.value, pct: pct, off: Math.abs(pct) > tol, grade: r.found.grade, r: r }; });
-    var offs = rows.filter(function (r) { return r.off; }), worst = rows.slice().sort(function (a, b) { return Math.abs(b.pct) - Math.abs(a.pct); })[0];
-    var facts = { n: rows.length, nOff: offs.length, nOk: rows.length - offs.length, worst: worst, offNames: offs.map(function (r) { return r.name; }), tolerance: tol };
-    var lw = c.narrow ? 0 : 150, sw = c.narrow ? 62 : 92, gw = c.narrow ? 0 : 168, x0 = lw + sw, bw = c.W - x0 - gw - 64, rh = c.narrow ? 104 : 86, top = 4, h = top + rows.length * rh, bh = 15 * c.wt;
+    // 口径不同(scope)的一行不判:2026 年自报的全员和 2025 年的参保人数、产线总数和当天开着的条数,本来就可以同时成立
+    var rows = s.rows.map(function (r) { var pct = Math.round((r.found.value - r.claim.value) / r.claim.value * 100), sc = r.scope || null; return { name: r.name, unit: r.unit || '', claim: r.claim.value, found: r.found.value, pct: pct, scope: sc, off: !sc && Math.abs(pct) > tol, grade: r.found.grade, r: r }; });
+    var cmp = rows.filter(function (r) { return !r.scope; }), offs = cmp.filter(function (r) { return r.off; }), worst = cmp.slice().sort(function (a, b) { return Math.abs(b.pct) - Math.abs(a.pct); })[0] || null;
+    var facts = { n: rows.length, nCompared: cmp.length, nScope: rows.length - cmp.length, scopeNames: rows.filter(function (r) { return r.scope; }).map(function (r) { return r.name; }),
+      nOff: offs.length, nOk: cmp.length - offs.length, worst: worst, offNames: offs.map(function (r) { return r.name; }), tolerance: tol };
+    var lw = c.narrow ? 0 : 150, sw = c.narrow ? 62 : 92, gw = c.narrow ? 0 : 168, x0 = lw + sw, bw = c.W - x0 - gw - 64, rh = c.narrow ? 104 : 86, top = 4, bh = 15 * c.wt;
+    var sLines = rows.map(function (r) { return r.scope ? c.wrap('口径:' + r.scope, 12, c.narrow ? c.W : c.W - x0) : []; }), hs = rows.map(function (r, i) { return rh + sLines[i].length * 17; });
+    var h = top + hs.reduce(function (a, b) { return a + b; }, 0), y = top;
     rows.forEach(function (r, i) {
-      var y = top + i * rh, mx = Math.max(r.claim, r.found), y1 = y + (c.narrow ? 50 : 30), y2 = y1 + (c.narrow ? 24 : 26);
+      var mx = Math.max(r.claim, r.found), y1 = y + (c.narrow ? 50 : 30), y2 = y1 + (c.narrow ? 24 : 26);
       c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1);
-      var gap = r.off ? (r.pct < 0 ? '少 ' : '多 ') + Math.abs(r.pct) + '%' : '对得上';
+      var gap = r.scope ? '口径不同' : r.off ? (r.pct < 0 ? '少 ' : '多 ') + Math.abs(r.pct) + '%' : '对得上';
       if (c.narrow) {
         c.t(0, y + 26, r.name, { size: c.fs + 2, cls: 'w7' });
         c.t(c.W, y + 27, gap, { size: r.off ? c.fs + 6 : c.fs, cls: r.off ? 'w9 tc tight' : 't3', a: 'end', v: r.off ? Math.abs(r.pct) : null });
@@ -36,13 +42,16 @@
         if (r.unit) c.t(0, y1 + 25, r.unit, { size: c.fs2, cls: 't3' });
         c.t(c.W, y1 + 16, gap, { size: r.off ? c.fs + 15 : c.fs + 1, cls: r.off ? 'w9 tc tight' : 't3', a: 'end', v: r.off ? Math.abs(r.pct) : null });
         if (r.off) c.t(c.W, y1 + 40, '查到的比说的' + (r.pct < 0 ? '少' : '多'), { size: 12, cls: 't3', a: 'end' });
+        else if (r.scope) c.t(c.W, y1 + 40, '不判对得上、对不上', { size: 12, cls: 't3', a: 'end' });
       }
+      if (sLines[i].length) c.tl(c.narrow ? 0 : x0, y2 + 30, sLines[i], { size: 12, cls: 't2', lh: 17 });
       c.t(lw, y1 + 4.5, r.r.claim.label || '对方自述', { size: 12, cls: 'tc w5' });
       R.gradeBar(c, x0, y1 - bh / 2, Math.max(6, bw * r.claim / mx), bh, 'self', { pt: 1 });
       c.num(x0 + Math.max(6, bw * r.claim / mx) + 8, y1 + 5, r.claim, { size: c.fs + 1, cls: 'tc w5' });
       c.t(lw, y2 + 4.5, r.r.found.label || G[r.grade].zh, { size: 12, cls: 'w7' });
       R.gradeBar(c, x0, y2 - bh / 2, Math.max(6, bw * r.found / mx), bh, r.grade, { pt: 1 });
       c.num(x0 + Math.max(6, bw * r.found / mx) + 8, y2 + 5, r.found, { size: c.fs + 1, cls: 'w9' });
+      y += hs[i];
     });
     c.l(0, h, c.W, h, 'sr', 1);
     // 对方说的那一条算一处「对方自述」,查到的那一条按它自己的档

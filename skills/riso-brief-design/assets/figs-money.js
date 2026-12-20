@@ -167,7 +167,9 @@
     fields: {
       unit: { t: 'str', d: '单位,只写进说明,图上不印' },
       items: { t: 'arr', req: true, min: 1, d: '总数拆成的每一项', of: { t: 'obj', d: '一项', f: {
-        name: { t: 'str', req: true, d: '项目名' }, value: { t: 'num', req: true, d: '这一项的数' }, grade: F.grade('这一项的数有什么依据'), note: { t: 'str', d: '条后面一行小字(只在宽图)' } } } }
+        name: { t: 'str', req: true, d: '项目名' }, value: { t: 'num', req: true, d: '这一项的数' }, grade: F.grade('这一项的数有什么依据'), note: { t: 'str', d: '条后面一行小字(只在宽图)' } } } },
+      hardLabel: { t: 'str', d: '分界线左边(有原件或我们看过的那几项)叫什么,后面自动接百分比;报价单可以写「能直接拿去签」', def: '有原件或我们看过' },
+      softLabel: { t: 'str', d: '分界线右边(口头、转述、推断、没核实)叫什么;报价单可以写「下单前要换成书面」', def: '还要落实' }
     },
     eg: { id: 'firm', title: '{=f.total} 元里有原件的占 {=f.hardPct}%', spec: { type: 'hardness', unit: '元 / 台', items: [{ name: '电芯', value: 1180, grade: 'self' }, { name: '外壳', value: 260, grade: 'doc' }, { name: '包装', value: 90, grade: 'infer' }] } }
   }, function (s, c) {
@@ -189,7 +191,7 @@
     var y = by + bh + 69;
     if (hx1 > 0 && hx1 < c.W - 4) {
       c.l(0, y, hx1, y, 'sk', 2); c.l(hx1 + gap, y, c.W, y, 'sc', 2);
-      var a = '能直接拿去签 ' + facts.hardPct + '%', b = '下单前要换成书面 ' + facts.softPct + '%';
+      var a = (s.hardLabel || '有原件或我们看过') + ' ' + facts.hardPct + '%', b = (s.softLabel || '还要落实') + ' ' + facts.softPct + '%';
       if (c.narrow) { c.t(0, y + 20, a, { size: c.fs2, cls: 'w7' }); c.t(c.W, y + 20, b, { size: c.fs2, cls: 'w7 tc', a: 'end' }); }
       else { var fitsB = hx1 + gap + c.tw(b, c.fs, true) <= c.W; c.t(0, y + 22, a, { size: c.fs, cls: 'w7' }); c.t(fitsB ? hx1 + gap : c.W, y + 22, b, { size: c.fs, cls: 'w7 tc', a: fitsB ? 'start' : 'end' }); }
       y += c.narrow ? 40 : 46;
@@ -236,8 +238,10 @@
     s.cuts.forEach(function (k, i) {
       var w = k.value * sc;
       c.r(x + 1, y, w - 3, bh, 'fm', { r: 3, pt: 1 });
-      // 每一刀的名字排成一级一级的台阶,最左边的一刀最高,引线不会穿过别的字
-      if (!c.narrow) { var ly = y - 10 - (s.cuts.length - 1 - i) * 18, lab = k.name + ' ' + c.fmt(k.value), over = x + 8 + c.tw(lab, c.fs2, true) > c.W; c.l(x + 1.5, ly - 10, x + 1.5, y, 'sm', 1); c.t(over ? x - 4 : x + 7, ly, lab, { size: c.fs2, cls: 't2', a: over ? 'end' : 'start' }); }
+      // 每一刀的名字排成台阶:最右边的一刀最高,字一律排在自己引线的左边。这样往上走的引线只穿过更右边那几刀的
+      // 台阶,而那几层的字都在各自引线左边、比这条线更靠右的地方结束 —— 不会压到。以前最左边的最高、放不下就翻到
+      // 左边,三刀挤在右上角,「售后预留 5% 175」排在引线左边,另外两个在右边(评审 F-S10)
+      if (!c.narrow) { var ly = y - 10 - i * 18, lab = k.name + ' ' + c.fmt(k.value), lw0 = c.tw(lab, c.fs2, true), left = x - 6 - lw0 >= 0; c.l(x + 1.5, ly - 10, x + 1.5, y, 'sm', 1); c.t(left ? x - 4 : x + 7, ly, lab, { size: c.fs2, cls: 't2', a: left ? 'end' : 'start' }); }
       x += w;
     });
     var y2 = y + bh + (c.narrow ? 30 : 34);

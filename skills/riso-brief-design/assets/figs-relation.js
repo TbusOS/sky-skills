@@ -13,7 +13,7 @@
         nodes: { t: 'arr', req: true, min: 1, d: '这一层的节点', of: { t: 'obj', d: '一个节点', f: {
           id: { t: 'str', req: true, d: '连线用的名字' }, name: { t: 'str', req: true, d: '印出来的名字' }, sub: { t: 'str', d: '名字下面一行小字' },
           side: { t: 'enum', d: '是谁的;不写 = 第三方(只画灰框)', vals: { ours: '我们(蓝)', theirs: '对方(赭石框)', open: '还没定(黄)' } },
-          single: { t: 'bool', d: '只有这一家可选,节点下面标出来', def: false } } } } } } },
+          single: { t: ['bool', 'str'], d: '只有这一个可选:写 true 节点下面标「只有这一家」,写一句话就标这句话(比如「只有一个人能批」)', def: false } } } } } } },
       links: { t: 'arr', req: true, d: '连线', of: { t: 'obj', d: '一条连线', f: {
         from: { t: 'str', req: true, d: '起点节点的 id' }, to: { t: 'str', req: true, d: '终点节点的 id' }, label: { t: 'str', d: '线上的字' }, weak: { t: 'bool', d: '还不稳的一条,画赭石虚线', def: false } } } }
     },
@@ -37,7 +37,7 @@
       var ls = c.wrap(nd.name, c.narrow ? 12.5 : c.fs + 1, w - 16, true), ty = y + (nd.sub ? (c.narrow ? 19 : 22) : hh / 2 + 5 - (ls.length - 1) * 8);
       c.tl(x + w / 2, ty, ls.slice(0, 2), { size: c.narrow ? 12.5 : c.fs + 1, cls: 'w7 ' + cls, a: 'middle', lh: 16 });
       if (nd.sub) c.t(x + w / 2, ty + ls.slice(0, 2).length * 16 + 1, nd.sub, { size: 11.5, cls: sub, a: 'middle' });
-      if (nd.single) c.tag(x + w / 2, y + hh + 19, '只有这一家', 'fc', 'toc', { a: 'middle', size: 11 });
+      if (nd.single) c.tag(x + w / 2, y + hh + 19, typeof nd.single === 'string' ? nd.single : '只有这一家', 'fc', 'toc', { a: 'middle', size: 11 });
     }
     var pos = {};
     if (!c.narrow) {
@@ -101,7 +101,8 @@
       if (i.owner === 'ours') c.r(xo, cy - ph / 2, pw, ph, 'fb', { r: 13, pt: 1 });
       else if (i.owner === 'theirs') { var xt = xo + 2 * zw; c.r(xt, cy - ph / 2, pw, ph, 'fct', { r: 13, pt: 1 }); c.r(xt + .75, cy - ph / 2 + .75, pw - 1.5, ph - 1.5, 'fn sc', { r: 12.25, sw: 1.5 }); }
       else if (i.owner === 'open') { var xm = xo + zw; c.r(xm, cy - ph / 2, pw, ph, 'fy', { r: 13, pt: 1 }); c.r(xm + .5, cy - ph / 2 + .5, pw - 1, ph - 1, 'fn sk', { r: 12.5, sw: 1 }); c.t(xm + pw / 2, cy + 4.5, '?', { size: 13, cls: 'w9 toy', a: 'middle' }); }
-      else { c.r(xo, cy - ph / 2, 2 * zw + pw, ph, 'fv', { r: 13, pt: 1 }); c.t(lw + 1.5 * zw, cy + 4.5, '两边各有一份', { size: 12, cls: 'w7 tov', a: 'middle' }); }
+      // 两边各一份:左右两栏各一颗绿签,不画一条横穿中间「没说定」那一栏的长条(那样像也算没说定)
+      else { [xo, xo + 2 * zw].forEach(function (xx, j) { c.r(xx, cy - ph / 2, pw, ph, 'fv', { r: 13, pt: j === 0 ? 1 : 0 }); c.t(xx + pw / 2, cy + 4.5, '各一份', { size: 12, cls: 'w7 tov', a: 'middle' }); }); }
     });
     c.l(0, h, lw + zw - 4, h, 'sr', 1); c.l(lw + 2 * zw + 4, h, c.W, h, 'sr', 1);
     return { h: h + 2, facts: facts, pts: it.length };

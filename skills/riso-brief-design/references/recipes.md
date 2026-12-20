@@ -106,6 +106,8 @@
 | `items[].value` | 必填 | 数 | 这一项的数 |  |  |
 | `items[].grade` | 必填 | 取值 | 这一项的数有什么依据<br>`doc` 原文;`ours` 我方所见;`self` 对方自述;`relay` 转述;`infer` 推断;`open` 待确认 |  |  |
 | `items[].note` |  | 字 | 条后面一行小字(只在宽图) |  |  |
+| `hardLabel` |  | 字 | 分界线左边(有原件或我们看过的那几项)叫什么,后面自动接百分比;报价单可以写「能直接拿去签」 | `"有原件或我们看过"` |  |
+| `softLabel` |  | 字 | 分界线右边(口头、转述、推断、没核实)叫什么;报价单可以写「下单前要换成书面」 | `"还要落实"` |  |
 
 最小例子:
 
@@ -383,6 +385,8 @@
 
 ### `claims` 自述对记录
 
+只有时间、对象、范围都相同的两个数才判对得上、对不上；口径不同的写 scope，不判。
+
 | 字段 | 必填 | 写什么 | 说明和取值 | 不写时 | 能写 null |
 |---|---|---|---|---|---|
 | `tolerance` |  | 数 | 差在百分之几以内算对得上(单位 %) | `10` |  |
@@ -396,6 +400,7 @@
 | `rows[].found.value` | 必填 | 数 | 数 |  |  |
 | `rows[].found.grade` | 必填 | 取值 | 查到的这个数有什么依据<br>`doc` 原文;`ours` 我方所见;`self` 对方自述;`relay` 转述;`infer` 推断;`open` 待确认 |  |  |
 | `rows[].found.label` |  | 字 | 叫什么,如「社保记录」 |  |  |
+| `rows[].scope` |  | 字 | 两个数的口径不同(年份、范围、对象不一样)时写一句为什么,这一行只摆出来不判「对得上 / 对不上」,比如「自报的是 2026 年全员,社保是 2025 年参保的」 |  |  |
 
 最小例子:
 
@@ -425,7 +430,7 @@
 
 上面这段画出来的标题:「2 个数里 1 个对不上」
 
-能取的数:`n` number · `nOff` number · `nOk` number · `worst` { name, unit, claim, found, pct, off, grade, r } · `offNames` […] · `tolerance` number
+能取的数:`n` number · `nCompared` number · `nScope` number · `scopeNames` […] · `nOff` number · `nOk` number · `worst` { name, unit, claim, found, pct, scope, off, grade, r } · `offNames` […] · `tolerance` number
 
 图例库里的例子:
 
@@ -552,7 +557,7 @@
 图例库里的例子:
 
 - `milestones-ship`:到一个硬期限之前有哪几关。标题:「离渠道要货还有 130 天,最紧的一段只有 18 天」
-- `milestones-review`:阶段汇报：做到哪一步了。标题:「5 个节点过了 3 个,下一个是 3 月 15 日 的「小批试用」」
+- `milestones-review`:阶段汇报：做到哪一步了。标题:「5 个节点过了 3 个,下一个是 3 月 15 日的「小批试用」」
 
 ### `lanes` 谁在什么时候做什么
 
@@ -849,7 +854,7 @@
 | `cols[].nodes[].name` | 必填 | 字 | 印出来的名字 |  |  |
 | `cols[].nodes[].sub` |  | 字 | 名字下面一行小字 |  |  |
 | `cols[].nodes[].side` |  | 取值 | 是谁的;不写 = 第三方(只画灰框)<br>`ours` 我们(蓝);`theirs` 对方(赭石框);`open` 还没定(黄) |  |  |
-| `cols[].nodes[].single` |  | true / false | 只有这一家可选,节点下面标出来 | `false` |  |
+| `cols[].nodes[].single` |  | true / false 或 字 | 只有这一个可选:写 true 节点下面标「只有这一家」,写一句话就标这句话(比如「只有一个人能批」) | `false` |  |
 | `links` | 必填 | 数组,每项是对象(下面几行) | 连线 |  |  |
 | `links[].from` | 必填 | 字 | 起点节点的 id |  |  |
 | `links[].to` | 必填 | 字 | 终点节点的 id |  |  |
