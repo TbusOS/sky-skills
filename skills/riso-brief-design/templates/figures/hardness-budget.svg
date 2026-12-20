@@ -1,0 +1,83 @@
+<svg class="rb-svg" viewBox="0 0 880 398" width="880" height="398" role="img" aria-label="明年 586 万预算里,192 万还没有合同或报价。同一张预算表,按「有没有纸」重新排一遍,该先去落实哪一项就清楚了。" data-pts="11" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-paper-2:#F1F1EC; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>明年 586 万预算里,192 万还没有合同或报价</title><rect x="0" y="8" width="497.69" height="38" rx="3" class="fk" data-pt="1"/><text x="0" y="66" font-size="12" class="w7">书面</text><text x="0" y="88" font-size="20" class="w9 tight" data-v="336">336</text><rect x="500.69" y="8" width="85.91" height="38" rx="3" class="fb" data-pt="1"/><text x="500.69" y="66" font-size="12" class="w7">我方所见</text><text x="500.69" y="88" font-size="20" class="w9 tight" data-v="58">58</text><rect x="590.35" y="8.75" width="60.71" height="36.5" rx="2.5" class="fn sc" stroke-width="1.5" stroke-dasharray="4 3" data-pt="1"/><rect x="655.57" y="8.75" width="176.25" height="36.5" rx="2.5" class="fn sb" stroke-width="1.5" stroke-dasharray="4 3" data-pt="1"/><text x="654.82" y="66" font-size="12" class="w7 tc">推断</text><text x="654.82" y="88" font-size="20" class="w9 tight tc" data-v="120">120</text><rect x="835.56" y="8" width="44.44" height="38" rx="3" class="fy" data-pt="1"/><rect x="836.06" y="8.5" width="43.44" height="37" rx="2.6" class="fn sk" stroke-width="1"/><line x1="0" y1="110" x2="586.6" y2="110" class="sk" stroke-width="2"/><line x1="589.6" y1="110" x2="880" y2="110" class="sc" stroke-width="2"/><text x="0" y="132" font-size="13" class="w7">能直接拿去签 67%</text><text x="589.6" y="132" font-size="13" class="w7 tc">下单前要换成书面 33%</text><line x1="0" y1="156" x2="880" y2="156" class="sr" stroke-width="1"/><circle cx="6" cy="176" r="5.5" class="fk" data-k="doc"/><text x="20" y="181" font-size="14" class="w5">人员</text><text x="190" y="181" font-size="12" class="t3">书面</text><rect x="286" y="171" width="516" height="10" rx="3" class="fk" data-pt="1"/><text x="880" y="182" font-size="15" class="w7" text-anchor="end" data-v="240">240</text><line x1="0" y1="196" x2="880" y2="196" class="sr" stroke-width="1"/><circle cx="6" cy="216" r="5.5" class="fk" data-k="doc"/><text x="20" y="221" font-size="14" class="w5">场地租金</text><text x="190" y="221" font-size="12" class="t3">书面</text><rect x="286" y="211" width="206.4" height="10" rx="3" class="fk" data-pt="1"/><text x="880" y="222" font-size="15" class="w7" text-anchor="end" data-v="96">96</text><line x1="0" y1="236" x2="880" y2="236" class="sr" stroke-width="1"/><circle cx="6" cy="256" r="5.5" class="fb" data-k="ours"/><text x="20" y="261" font-size="14" class="w5">设备折旧</text><text x="190" y="261" font-size="12" class="t3">我方所见</text><rect x="286" y="251" width="124.7" height="10" rx="3" class="fb" data-pt="1"/><text x="880" y="262" font-size="15" class="w7" text-anchor="end" data-v="58">58</text><line x1="0" y1="276" x2="880" y2="276" class="sr" stroke-width="1"/><circle cx="6" cy="296" r="4.75" class="fn sc" stroke-width="1.5" stroke-dasharray="2.2 2" data-k="relay"/><text x="20" y="301" font-size="14" class="w5">认证和检测</text><text x="190" y="301" font-size="12" class="tc w5">转述</text><rect x="286.75" y="291.75" width="88.8" height="8.5" rx="2.5" class="fn sc" stroke-width="1.5" stroke-dasharray="4 3" data-pt="1"/><text x="880" y="302" font-size="15" class="w7 tc" text-anchor="end" data-v="42">42</text><line x1="0" y1="316" x2="880" y2="316" class="sr" stroke-width="1"/><circle cx="6" cy="336" r="4.75" class="fn sb" stroke-width="1.5" stroke-dasharray="2.2 2" data-k="infer"/><text x="20" y="341" font-size="14" class="w5">市场投放</text><text x="190" y="341" font-size="12" class="tc w5">推断</text><rect x="286.75" y="331.75" width="256.5" height="8.5" rx="2.5" class="fn sb" stroke-width="1.5" stroke-dasharray="4 3" data-pt="1"/><text x="880" y="342" font-size="15" class="w7 tc" text-anchor="end" data-v="120">120</text><line x1="0" y1="356" x2="880" y2="356" class="sr" stroke-width="1"/><circle cx="6" cy="376" r="5.5" class="fy" data-k="open"/><circle cx="6" cy="376" r="5" class="fn sk" stroke-width="1" data-k="open"/><text x="20" y="381" font-size="14" class="w5">备用金</text><text x="190" y="381" font-size="12" class="tc w5">待确认</text><rect x="286" y="371" width="64.5" height="10" rx="3" class="fy" data-pt="1"/><rect x="286.5" y="371.5" width="63.5" height="9" rx="2.6" class="fn sk" stroke-width="1"/><text x="880" y="382" font-size="15" class="w7 tc" text-anchor="end" data-v="30">30</text></svg>

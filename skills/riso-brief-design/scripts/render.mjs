@@ -1,0 +1,349 @@
+// riso-brief-design · render.mjs — 把「页面内容 + 图数据 + 一份数」拼成一页 Riso Brief。
+//
+// 只管拼,不读盘:build_summary.mjs(单文件总结页)和 build.mjs(仓里的示范页)都调它。
+// 页面内容和画风无关(字段见 references/page-format.md);图是 riso.js 的图型规格。
+//
+// 同一个数只写一处:数放在 data.json,文字里用 {=路径} 取,图用 {"$data":"路径"} 取,
+// 图算出来的数用 {=fig.图id.名字} 取(图自己的标题和图注里写 {=f.名字})。条数(待办几条、没人领的几条)由这里数。
+//
+// 文字里能用的记号:
+//   {=式子|格式}      从数据里取数。式子可以是路径,也可以带加减乘除;格式:默认千分位整数,1 / 2 = 小数位,+ = 带正负号,raw = 原样
+//   [[出处文字|档]]    出处进页边,正文只留一个小圆点编号。档:doc ours self relay infer open(省略 = doc)
+//   {{标记}}          一个小标记带字,如 {{agree}};{{标记!}} 只要图形
+//   **粗** ==划重点== `等宽` [文字](网址) [12:34:56](时间戳)
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const HERE = dirname(fileURLToPath(import.meta.url));
+export const Riso = require(join(HERE, '../assets/riso.js'));
+const { GRADES, GRADE_ORDER, MARKS } = Riso;
+
+// ── 中文标点:汉字旁的半角 , : ; ? ! 和含汉字的 ( ) 转成全角 ──
+const CJK = '[\\u3400-\\u9fff\\u3000-\\u303f\\uff00-\\uffef]';
+const NEAR = new RegExp(`(${CJK})([,:;?!])|([,:;?!])(${CJK})`, 'g');
+const FULL = { ',': '，', ':': '：', ';': '；', '?': '？', '!': '！' };
+export function zh(s) {
+  if (typeof s !== 'string') return s;
+  s = s.replace(new RegExp(`\\(([^()<>]*${CJK}[^()<>]*)\\)`, 'g'), '（$1）');
+  for (let k = 0; k < 2; k++) s = s.replace(NEAR, (m, c1, p1, p2, c2) => c1 !== undefined ? c1 + FULL[p1] : FULL[p2] + c2);
+  return s;
+}
+export function zhHtml(h) {
+  let skip = 0;
+  return h.split(/(<[^>]+>)/).map(part => {
+    if (part.startsWith('<')) {
+      if (/^<(style|script|code)\b/i.test(part)) skip++;
+      else if (/^<\/(style|script|code)>/i.test(part)) skip--;
+      return part.replace(/\b(aria-label|content|title|data-l)="([^"]*)"/g, (m, k, v) => `${k}="${zh(v)}"`);
+    }
+    if (skip) return part;
+    part = zh(part);
+    if (new RegExp(CJK).test(part)) part = part.replace(/^([,:;])/, m => FULL[m]).replace(/([,:;])(\s*)$/, (m, c, w) => FULL[c] + w);
+    return part;
+  }).join('');
+}
+export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const bi = (z, e) => `<span class="lang-zh">${z}</span><span class="lang-en">${e}</span>`;
+const strip = s => String(s || '').replace(/\[\[(?:[^\]]|\](?!\]))*\]\]|\{\{[^}]*\}\}|[*=`|]/g, '');
+
+// ── 取数:{=式子|格式} ──
+const fmtVal = (v, f) => {
+  if (typeof v !== 'number') return String(v);
+  if (f === 'raw') return String(v);
+  if (f === '+') return (v > 0 ? '+' : '') + Riso.fmt(v);
+  if (f === 'abs') return Riso.fmt(Math.abs(v));
+  if (/^\d$/.test(f || '')) return Riso.fmt(v, +f);
+  return Riso.fmt(v, Number.isInteger(v) ? 0 : 1);
+};
+// 式子里能直接用的几个小函数
+export const HELPERS = {
+  sum: a => a.reduce((s, x) => s + x, 0), col: (rows, k) => rows.reduce((s, r) => s + r.values[k], 0),
+  min: (...a) => Math.min(...a.flat()), max: (...a) => Math.max(...a.flat()), round: (v, d = 0) => Math.round(v * 10 ** d) / 10 ** d,
+  pct: (a, b, d = 0) => Math.round(a / b * 100 * 10 ** d) / 10 ** d, abs: Math.abs,
+  // 两个日期(YYYY-MM-DD)之间隔几天
+  days: (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5),
+};
+// 算一个式子。式子是页面作者自己写的 JS 表达式,只对自己的内容用
+export function calc(expr, scope, where) {
+  try { return new Function('__h', '__s', `with(__h){with(__s){return (${expr});}}`)(HELPERS, scope); }
+  catch (e) { throw new Error(`${where || ''} 里的式子 ${expr} 算不出来:${e.message}`); }
+}
+export function interp(s, scope, where) {
+  if (typeof s !== 'string' || s.indexOf('{=') < 0) return s;
+  return s.replace(/\{=([^}|]+)(?:\|([^}]+))?\}/g, (m, expr, f) => {
+    const v = calc(expr, scope, where);
+    if (v === undefined || v === null || (typeof v === 'number' && isNaN(v))) throw new Error(`${where || ''} 里的 ${m} 没有值(数据里没有这一项)`);
+    return fmtVal(v, f);
+  });
+}
+// 把一棵内容树里所有字符串的 {=…} 都换掉
+export function interpDeep(v, scope, where) {
+  if (typeof v === 'string') return interp(v, scope, where);
+  if (Array.isArray(v)) return v.map((x, i) => interpDeep(x, scope, `${where}[${i}]`));
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, interpDeep(x, scope, `${where}.${k}`)]));
+  return v;
+}
+
+// 把图规格画出来。title / caption 里的 {=f.x} 取这张图自己算出来的数
+export function drawFigures(specs, opts = {}, scope = {}) {
+  const figs = (specs || []).map(f => {
+    if (!f.id) throw new Error('图缺 id');
+    const fig = Riso.chart(f.spec || f, opts.taste);
+    return { id: f.id, raw: f, fig, facts: fig.facts };
+  });
+  const figScope = Object.fromEntries(figs.map(f => [f.id.replace(/-/g, '_'), f.facts]));
+  return figs.map(f => {
+    const sc = { ...scope, fig: figScope, f: f.facts };
+    const pick = v => typeof v === 'function' ? v(f.facts) : v && typeof v === 'object' ? v.zh : v;
+    const title = interp(pick(f.raw.title) || '', sc, `图 ${f.id} 的 title`), caption = interp(pick(f.raw.caption ?? f.raw.desc) || '', sc, `图 ${f.id} 的 caption`);
+    const unit = interp(pick(f.raw.unit) || '', sc, `图 ${f.id} 的 unit`);
+    const taste = opts.taste ? JSON.stringify(opts.taste) : '';
+    return { id: f.id, title, caption, unit, facts: f.facts, fig: f.fig, type: f.fig.type,
+      svg: zhHtml(Riso.pair(f.fig, { id: 'f-' + f.id, label: strip(`${title}。${caption}`), taste })) };
+  });
+}
+
+// ── 一次渲染的上下文 ──
+function makeCtx(figs) {
+  const used = new Set(), grades = {}, figById = new Map(figs.map(f => [f.id, f]));
+  let n = 0;
+  const mk = (kind, o = {}) => { used.add(kind); return Riso.mark(kind, o); };
+  const chip = (g, inner = '', attrs = '') => `<span class="rb-ref" data-g="${g}"${attrs}>${inner}</span>`;
+  const count = g => { grades[g] = (grades[g] || 0) + 1; };
+  // 出处:正文里一个小圆点编号(样子就是分级),出处进页边;窄屏点它在段落下面展开
+  let inNote = 0;
+  const src = (text, grade, tail = '') => {
+    const g = GRADES[grade] ? grade : 'doc'; n++; count(g);
+    inNote++; const body = inline(text); inNote--;
+    return `\u2060<button type="button" class="rb-ref" data-g="${g}" data-src aria-label="出处 ${n}:${GRADES[g].zh}" aria-controls="sn-${n}" aria-expanded="false">${n}</button>${tail}` +
+      `<span class="rb-sn" id="sn-${n}" role="note">${chip(g, n)}<span class="g">${bi(GRADES[g].zh, GRADES[g].en)}</span>${body}</span>`;
+  };
+  function inline(s) {
+    if (s == null) return '';
+    s = String(s);
+    s = s.replace(/\[\[((?:[^\]|]|\](?!\]))+?)(?:\|([a-z]+))?\]\]([，。；：、！？）」』]?)/g, (m, t, g, tail) => src(t, g, tail));
+    s = s.replace(/\{\{([a-z]+)(!)?\}\}/g, (m, k, bare) => MARKS[k] ? mk(k, bare ? { bare: true } : {}) : m);
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/==([^=]+)==/g, '<span class="rb-hl">$1</span>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+|#[^)\s]+|\.{1,2}\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, t) => { if (!inNote) count('doc'); return `<span class="rb-ts">${t}</span>`; });
+    return s;
+  }
+  const figure = (id, cap) => {
+    const f = figById.get(id);
+    if (!f) throw new Error(`没有 id 为 ${id} 的图(图数据里有:${[...figById.keys()].join(' ') || '无'})`);
+    const text = cap || f.caption;
+    return `<div class="rb-wide"><figure class="rb-figure" id="fig-${id}" data-type="${f.type}">${f.title ? `<h3 class="rb-fig-t">${inline(f.title)}${f.unit ? `<span class="rb-fig-u">${inline(f.unit)}</span>` : ''}</h3>` : ''}${f.svg}${text ? `<figcaption><span class="rb-rd">${bi('怎么看', 'Read')}</span>${inline(text)}</figcaption>` : ''}</figure></div>`;
+  };
+  return { used, grades, mk, chip, count, src, inline, figure, figById, refs: () => n };
+}
+
+// ── 各种块 ──
+const B = {};
+const wide = s => `<div class="rb-wide">${s}</div>`;
+const none = () => `<span class="none">${bi('未指定', 'Unassigned')}</span>`;
+const ARROW = '<svg viewBox="0 0 40 14" aria-hidden="true" focusable="false"><path d="M1 7H32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M39 7L30 2V12Z" fill="currentColor"/></svg>';
+
+B.p = (b, c) => `<p${b.lede ? ' class="rb-lede"' : ''}>${c.inline(b.text)}</p>`;
+B.lede = (b, c) => `<p class="rb-lede">${c.inline(b.text)}</p>`;
+B.h3 = (b, c) => `<h3>${c.inline(b.text)}</h3>`;
+B.html = b => b.html;
+B.fig = (b, c) => c.figure(b.id, b.caption);
+// 引原话:名字在上,原话原样
+B.quote = (b, c) => `<blockquote class="rb-quote"${b.side ? ` data-side="${b.side}"` : ''}><span class="who">${c.inline(b.who)}${b.role ? `<span>${c.inline(b.role)}</span>` : ''}</span><p>${c.inline(b.text)}${b.src ? c.src(b.src, b.grade || 'doc') : ''}</p></blockquote>`;
+// weak = 最弱的一步;note = 要记住的
+B.callout = (b, c) => `<div class="rb-callout" data-k="${b.kind === 'note' ? 'note' : 'weak'}"><h4>${c.inline(b.title || (b.kind === 'note' ? '要记住' : '最弱的一步'))}</h4>${[].concat(b.text || []).map(t => `<p>${c.inline(t)}</p>`).join('')}</div>`;
+B.weak = (b, c) => B.callout({ ...b, kind: 'weak' }, c);
+B.note = (b, c) => B.callout({ ...b, kind: 'note' }, c);
+B.list = (b, c) => {
+  if (!b.kind || b.kind === 'ul' || b.kind === 'ol') return `<${b.kind || 'ul'}>${b.items.map(i => `<li>${c.inline(typeof i === 'string' ? i : i.t)}</li>`).join('')}</${b.kind || 'ul'}>`;
+  return `<ul class="rb-list" data-k="${b.kind}">${b.items.map(i => typeof i === 'string' ? `<li><span>${c.inline(i)}</span></li>` : `<li><span><b>${c.inline(i.t)}</b>${i.why ? `<span class="why">${c.inline(i.why)}</span>` : ''}</span></li>`).join('')}</ul>`;
+};
+B.notdone = (b, c) => B.list({ ...b, kind: 'notdone' }, c);
+B.sources = (b, c) => `<ol class="rb-src">${b.items.map(i => `<li>${c.inline(i)}</li>`).join('')}</ol>`;
+// 表:head 里写 {t, n:true} 表示这一列是数(右对齐);rows 里一行可以是数组,也可以是 {cells, pick, warn}
+B.table = (b, c) => {
+  const head = b.head.map(h => typeof h === 'string' ? { t: h } : h);
+  const rows = b.rows.map(r => {
+    const cells = r.cells || r;
+    return `<tr${r.pick ? ' class="is-pick"' : r.warn ? ' class="is-warn"' : ''}>${cells.map((v, i) => {
+      const sub = v && typeof v === 'object' ? v.sub : null, t = v && typeof v === 'object' ? v.t : v;
+      const body = c.inline(t == null ? '—' : t) + (sub ? `<span class="sub">${c.inline(sub)}</span>` : '');
+      return i === 0 ? `<th scope="row">${body}</th>` : `<td${head[i].n ? ' class="n"' : ''} data-l="${esc(strip(head[i].t))}">${body}</td>`;
+    }).join('')}</tr>`;
+  });
+  return wide(`<table class="rb-tbl${b.cards === false ? '' : ' is-cards'}"><thead><tr>${head.map(h => `<th scope="col"${h.n ? ' class="n"' : ''}>${c.inline(h.t)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
+};
+// 一分钟版:定了什么 / 谁做什么 / 还没讲通
+B.three = (b, c, page, T) => {
+  const S = b.summary || page.summary || {};
+  const col = (title, items, cnt, ink) => `<div data-c="${ink}"><h3>${title}<span>${cnt}</span></h3><ol>${(items || []).map(i => `<li>${i.mark ? c.mk(i.mark, { bare: true }) : '<span></span>'}<span><b>${c.inline(i.h)}</b>${i.t ? '：' + c.inline(i.t) : ''}</span></li>`).join('')}</ol></div>`;
+  const parts = (arr, order) => order.map(k => [k, (arr || []).filter(i => i.mark === k).length]).filter(x => x[1]).map(([k, v]) => `${MARKS[k].zh} ${v}`).join(' · ');
+  return wide(`<div class="rb-three">${col(bi('定了什么', 'Settled'), S.settled, parts(S.settled, ['agree', 'lean']), 'v')}${col(bi('谁做什么', 'Who does what'), S.todo, T.todos ? `${T.todos} 条待办里的前 ${(S.todo || []).length} 条` : `${(S.todo || []).length} 条`, 'b')}${col(bi('还没讲通', 'Still open'), S.open, parts(S.open, ['split', 'open']), 'y')}</div>`);
+};
+// 要你定的事(展开):已有的 → 新听到的 → 建议。没人定之前建议只印淡黄加黑框,定了才印实紫
+// labels:三栏的小标题可以换(默认 已有的 / 新听到的 / 建议 / 不定会怎样)
+B.decide = (b, c, page) => { const L = { ...(page.decideLabels || {}), ...(b.labels || {}) }, lab = (k, zhT, enT) => L[k] ? c.inline(L[k]) : bi(zhT, enT); return wide(`<div class="rb-decide">${(b.items || page.decide || []).map((d, i) => `<article class="rb-dc" id="decide-${i + 1}"><div class="rb-dc-n" aria-hidden="true">${i + 1}</div><div><div class="rb-dc-h"><h3>${c.inline(d.title)}</h3><span class="who">${d.decided ? bi('已定', 'Decided') : `${c.inline(d.who || '')} ${bi('定', 'decides')}${d.by ? ' · ' + c.inline(d.by) + ' ' + bi('前', '') : ''}`}</span></div><div class="rb-dc-flow"><div class="had"><em>${lab('had', '已有的', 'What we had')}</em>${c.inline(d.had)}</div><div class="heard"><em>${lab('heard', '新听到的', 'What we heard')}</em>${c.inline(d.heard)}</div><div class="adv${d.decided ? ' is-set' : ''}"><em>${d.decided ? bi('定了', 'Decided') : lab('advice', '建议', 'Advice')}${d.adviser ? ' · ' + c.inline(d.adviser) + (d.decided ? '' : ' ' + bi('提', '')) : ''}</em>${c.inline(d.advice)}${d.ifnot ? `<span class="ifnot">${lab('ifnot', '不定会怎样', 'If left open')}：${c.inline(d.ifnot)}</span>` : ''}</div></div></div></article>`).join('')}</div>`); };
+B.flips = (b, c) => wide(`<ul class="rb-flips">${b.rows.map(r => `<li><div class="if"><em>${bi('如果', 'If')}</em>${c.inline(r.if)}</div><div class="arr">${ARROW}</div><div class="then"><em>${bi('那么', 'Then')}</em>${c.inline(r.then)}</div>${r.by ? `<span class="by">${c.inline(r.by)}</span>` : '<span></span>'}</li>`).join('')}</ul>`);
+const GATE = { done: ['done', '过了', 'Passed'], doing: ['doing', '在验', 'In progress'], todo: ['todo', '还没开始', 'Not started'], open: ['none', '没人领', 'Unassigned'] };
+B.gates = (b, c) => wide(`<ol class="rb-gates">${b.rows.map(r => { const g = GATE[r.status] || GATE.todo; return `<li data-s="${GATE[r.status] ? r.status : 'todo'}"><span class="st">${c.mk(g[0], { bare: true })}${bi(g[1], g[2])}${r.by ? ' · ' + c.inline(r.by) : ''}</span><b>${c.inline(r.name)}</b>${r.pass ? `${bi('怎么算过', 'Passes when')}：${c.inline(r.pass)}` : ''}</li>`; }).join('')}</ol>`);
+// 待办:没人领或没日期的那一行垫黄
+B.todos = (b, c) => wide(`<ul class="rb-todos">${b.rows.map(r => { const s = r.status || 'todo', warn = !r.who || !r.when; return `<li data-s="${s}"${warn ? ' class="is-warn"' : ''}>${c.mk(warn && s === 'todo' ? 'none' : s, { bare: true })}<span class="what">${c.inline(r.what)}${r.note ? `<span class="sub">${c.inline(r.note)}</span>` : ''}</span><span class="who">${r.who ? c.inline(r.who) : none()}</span><span class="when">${r.when ? c.inline(r.when) : none()}</span></li>`; }).join('')}</ul>${b.note ? `<p class="rb-tbl-note">${c.inline(b.note)}</p>` : ''}`);
+const LV = { high: ['高', 'High', 0], mid: ['中', 'Mid', 1], low: ['低', 'Low', 2] };
+B.risks = (b, c) => wide(`<ul class="rb-risks">${b.rows.slice().sort((x, y) => LV[x.level][2] - LV[y.level][2]).map(r => `<li data-l="${r.level}"><span class="lv"><i></i><i></i><i></i><span>${bi(LV[r.level][0], LV[r.level][1])}</span></span><div><b>${c.inline(r.name)}</b><span class="d">${c.inline(r.desc || '')}</span></div><span class="cost">${r.cost != null ? c.inline(String(r.cost)) : ''}${r.costNote ? `<small>${c.inline(r.costNote)}</small>` : ''}</span></li>`).join('')}</ul>`);
+// 公司画像:一句结论 + 六格(工商 / 规模 / 工厂 / 能力 / 客户 / 风险)。每条后面的小圆点是出处分级,鼠标停上去看出处
+B.profile = (b, c) => {
+  const tally = {};
+  const panels = b.panels.map(p => {
+    const rows = (p.rows || []).map(r => {
+      const [k, v, g, s] = Array.isArray(r) ? r : [r.k, r.v, r.g, r.src], gg = GRADES[g] ? g : 'open';
+      c.count(gg); tally[gg] = (tally[gg] || 0) + 1;
+      return `<div><dt>${c.inline(k)}</dt><dd${v == null ? ' class="na"' : ''}>${v == null ? bi('没查到', 'Not found') : c.inline(v)}</dd>${c.chip(gg, '', ` data-src role="img" aria-label="${GRADES[gg].zh}${s ? ':' + esc(strip(s)) : ''}" title="${GRADES[gg].zh}${s ? ' · ' + esc(strip(s)) : ''}"`)}</div>`;
+    }).join('');
+    const f = p.fig ? c.figById.get(p.fig) : null;
+    if (p.fig && !f) throw new Error(`画像里引用的图 ${p.fig} 不存在`);
+    return `<section class="rb-pf-p"><h4>${c.inline(p.h)}<span>${(p.rows || []).length} ${bi('条', 'items')}</span></h4>${p.say ? `<p class="rb-pf-say"${p.c ? ` data-c="${p.c}"` : ''}>${c.inline(p.say)}</p>` : ''}${f ? `<div class="rb-pf-fig" id="fig-${f.id}" data-type="${f.type}">${f.svg}</div>` : ''}<dl>${rows}</dl></section>`;
+  }).join('');
+  const total = Object.values(tally).reduce((a, x) => a + x, 0), soft = GRADE_ORDER.filter(g => !GRADES[g].hard).reduce((a, g) => a + (tally[g] || 0), 0);
+  return wide(`<div class="rb-profile"${b.id ? ` id="${b.id}"` : ''}><header class="rb-pf-h"><div><p class="rb-pf-name">${c.inline(b.name)}${b.sub ? ' · ' + c.inline(b.sub) : ''}</p><h3>${c.inline(b.verdict)}</h3></div>${b.tags ? `<div class="rb-pf-tags">${b.tags.map(t => Array.isArray(t) ? `<span class="rb-chip" data-c="${t[1]}">${c.inline(t[0])}</span>` : `<span class="rb-chip">${c.inline(t)}</span>`).join('')}</div>` : ''}</header><div class="rb-pf-g">${panels}</div><footer class="rb-pf-f"><b>${total} ${bi('条信息', 'facts')},${soft} ${bi('条还没有书面或到场的依据', 'not yet backed by paper or a visit')}</b>${GRADE_ORDER.filter(g => tally[g]).map(g => `<span>${c.chip(g)}${bi(GRADES[g].zh, GRADES[g].en)} ${tally[g]}</span>`).join('')}</footer></div>`);
+};
+export const BLOCKS = Object.keys(B);
+
+function block(b, c, page, T) {
+  if (typeof b === 'string') return B.p({ text: b }, c);
+  const fn = B[b.type];
+  if (!fn) throw new Error(`没有叫 ${b.type} 的块(有:${BLOCKS.join(' ')})`);
+  return fn(b, c, page, T);
+}
+
+// 数条数:这些数首屏要用,不许手写
+export function tally(page) {
+  const S = page.summary || {}, t = { decide: (page.decide || []).length, decided: (page.decide || []).filter(d => d.decided).length,
+    settled: (S.settled || []).filter(i => i.mark !== 'lean').length, lean: (S.settled || []).filter(i => i.mark === 'lean').length, open: (S.open || []).length,
+    todos: 0, unassigned: 0, done: 0, risks: 0, high: 0, gates: 0, gatesDone: 0, flips: 0, sections: (page.sections || []).length };
+  for (const s of page.sections || []) for (const b of s.blocks || []) {
+    if (b.type === 'todos') { t.todos += b.rows.length; t.unassigned += b.rows.filter(r => !r.who || !r.when).length; t.done += b.rows.filter(r => r.status === 'done').length; }
+    if (b.type === 'risks') { t.risks += b.rows.length; t.high += b.rows.filter(r => r.level === 'high').length; }
+    if (b.type === 'gates') { t.gates += b.rows.length; t.gatesDone += b.rows.filter(r => r.status === 'done').length; }
+    if (b.type === 'flips') t.flips += b.rows.length;
+  }
+  return t;
+}
+
+const PT = '，。、；：！？,.;:!?';
+const FULLW = { ',': '，', '.': '。', ';': '；', ':': '：', '!': '！', '?': '？' };
+// 答案句里夹着 == 和 | 两种记号,汉字旁的半角标点先在这里换成全角(整页最后那一遍换不到记号旁边的)
+const answerZh = s => String(s).replace(/(?<=[\u2e80-\u9fff](?:==)?)[,.;:!?](?!\d)/g, m => FULLW[m]);
+function answerHtml(s, c) {
+  return answerZh(s).split('|').map(seg => `<span class="seg">${c.inline(seg).replace(/<span class="rb-hl">([^<]*)<\/span>/g, '<mark>$1</mark>').replace(new RegExp(`([${PT}])(?=[^<>]*(?:<|$))`, 'g'), '<span class="pt">$1</span>')}</span>`).join('<wbr>');
+}
+// 答案句最长的一段有几个字宽(标点收紧过,按 0.6 个字算),留 4% 的余量
+const segLen = s => Math.round(Math.max(...answerZh(s).split('|').map(seg => { const a = [...strip(seg)]; return a.reduce((w, ch, i) => w + (PT.includes(ch) && i < a.length - 1 ? .6 : ch.charCodeAt(0) > 0x2e7f ? 1 : .58), 0); })) * 100) / 100;
+function assayHtml(grades, total) {
+  const ks = GRADE_ORDER.filter(g => grades[g]);
+  if (!total) return { strip: '', block: '' };
+  const strip = ks.map(g => `<i class="rb-g-${g}" style="flex:${grades[g]}"></i>`).join('');
+  return { strip, block: `<div class="rb-assay" id="assay"><h3>${bi('这一页的话有多硬', 'How firm this page is')} · ${bi(`共 ${total} 处出处`, `${total} sourced claims`)}</h3><div class="rb-assay-bar" role="img" aria-label="${ks.map(g => GRADES[g].zh + ' ' + grades[g]).join(',')}">${strip}</div><ul>${ks.map(g => `<li><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}<b>${grades[g]}</b></li>`).join('')}</ul></div>` };
+}
+
+function hero(page, c, T, assay) {
+  const allSet = T.decide > 0 && T.decided === T.decide, state = page.final || allSet ? 'decided' : 'proposed';
+  const counts = page.counts || [
+    { value: T.settled, unit: '条', label: '已经定了' + (T.lean ? `,另有 <em>${T.lean} 条只是倾向</em>` : ''), to: '#summary', c: 'v' },
+    ...(T.decide ? [{ value: T.decide - T.decided, unit: '件', label: '要你定' + (T.decided ? `,已定 ${T.decided} 件` : ''), to: '#decide' }] : []),
+    { value: T.open, unit: '条', label: '还没讲通', to: '#summary', c: 'c' },
+    ...(T.todos ? [{ value: T.todos, unit: '条', label: '待办' + (T.unassigned ? `,<em>${T.unassigned} 条没人领或没日期</em>` : ''), to: '#todo' }] : []),
+  ];
+  const ask = T.decide ? `<aside class="rb-ask" data-state="${allSet ? 'decided' : 'proposed'}" aria-labelledby="ask-h"><h2 id="ask-h">${page.askTitle ? c.inline(page.askTitle) : allSet ? bi(`${T.decide} 件事都定了`, `All ${T.decide} decided`) : bi(`要你定的 ${T.decide - T.decided} 件事`, `${T.decide - T.decided} decisions for you`)}</h2><p class="rb-ask-sub">${c.inline(page.askNote || (allSet ? '' : '建议是整理人提的,还没人定。点进去看依据。'))}</p><ol>${page.decide.map((d, i) => `<li><i aria-hidden="true">${i + 1}</i><a href="#decide-${i + 1}"><span class="t">${c.inline(d.title)}</span><span class="a">${d.decided ? bi('定了', 'Decided') : bi('建议', 'Advice')}：<b>${c.inline(d.short || d.advice)}</b></span></a>${d.by && !d.decided ? `<span class="d">${c.inline(d.by)} ${bi('前', '')}</span>` : '<span></span>'}</li>`).join('')}</ol></aside>` : '';
+  return `<section class="rb-hero" id="top" data-state="${state}"><div class="rb-wrap">
+  <h1 class="rb-q"><span class="rb-q-tag" aria-hidden="true">${bi('问', 'Q')}</span><span>${c.inline(page.title)}</span></h1>
+  ${page.answer ? `<p class="rb-answer" style="--rb-seg:${segLen(page.answer)}">${answerHtml(page.answer, c)}</p>` : ''}
+  <div class="rb-hero-mid"><div>
+    ${page.lead ? `<p class="rb-lead">${c.inline(page.lead)}</p>` : ''}
+    ${page.meta && page.meta.length ? `<dl class="rb-meta">${page.meta.map(([k, v]) => `<dt>${c.inline(k)}</dt><dd>${c.inline(v)}</dd>`).join('')}</dl>` : ''}
+    ${assay.block}
+  </div>${ask}</div>
+  <nav class="rb-counts" style="--n:${counts.length}" aria-label="这一页有什么">${counts.map(k => `<a href="${k.to || '#'}"${k.c ? ` data-c="${k.c}"` : ''}><b>${typeof k.value === 'number' ? Riso.fmt(k.value) : esc(k.value)}${k.unit ? `<small>${esc(k.unit)}</small>` : ''}</b><span>${c.inline(k.label)}</span></a>`).join('')}</nav>
+  <p class="rb-cut">${page.cut ? c.inline(page.cut) : bi('读到这里够做决定,下面是依据', 'Enough to decide. The evidence follows.')}</p>
+</div></section>`;
+}
+
+function legend(c) {
+  // 进度那一组(勾、半格、空格)不进图例:待办表里它们旁边就是事项,不用解释
+  const groups = Riso.MARK_GROUPS.filter(g => g[0] !== 'todo').map(([g, z, e]) => [bi(z, e), Object.keys(MARKS).filter(k => MARKS[k].g === g && c.used.has(k))]).filter(([, ks]) => ks.length);
+  const gs = GRADE_ORDER.filter(g => c.grades[g]);
+  if (!groups.length && !gs.length) return '';
+  return `<div class="rb-legend" aria-label="本页用到的标记">${gs.length ? `<span><b>${bi('出处', 'Source')}</b>${gs.map(g => `<i><span class="rb-ref" data-g="${g}"></span>${bi(GRADES[g].zh, GRADES[g].en)}</i>`).join('')}</span>` : ''}${groups.map(([name, ks]) => `<span><b>${name}</b>${ks.map(k => `<i>${Riso.mark(k, { bare: true })}${bi(MARKS[k].zh, MARKS[k].en)}</i>`).join('')}</span>`).join('')}</div>`;
+}
+
+const BOOT = `try{var d=document.documentElement,t=localStorage.getItem('riso-brief-theme'),l=localStorage.getItem('riso-brief-lang');if(t)d.setAttribute('data-theme',t);if(l)d.setAttribute('data-lang',l)}catch(e){}`;
+const ICON = { theme: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>' };
+
+// page:页面内容(已经取过数);figs:drawFigures() 的结果;
+// o: { css | cssHref, js, scripts[], fontLink, extraCss, selfDiff, taste, htmlAttrs }
+//   css 是把样式写进页面(单文件);cssHref 是链到仓库里的 riso-brief.css(仓库里的示范页用,样式只有一份)
+export function renderPage(page, figs, o) {
+  const T = tally(page);
+  const body = c => (page.sections || []).map((s, i) => `<section class="rb-sec" id="${s.id}">
+  <header class="rb-sec-h"><p class="rb-sec-k"><span class="rb-sec-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${s.kicker ? c.inline(s.kicker) : ''}</p><h2>${c.inline(s.title)}</h2></header>
+  <div class="rb-body">
+${(s.blocks || []).map(b => block(b, c, page, T)).join('\n')}${s.legend ? '\n<!--legend-->' : ''}
+  </div>
+</section>`).join('\n');
+  // 先整页画一遍,数出每一档出处各有几处;再正式画(首屏的成色条要用这些数)
+  const dry = makeCtx(figs); hero(page, dry, T, { strip: '', block: '' }); body(dry);
+  const total = Object.values(dry.grades).reduce((a, x) => a + x, 0), assay = assayHtml(dry.grades, total);
+  const c = makeCtx(figs), heroHtml = hero(page, c, T, assay), secs = body(c).replace('<!--legend-->', () => legend(c));
+  const nav = (page.sections || []).filter(s => s.nav !== false).map((s, i) => ({ id: s.id, t: s.nav || s.title, n: String(i + 1).padStart(2, '0') }));
+  const footer = [].concat(page.footer || []).map(f => `<p>${c.inline(f)}</p>`).join('\n  ');
+  const taste = o.taste && Object.keys(o.taste).length ? ` data-taste='${JSON.stringify(o.taste)}'` : '';
+  const html = `<!DOCTYPE html>
+<html lang="${page.lang === 'en' ? 'en' : 'zh-CN'}" data-lang="${page.lang === 'en' ? 'en' : 'zh'}"${o.htmlAttrs || ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(strip(page.pageTitle || page.title || '总结'))}</title>
+<meta name="description" content="${esc(strip(page.description || page.lead || ''))}">
+<meta property="og:title" content="${esc(strip(page.pageTitle || page.title || '总结'))}">
+<meta property="og:description" content="${esc(strip(page.description || page.lead || ''))}">
+<script>${BOOT}</script>
+${o.fontLink || ''}
+${o.cssHref ? `<link rel="stylesheet" href="${o.cssHref}">` : `<style>
+${o.css}
+</style>`}${o.extraCss ? `
+<style>
+${o.extraCss}
+</style>` : ''}
+</head>
+<body class="rb-page"${taste}>
+<div class="rb-strip" aria-hidden="true">${assay.strip}</div>
+<header class="rb-top"><div class="rb-wrap rb-top-in">
+  <a class="rb-brand" href="#top">RISO BRIEF</a>
+  <p class="rb-crumb"><span>${esc(page.kind || '总结')}</span>${page.date ? `<span>${esc(page.date)}</span>` : ''}</p>
+  <nav class="rb-topnav" aria-label="目录">${nav.map(x => `<a href="#${x.id}">${c.inline(x.t)}</a>`).join('')}</nav>
+  <div class="rb-tools">${page.status ? `<span class="rb-status"${page.final ? ' data-s="final"' : ''}>${c.inline(page.status)}</span>` : ''}<button type="button" class="rb-tool lang-toggle" data-rb-lang aria-label="切换中文和英文界面">${bi('EN', '中')}</button><button type="button" class="rb-tool" data-rb-theme aria-label="切换深色和浅色">${ICON.theme}</button></div>
+</div></header>
+<main>
+${heroHtml}
+<div class="rb-wrap rb-main">
+<nav class="rb-rail" aria-label="目录"><ol>${nav.map(x => `<li><a href="#${x.id}"><span>${x.n}</span>${c.inline(x.t)}</a></li>`).join('')}</ol></nav>
+<div class="rb-secs">
+${secs}
+</div>
+</div>
+</main>
+<footer class="rb-foot"><div class="rb-wrap">
+  <div class="rb-strip" aria-hidden="true">${assay.strip}</div>
+  ${footer}
+</div></footer>
+${(o.scripts || []).map(s => `<script src="${s}"></script>`).join('\n')}
+${o.js ? `<script>
+${o.js}
+</script>` : ''}
+${o.selfDiff || ''}
+</body>
+</html>
+`;
+  return { html: zhHtml(html), tally: T, grades: c.grades, refs: c.refs() };
+}

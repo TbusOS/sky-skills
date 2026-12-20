@@ -62,7 +62,7 @@ const ROSTER = {
   'primer-design': 'design',
   'relief-design': 'design',
   'graphite-design': 'design',
-  'overprint-design': 'design',
+  'riso-brief-design': 'design',
 
   'design-review': 'harness',
   'design-planner': 'harness',
@@ -445,7 +445,8 @@ async function auditCoverageTarget(truth) {
     resolve(REPO_ROOT, 'skills/design-review/scripts/coverage.mjs'), 'utf-8');
   const block = src.match(/const TARGET = \{([\s\S]*?)\n\};/);
   if (!block) return ['cannot locate TARGET in coverage.mjs — facts.mjs needs updating'];
-  const keys = [...block[1].matchAll(/^\s{2}([a-z][a-z0-9-]*):/gm)].map((m) => m[1]);
+  // A key with a hyphen has to be quoted ('riso-brief':), so both spellings are read.
+  const keys = [...block[1].matchAll(/^\s{2}['\"]?([a-z][a-z0-9-]*)['\"]?:/gm)].map((m) => m[1]);
   const missing = Object.keys(truth.canonical.perSkill)
     .map((s) => s.replace(/-design$/, ''))
     .filter((s) => !keys.includes(s));

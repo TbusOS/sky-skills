@@ -22,6 +22,7 @@
 //     用内置的坏例子跑一遍,每一条都必须被报出来 —— 探针不过就说明这道检查是摆设
 // 退出码 0 = 全过
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { extname, resolve, relative, dirname, join } from 'node:path';
@@ -198,7 +199,7 @@ function judge(where, r) {
   }
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
 if (SELFTEST) {

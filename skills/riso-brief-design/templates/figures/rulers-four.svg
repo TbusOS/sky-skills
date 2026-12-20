@@ -1,0 +1,83 @@
+<svg class="rb-svg" viewBox="0 0 880 618" width="880" height="618" role="img" aria-label="榆木在 5 把尺子里有 2 把排最前,但做过的同类产品垫底。每把尺子都摆成越靠右越好。垫着珊瑚色的一段是过了我们那条线的。圆里的字是哪一家。" data-pts="20" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-paper-2:#F1F1EC; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>榆木在 5 把尺子里有 2 把排最前,但做过的同类产品垫底</title><text x="208" y="16" font-size="12" class="t3">← 差</text><text x="868" y="16" font-size="12" class="t3 w7" text-anchor="end">好 →</text><line x1="0" y1="34" x2="880" y2="34" class="sk" stroke-width="1.5"/><text x="0" y="78" font-size="14" class="w7">每台报价</text><text x="0" y="98" font-size="12" class="t3">越低越好 · 元</text><rect x="208" y="65" width="483.61" height="30" rx="4" class="fct"/><line x1="691.61" y1="58" x2="691.61" y2="120" class="sk" stroke-width="2"/><text x="697.61" y="130" font-size="12" class="w7">上限加 5% 2,315</text><line x1="208" y1="80" x2="868" y2="80" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="80" r="11.25" class="fcard sc" stroke-width="1.5" data-pt="1"/><text x="274.67" y="84.5" font-size="12.5" class="w7 tc" text-anchor="middle">南</text><text x="274.67" y="109" font-size="12" class="tc" text-anchor="middle" data-v="2600">2,600</text><circle cx="538" cy="80" r="11.25" class="fcard sc" stroke-width="1.5" data-pt="1"/><text x="538" y="84.5" font-size="12.5" class="w7 tc" text-anchor="middle">砚</text><text x="538" y="109" font-size="12" class="tc" text-anchor="middle" data-v="2420">2,420</text><circle cx="640.41" cy="80" r="11.25" class="fcard sc" stroke-width="1.5" data-pt="1"/><text x="640.41" y="84.5" font-size="12.5" class="w7 tc" text-anchor="middle">栖</text><text x="640.41" y="109" font-size="12" class="tc" text-anchor="middle" data-v="2350">2,350</text><circle cx="801.33" cy="80" r="12" class="fb" data-pt="1"/><text x="801.33" y="84.5" font-size="12.5" class="w7 tob" text-anchor="middle">榆</text><text x="801.33" y="109" font-size="12" class="w7 tb" text-anchor="middle" data-v="2240">2,240</text><line x1="0" y1="144" x2="880" y2="144" class="sr" stroke-width="1"/><text x="0" y="188" font-size="14" class="w7">开模费</text><text x="0" y="208" font-size="12" class="t3">越低越好 · 万元</text><rect x="208" y="175" width="330" height="30" rx="4" class="fct"/><line x1="538" y1="168" x2="538" y2="230" class="sk" stroke-width="2"/><text x="544" y="240" font-size="12" class="w7">预算 45</text><line x1="208" y1="190" x2="868" y2="190" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="190" r="11.25" class="fcard sc" stroke-width="1.5" data-pt="1"/><text x="274.67" y="194.5" font-size="12.5" class="w7 tc" text-anchor="middle">南</text><text x="274.67" y="219" font-size="12" class="tc" text-anchor="middle" data-v="52">52</text><circle cx="538" cy="190" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="538" y="194.5" font-size="12.5" class="w7" text-anchor="middle">栖</text><text x="531" y="219" font-size="12" class="t2" text-anchor="end" data-v="45">45</text><circle cx="688.48" cy="190" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="688.48" y="194.5" font-size="12.5" class="w7" text-anchor="middle">砚</text><text x="688.48" y="219" font-size="12" class="t2" text-anchor="middle" data-v="41">41</text><circle cx="801.33" cy="190" r="12" class="fb" data-pt="1"/><text x="801.33" y="194.5" font-size="12.5" class="w7 tob" text-anchor="middle">榆</text><text x="801.33" y="219" font-size="12" class="w7 tb" text-anchor="middle" data-v="38">38</text><line x1="0" y1="254" x2="880" y2="254" class="sr" stroke-width="1"/><text x="0" y="298" font-size="14" class="w7">首批交期</text><text x="0" y="318" font-size="12" class="t3">越低越好 · 从下单起的天数</text><rect x="208" y="285" width="249.86" height="30" rx="4" class="fct"/><line x1="457.86" y1="278" x2="457.86" y2="340" class="sk" stroke-width="2"/><text x="463.86" y="350" font-size="12" class="w7">最晚 110</text><line x1="208" y1="300" x2="868" y2="300" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="300" r="11.25" class="fcard sc" stroke-width="1.5" data-pt="1"/><text x="274.67" y="304.5" font-size="12.5" class="w7 tc" text-anchor="middle">砚</text><text x="274.67" y="329" font-size="12" class="tc" text-anchor="middle" data-v="118">118</text><circle cx="503.65" cy="300" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="503.65" y="304.5" font-size="12.5" class="w7" text-anchor="middle">栖</text><text x="503.65" y="329" font-size="12" class="t2" text-anchor="middle" data-v="108">108</text><circle cx="641.04" cy="300" r="12" class="fb" data-pt="1"/><text x="641.04" y="304.5" font-size="12.5" class="w7 tob" text-anchor="middle">榆</text><text x="641.04" y="329" font-size="12" class="w7 tb" text-anchor="middle" data-v="102">102</text><circle cx="801.33" cy="300" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="801.33" y="304.5" font-size="12.5" class="w7" text-anchor="middle">南</text><text x="801.33" y="329" font-size="12" class="t2" text-anchor="middle" data-v="95">95</text><line x1="0" y1="364" x2="880" y2="364" class="sr" stroke-width="1"/><text x="0" y="408" font-size="14" class="w7">做过的同类产品</text><text x="0" y="428" font-size="12" class="t3">越高越好 · 款</text><line x1="208" y1="410" x2="868" y2="410" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="410" r="12" class="fb" data-pt="1"/><text x="274.67" y="414.5" font-size="12.5" class="w7 tob" text-anchor="middle">榆</text><text x="274.67" y="439" font-size="12" class="w7 tb" text-anchor="middle" data-v="0">0</text><line x1="274.67" y1="396" x2="274.67" y2="410" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="383" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="274.67" y="387.5" font-size="12.5" class="w7" text-anchor="middle">南</text><text x="274.67" y="366" font-size="12" class="t2" text-anchor="middle" data-v="0">0</text><circle cx="450.22" cy="410" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="450.22" y="414.5" font-size="12.5" class="w7" text-anchor="middle">栖</text><text x="450.22" y="439" font-size="12" class="t2" text-anchor="middle" data-v="1">1</text><circle cx="801.33" cy="410" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="801.33" y="414.5" font-size="12.5" class="w7" text-anchor="middle">砚</text><text x="801.33" y="439" font-size="12" class="t2" text-anchor="middle" data-v="3">3</text><line x1="0" y1="474" x2="880" y2="474" class="sr" stroke-width="1"/><text x="0" y="518" font-size="14" class="w7">账期</text><text x="0" y="538" font-size="12" class="t3">越高越好 · 天</text><line x1="208" y1="520" x2="868" y2="520" class="sm" stroke-width="1.5"/><circle cx="274.67" cy="520" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="274.67" y="524.5" font-size="12.5" class="w7" text-anchor="middle">栖</text><text x="274.67" y="549" font-size="12" class="t2" text-anchor="middle" data-v="30">30</text><circle cx="406.33" cy="520" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="406.33" y="524.5" font-size="12.5" class="w7" text-anchor="middle">砚</text><text x="406.33" y="549" font-size="12" class="t2" text-anchor="middle" data-v="45">45</text><circle cx="538" cy="520" r="12" class="fb" data-pt="1"/><text x="538" y="524.5" font-size="12.5" class="w7 tob" text-anchor="middle">榆</text><text x="538" y="549" font-size="12" class="w7 tb" text-anchor="middle" data-v="60">60</text><circle cx="801.33" cy="520" r="11.25" class="fcard sk" stroke-width="1.5" data-pt="1"/><text x="801.33" y="524.5" font-size="12.5" class="w7" text-anchor="middle">南</text><text x="801.33" y="549" font-size="12" class="t2" text-anchor="middle" data-v="90">90</text><line x1="0" y1="584" x2="880" y2="584" class="sr" stroke-width="1"/><circle cx="9" cy="604" r="9" class="fb"/><text x="9" y="608" font-size="11" class="w7 tob" text-anchor="middle">榆</text><text x="24" y="608" font-size="12" class="w7 tb">榆木</text><circle cx="75" cy="604" r="8.25" class="fcard sk" stroke-width="1.5"/><text x="75" y="608" font-size="11" class="w7" text-anchor="middle">栖</text><text x="90" y="608" font-size="12" class="t2">栖川</text><circle cx="141" cy="604" r="8.25" class="fcard sk" stroke-width="1.5"/><text x="141" y="608" font-size="11" class="w7" text-anchor="middle">砚</text><text x="156" y="608" font-size="12" class="t2">砚池</text><circle cx="207" cy="604" r="8.25" class="fcard sk" stroke-width="1.5"/><text x="207" y="608" font-size="11" class="w7" text-anchor="middle">南</text><text x="222" y="608" font-size="12" class="t2">南屿</text></svg>

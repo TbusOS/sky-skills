@@ -48,7 +48,10 @@ $2
 </main></body></html>
 EOF
 }
-run() { node "$VA" --no-second-viewport "$@" 2>&1; }
+# 这些样例页故意不属于任何风格，所以每次调用都明说 --skill=none。
+# 2026-12-20 起 visual-audit 认不出风格就拒绝运行（以前是不出声地跳过品牌色和串风格检查）；
+# 这条新行为自己的正反用例在最下面「which style」一节，那里不带这个参数。
+run() { node "$VA" --skill=none --no-second-viewport "$@" 2>&1; }
 
 # ────────────────────────────── --lang ──────────────────────────────
 echo "--lang"
@@ -153,14 +156,14 @@ t "$(has "$out" "text-overlap")" "yes" "two overlays stacked on each other still
 # ─────────────────────────── narrow widths ───────────────────────────
 echo "narrow widths"
 page ".wide{width:900px;height:40px;background:#eee}" "<div class=\"row\"><div class=\"wide\">wide</div></div>" > "$D/wide.html"
-out="$(node "$VA" "$R/wide.html" 2>&1)"; rc=$?
+out="$(node "$VA" --skill=none "$R/wide.html" 2>&1)"; rc=$?
 t "$(has "$out" "narrow-overflow-x")" "yes" "a 900px block overflows at 390"
 t "$rc" "1" "and it is an error"
 t "$(has "$out" "div.row > div.wide")" "yes" "and it names what pushed the page wide"
 t "$(has "$out" "page-overflow-x:")" "no" "at 1440 the same page does not overflow (the check is width-specific)"
-out="$(node "$VA" --no-narrow "$R/wide.html" 2>&1)"; rc=$?
+out="$(node "$VA" --skill=none --no-narrow "$R/wide.html" 2>&1)"; rc=$?
 t "$rc" "0" "--no-narrow skips it"
-out="$(node "$VA" '--waive=visual-audit:narrow-overflow-x|desktop-only tool' "$R/wide.html" 2>&1)"; rc=$?
+out="$(node "$VA" --skill=none '--waive=visual-audit:narrow-overflow-x|desktop-only tool' "$R/wide.html" 2>&1)"; rc=$?
 t "$rc" "0" "a DESIGN.md waiver demotes it"
 t "$(has "$out" "[waived] visual-audit:narrow-overflow-x")" "yes" "and the waiver is printed, not hidden"
 # 盒子没越界、里面的字越界了：清单要指到那个装字的元素，而不是无关的邻居。
@@ -169,15 +172,15 @@ t "$(has "$out" "[waived] visual-audit:narrow-overflow-x")" "yes" "and the waive
 # 页面根本不溢出，这个探针就打空了 —— 第一版就是这样；数字放第二列也是同一个原因：
 # 放第一列时从左边排 290px 还没到屏幕边）。
 page ".cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .num{display:block;font-size:64px;white-space:nowrap}" "<div class=\"cols\"><div>a</div><div><span class=\"num\">237,950★</span></div></div>" > "$D/spill.html"
-out="$(node "$VA" --no-second-viewport "$R/spill.html" 2>&1)"
+out="$(node "$VA" --skill=none --no-second-viewport "$R/spill.html" 2>&1)"
 t "$(has "$out" "div > span.num")" "yes" "text spilling out of a box that fits: the list names the box holding it"
 page ".wide{width:900px;height:40px;background:#eee} .pan{overflow-x:auto}" "<div class=\"pan\"><div class=\"wide\">wide</div></div>" > "$D/pan.html"
-out="$(node "$VA" "$R/pan.html" 2>&1)"; rc=$?
+out="$(node "$VA" --skill=none "$R/pan.html" 2>&1)"; rc=$?
 t "$(has "$out" "narrow-overflow-x")" "no" "the same block inside a pan container does not"
 # 390 放得下（≤600 一列、图缩到 300），1024 也放得下（两列各 488），只有 768/900 两列
 # 放不下两张 450 的图（两列都要放图：只放一列时 1fr 会把空间让给它，探针打空）。只测 390 的第一版就放过了这种页 —— 全仓扫出来 11 页。
 page ".two{display:grid;grid-template-columns:1fr 1fr;gap:0} .fig{width:450px;height:30px;background:#eee} @media (max-width:600px){.two{grid-template-columns:1fr} .fig{width:300px}}" "<div class=\"two\"><div class=\"fig\">f</div><div class=\"fig\">g</div></div>" > "$D/tablet.html"
-out="$(node "$VA" "$R/tablet.html" 2>&1)"; rc=$?
+out="$(node "$VA" --skill=none "$R/tablet.html" 2>&1)"; rc=$?
 t "$(has "$out" "in a 768px viewport")" "yes" "a page that only overflows between phone and desktop widths is reported at 768"
 t "$(has "$out" "in a 390px viewport")" "no" "and not at 390, where it fits"
 t "$rc" "1" "and it fails the page"
@@ -202,7 +205,7 @@ t "$(has "$out" "pan-unreachable")" "no" "(control) a shape bleeding past its ow
 # 格子里放行内 span：行内盒子按字宽算。直接把字写在网格项里，网格项的盒子就是那一格，
 # 溢出的只是字，重叠检查量的是盒子 —— 第一版探针就这样打空了。
 page ".two{display:grid;grid-template-columns:1fr 1fr;gap:4px} .two div{white-space:nowrap;font-size:22px} @media (max-width:500px){.two{grid-template-columns:120px 120px}}" "<div class=\"two\"><div><span>Departure date</span></div><div><span>Return date</span></div></div>" > "$D/phonelap.html"
-out="$(node "$VA" "$R/phonelap.html" 2>&1)"
+out="$(node "$VA" --skill=none "$R/phonelap.html" 2>&1)"
 t "$(has "$out" "only at 390px viewport")" "yes" "an overlap that only exists at 390 is reported, tagged with the width"
 
 # ─────────────────────────── narrow diagrams ───────────────────────────
@@ -236,6 +239,40 @@ t "$(grep -c "diagram smallest text renders at" <<<"$out")" "2" "two shrinking d
 page "" "<svg viewBox=\"0 0 900 300\" width=\"900\" role=\"img\" aria-label=\"scaled group\"><g transform=\"scale(0.5)\">$(for x in 40 440 840 1240; do printf '<text x="%s" y="150" font-size="14">node</text>' "$x"; done)</g></svg>" > "$D/diagroup.html"
 out="$(run "$R/diagroup.html")"
 t "$(has "$out" "renders at 7px")" "yes" "the size comes from the real scale (a <g transform> halving it), not rendered/viewBox width"
+
+# ─────────────────────────── which style ───────────────────────────
+# 认不出风格：以前 skillId 是 null，品牌色和串风格两项不出声地跳过，结果行照样是干净的。
+# 现在必须三选一：认得出 / --skill=<名> 指定 / --skill=none 声明不属于任何风格。
+# 这一节直接调 node "$VA"，不走上面带 --skill=none 的 run()。
+echo "which style"
+raw() { node "$VA" --no-second-viewport --no-narrow "$@" 2>&1; }
+page "" "<p>plain page of no style</p>" > "$D/nostyle.html"
+out="$(raw "$R/nostyle.html")"; rc=$?
+t "$rc" "2" "a page of no recognisable style is refused"
+t "$(has "$out" "cannot tell which style")" "yes" "and the refusal says why"
+t "$(has "$out" "--skill=none")" "yes" "and names the way out"
+t "$(has "$out" "error(s)")" "no" "and prints no summary line, so nothing reads as audited"
+out="$(raw --skill=none "$R/nostyle.html")"; rc=$?
+t "$rc" "0" "--skill=none lets the same page through"
+t "$(has "$out" "cannot tell which style")" "no" "without the refusal"
+t "$(has "$out" "brand-presence and cross-skill checks NOT run")" "yes" "and the run says which checks it skipped"
+out="$(raw --skill=anthropic "$R/nostyle.html")"; rc=$?
+t "$(has "$out" "cannot tell which style")" "no" "--skill=<name> lets it through too"
+t "$(has "$out" "brand not visible in top region: \"anthropic orange\"")" "yes" "and the named style's brand check really runs"
+out="$(raw --skill=nonsense "$R/nostyle.html")"; rc=$?
+t "$rc" "2" "an unknown --skill is refused"
+t "$(has "$out" "is not one of")" "yes" "and lists the names it knows"
+# 名字里带连字符的风格（riso-brief）：路径和 <link> 两条认法都要认得出。
+# 路径那条以前的写法是 skills/([a-z]+)-design/，认不出带连字符的名字。
+mkdir -p "$D/skills/riso-brief-design"
+page "" "<p>recognised by its path</p>" > "$D/skills/riso-brief-design/bypath.html"
+out="$(raw "$R/skills/riso-brief-design/bypath.html")"
+t "$(has "$out" "cannot tell which style")" "no" "a hyphenated style is recognised from skills/<name>-design/ in the path"
+t "$(has "$out" "brand not visible in top region: \"riso-brief")" "yes" "and it is checked as that style"
+page "" "<p>recognised by its link</p>" | sed 's|<title>t</title>|<title>t</title><link rel="stylesheet" href="./absent/riso-brief.css">|' > "$D/bylink.html"
+out="$(raw "$R/bylink.html")"
+t "$(has "$out" "cannot tell which style")" "no" "and from a <link href=…/riso-brief.css>"
+t "$(has "$out" "brand not visible in top region: \"riso-brief")" "yes" "and it is checked as that style"
 
 echo ""
 echo "$pass passed, $fail failed"

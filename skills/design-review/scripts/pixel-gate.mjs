@@ -87,6 +87,7 @@
 //         language committed as a baseline would lock the mistake in.
 
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -259,7 +260,7 @@ function urlFor(t) {
 await mkdir(BASELINE_DIR, { recursive: true });
 await mkdir(outDir, { recursive: true });
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 const results = [];
 let failed = 0;        // real regressions
 let envFailed = 0;     // comparisons that cannot mean anything — a different exit code

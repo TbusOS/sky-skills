@@ -1,0 +1,42 @@
+// 图例:公司画像。
+export default [
+  { id: 'claims-yumu', cat: 'company', use: '对方自己说的数,和查得到的记录对一遍',
+    title: '榆木说的 {=f.n} 个数里,{=f.nOff} 个和记录对不上,差得最多的是{=f.worst.name}',
+    caption: '上面一条是对方说的,下面一条是我们查到或看到的。差在 {=f.tolerance}% 以内算对得上。',
+    spec: { type: 'claims', rows: [
+      { name: '员工人数', unit: '人', claim: { value: 1200 }, found: { value: 640, grade: 'doc', label: '社保记录' } },
+      { name: '在开的产线', unit: '条', claim: { value: 8 }, found: { value: 5, grade: 'ours', label: '到厂数的' } },
+      { name: '月产能', unit: '台', claim: { value: 60000 }, found: { value: 34000, grade: 'infer', label: '按产线推的' } },
+      { name: '厂房面积', unit: '平方米', claim: { value: 26000 }, found: { value: 25400, grade: 'doc', label: '产权登记' } },
+    ] } },
+  { id: 'claims-shop', cat: 'company', use: '门店、渠道这类自述数字',
+    title: '渠道商说的 {=f.n} 个数,{=f.nOk} 个对得上',
+    caption: '对得上的也画出来。只画对不上的,读的人会以为它什么都是虚的。',
+    spec: { type: 'claims', tolerance: 8, rows: [
+      { name: '门店数', unit: '家', claim: { value: 86 }, found: { value: 82, grade: 'ours', label: '地图上数的' } },
+      { name: '去年销售额', unit: '万元', claim: { value: 5200 }, found: { value: 3900, grade: 'doc', label: '开票记录' } },
+      { name: '会员数', unit: '万人', claim: { value: 40 }, found: { value: 38, grade: 'doc', label: '后台截图' } },
+    ] } },
+  { id: 'capacity-fit', cat: 'company', use: '我们的单在它那儿算大客户还是小客户',
+    title: '我们每月 3,000 台,只占榆木产能的 {=f.share}%,排得下',
+    caption: '灰的是它已经排给别人的,蓝的是我们的单。占得少,排产不成问题,但谈价钱的时候我们说话也不重。虚线框是它自己说的产能。',
+    spec: { type: 'capacity', unit: '台 / 月', capacity: { value: 34000, label: '按产线推的月产能' }, claimed: { value: 60000 }, booked: { value: 26000, label: '已经排给别人' }, ours: { value: 3000, label: '我们的单' } } },
+  { id: 'capacity-short', cat: 'company', use: '排不下的情况',
+    title: '砚池的空档只有 {=f.free} 台,我们的单还差 {=f.shortBy} 台排不下',
+    caption: '珊瑚色的一截是超出它产能的部分。要么它加班,要么我们分两批。',
+    spec: { type: 'capacity', unit: '台 / 月', capacity: { value: 18000, label: '到厂核过的月产能' }, booked: { value: 16500, label: '已经排给别人' }, ours: { value: 3000, label: '我们的单' } } },
+  { id: 'coverage-yumu', cat: 'company', use: '一家公司查到什么程度了',
+    title: '榆木的 {=f.total} 条信息里 {=f.hard} 条有依据,最虚的是{=f.weakest.name}',
+    caption: '一个方块是一条信息。实心 = 书面或我们亲眼看到,线框 = 对方自己说的,虚线 = 转述或推断,黄 = 没核实。',
+    spec: { type: 'coverage', panels: [
+      { name: '工商', grades: ['doc', 'doc', 'doc', 'doc'] }, { name: '规模', grades: ['self', 'doc', 'self', 'doc'] }, { name: '工厂', grades: ['ours', 'ours', 'self', 'ours'] },
+      { name: '能力', grades: ['ours', 'self', 'self', 'doc'] }, { name: '客户', grades: ['self', 'ours', 'open', 'doc'] }, { name: '风险', grades: ['open', 'doc', 'relay', 'infer'] },
+    ] } },
+  { id: 'coverage-thin', cat: 'company', use: '刚接触一家,还没怎么查',
+    title: '栖川只通过两次电话,{=f.total} 条信息里只有 {=f.hard} 条有依据',
+    caption: '没到过厂的公司,这张图大半是线框。它提醒的是:现在拿它和到过厂的那家比,不公平。',
+    spec: { type: 'coverage', panels: [
+      { name: '工商', grades: ['doc', 'doc', 'doc'] }, { name: '规模', grades: ['self', 'self'] }, { name: '工厂', grades: ['self', 'self', 'relay'] },
+      { name: '能力', grades: ['self', 'doc'] }, { name: '客户', grades: ['self', 'open'] }, { name: '风险', grades: ['open', 'open'] },
+    ] } },
+];

@@ -40,6 +40,7 @@
 // NOTE: unified from 4 byte-identical copies (one per design skill).
 
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
@@ -106,7 +107,7 @@ if (/^file:\/\//.test(target)) {
 
 const out = outRaw || `shot-${Date.now()}.png`;
 const VIEWPORT = { width: 1440, height: 900 };
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 // locale is half of what --lang does: a page that reads navigator.language then
 // picks the right side by itself, before first paint, so nothing flashes.
 const page = await browser

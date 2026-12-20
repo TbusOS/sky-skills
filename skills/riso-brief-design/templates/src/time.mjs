@@ -1,0 +1,46 @@
+// 图例:时间。
+export default [
+  { id: 'milestones-ship', cat: 'time', use: '到一个硬期限之前有哪几关',
+    title: '离渠道要货还有 {=f.daysLeft} 天,最紧的一段只有 {=f.tightest.days} 天',
+    caption: '节点按真实日期摆,线段长短就是时间长短。最后一个节点到期限之间的黄色是余量。',
+    spec: { type: 'milestones', today: '2026-12-21', deadline: { date: '2027-04-30', label: '渠道要货' }, items: [
+      { date: '2026-12-16', name: '到厂看过', status: 'done' }, { date: '2027-01-08', name: '签意向书', status: 'doing', who: '周见山' },
+      { date: '2027-02-19', name: '模具第一次试模', status: 'todo', who: '沈砚秋' }, { date: '2027-03-12', name: '试产 200 台', status: 'todo', who: '何以宁' },
+      { date: '2027-03-30', name: '认证拿证', status: 'risk' }, { date: '2027-04-22', name: '首批 3,000 台出货', status: 'todo' },
+    ] } },
+  { id: 'milestones-review', cat: 'time', use: '阶段汇报:做到哪一步了',
+    title: '{=f.n} 个节点过了 {=f.done} 个,下一个是 {=f.next.date} 的「{=f.next.name}」',
+    caption: '黑的是过了的,蓝的是正在做的,空心是还没到的。',
+    spec: { type: 'milestones', today: '2027-03-01', items: [
+      { date: '2027-01-11', name: '立项', status: 'done' }, { date: '2027-01-29', name: '方案评审', status: 'done' }, { date: '2027-02-22', name: '样机', status: 'done' },
+      { date: '2027-03-15', name: '小批试用', status: 'doing' }, { date: '2027-04-19', name: '上线', status: 'todo' },
+    ] } },
+  { id: 'lanes-january', cat: 'time', use: '接下来几周谁在做什么',
+    title: '一月上半月{=f.busiest.who}同时压着 {=f.busiest.atOnce} 件事,还有 {=f.unowned} 件没人领',
+    caption: '一人一行。同一行里叠了两层,就是这个人同一段时间有两件事。黄色的一行是还没有人领的。',
+    spec: { type: 'lanes', today: '2026-12-21', lanes: [
+      { who: '周见山', tasks: [{ name: '拿电芯书面报价', start: '2026-12-22', end: '2027-01-08', status: 'doing' }, { name: '谈模具归属', start: '2026-12-28', end: '2027-01-08' }] },
+      { who: '沈砚秋', tasks: [{ name: '对模具清单', start: '2026-12-22', end: '2026-12-30', status: 'doing' }, { name: '外壳改图', start: '2027-01-04', end: '2027-01-15' }] },
+      { who: '何以宁', tasks: [{ name: '查出货不良记录', start: '2026-12-24', end: '2027-01-06' }] },
+      { who: null, tasks: [{ name: '查诉讼记录', start: '2026-12-22', end: '2027-01-08' }] },
+    ] } },
+  { id: 'lanes-launch', cat: 'time', use: '上线前两周的分工',
+    title: '上线前 {=f.days} 天,{=f.people} 个人 {=f.n} 件事,没有人同时压两件',
+    caption: '没有重叠、没有黄色行的时候,这张图的作用是让每个人确认「我的那条在哪天结束」。',
+    spec: { type: 'lanes', today: '2027-04-06', lanes: [
+      { who: '后端', tasks: [{ name: '迁数据', start: '2027-04-05', end: '2027-04-09', status: 'doing' }, { name: '压测', start: '2027-04-12', end: '2027-04-15' }] },
+      { who: '前端', tasks: [{ name: '改登录页', start: '2027-04-05', end: '2027-04-07', status: 'done' }, { name: '回归', start: '2027-04-13', end: '2027-04-16' }] },
+      { who: '客服', tasks: [{ name: '写答疑稿', start: '2027-04-08', end: '2027-04-14' }] },
+    ] } },
+  { id: 'agenda-meeting', cat: 'time', use: '会议纪要:时间花在哪',
+    title: '{=f.total} 分钟的会,{=f.longest.minutes} 分钟花在「{=f.longest.name}」上,最后是{=f.longest.outcomeZh}',
+    caption: '上面一条是整场会,一段是一个议题;紫 = 达成共识,紫框 = 只是倾向,蓝加珊瑚 = 有分歧,黄 = 没定。花得最久的议题没有结论,是这场会最该记住的事。',
+    spec: { type: 'agenda', items: [
+      { name: '四家报价过一遍', minutes: 18, outcome: 'agree' }, { name: '要不要先只和榆木谈', minutes: 22, outcome: 'lean' },
+      { name: '模具归谁', minutes: 31, outcome: 'split' }, { name: '成本上限放不放', minutes: 12, outcome: 'agree' }, { name: '谁去查诉讼记录', minutes: 7, outcome: 'open' },
+    ] } },
+  { id: 'agenda-weekly', cat: 'time', use: '例会',
+    title: '例会 {=f.total} 分钟,{=f.resolvedN} 个议题有结论,{=f.unresolvedN} 个留到下周',
+    caption: '例会用这张图看的是比例:没结论的时间超过一半,就该改会的开法了。这一次是 {=f.unresolvedPct}%。',
+    spec: { type: 'agenda', items: [{ name: '上周待办', minutes: 8, outcome: 'agree' }, { name: '发版日期', minutes: 15, outcome: 'agree' }, { name: '要不要加人', minutes: 20, outcome: 'open' }, { name: '客户投诉', minutes: 12, outcome: 'lean' }] } },
+];

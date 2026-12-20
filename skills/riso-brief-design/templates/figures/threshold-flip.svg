@@ -1,0 +1,83 @@
+<svg class="rb-svg" viewBox="0 0 880 338" width="880" height="338" role="img" aria-label="4 个翻转条件里,离线最近的是试产良率,只差 4.3%。每一行是一个条件:竖线是那条线,圆点是现在的位置,中间蓝色的一段是还剩的余量。过线的一侧都摆在右边,离线最近的排在最上面。" data-pts="8" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-paper-2:#F1F1EC; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>4 个翻转条件里,离线最近的是试产良率,只差 4.3%</title><line x1="0" y1="0" x2="880" y2="0" class="sk" stroke-width="1.5"/><text x="0" y="34" font-size="14" class="w7">试产良率</text><text x="0" y="54" font-size="12" class="t3">低于它就推迟首批</text><text x="880" y="38" font-size="20" class="w9 tight" text-anchor="end" data-v="4">还差 4<tspan class="w5" font-size="13"> 个点</tspan></text><text x="880" y="58" font-size="12" class="w7" text-anchor="end">余量 4.3%</text><rect x="822" y="64" width="58" height="20" rx="3" class="fy"/><text x="829" y="77.5" font-size="11" class="w7 toy">离线最近</text><rect x="222" y="30" width="500" height="12" rx="3" class="ft"/><rect x="472" y="30" width="250" height="12" rx="3" class="fct"/><rect x="340.42" y="30" width="131.58" height="12" rx="3" class="fb" data-pt="1"/><line x1="472" y1="20" x2="472" y2="52" class="sk" stroke-width="2.5"/><circle cx="340.42" cy="36" r="8" class="fcard sb" stroke-width="3" data-pt="1"/><text x="340.42" y="20" font-size="12" class="w7 tb" text-anchor="middle" data-v="96">96</text><text x="472" y="67" font-size="12" class="w7" text-anchor="middle" data-v="92">线 92</text><text x="722" y="20" font-size="11.5" class="tc w7" text-anchor="end">过线 →</text><line x1="0" y1="84" x2="880" y2="84" class="sr" stroke-width="1"/><text x="0" y="118" font-size="14" class="w7">榆木的总价</text><text x="0" y="138" font-size="12" class="t3">到栖川的价就不选它</text><text x="880" y="122" font-size="20" class="w9 tight" text-anchor="end" data-v="110">还差 110<tspan class="w5" font-size="13"> 元</tspan></text><text x="880" y="142" font-size="12" class="t3" text-anchor="end">余量 4.7%</text><rect x="222" y="114" width="500" height="12" rx="3" class="ft"/><rect x="472" y="114" width="250" height="12" rx="3" class="fct"/><rect x="340.42" y="114" width="131.58" height="12" rx="3" class="fb" data-pt="1"/><line x1="472" y1="104" x2="472" y2="136" class="sk" stroke-width="2.5"/><circle cx="340.42" cy="120" r="8" class="fcard sb" stroke-width="3" data-pt="1"/><text x="340.42" y="104" font-size="12" class="w7 tb" text-anchor="middle" data-v="2240">2,240</text><text x="472" y="151" font-size="12" class="w7" text-anchor="middle" data-v="2350">线 2,350</text><line x1="0" y1="168" x2="880" y2="168" class="sr" stroke-width="1"/><text x="0" y="202" font-size="14" class="w7">到出货的余量</text><text x="0" y="222" font-size="12" class="t3">用完就赶不上渠道要货</text><text x="880" y="206" font-size="20" class="w9 tight" text-anchor="end" data-v="8">还差 8<tspan class="w5" font-size="13"> 天</tspan></text><text x="880" y="226" font-size="12" class="t3" text-anchor="end">余量 6.2%</text><rect x="222" y="198" width="500" height="12" rx="3" class="ft"/><rect x="472" y="198" width="250" height="12" rx="3" class="fct"/><rect x="340.42" y="198" width="131.58" height="12" rx="3" class="fb" data-pt="1"/><line x1="472" y1="188" x2="472" y2="220" class="sk" stroke-width="2.5"/><circle cx="340.42" cy="204" r="8" class="fcard sb" stroke-width="3" data-pt="1"/><text x="340.42" y="188" font-size="12" class="w7 tb" text-anchor="middle" data-v="8">8</text><text x="472" y="235" font-size="12" class="w7" text-anchor="middle" data-v="0">线 0</text><line x1="0" y1="252" x2="880" y2="252" class="sr" stroke-width="1"/><text x="0" y="286" font-size="14" class="w7">电芯价</text><text x="0" y="306" font-size="12" class="t3">书面报价高于它就改谈栖川</text><text x="880" y="290" font-size="20" class="w9 tight" text-anchor="end" data-v="110">还差 110<tspan class="w5" font-size="13"> 元</tspan></text><text x="880" y="310" font-size="12" class="t3" text-anchor="end">余量 8.5%</text><rect x="222" y="282" width="500" height="12" rx="3" class="ft"/><rect x="472" y="282" width="250" height="12" rx="3" class="fct"/><rect x="340.42" y="282" width="131.58" height="12" rx="3" class="fb" data-pt="1"/><line x1="472" y1="272" x2="472" y2="304" class="sk" stroke-width="2.5"/><circle cx="340.42" cy="288" r="8" class="fcard sb" stroke-width="3" data-pt="1"/><text x="340.42" y="272" font-size="12" class="w7 tb" text-anchor="middle" data-v="1180">1,180</text><text x="472" y="319" font-size="12" class="w7" text-anchor="middle" data-v="1290">线 1,290</text><line x1="0" y1="336" x2="880" y2="336" class="sr" stroke-width="1"/></svg>

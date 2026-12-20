@@ -1,0 +1,83 @@
+<svg class="rb-svg" viewBox="0 0 880 226" width="880" height="226" role="img" aria-label="离渠道要货还有 130 天,最紧的一段只有 18 天。节点按真实日期摆,线段长短就是时间长短。最后一个节点到期限之间的黄色是余量。" data-pts="6" xmlns="http://www.w3.org/2000/svg"><style>/* ── 1 tokens ─────────────────────────────────────────────────────────── */
+:root{
+  /* 纸和墨 */
+  --rb-paper:#FAFAF7; --rb-paper-2:#F1F1EC; --rb-card:#FFFFFF;
+  --rb-ink:#0D0E12; --rb-ink-2:#3A3C46; --rb-ink-3:#676975;
+  --rb-rule:#DDDDD5; --rb-mute:#C4C5CC; --rb-track:#E9E9E3;
+  /* 三种专色 + 叠出来的一种 */
+  --rb-blue:#2443FF;   --rb-blue-ink:#1F3BE6;   --rb-on-blue:#FFFFFF;
+  --rb-coral:#FF5436;  --rb-coral-ink:#C92A14;  --rb-on-coral:#0D0E12;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#566500;     --rb-on-hi:#0D0E12;
+  --rb-violet:#6B35E8; --rb-violet-ink:#6130D6; --rb-on-violet:#FFFFFF;
+  /* 淡一档:同一种墨印得薄。浓淡由 --rb-tint 定(口味参数 inkLoad) */
+  --rb-tint-base:.12; --rb-hi-mix:330%;
+  /* 字 */
+  --rb-sans:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --rb-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 可调的量(口味参数) */
+  --rb-air:1;            /* 留白:节距、段距、行距跟着它放大缩小 */
+  --rb-answer-scale:1;   /* 首屏答案句的大小 */
+  --rb-measure:34em;     /* 正文一行多少个字 */
+  --rb-body:17px;        /* 正文字号 */
+  --rb-pace:1;           /* 过渡动画的快慢,0 = 不动 */
+  --rb-tint-k:1;         /* 淡色底的浓淡,乘在每种墨的淡一档上 */
+  --rb-note-w:292px; --rb-col-gap:52px; --rb-rail-w:150px;
+  --rb-r:4px; --rb-r-lg:10px;
+  color-scheme:light;
+}
+/* 深色:深色纸上印浅色的墨,每个值单独定,不是反相 */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --rb-paper:#0C0D11; --rb-paper-2:#121318; --rb-card:#17181F;
+  --rb-ink:#F3F3EE; --rb-ink-2:#BEBFC9; --rb-ink-3:#9193A0;
+  --rb-rule:#2B2D38; --rb-mute:#4A4C59; --rb-track:#22232C;
+  --rb-blue:#7088FF;   --rb-blue-ink:#8FA2FF;   --rb-on-blue:#0C0D11;
+  --rb-coral:#FF6A4D;  --rb-coral-ink:#FF8B72;  --rb-on-coral:#0C0D11;
+  --rb-hi:#DFFF4F;     --rb-hi-ink:#DFFF4F;     --rb-on-hi:#0C0D11;
+  --rb-violet:#A98BFF; --rb-violet-ink:#B9A1FF; --rb-on-violet:#0C0D11;
+  --rb-tint-base:.2; --rb-hi-mix:80%;
+  color-scheme:dark;
+}
+/* 由上面推出来的量。写在 :root 和 .rb-scope 两处:口味实验室的两张小样各自带一份参数,要各算各的 */
+:root,.rb-scope{
+  --rb-tint:calc(var(--rb-tint-base)*var(--rb-tint-k));
+  --rb-blue-t:color-mix(in srgb,var(--rb-blue) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-coral-t:color-mix(in srgb,var(--rb-coral) calc(var(--rb-tint)*120%),var(--rb-card));
+  --rb-violet-t:color-mix(in srgb,var(--rb-violet) calc(var(--rb-tint)*100%),var(--rb-card));
+  --rb-hi-t:color-mix(in srgb,var(--rb-hi) calc(var(--rb-tint)*var(--rb-hi-mix)),var(--rb-card));
+  --rb-ink-t:color-mix(in srgb,var(--rb-ink) calc(var(--rb-tint)*50%),var(--rb-card));
+  --rb-sec:calc(88px*var(--rb-air)); --rb-gap:calc(22px*var(--rb-air)); --rb-row:calc(15px*var(--rb-air));
+}
+
+/* ── 2 figure classes ─────────────────────────────────────────────────── */
+.rb-svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--rb-sans);font-variant-numeric:tabular-nums}
+.rb-svg text{fill:var(--rb-ink);font-weight:400}
+.rb-svg .t2{fill:var(--rb-ink-2)} .rb-svg .t3{fill:var(--rb-ink-3)}
+.rb-svg .tb{fill:var(--rb-blue-ink)} .rb-svg .tc{fill:var(--rb-coral-ink)} .rb-svg .tv{fill:var(--rb-violet-ink)} .rb-svg .ty{fill:var(--rb-hi-ink)}
+.rb-svg .tp{fill:var(--rb-paper)} .rb-svg .tob{fill:var(--rb-on-blue)} .rb-svg .toc{fill:var(--rb-on-coral)} .rb-svg .toy{fill:var(--rb-on-hi)} .rb-svg .tov{fill:var(--rb-on-violet)}
+.rb-svg .w5{font-weight:500} .rb-svg .w7{font-weight:700} .rb-svg .w9{font-weight:900}
+.rb-svg .mono{font-family:var(--rb-mono)}
+.rb-svg .tight{letter-spacing:-.03em}
+.rb-svg .fk{fill:var(--rb-ink)} .rb-svg .fk2{fill:var(--rb-ink-2)} .rb-svg .fm{fill:var(--rb-mute)} .rb-svg .ft{fill:var(--rb-track)}
+.rb-svg .fp{fill:var(--rb-paper)} .rb-svg .fcard{fill:var(--rb-card)} .rb-svg .fn{fill:none}
+.rb-svg .fb{fill:var(--rb-blue)} .rb-svg .fc{fill:var(--rb-coral)} .rb-svg .fy{fill:var(--rb-hi)} .rb-svg .fv{fill:var(--rb-violet)}
+.rb-svg .fbt{fill:var(--rb-blue-t)} .rb-svg .fct{fill:var(--rb-coral-t)} .rb-svg .fvt{fill:var(--rb-violet-t)} .rb-svg .fyt{fill:var(--rb-hi-t)} .rb-svg .fkt{fill:var(--rb-ink-t)}
+.rb-svg .sk{stroke:var(--rb-ink)} .rb-svg .sk3{stroke:var(--rb-ink-3)} .rb-svg .sm{stroke:var(--rb-mute)} .rb-svg .sr{stroke:var(--rb-rule)} .rb-svg .sp{stroke:var(--rb-paper)} .rb-svg .scard{stroke:var(--rb-card)}
+.rb-svg .sb{stroke:var(--rb-blue)} .rb-svg .sc{stroke:var(--rb-coral)} .rb-svg .sy{stroke:var(--rb-hi)} .rb-svg .sv{stroke:var(--rb-violet)} .rb-svg .sn{stroke:none}
+.rb-svg .rc{stroke-linecap:round;stroke-linejoin:round}
+.rb-svg [data-pt]{transition:opacity calc(.18s*var(--rb-pace,1))}
+/* 单独一个标记(正文、表格、页边注里用):跟着文字基线走 */
+.rb-mk{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none}
+.rb-mk-t{margin-left:.3em;font-weight:700}
+
+</style><title>离渠道要货还有 130 天,最紧的一段只有 18 天</title><line x1="34" y1="118" x2="846" y2="118" class="sm" stroke-width="4"/><line x1="34" y1="118" x2="64.07" y2="118" class="sk" stroke-width="4"/><rect x="797.88" y="109" width="48.12" height="18" rx="2" class="fyt"/><text x="840" y="102" font-size="12" class="w7" text-anchor="end" data-v="8">余量 8 天</text><text x="103.17" y="106" font-size="12" class="t3" text-anchor="middle" data-v="23">23 天</text><text x="298.65" y="106" font-size="12" class="t3" text-anchor="middle" data-v="42">42 天</text><text x="488.12" y="106" font-size="12" class="t3" text-anchor="middle" data-v="21">21 天</text><text x="605.41" y="106" font-size="12" class="w9 tc" text-anchor="middle" data-v="18">18 天</text><line x1="561.27" y1="118" x2="649.54" y2="118" class="sc" stroke-width="4"/><text x="728.71" y="106" font-size="12" class="t3" text-anchor="middle" data-v="23">23 天</text><line x1="34" y1="74" x2="34" y2="106" class="sm" stroke-width="1"/><text x="24" y="48" font-size="14" class="w7">到厂看过</text><text x="24" y="67" font-size="12" class="t3">12 月 16 日</text><circle cx="34" cy="118" r="9" class="fk" data-pt="1"/><line x1="172.34" y1="130" x2="172.34" y2="162" class="sm" stroke-width="1"/><text x="172.34" y="180" font-size="14" class="w7" text-anchor="middle">签意向书</text><text x="172.34" y="199" font-size="12" class="t3" text-anchor="middle">1 月 8 日 · 周见山</text><circle cx="172.34" cy="118" r="9" class="fb" data-pt="1"/><circle cx="172.34" cy="118" r="3.5" class="fcard"/><line x1="424.96" y1="74" x2="424.96" y2="106" class="sm" stroke-width="1"/><text x="424.96" y="48" font-size="14" class="w7" text-anchor="middle">模具第一次试模</text><text x="424.96" y="67" font-size="12" class="t3" text-anchor="middle">2 月 19 日 · 沈砚秋</text><circle cx="424.96" cy="118" r="8" class="fcard sk" stroke-width="2" data-pt="1"/><line x1="551.27" y1="130" x2="551.27" y2="162" class="sm" stroke-width="1"/><text x="551.27" y="180" font-size="14" class="w7" text-anchor="middle">试产 200 台</text><text x="551.27" y="199" font-size="12" class="t3" text-anchor="middle">3 月 12 日 · 何以宁</text><circle cx="551.27" cy="118" r="8" class="fcard sk" stroke-width="2" data-pt="1"/><line x1="659.54" y1="74" x2="659.54" y2="106" class="sm" stroke-width="1"/><text x="659.54" y="48" font-size="14" class="w7" text-anchor="middle">认证拿证</text><text x="659.54" y="67" font-size="12" class="t3" text-anchor="middle">3 月 30 日</text><circle cx="659.54" cy="118" r="9" class="fy" data-pt="1"/><circle cx="659.54" cy="118" r="8.4" class="fn sk" stroke-width="1.2"/><line x1="797.88" y1="130" x2="797.88" y2="162" class="sm" stroke-width="1"/><text x="807.88" y="180" font-size="14" class="w7" text-anchor="end">首批 3,000 台出货</text><text x="807.88" y="199" font-size="12" class="t3" text-anchor="end">4 月 22 日</text><circle cx="797.88" cy="118" r="8" class="fcard sk" stroke-width="2" data-pt="1"/><line x1="64.07" y1="92" x2="64.07" y2="144" class="sk" stroke-width="2"/><rect x="26.94" y="147.5" width="74.26" height="20.5" rx="3" class="fk"/><text x="33.94" y="161.5" font-size="11.5" class="w7 tp">今天 12/21</text><line x1="846" y1="78" x2="846" y2="158" class="sc" stroke-width="2" stroke-dasharray="5 4"/><text x="846" y="70" font-size="12" class="w7 tc" text-anchor="end">渠道要货 4 月 30 日</text></svg>

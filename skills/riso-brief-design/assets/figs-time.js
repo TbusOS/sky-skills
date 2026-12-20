@@ -1,0 +1,141 @@
+/* riso-brief-design · figs-time.js — 时间:哪一段最紧、谁同时压着几件事、会上的时间花在哪。
+ * 三种:milestones 一条线上的节点 · lanes 谁在什么时候做什么 · agenda 会上的时间花在哪
+ */
+(function (R) {
+  'use strict';
+  function day(s) { var p = String(s).split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5); }
+  function md(s) { var p = String(s).split('-'); return +p[1] + ' 月 ' + +p[2] + ' 日'; }
+  function mdS(s) { var p = String(s).split('-'); return +p[1] + '/' + +p[2]; }
+  function iso(d) { return new Date(d * 864e5).toISOString().slice(0, 10); }
+
+  // ── milestones:节点按真实日期摆在一条线上,所以哪一段短一眼看得出;每段写天数,最短的一段印珊瑚 ──
+  // spec: { today, deadline?:{date,label}, items:[{date, name, status:'done|doing|todo|risk', who?}] }
+  R.def('milestones', { zh: '一条线上的节点', en: 'Milestones to scale', cat: 'time' }, function (s, c) {
+    var it = s.items.map(function (i) { return { name: i.name, date: i.date, d: day(i.date), status: i.status || 'todo', who: i.who }; }).sort(function (a, b) { return a.d - b.d; });
+    var today = s.today ? day(s.today) : null, dl = s.deadline ? day(s.deadline.date) : null, segs = [];
+    for (var k = 1; k < it.length; k++) segs.push({ from: it[k - 1].name, to: it[k].name, days: it[k].d - it[k - 1].d, i: k });
+    var future = segs.filter(function (g) { return today == null || it[g.i].d > today; }), tight = future.slice().sort(function (a, b) { return a.days - b.days; })[0] || null;
+    var next = today == null ? null : it.filter(function (i) { return i.d >= today && i.status !== 'done'; })[0] || null, last = it[it.length - 1];
+    var facts = { n: it.length, done: it.filter(function (i) { return i.status === 'done'; }).length, risk: it.filter(function (i) { return i.status === 'risk'; }).map(function (i) { return i.name; }),
+      next: next ? { name: next.name, date: md(next.date), days: next.d - today } : null, tightest: tight, slackDays: dl != null ? dl - last.d : null, totalDays: last.d - it[0].d, last: { name: last.name, date: md(last.date) },
+      daysLeft: today != null ? (dl != null ? dl : last.d) - today : null };
+    var lo = Math.min(it[0].d, today == null ? it[0].d : today), hi = Math.max(last.d, dl == null ? last.d : dl), h;
+    function node(x, y, i) {
+      if (i.status === 'done') c.ci(x, y, 9, 'fk', { pt: 1 });
+      else if (i.status === 'doing') { c.ci(x, y, 9, 'fb', { pt: 1 }); c.ci(x, y, 3.5, 'fcard'); }
+      else if (i.status === 'risk') { c.ci(x, y, 9, 'fy', { pt: 1 }); c.ci(x, y, 8.4, 'fn sk', { sw: 1.2 }); }
+      else c.ci(x, y, 8, 'fcard sk', { sw: 2, pt: 1 });
+    }
+    if (!c.narrow) {
+      var x0 = 34, x1 = c.W - 34, X = function (d) { return x0 + (d - lo) / (hi - lo) * (x1 - x0); }, y = 118, lw = 4 * c.wt;
+      c.l(x0, y, x1, y, 'sm', lw, { });
+      if (today != null && today > lo) c.l(x0, y, X(Math.min(today, hi)), y, 'sk', lw);
+      var lastUp = (it.length - 1) % 2 === 0;
+      if (dl != null && dl > last.d) { c.r(X(last.d), y - 9, X(dl) - X(last.d), 18, 'fyt', { r: 2 }); c.t(X(dl) - 6, lastUp ? y + 28 : y - 16, '余量 ' + (dl - last.d) + ' 天', { size: 12, cls: 'w7', a: 'end', v: dl - last.d }); }
+      segs.forEach(function (g) { var xa = X(it[g.i - 1].d), xb = X(it[g.i].d), hot = g === tight; if (xb - xa > 34) c.t((xa + xb) / 2, y - 12, g.days + ' 天', { size: 12, cls: hot ? 'w9 tc' : 't3', a: 'middle', v: g.days }); if (hot) c.l(xa + 10, y, xb - 10, y, 'sc', lw); });
+      it.forEach(function (i, k) {
+        var x = X(i.d), up = k % 2 === 0, a = x < 110 ? 'start' : x > c.W - 110 ? 'end' : 'middle', tx = a === 'start' ? x - 10 : a === 'end' ? x + 10 : x, ls = c.wrap(i.name, c.fs + 1, 150, true);
+        if (up) { c.l(x, y - 44, x, y - 12, 'sm', 1); ls.forEach(function (t, j) { c.t(tx, y - 70 - (ls.length - 1 - j) * 19, t, { size: c.fs + 1, cls: 'w7', a: a }); }); c.t(tx, y - 51, md(i.date) + (i.who ? ' · ' + i.who : ''), { size: 12, cls: 't3', a: a }); }
+        else { c.l(x, y + 12, x, y + 44, 'sm', 1); ls.forEach(function (t, j) { c.t(tx, y + 62 + j * 19, t, { size: c.fs + 1, cls: 'w7', a: a }); }); c.t(tx, y + 62 + ls.length * 19, md(i.date) + (i.who ? ' · ' + i.who : ''), { size: 12, cls: 't3', a: a }); }
+        node(x, y, i);
+      });
+      if (today != null) { var xt = X(today); c.l(xt, y - 26, xt, y + 26, 'sk', 2); c.tag(xt, y + 46, '今天 ' + mdS(s.today), 'fk', 'tp', { a: xt > c.W - 80 ? 'end' : xt < 60 ? 'start' : 'middle', size: 11.5 }); }
+      if (dl != null) { var xd = X(dl); c.l(xd, y - 40, xd, y + 40, 'sc', 2, { dash: '5 4' }); c.t(xd, lastUp ? y + 56 : y - 48, (s.deadline.label || '期限') + ' ' + md(s.deadline.date), { size: 12, cls: 'w7 tc', a: 'end' }); }
+      h = y + 108;
+    } else {
+      var xl = 12, yy = 14, lw2 = 4 * c.wt, ys = [];
+      it.forEach(function (i, k) { if (k) yy += Math.max(58, Math.min(112, (i.d - it[k - 1].d) * 2.2)); ys.push(yy); });
+      var yEnd = ys[ys.length - 1], yDl = dl != null && dl > last.d ? yEnd + Math.max(46, Math.min(90, (dl - last.d) * 2.2)) : yEnd;
+      c.l(xl, ys[0], xl, yDl, 'sm', lw2);
+      var Yof = function (d) { for (var q = 1; q < it.length; q++) if (d <= it[q].d) return ys[q - 1] + (ys[q] - ys[q - 1]) * (d - it[q - 1].d) / Math.max(1, it[q].d - it[q - 1].d); return yEnd; };
+      if (today != null && today > it[0].d) c.l(xl, ys[0], xl, Yof(today), 'sk', lw2);
+      segs.forEach(function (g) { var ya = ys[g.i - 1], yb = ys[g.i], hot = g === tight; if (hot) c.l(xl, ya + 10, xl, yb - 10, 'sc', lw2); c.t(c.W, (ya + yb) / 2 + 4, g.days + ' 天', { size: 12, cls: hot ? 'w9 tc' : 't3', a: 'end', v: g.days }); });
+      it.forEach(function (i, k) { node(xl, ys[k], i); c.t(xl + 20, ys[k] + 1, i.name, { size: c.fs + 1, cls: 'w7' }); c.t(xl + 20, ys[k] + 20, md(i.date) + (i.who ? ' · ' + i.who : ''), { size: 12, cls: 't3' }); });
+      if (today != null && today >= it[0].d && today <= last.d) { var yt = Yof(today); c.l(xl - 10, yt, xl + 10, yt, 'sk', 2); c.tag(c.W, yt - 8, '今天 ' + mdS(s.today), 'fk', 'tp', { a: 'end', size: 11 }); }
+      if (yDl > yEnd) { c.r(xl - 7, yEnd + 10, 14, yDl - yEnd - 10, 'fyt', { r: 2 }); c.l(xl - 10, yDl, xl + 10, yDl, 'sc', 2); c.t(xl + 20, yDl + 4, (s.deadline.label || '期限') + ' ' + md(s.deadline.date), { size: 12, cls: 'w7 tc' }); c.t(c.W, (yEnd + yDl) / 2 + 6, '余量 ' + (dl - last.d) + ' 天', { size: 12, cls: 'w7', a: 'end', v: dl - last.d }); }
+      h = yDl + 30;
+    }
+    return { h: h, facts: facts, pts: it.length };
+  });
+
+  // ── lanes:一人一行,事情是一条横条。同一个人同时压着两条,或者有一条没人领,都直接看得见 ──
+  // spec: { today?, lanes:[{who, tasks:[{name, start, end, status?:'done|doing|todo'}]}] }   who 留空 = 没人领
+  R.def('lanes', { zh: '谁在什么时候做什么', en: 'Who is on what, when', cat: 'time' }, function (s, c) {
+    var lo = Infinity, hi = -Infinity, nT = 0;
+    var lanes = s.lanes.map(function (l) {
+      var ts = l.tasks.map(function (t) { var a = day(t.start), b = day(t.end); lo = Math.min(lo, a); hi = Math.max(hi, b); nT++; return { name: t.name, a: a, b: b, status: t.status || 'todo', row: 0 }; }).sort(function (p, q) { return p.a - q.a; });
+      var ends = [];
+      ts.forEach(function (t) { var r = 0; while (ends[r] != null && ends[r] >= t.a) r++; t.row = r; ends[r] = t.b; });
+      return { who: l.who || null, tasks: ts, rows: Math.max(1, ends.length) };
+    });
+    var today = s.today ? day(s.today) : null, owned = lanes.filter(function (l) { return l.who; }), busiest = owned.slice().sort(function (a, b) { return b.rows - a.rows || b.tasks.length - a.tasks.length; })[0] || null;
+    var unowned = lanes.filter(function (l) { return !l.who; }).reduce(function (a, l) { return a + l.tasks.length; }, 0);
+    var facts = { n: nT, people: owned.length, unowned: unowned, unownedNames: [].concat.apply([], lanes.filter(function (l) { return !l.who; }).map(function (l) { return l.tasks.map(function (t) { return t.name; }); })),
+      busiest: busiest ? { who: busiest.who, atOnce: busiest.rows, n: busiest.tasks.length } : null, overloaded: owned.filter(function (l) { return l.rows > 1; }).map(function (l) { return l.who; }), days: hi - lo, start: md(iso(lo)), end: md(iso(hi)) };
+    var lw = c.narrow ? 0 : 112, x0 = lw + 4, x1 = c.W - 4, X = function (d) { return x0 + (d - lo) / (hi - lo || 1) * (x1 - x0); }, top = 30, bh = 22 * c.wt, sub = c.narrow ? 46 : 34, y = top;
+    // 刻度:每周一条细线,月初写月份
+    for (var d = lo; d <= hi; d++) { var dt = new Date(d * 864e5), first = dt.getUTCDate() === 1; if (dt.getUTCDay() === 1 || first) c.l(X(d), top - 6, X(d), top, first ? 'sk' : 'sm', 1); }
+    c.t(x0, 16, md(iso(lo)), { size: 12, cls: 't3' }); c.t(x1, 16, md(iso(hi)), { size: 12, cls: 't3', a: 'end' });
+    var ylines = [];
+    lanes.forEach(function (l, i) {
+      var lh = (c.narrow ? 30 : 12) + l.rows * sub, none = !l.who, over = l.rows > 1 && !none;
+      c.l(0, y, c.W, y, i === 0 ? 'sk' : 'sr', i === 0 ? 1.5 : 1); ylines.push(y);
+      if (none) c.r(0, y + 1, c.W, lh - 1, 'fyt');
+      var ny = c.narrow ? y + 22 : y + 6 + sub / 2 + 5;
+      c.t(none && !c.narrow ? 6 : none ? 6 : 0, ny, l.who || '没人领', { size: c.fs + 1, cls: 'w7' });
+      if (over) c.tag(c.narrow ? c.tw(l.who, c.fs + 1, true) + 8 : 0, c.narrow ? ny : ny + 22, '同时 ' + l.rows + ' 件', 'fc', 'toc', { size: 11 });
+      l.tasks.forEach(function (t) {
+        var xa = X(t.a), xb = Math.max(xa + 8, X(t.b)), by = y + (c.narrow ? 30 : 6) + t.row * sub + (sub - bh) / 2 - (c.narrow ? 4 : 0), w = xb - xa;
+        if (none) { c.r(xa, by, w, bh, 'fy', { r: 3, pt: 1 }); c.r(xa + .5, by + .5, w - 1, bh - 1, 'fn sk', { r: 2.6, sw: 1 }); }
+        else if (t.status === 'done') c.r(xa, by, w, bh, 'fk', { r: 3, pt: 1 });
+        else if (t.status === 'doing') c.r(xa, by, w, bh, 'fb', { r: 3, pt: 1 });
+        else c.r(xa + .75, by + .75, w - 1.5, bh - 1.5, 'fcard sk', { r: 2.5, sw: 1.5, pt: 1 });
+        var tw = c.tw(t.name, 12, true), inside = tw + 14 < w, tcl = none ? 'toy' : t.status === 'done' ? 'tp' : t.status === 'doing' ? 'tob' : '';
+        if (inside) c.t(xa + 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w7 ' + tcl });
+        else if (c.narrow) c.t(Math.min(xa, c.W - tw), by + bh + 13, t.name, { size: 11.5, cls: 'w5' });
+        else if (xb + 8 + tw < c.W) c.t(xb + 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w5' });
+        else c.t(xa - 7, by + bh / 2 + 4.3, t.name, { size: 12, cls: 'w5', a: 'end' });
+      });
+      y += lh;
+    });
+    c.l(0, y, c.W, y, 'sr', 1);
+    var hh = y + 2;
+    if (today != null && today >= lo && today <= hi) { var xt = X(today); c.l(xt, top - 8, xt, y + 8, 'sk', 1.5, { dash: '3 3' }); c.tag(xt, y + 28, '今天 ' + mdS(s.today), 'fk', 'tp', { a: xt > c.W - 50 ? 'end' : xt < 50 ? 'start' : 'middle', size: 11 }); hh = y + 36; }
+    return { h: hh, facts: facts, pts: nT };
+  });
+
+  // ── agenda:会一共开了多久,每个议题占一段;段的颜色是它最后有没有结论 ──
+  // spec: { unit?:'分钟', items:[{name, minutes, outcome:'agree|lean|split|open'}] }
+  R.def('agenda', { zh: '会上的时间花在哪', en: 'Where the meeting went', cat: 'time' }, function (s, c) {
+    var M = R.MARKS, it = s.items, total = it.reduce(function (a, i) { return a + i.minutes; }, 0), longest = it.slice().sort(function (a, b) { return b.minutes - a.minutes; })[0];
+    var un = it.filter(function (i) { return i.outcome === 'split' || i.outcome === 'open'; }), unM = un.reduce(function (a, i) { return a + i.minutes; }, 0);
+    var facts = { total: total, n: it.length, longest: { name: longest.name, minutes: longest.minutes, outcome: longest.outcome, outcomeZh: M[longest.outcome].zh, pct: Math.round(longest.minutes / total * 100) },
+      unresolved: unM, unresolvedPct: Math.round(unM / total * 100), unresolvedN: un.length, resolvedN: it.length - un.length, longestUnresolved: longest.outcome === 'split' || longest.outcome === 'open' };
+    var bh = (c.narrow ? 30 : 40) * c.wt, gap = 3, usable = c.W - gap * (it.length - 1), x = 0, by = 26;
+    function seg(xx, yy, w, hh, o, pt) {
+      if (o === 'agree') c.r(xx, yy, w, hh, 'fv', { r: 3, pt: pt });
+      else if (o === 'lean') { c.r(xx, yy, w, hh, 'fvt', { r: 3, pt: pt }); c.r(xx + .75, yy + .75, w - 1.5, hh - 1.5, 'fn sv', { r: 2.5, sw: 1.5 }); }
+      else if (o === 'split') { c.r(xx, yy, w / 2, hh, 'fb', { r: 3, pt: pt }); c.r(xx + w / 2, yy, w / 2, hh, 'fc', { r: 3 }); }
+      else { c.r(xx, yy, w, hh, 'fy', { r: 3, pt: pt }); c.r(xx + .5, yy + .5, w - 1, hh - 1, 'fn sk', { r: 2.6, sw: 1 }); }
+    }
+    c.t(0, 14, '开始', { size: 12, cls: 't3' }); c.t(c.W, 14, '共 ' + total + ' ' + (s.unit || '分钟'), { size: 12, cls: 'w7', a: 'end', v: total });
+    it.forEach(function (i, k) { var w = Math.max(8, usable * i.minutes / total); seg(x, by, w, bh, i.outcome, 1); if (w > 30) c.t(x + (i.outcome === 'split' ? w / 4 : w / 2), by + bh / 2 + 4.5, String(k + 1), { size: 12.5, cls: 'w9 ' + (i.outcome === 'agree' ? 'tov' : i.outcome === 'open' ? 'toy' : i.outcome === 'lean' ? 'tv' : 'tob'), a: 'middle' }); x += w + gap; });
+    var y = by + bh + 18, rh = c.narrow ? 52 : 40, vmax = longest.minutes;
+    it.forEach(function (i, k) {
+      var yy = y + k * rh, soft = i.outcome === 'split' || i.outcome === 'open', big = i === longest;
+      c.l(0, yy, c.W, yy, 'sr', 1);
+      c.t(0, yy + (c.narrow ? 23 : 25), String(k + 1), { size: 12, cls: 't3' });
+      c.t(20, yy + (c.narrow ? 23 : 25), i.name, { size: c.fs + 1, cls: big ? 'w7' : 'w5' });
+      if (c.narrow) {
+        c.t(c.W, yy + 23, [[String(i.minutes), 'w9'], ' 分 · ' + M[i.outcome].zh], { size: 12, cls: soft ? 'w7' : 't2', a: 'end', v: i.minutes });
+        seg(20, yy + 32, Math.max(8, (c.W - 20) * i.minutes / vmax), 8 * c.wt, i.outcome, 1);
+      } else {
+        var bx = 300, bw = c.W - bx - 170;
+        seg(bx, yy + 20 - 6 * c.wt, Math.max(8, bw * i.minutes / vmax), 12 * c.wt, i.outcome, 1);
+        c.num(c.W - 96, yy + 26, i.minutes, { size: c.fs + 3, cls: 'w9', a: 'end' }); c.t(c.W - 92, yy + 25, '分', { size: 12, cls: 't3' });
+        c.t(c.W, yy + 25, M[i.outcome].zh, { size: c.fs, cls: soft ? 'w7' : 't2', a: 'end' });
+      }
+    });
+    return { h: y + it.length * rh + 2, facts: facts, pts: it.length * 2 };
+  });
+})(typeof module === 'object' && module.exports ? require('./riso.js') : self.Riso);

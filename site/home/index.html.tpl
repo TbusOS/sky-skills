@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="skills/glass-design/assets/fonts.css">
 <link rel="stylesheet" href="skills/primer-design/assets/fonts.css">
 <link rel="stylesheet" href="skills/graphite-design/assets/fonts.css">
-<link rel="stylesheet" href="skills/overprint-design/assets/fonts.css">
+<link rel="stylesheet" href="skills/riso-brief-design/assets/fonts.css">
 <link rel="stylesheet" href="skills/atelier-design/assets/fonts.css">
 <script>(function(){var h=document.documentElement,l='en';h.classList.add('js');try{var s=localStorage.getItem('sky-lang');l=(s==='zh'||s==='en')?s:((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');}catch(e){}h.setAttribute('data-lang',l);h.lang=l==='zh'?'zh-CN':'en';})();</script>
 <style>
@@ -140,7 +140,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 .vt[data-v="primer"]    { --vbg: #fdfaf3; --vink: #243244; --vacc: #7a5cd6; --vfont: "Fredoka", "Nunito", sans-serif; border: 2.5px solid #243244; }
 .vt[data-v="relief"]    { --vbg: #efe3cd; --vink: #4a4036; --vacc: #ef7a1e; --vfont: "Inter", sans-serif; box-shadow: inset 3px 3px 6px #c9b58f, inset -3px -3px 6px #fffaf0, 0 10px 30px -18px rgba(0,0,0,.8); }
 .vt[data-v="graphite"]  { --vbg: #f6efe2; --vink: #39332c; --vacc: #e2772c; --vfont: "LXGW WenKai GB Screen", "Kaiti SC", cursive; border: 1.6px solid #39332c; border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px; }
-.vt[data-v="overprint"] { --vbg: #f3efe6; --vink: #1d1b22; --vacc: linear-gradient(90deg, #1f4fd8 0 42%, #6a3391 42% 58%, #f2553d 58%); --vfont: "Noto Sans SC", "PingFang SC", sans-serif; border: 1.5px solid #1d1b22; border-radius: 0; }
+.vt[data-v="riso-brief"] { --vbg: #fafaf7; --vink: #0d0e12; --vacc: linear-gradient(90deg, #2443ff 0 46%, #ff5436 46% 74%, #dfff4f 74%); --vfont: "Noto Sans SC", "PingFang SC", sans-serif; --vr: 4px; }
 .vt[data-v="atelier"] .vt-btn, .vt[data-v="glass"] .vt-btn { box-shadow: 0 0 10px rgba(255,255,255,.35); }
 
 /* stats band */
@@ -680,7 +680,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       <a href="demos/lectern-design/diagrams.html"><span class="lang-en">lectern board pack</span><span class="lang-zh">lectern board pack</span></a>
       <a href="demos/relief-design/diagrams.html"><span class="lang-en">relief figure index</span><span class="lang-zh">relief 框图索引</span></a>
       <a href="demos/graphite-design/diagrams.html"><span class="lang-en">graphite gallery · 37 figures</span><span class="lang-zh">graphite 图例库 · 37 张</span></a>
-      <a href="demos/overprint-design/diagrams.html"><span class="lang-en">overprint figure gallery</span><span class="lang-zh">overprint 图例库</span></a>
+      <a href="demos/riso-brief-design/diagrams.html"><span class="lang-en">riso-brief figure gallery</span><span class="lang-zh">riso-brief 图例库</span></a>
       <a href="demos/anthropic-design/hardware.html"><span class="lang-en">hardware data path</span><span class="lang-zh">硬件数据通路</span></a>
       <a href="demos/anthropic-design/bringup.html"><span class="lang-en">panel bring-up</span><span class="lang-zh">屏的点亮</span></a>
       <a href="demos/anthropic-design/packaging.html"><span class="lang-en">chip assembly</span><span class="lang-zh">芯片装配</span></a>
@@ -779,7 +779,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       <div>
         <h2><span class="lang-en">Rendered in the anthropic palette.</span><span class="lang-zh">本页用的是 anthropic 配色。</span></h2>
         <p style="margin:10px 0 0;"><span class="lang-en">The same repo, told in the other voices:</span><span class="lang-zh">同一个仓库,用其他风格讲一遍:</span></p>
-        <div class="f-voices"><a href="demos/apple-design/index.html">apple</a><a href="demos/ember-design/index.html">ember</a><a href="demos/sage-design/index.html">sage</a><a href="demos/glass-design/index.html">glass</a><a href="demos/eclat-design/index.html">eclat</a><a href="demos/lectern-design/index.html">lectern</a><a href="demos/atelier-design/index.html">atelier</a><a href="demos/primer-design/index.html">primer</a><a href="demos/relief-design/index.html">relief</a><a href="demos/graphite-design/index.html">graphite</a><a href="demos/overprint-design/index.html">overprint</a><a href="demos/anthropic-design/index.html">anthropic (earlier)</a></div>
+        <div class="f-voices"><a href="demos/apple-design/index.html">apple</a><a href="demos/ember-design/index.html">ember</a><a href="demos/sage-design/index.html">sage</a><a href="demos/glass-design/index.html">glass</a><a href="demos/eclat-design/index.html">eclat</a><a href="demos/lectern-design/index.html">lectern</a><a href="demos/atelier-design/index.html">atelier</a><a href="demos/primer-design/index.html">primer</a><a href="demos/relief-design/index.html">relief</a><a href="demos/graphite-design/index.html">graphite</a><a href="demos/riso-brief-design/index.html">riso-brief</a><a href="demos/anthropic-design/index.html">anthropic (earlier)</a></div>
       </div>
       <a class="btn btn--hot" href="https://github.com/TbusOS/sky-skills">★ <span class="lang-en">Star on GitHub</span><span class="lang-zh">在 GitHub 上加星</span></a>
     </div>
@@ -864,8 +864,8 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       s: { bg: '#efe3cd', surf: '#efe3cd', ink: '#4a4036', mut: '#5f5243', acc: '#ef7a1e', accInk: '#9d3f0d', btn: '#ef7a1e', btnInk: '#3a1e06', fd: '"Inter", sans-serif', fb: '"Inter", sans-serif', r: '18px', line: 'rgba(74,64,54,.12)' } },
     { k: 'graphite', en: 'Graphite pencil on warm paper, a few coloured pencils, hand lettering, drawn stroke by stroke.', zh: '暖纸上的石墨线、几支彩铅、手写批注,一笔一笔画出来。', font: 'LXGW WenKai + Lora', pal: ['#f6efe2', '#39332c', '#e2772c', '#3d6db5', '#4c9a5b'],
       s: { bg: '#f6efe2', surf: '#fbf7ee', ink: '#1e1a15', mut: '#574e43', acc: '#e2772c', accInk: '#933d12', btn: '#e2772c', btnInk: '#1e1a15', fd: '"LXGW WenKai GB Screen", "Kaiti SC", cursive', fb: '"Lora", "Noto Serif SC", Georgia, serif', r: '14px', line: 'rgba(57,51,44,.35)' } },
-    { k: 'overprint', en: 'Summary pages in three inks: black for facts, indigo for our side, vermilion for theirs, purple where both agree.', zh: '三色套印的总结页:墨印事实,靛印我方,朱印对方,两色叠出的紫是两边都认的。', font: 'Noto Sans SC + Noto Serif SC', pal: ['#f3efe6', '#1d1b22', '#1f4fd8', '#f2553d', '#6a3391'],
-      s: { bg: '#f3efe6', surf: '#f9f6ef', ink: '#1d1b22', mut: '#55525c', acc: '#1f4fd8', accInk: '#1f4fd8', btn: '#1f4fd8', btnInk: '#f3efe6', fd: '"Noto Sans SC", "PingFang SC", sans-serif', fb: '"Noto Serif SC", "Songti SC", serif', r: '0px', line: '#cbc4b4' } }
+    { k: 'riso-brief', en: 'Summary pages, grey by default: cobalt for our side, coral for theirs, highlighter under what still waits for a decision, violet where both agree.', zh: '默认是灰的总结页:钴蓝是我方,珊瑚是对方,荧光黄垫在还等人定的事下面,紫是两边都认的。', font: 'Noto Sans SC + IBM Plex Mono', pal: ['#fafaf7', '#0d0e12', '#2443ff', '#ff5436', '#dfff4f', '#6b35e8'],
+      s: { bg: '#fafaf7', surf: '#ffffff', ink: '#0d0e12', mut: '#3a3c46', acc: '#2443ff', accInk: '#1f3be6', btn: '#2443ff', btnInk: '#ffffff', fd: '"Noto Sans SC", "PingFang SC", sans-serif', fb: '"Noto Sans SC", "PingFang SC", sans-serif', r: '4px', line: '#ddddd5' } }
   ];
 
   // ── hero: request → prism → twelve voices → judge ──
@@ -873,7 +873,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
     var stage = document.getElementById('stage'), tiles = document.getElementById('tiles');
     var svg = document.getElementById('beams'), prism = document.getElementById('prism');
     var reqText = document.getElementById('req-text'), scan = document.getElementById('scan');
-    var order = ['apple', 'anthropic', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief', 'graphite', 'overprint'];
+    var order = ['apple', 'anthropic', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief', 'graphite', 'riso-brief'];
     var tileEls = {};
     order.forEach(function (k) {
       var w = document.createElement('div'); w.className = 'vt-wrap';
@@ -1012,7 +1012,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       primer: [['demos/primer-design/index.html', 'Demo', 'Demo'], ['skills/primer-design/references/canonical/concept.html', 'Index explainer', '索引图解']],
       relief: [['demos/relief-design/index.html', 'Demo', 'Demo'], ['skills/relief-design/references/canonical/hardware.html', 'Hardware set', '硬件图'], ['skills/relief-design/references/canonical/diagram.html', 'Diagram shapes', '框图形状']],
       graphite: [['demos/graphite-design/index.html', 'Skill page', '介绍页'], ['demos/graphite-design/diagrams.html', 'Figure gallery', '图例库'], ['demos/graphite-design/reel.html', 'Sample reel', '短片样片']],
-      overprint: [['demos/overprint-design/index.html', 'Skill page', '介绍页'], ['demos/overprint-design/diagrams.html', 'Figure gallery', '图例库'], ['demos/overprint-design/supplier-compare.html', 'Supplier comparison', '三家供应商对比'], ['demos/overprint-design/meeting-minutes.html', 'Meeting minutes', '会议纪要']]
+      'riso-brief': [['demos/riso-brief-design/index.html', 'Skill page', '介绍页'], ['demos/riso-brief-design/diagrams.html', 'Figure gallery', '图例库'], ['demos/riso-brief-design/supplier-compare.html', 'Supplier comparison', '多家供应商对比'], ['demos/riso-brief-design/meeting-minutes.html', 'Meeting minutes', '会议纪要'], ['demos/riso-brief-design/stage-report.html', 'Stage report', '阶段汇报']]
     };
     function ab() {
       abTimers.forEach(clearTimeout); abTimers = [];

@@ -25,9 +25,20 @@
 //
 // Usage:
 //   node skills/design-review/scripts/visual-audit.mjs [--ignore-intentional]
-//        [--theme=dark|light] [--lang=en|zh] [--narrow=390,600,768,900 | --no-narrow] <html-path>
+//        [--skill=<name>|none] [--theme=dark|light] [--lang=en|zh]
+//        [--narrow=390,600,768,900 | --no-narrow] <html-path>
 //
 // Flags:
+//   --skill=<name>        Which design style the page belongs to (a key of
+//                         SKILL_SIGNATURES below). Needed only when the page cannot
+//                         be recognised by itself: its path has no
+//                         skills/<name>-design/ and it carries no
+//                         <link href="…/<name>.css">. A page that cannot be
+//                         recognised and is not named is REFUSED (exit 2) — the
+//                         brand-presence and cross-skill checks used to be skipped
+//                         for it without a word. --skill=none says "this page
+//                         belongs to no style": both checks are skipped and the
+//                         run prints that it skipped them.
 //   --ignore-intentional  Suppress contrast warnings for colour pairs explicitly
 //                         documented as brand-intentional in INTENTIONAL_EXCEPTIONS
 //                         (e.g. white on anthropic orange #d97757 is a known 3.12
@@ -39,6 +50,7 @@
 // Requires: playwright  (npm i playwright --no-save, then npx playwright install chromium)
 
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
@@ -98,6 +110,9 @@ if (!args.includes('--no-second-viewport')) {
 // The switch is verified before anything is measured (_lang.mjs); if it did not
 // take, the run stops with exit 4 instead of printing a clean result about the
 // wrong language — same code pixel-gate uses for the same situation.
+// --skill=<name>|none — see the header. Validated further down, once
+// SKILL_SIGNATURES exists.
+const skillArg = (args.find((a) => a.startsWith('--skill=')) || '').split('=')[1] || null;
 const langArg = (args.find((a) => a.startsWith('--lang=')) || '').split('=')[1] || null;
 if (langArg && !LANGS.includes(langArg)) {
   console.error(`visual-audit: --lang=${langArg} is not one of ${LANGS.join('|')}`);
@@ -144,7 +159,7 @@ if (positional.length > 1) {
 }
 const target = positional[0];
 if (!target) {
-  console.error('usage: node visual-audit.mjs [--ignore-intentional] [--theme=dark|light] [--lang=en|zh] <html-path>');
+  console.error('usage: node visual-audit.mjs [--ignore-intentional] [--skill=<name>|none] [--theme=dark|light] [--lang=en|zh] <html-path>');
   process.exit(2);
 }
 
@@ -497,22 +512,35 @@ const SKILL_SIGNATURES = {
     // Lora is graphite's own body face (--g-body), so it is not listed here.
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Space Grotesk', 'Fredoka'],
   },
-  overprint: {
-    name: 'overprint indigo + vermilion',
-    accents: [[31, 79, 216], [242, 85, 61]],   // #1f4fd8 + #f2553d — the two spot inks. Both are
-                                               // listed because the identity is the PAIR (and the
-                                               // purple where they overprint), never one of them.
+  'riso-brief': {
+    name: 'riso-brief cobalt + coral + highlighter',
+    // #2443FF cobalt + #FF5436 coral, plus the dark theme's cobalt #7088FF. The check
+    // also runs under --theme=dark, and dark cobalt sits 102.6 from the light one —
+    // outside the pixel matcher's 55 — so it has to be listed. Dark coral #FF6A4D is
+    // NOT listed: it sits 31.8 from light coral, so the 55 already takes it in, and
+    // listing it would also take in anthropic orange #d97757 (41.4 from it), which
+    // would then count as this style's brand. The highlighter #DFFF4F is not an accent
+    // here: it is a ground colour (the "decide" block), never ink.
+    accents: [[36, 67, 255], [255, 84, 54], [112, 136, 255]],
     threshold: 0.0002,                 // NOT calibrated yet: a floor that only catches "no ink at
                                        // all". Calibrate the way primer's and relief's were (force
                                        // the warn to print, read the top-1440x500 coverage of the
-                                       // two canonicals and both showcase pages, take min/2) once
+                                       // three canonicals and the showcase pages, take min/2) once
                                        // those pages stop changing, and mirror the number into
                                        // sprint-contract.mjs and cross-skill-rules.md §K.
-    // Two sibling accents are OMITTED because overprint's own inks sit inside the
-    // matcher's 22 — distances computed 2026-12-20 from every colour in overprint.css:
-    //   eclat flare #ff5b34   — overprint vermilion #f2553d at 16.9
-    //   graphite line #39332c — overprint dark --op-b-tint #40241f at 21.0
-    // The closest that stays is anthropic orange: dark vermilion #ff8468 sits at 43.6.
+    // One sibling accent is OMITTED because riso-brief's own ink sits inside the
+    // matcher's 22 — distances computed 2026-12-20 from every colour in riso-brief.css
+    // (both themes, and the color-mix() tints at the default --rb-tint .12 / .2):
+    //   eclat flare #ff5b34 — riso-brief coral #FF5436 at 7.3 (dark coral #FF6A4D at 29.2)
+    // The closest that stay: anthropic orange 41.4 (dark coral) · primer violet 45.5
+    // (violet #6B35E8) · relief orange 50.4 (dark coral) · sage green 50.6 (dark
+    // --rb-ink-3) · ember gold 61.3 · apple blue 62.3 · lectern blue 64.8 · atelier
+    // rose 76.0 · glass cyan 109.5.
+    // graphite line #39332c is listed by no sibling and must not be added here either:
+    // dark --rb-rule #2B2D38 sits 19.4 from it (dark tints: --rb-hi-t 11.5, --rb-ink-t
+    // 15.1, --rb-coral-t 23.0). Note the tints are color-mix() values, which Chromium
+    // reports as color(srgb …) — this check's rgb() pattern never reads them; the
+    // solid tokens are what it sees.
     forbiddenColors: [
       { rgb: [217, 119, 87], note: 'anthropic orange #d97757' },
       { rgb: [0, 113, 227], note: 'apple brand blue #0071E3' },
@@ -524,14 +552,16 @@ const SKILL_SIGNATURES = {
       { rgb: [122, 92, 214], note: 'primer violet #7a5cd6' },
       { rgb: [249, 146, 47], note: 'relief orange #f9922f' },
     ],
-    // Noto Sans SC / Noto Serif SC / IBM Plex Mono are overprint's own faces. No script
-    // or hand-lettering face belongs on an overprint page.
+    // Noto Sans SC / IBM Plex Mono are riso-brief's own faces. No serif, script or
+    // hand-lettering face belongs on a riso-brief page.
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
   },
 };
 
 function detectSkill(target, html) {
-  const m = target.match(/skills\/([a-z]+)-design\//);
+  // A style name may carry a hyphen (riso-brief). [a-z0-9-] cannot cross a "/", so
+  // the capture is still exactly one directory name minus its "-design" ending.
+  const m = target.match(/skills\/([a-z][a-z0-9-]*)-design\//);
   if (m && SKILL_SIGNATURES[m[1]]) return m[1];
   // Fallback: look for a <link href=".../<skill>.css"> inside the HTML.
   for (const name of Object.keys(SKILL_SIGNATURES)) {
@@ -546,6 +576,40 @@ function detectSkill(target, html) {
 // anchored at cwd (original behaviour). Callers passing an absolute path
 // don't need to cd into a specific repo root first.
 const root = process.cwd();
+
+// Which style is this page? Settled BEFORE a browser is launched, because the
+// answer can be "nobody knows". Until 2026-12-20 an unrecognised page set
+// skillId to null and the brand-presence and cross-skill checks below were
+// skipped without a line of output — the run still ended in a clean summary,
+// which reads as "brand and smell were looked at". A style whose name the path
+// pattern could not read (riso-brief: the pattern was [a-z]+) went unchecked
+// that way. So: recognised, or named with --skill, or declared --skill=none;
+// anything else is refused.
+const rawHtmlPath = resolve(root, target.replace(/^file:\/\//, ''));
+let rawHtmlReadFailed = false;
+const rawHtml = await readFile(rawHtmlPath, 'utf-8').catch(() => { rawHtmlReadFailed = true; return ''; });
+const SKILL_NAMES = Object.keys(SKILL_SIGNATURES);
+if (skillArg && skillArg !== 'none' && !SKILL_SIGNATURES[skillArg]) {
+  console.error(`visual-audit: --skill=${skillArg} is not one of ${SKILL_NAMES.join('|')}|none`);
+  process.exit(2);
+}
+const skillDeclaredNone = skillArg === 'none';
+const skillId = skillDeclaredNone ? null : (skillArg || detectSkill(target, rawHtml));
+if (!skillId && !skillDeclaredNone) {
+  console.error(`visual-audit: cannot tell which style this page belongs to  (${target})`);
+  console.error('  Its path has no skills/<name>-design/ in it, and the page has no');
+  console.error('  <link href="…/<name>.css"> for any known style.');
+  if (rawHtmlReadFailed) console.error(`  (The file could not be read at ${rawHtmlPath} — is the path right?)`);
+  console.error('  Nothing was audited: the brand-presence and cross-skill checks would have been');
+  console.error('  skipped without a word, and the summary line would still have read as clean.');
+  console.error(`  Name the style:        --skill=<${SKILL_NAMES.join('|')}>`);
+  console.error('  or say it has none:    --skill=none   (those two checks are skipped, and the run says so)');
+  process.exit(2);
+}
+if (skillDeclaredNone) {
+  console.log('  · --skill=none: declared as belonging to no style — brand-presence and cross-skill checks NOT run');
+}
+
 const mime = { '.html':'text/html;charset=utf-8','.css':'text/css;charset=utf-8','.js':'application/javascript','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2' };
 // Fixed by default; VISUAL_AUDIT_PORT lets several runs go side by side.
 const PORT = +(process.env.VISUAL_AUDIT_PORT || 8801);
@@ -566,7 +630,7 @@ if (/^file:\/\//.test(target)) {
   }).listen(PORT);
   url = `http://localhost:${PORT}/${target.replace(/^\/+/, '')}`;
 }
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 // reducedMotion:'reduce' — deterministic rendering. All four light skills'
 // CSS already collapses transitions under this media query; glass.js reads
 // it and renders every animation's terminal state (reveal visible, count-up
@@ -611,13 +675,9 @@ if (themeArg) {
 // reader never sees — wrong in both directions, and silent.
 await revealByScrolling(page, VIEWPORT.height);
 
-// Read the HTML so we can detect the skill, then pass cross-skill-smell
-// data into page.evaluate. The smell check needs to know this skill's
-// forbidden foreign signatures.
-const rawHtml = await readFile(
-  resolve(root, target.replace(/^file:\/\//, '')), 'utf-8'
-).catch(() => '');
-const skillId = detectSkill(target, rawHtml);
+// rawHtml and skillId were settled before launch (see "Which style is this
+// page?"). The smell check inside page.evaluate needs this skill's forbidden
+// foreign signatures.
 const crossSkillData = skillId
   ? {
       skill: skillId,

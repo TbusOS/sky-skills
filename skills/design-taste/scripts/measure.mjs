@@ -94,7 +94,7 @@ function pageScript(dataUrl) {
 export async function measure(files, { browser } = {}) {
   const { chromium } = require('playwright');
   const own = !browser;
-  const b = browser || await chromium.launch();
+  const b = browser || await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   try {
     const page = await b.newPage();
     const out = [];

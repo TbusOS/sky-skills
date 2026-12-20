@@ -183,7 +183,7 @@ async function main() {
   // If target is given, try to infer skill → load its dos-and-donts.
   let skillDosDonts = null;
   if (args.target) {
-    const skillMatch = args.target.match(/skills\/([a-z]+)-design/);
+    const skillMatch = args.target.match(/skills\/([a-z][a-z0-9-]*)-design/);
     if (skillMatch) {
       skillDosDonts = await safeRead(resolve(REPO_ROOT, `skills/${skillMatch[1]}-design/references/dos-and-donts.md`));
     }

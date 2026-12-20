@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: "Independent evaluator for any design-skill output (anthropic-design / apple-design / ember-design / sage-design / glass-design / eclat-design / lectern-design / atelier-design / primer-design / relief-design / graphite-design / overprint-design). TRIGGER when a demo / template / landing page has just been written with one of the 12 design skills and is about to be shipped. Runs the gate chain — structural verify (placeholders, BEM, undefined classes, bilingual toggles), rendered visual-audit (contrast, hero diagram sizing, orphan cards, SVG text, known-bugs), axe-core accessibility conformance (color-contrast and three structural rules blocking), full-page screenshot, opt-in pixel regression vs a committed baseline (--pixel), and LLM taste judgment (solo design-critic or 4 parallel specialists — composition / copy / illustration / brand). Pairs with design-learner to codify every critic miss so the same bug is never caught twice. Inspired by GAN's discriminator: this skill deliberately lives outside the generator skills so the reviewer does not inherit the generator's assumptions."
+description: "Independent evaluator for any design-skill output (anthropic-design / apple-design / ember-design / sage-design / glass-design / eclat-design / lectern-design / atelier-design / primer-design / relief-design / graphite-design / riso-brief-design). TRIGGER when a demo / template / landing page has just been written with one of the 12 design skills and is about to be shipped. Runs the gate chain — structural verify (placeholders, BEM, undefined classes, bilingual toggles), rendered visual-audit (contrast, hero diagram sizing, orphan cards, SVG text, known-bugs), axe-core accessibility conformance (color-contrast and three structural rules blocking), full-page screenshot, opt-in pixel regression vs a committed baseline (--pixel), and LLM taste judgment (solo design-critic or 4 parallel specialists — composition / copy / illustration / brand). Pairs with design-learner to codify every critic miss so the same bug is never caught twice. Inspired by GAN's discriminator: this skill deliberately lives outside the generator skills so the reviewer does not inherit the generator's assumptions."
 last-verified: 2026-04-23
 ---
 
@@ -13,7 +13,7 @@ long-running apps](https://www.anthropic.com/engineering/harness-design-long-run
 and the GAN paradigm:
 
 1. **The agent doing the work praises its own work.** The 12 design skills
-   (apple / anthropic / ember / sage / glass / eclat / lectern / atelier / primer / relief / graphite / overprint)
+   (apple / anthropic / ember / sage / glass / eclat / lectern / atelier / primer / relief / graphite / riso-brief)
    are **generators** — they know the
    style, they can produce HTML, and they will naturally rate their own
    output favourably.
@@ -273,8 +273,11 @@ python3 skills/design-review/scripts/verify.py \
   [--skill=<name>] [--css=<path>]... [--allow-monolingual] <html> [...]
 
 # 2) 视觉检查(Playwright 渲染) · 加 --ignore-intentional 消掉 brand-intentional 噪音
+#    认不出页面属于哪个风格(路径里没有 skills/<名>-design/,也没有 <link href=…/<名>.css>)时
+#    拒绝运行、退出码 2 —— 以前是不出声地跳过品牌色和串风格两项。用 --skill=<名> 指定;
+#    页面确实不属于任何风格就写 --skill=none(两项照旧跳过,但输出里会写明)
 node skills/design-review/scripts/visual-audit.mjs \
-  [--ignore-intentional] <html>
+  [--ignore-intentional] [--skill=<name>|none] <html>
 
 # 3) 可达性检查(axe-core · --strict 让阻断规则真的阻断)
 node skills/design-review/scripts/axe-audit.mjs --strict <html>

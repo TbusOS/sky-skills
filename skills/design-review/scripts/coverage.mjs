@@ -84,11 +84,12 @@ const TARGET = {
   // figures (templates/figures) and four generated showcase pages, so there is
   // no canonical page-type to count. Empty on purpose, not forgotten.
   graphite: [],
-  // overprint draws SUMMARY pages, so its page-types are kinds of summary: one
-  // that compares several suppliers on one ruler, and the minutes of one
-  // meeting. Research / stage / interview summaries reuse the same blocks and
-  // get a canonical when one is written.
-  overprint: ['supplier-compare', 'meeting-minutes'],
+  // riso-brief draws SUMMARY pages, so its page-types are kinds of summary: one
+  // that compares several suppliers, the minutes of one meeting, and a stage
+  // report. Research / interview summaries reuse the same blocks and get a
+  // canonical when one is written. The key is quoted because of the hyphen;
+  // facts.mjs reads quoted and bare keys alike.
+  'riso-brief': ['supplier-compare', 'meeting-minutes', 'stage-report'],
 };
 
 function parseArgs(argv) {

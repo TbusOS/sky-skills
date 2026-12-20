@@ -153,7 +153,7 @@ function across(Core) {
 async function pictures() {
   const { measure, makeTestPicture } = await import('./measure.mjs');
   const { chromium } = require('playwright');
-  const b = await chromium.launch(), dir = mkdtempSync(join(tmpdir(), 'taste-ref-')), res = [];
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}), dir = mkdtempSync(join(tmpdir(), 'taste-ref-')), res = [];
   try {
     const cases = [{ blank: 0.3 }, { blank: 0.55 }, { blank: 0.8, colors: [[62, 95, 122], [168, 100, 58]] }];
     const files = [];

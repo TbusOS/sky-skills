@@ -51,12 +51,12 @@ illustration. Stay in your lane.
 The caller gives you:
 1. `target_path` — HTML file to review
 2. `skill` — one of anthropic / apple / ember / sage / glass / eclat /
-   lectern / atelier / primer / relief / overprint
+   lectern / atelier / primer / relief / riso-brief
 3. `page_type` — one of pricing / landing / docs-home / feature-deep, or the
    skill's own canonical page-types (atelier: dashboard / booking / detail /
    settings / signin · primer: concept / process / compare · relief:
    controls / diagram / hardware / platform / code / debug / struct / git ·
-   overprint: supplier-compare / meeting-minutes)
+   riso-brief: supplier-compare / meeting-minutes / stage-report)
 
 If missing, infer from path. If still ambiguous, stop and say so.
 

@@ -34,6 +34,7 @@
 // Requires: playwright, axe-core (both already in this repo's package.json).
 
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -317,7 +318,7 @@ const keyOf = (v) => `${v.rule}::${v.target}`;
 
 // ── main ──────────────────────────────────────────────────────────────────────
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 const report = [];
 let blocking = 0;
 

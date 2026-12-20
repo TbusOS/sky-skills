@@ -1,0 +1,57 @@
+{
+  "file": "summary",
+  "kind": "周会纪要",
+  "date": "2027-05-06",
+  "status": "建议推迟,等你定",
+  "pageTitle": "5 月 10 日的版本还发不发 · 周会纪要",
+  "description": "这是一页最小的 Riso Brief,照着它改成你自己的。",
+  "title": "5 月 10 日的版本,还按期发吗?",
+  "answer": "建议==推迟一周==,|先修导入崩溃。",
+  "lead": "{=tests} 条用例里失败 {=failed} 条,通过率 {=passRate}%。说好的线是失败不超过 {=maxFailed} 条。失败里有 {=crash[0].n} 条是同一个问题:{=crash[0].name}会崩。**这一条不修,老客户升级以后第一件事就会撞上。**",
+  "meta": [["整理", "林见微,5 月 6 日"], ["依据", "5 月 5 日的测试报告,周会录音"], ["没做", "没有问销售推迟的影响"]],
+  "decide": [
+    {
+      "title": "按期发,还是推迟到 5 月 17 日",
+      "had": "原计划 5 月 10 日发。",
+      "heard": "测试说导入崩溃 5 条里能稳定重现[[测试报告第 2 页|doc]]。开发说修好要三到四天[[周会上口头估的 [00:12:40]|self]]。",
+      "advice": "推迟到 5 月 17 日,只修导入崩溃和断网同步两类。",
+      "short": "推迟 {=delayDays} 天,只修两类问题",
+      "adviser": "林见微",
+      "who": "产品负责人",
+      "by": "5 月 7 日",
+      "ifnot": "按期发的话,导入崩溃会跟着版本出去。"
+    }
+  ],
+  "summary": {
+    "settled": [{ "mark": "agree", "h": "旧版本数据升级那 1 条不挡发版", "t": "只在三年前的版本上出现。" }],
+    "todo": [{ "h": "开发", "t": "5 月 12 日前修完导入崩溃" }, { "h": "测试", "t": "5 月 14 日前把失败的 {=failed} 条重跑一遍" }],
+    "open": [{ "mark": "open", "h": "推迟对销售有没有影响", "t": "没有人问过。" }]
+  },
+  "sections": [
+    { "id": "summary", "nav": "一分钟版", "kicker": "一分钟版", "title": "定了一条,一条没人问过", "legend": true, "blocks": [{ "type": "three" }] },
+    { "id": "decide", "nav": "要你定的事", "kicker": "要你定的 {=n.decide} 件事", "title": "发,还是推迟一周", "blocks": [{ "type": "decide" }] },
+    { "id": "why", "nav": "依据", "kicker": "依据", "title": "失败的 {=failed} 条里,{=crash[0].n} 条是同一个问题", "blocks": [
+      "发版前说好的线是失败用例不超过 {=maxFailed} 条。现在是 {=failed} 条。",
+      { "type": "fig", "id": "line" },
+      { "type": "table", "head": ["失败在哪", { "t": "条数", "n": true }], "rows": [
+        { "cells": ["{=crash[0].name}", "{=crash[0].n}"], "warn": true },
+        ["{=crash[1].name}", "{=crash[1].n}"],
+        ["{=crash[2].name}", "{=crash[2].n}"]
+      ], "note": "合计 {=sum(crash.map(c => c.n))} 条。数来自 5 月 5 日的测试报告。" },
+      { "type": "flips", "rows": [{ "if": "5 月 12 日导入崩溃还没修完", "then": "再推一周,并且通知销售", "by": "5 月 12 日" }] }
+    ] },
+    { "id": "todo", "nav": "谁做什么", "kicker": "接下来", "title": "{=n.todos} 条待办,{=n.unassigned} 条没人领", "blocks": [
+      { "type": "todos", "rows": [
+        { "what": "修导入超过 2 万行会崩的问题", "who": "开发", "when": "5 月 12 日", "status": "doing" },
+        { "what": "把失败的 {=failed} 条重跑一遍", "who": "测试", "when": "5 月 14 日", "status": "todo" },
+        { "what": "问销售:推迟一周有没有已经答应客户的日期", "status": "todo" }
+      ] }
+    ] },
+    { "id": "notdone", "nav": "没做的", "kicker": "没做的", "title": "这一页没有回答的事", "blocks": [
+      { "type": "notdone", "items": [{ "t": "没有问销售", "why": "推迟会不会撞上已经答应客户的日期,不知道。" }] },
+      { "type": "h3", "text": "来源" },
+      { "type": "sources", "items": ["5 月 5 日的测试报告", "5 月 6 日周会录音"] }
+    ] }
+  ],
+  "footer": ["这是一页骨架,内容是编的。", "Riso Brief · 数都从同一份 data.json 里取,图由代码画。"]
+}

@@ -18,7 +18,7 @@ Usage:
 
 If --skill is omitted, the script auto-detects the skill by scanning the HTML
 for a `<link>` to one of
-{anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|overprint}.css. Pass --skill
+{anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief}.css. Pass --skill
 when detection is ambiguous.
 
 CSS class-definition lookup: unions classes from
@@ -181,18 +181,18 @@ SKILLS: dict[str, dict] = {
         "container_modifiers": ("narrow", "wide"),
         "hero_advice": "the page's own layout (graphite has no hero container)",
     },
-    "overprint": {
-        "prefix": "op-",
-        "css": "overprint.css",
-        "dir": "overprint-design",
-        # overprint fixes a SUMMARY page. Its first section (.op-hero) already
-        # carries the verdict, the decisions waiting for an owner and the
-        # three-column digest, so it rides the one 1120px .op-wrap; there is no
-        # narrow wrap in overprint.css to misuse.
-        "narrow_hero": {"op-wrap--narrow"},
-        "acceptable_hero": {"op-wrap", "op-hero"},
+    "riso-brief": {
+        "prefix": "rb-",
+        "css": "riso-brief.css",
+        "dir": "riso-brief-design",
+        # Riso Brief fixes a SUMMARY page. Its first section (.rb-hero) holds
+        # the question, the answer sentence, the "decide" block and the row of
+        # counts, so it rides the 1240px .rb-wrap; .rb-wrap--narrow (860px) is
+        # for text and must not carry the hero.
+        "narrow_hero": {"rb-wrap--narrow"},
+        "acceptable_hero": {"rb-wrap", "rb-hero"},
         "container_modifiers": ("narrow", "wide"),
-        "hero_advice": "op-wrap (1120px) inside .op-hero",
+        "hero_advice": "rb-wrap (1240px) inside .rb-hero",
     },
 }
 

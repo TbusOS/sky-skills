@@ -54,7 +54,7 @@ multi-critic.mjs — prepare 4 specialist critic prompts in parallel
 
 Usage:
   node skills/design-review/scripts/multi-critic.mjs <target.html>
-    [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|overprint]
+    [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|riso-brief]
     [--page=pricing|landing|docs-home|feature-deep]
     [--out-dir=<dir>]          default: shots/
 
@@ -69,7 +69,7 @@ design-<specialist>-critic subagent via Claude Code's Task tool.
 
 function detectFromPath(path) {
   const norm = path.split('\\').join('/');
-  const m = norm.match(/skills\/([a-z]+)-design\/references\/canonical\/([a-z0-9-]+)\.html/);
+  const m = norm.match(/skills\/([a-z][a-z0-9-]*)-design\/references\/canonical\/([a-z0-9-]+)\.html/);
   if (m) return { skill: m[1], page: m[2] };
   return { skill: null, page: null };
 }

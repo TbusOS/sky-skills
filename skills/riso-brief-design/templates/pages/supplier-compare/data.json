@@ -1,0 +1,139 @@
+{
+  "units": 3000,
+  "price": {
+    "label": "零售价",
+    "value": 3500
+  },
+  "cuts": [
+    {
+      "name": "渠道分成 20%",
+      "value": 700
+    },
+    {
+      "name": "公司要留的毛利",
+      "value": 300
+    },
+    {
+      "name": "售后预留 5%",
+      "value": 175
+    },
+    {
+      "name": "运费和包材",
+      "value": 120
+    }
+  ],
+  "names": [
+    "榆木",
+    "栖川",
+    "砚池",
+    "南屿"
+  ],
+  "quote": [
+    {
+      "name": "电芯",
+      "values": [
+        1180,
+        1150,
+        1290,
+        1120
+      ]
+    },
+    {
+      "name": "逆变和主板",
+      "values": [
+        520,
+        560,
+        540,
+        610
+      ]
+    },
+    {
+      "name": "外壳和结构件",
+      "values": [
+        260,
+        300,
+        270,
+        420
+      ]
+    },
+    {
+      "name": "组装和测试",
+      "values": [
+        190,
+        230,
+        210,
+        310
+      ]
+    },
+    {
+      "name": "包装和认证分摊",
+      "values": [
+        90,
+        110,
+        110,
+        140
+      ]
+    }
+  ],
+  "yumuGrades": [
+    "self",
+    "doc",
+    "doc",
+    "doc",
+    "infer"
+  ],
+  "mold": [
+    38,
+    45,
+    41,
+    52
+  ],
+  "moldBudget": 45,
+  "leadDays": [
+    102,
+    108,
+    118,
+    95
+  ],
+  "leadMax": 110,
+  "payDays": [
+    60,
+    30,
+    45,
+    90
+  ],
+  "similar": [
+    0,
+    1,
+    3,
+    0
+  ],
+  "softCap": 8,
+  "yumu": {
+    "staffSaid": 1200,
+    "staffFound": 640,
+    "linesSaid": 8,
+    "linesSeen": 5,
+    "capSaid": 60000,
+    "capFound": 34000,
+    "booked": 26000,
+    "areaSaid": 26000,
+    "areaFound": 25400
+  },
+  "yieldNow": 96,
+  "yieldMin": 92,
+  "today": "2026-12-21",
+  "deadline": "2027-04-30",
+  "ship": "2027-04-22",
+  "$calc": {
+    "limit": "price.value - sum(cuts.map(c => c.value))",
+    "total": "names.map((_, k) => col(quote, k))",
+    "over": "total.map(t => t - limit)",
+    "overPct": "over.map(o => round(o / limit * 100, 1))",
+    "softLimit": "round(limit * (1 + softCap / 100))",
+    "cell": "quote[0].values",
+    "cellFlip": "cell[0] + total[1] - total[0]",
+    "ourShare": "round(units / yumu.capFound * 100, 1)",
+    "cellRoom": "cellFlip - cell[0]"
+  }
+}

@@ -9,7 +9,7 @@
 //
 // Usage:
 //   node skills/design-review/scripts/sprint-contract.mjs \
-//     --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|overprint> \
+//     --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|riso-brief> \
 //     --page=<pricing|landing|docs-home|feature-deep|any-other-type>
 //
 // Unknown page-types are accepted: the contract borrows structure from
@@ -25,7 +25,7 @@ import process from 'node:process';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
 
-const VALID_SKILLS = ['anthropic', 'apple', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief', 'overprint'];
+const VALID_SKILLS = ['anthropic', 'apple', 'ember', 'sage', 'glass', 'eclat', 'lectern', 'atelier', 'primer', 'relief', 'riso-brief'];
 const VALID_PAGES = ['pricing', 'landing', 'docs-home', 'feature-deep'];
 
 // Unknown page-types are not rejected — they borrow structure from the
@@ -198,17 +198,17 @@ const BRAND = {
     // Mirrors visual-audit.mjs's relief block, which carries the full numbers.
     forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#ff5b34 (eclat)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)'],
   },
-  overprint: {
-    accent: '#1f4fd8 / #f2553d',
-    name: 'overprint indigo + vermilion',
+  'riso-brief': {
+    accent: '#2443FF / #FF5436',
+    name: 'riso-brief cobalt + coral + highlighter',
     // 0.02% is visual-audit's placeholder floor (0.0002), NOT a calibrated value —
-    // see the note on the overprint block there. Keep the two numbers identical.
+    // see the note on the riso-brief block there. Keep the two numbers identical.
     minCoverage: '0.02%',
-    howTo: 'the first screen carries both inks without decoration: the "decide" cards (indigo = already settled, vermilion = newly heard, the purple card overprinted between them = the advice), the vermilion highlight under the key words of the h1, and the indigo / purple KPI numerals. A summary whose first screen shows no vermilion has nothing left to decide, and should say so in words',
+    howTo: 'the page is grey by default and colour goes only where the reader must look. The first screen is a small question above an oversized answer sentence; to its right the "decide" block (what is waiting for the reader to decide) is printed as one highlighter-yellow #DFFF4F panel; below them sits the row of counts; across the very top runs the assay strip — the page\'s sources counted into six grades (written · seen by us · self-reported · relayed · inferred · unconfirmed) and printed as one band. Cobalt = our side / verified, coral = said by the other side / newly heard / needs care; a summary whose first screen shows neither has nothing sourced and nothing to watch, and should say so in words',
     forbiddenFonts: ['Fraunces', 'Instrument Serif', 'Poppins', 'Lora', 'Space Grotesk', 'Fredoka'],
-    // eclat flare and graphite line are omitted on purpose: overprint vermilion
-    // #f2553d sits 16.9 from #ff5b34 and dark --op-b-tint #40241f sits 21.0 from
-    // #39332c, both inside the euclidean-22 matcher. Mirrors visual-audit.mjs.
+    // eclat flare is omitted on purpose: riso-brief coral #FF5436 sits 7.3 from
+    // #ff5b34, inside the euclidean-22 matcher. Mirrors visual-audit.mjs, which
+    // carries the full distances (computed 2026-12-20 from riso-brief.css).
     forbiddenColors: ['#d97757 (anthropic)', '#0071E3 (apple)', '#c49464 (ember)', '#97B077 (sage)', '#22D3EE (glass)', '#2f5bb0 (lectern)', '#DD4F92 (atelier)', '#7a5cd6 (primer)', '#f9922f (relief)'],
   },
 };
@@ -256,9 +256,9 @@ const DIAGRAM = {
     tiers: '900 `relief-wrap relief-wrap--narrow` is for text only · 1180 `relief-wrap` (the working tier, ≤18 labels) · 1360 `relief-wrap relief-wrap--wide` (**MUST when ≥20 labels or ≥4 cols**); a figure too dense for 1360 is split, never shrunk below 9px',
     color: 'Depth is the legend, colour is not: raised = a thing that exists, sunken = a place you cannot reach / a condition / a groove. Block fill MUST equal the page ground — a separately filled block loses its relief. Links are sunken grooves with a paired drop-shadow. Colour is spent on the hot accent (badge, rail, the one block that must jump out) and the deep blocks; a figure coloured by category is the generic-diagram tell.',
   },
-  overprint: {
-    tiers: '1120 `op-wrap` is the only container · running text keeps a 36em measure and leaves a 300px margin column for sources (`.op-sn`) · every figure and table breaks out to the full wrap through `.op-wide` · on a phone a figure keeps its drawn size and scrolls sideways inside `.op-pan` — type is never scaled below 9px',
-    color: 'Ink is meaning, not category: black = a fact as stated · indigo = our side / settled / in our favour · vermilion = the other side / newly heard / needs care · purple (the two overprinted) = accepted by both sides and nothing else. There is no fourth hue: certainty is carried by the screen (solid · dots · flat tint · empty frame · dashed). Never set type on solid vermilion (use `--op-b-ink`). A figure is a spec — chart type plus numbers — drawn by `assets/plate.js`; every number in the figure and in its caption is computed from that data, never typed in. No hand-drawn jitter, paper texture or script faces.',
+  'riso-brief': {
+    tiers: '1240 `rb-wrap` is the working container (860 `rb-wrap rb-wrap--narrow` is for text only) · every figure is drawn twice, a wide drawing and a separately drawn narrow one for phones — a figure is never scaled down and never scrolls sideways on a phone',
+    color: 'Colour is meaning, not category, and the default is grey: cobalt #2443FF = our side / verified · coral #FF5436 = said by the other side / newly heard / needs care · highlighter #DFFF4F = still waiting for a decision / unconfirmed (a ground colour only) · violet #6B35E8 = accepted by both sides / settled. Only what the reader must look at is coloured; a figure coloured by category is the generic-chart tell. A figure is a chart type plus data, drawn by `assets/riso.js` and `assets/figs-*.js`; every number in it is computed from that data, never typed in. All type is Noto Sans SC and IBM Plex Mono: no serif, no script face, no hand-drawn jitter or paper texture. The dark theme has its own values (cobalt #7088FF, coral #FF6A4D, violet #A98BFF on #0C0D11); it is not an inversion.',
   },
 };
 
@@ -296,7 +296,7 @@ sprint-contract.mjs — generate a contract for a new page
 
 Usage:
   node skills/design-review/scripts/sprint-contract.mjs \\
-    --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|overprint> \\
+    --skill=<anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|riso-brief> \\
     --page=<pricing|landing|docs-home|feature-deep|any-other-type> \\
     [--format=md|json]
 

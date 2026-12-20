@@ -46,6 +46,7 @@
 // first, then promote rule-by-rule via PROMOTED below.
 
 import { chromium } from 'playwright';
+import { channelOptions } from './_net.mjs';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -188,7 +189,7 @@ function urlFor(t) {
 }
 
 const axeSource = await readFile(AXE_PATH, 'utf-8');
-const browser = await chromium.launch();
+const browser = await chromium.launch(channelOptions());
 const report = [];
 let blocking = 0;
 

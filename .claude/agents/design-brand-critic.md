@@ -62,14 +62,16 @@ else scores composition, copy, and illustration — stay in your lane.
      `#243244 (ink)` on `#fdfaf3 (paper)`. Ink values are solid, never
      alpha-faded — an alpha-thinned body color is how the contrast checks
      get failed.
-   - overprint: `#1f4fd8 (indigo — our side, settled)`, `#f2553d (vermilion
-     — the other side, newly heard, needs care; fills and rules only)`,
-     `#ad2815 (vermilion-ink, for vermilion TYPE and for any vermilion block
-     that carries type)`, `#6a3391 (purple — the two inks overprinted, used
-     only for "both sides accept")`, `#1d1b22 (ink)` on `#f3efe6 (paper)` /
-     `#f9f6ef (card)`. Dark theme is redrawn, not inverted: `#86a8ff`,
-     `#ff8468`, `#c9a0f2` on `#14151b`. A fourth hue anywhere = error; type
-     on solid `#f2553d` = error; purple used as decoration = error.
+   - riso-brief: `#2443FF (cobalt — our side, verified)`, `#FF5436 (coral —
+     said by the other side, newly heard, needs care)`, `#DFFF4F (highlighter
+     yellow — still waiting for a decision, unconfirmed; a GROUND only,
+     never type or line)`, `#6B35E8 (violet — accepted by both sides,
+     settled)` on `#FAFAF7 (cold-white paper, not cream)`. The page is grey
+     by default and colour goes only where the reader must look. Dark theme
+     has its own values, not an inversion: `#7088FF`, `#FF6A4D`, `#DFFF4F`,
+     `#A98BFF` on `#0C0D11`. A colour used for anything other than its one
+     meaning (a chart coloured by category, violet as decoration) = error;
+     a warm cream ground = error.
    - relief: seven skins chosen by `data-theme`, each with its own surface,
      ink and hot pair. Warm skin: `#efe3cd (surface — page ground AND every
      block, they must be the same colour)`, `#4a4036 (ink)`, `#f9922f →
@@ -111,9 +113,11 @@ else scores composition, copy, and illustration — stay in your lane.
    - relief orange ≥ 0.68% (the hot gradient, spent in exactly two places
      in the hero: the badge above the h1 and the rail under the lede;
      calibrated 2026-09-15 on three canonicals measuring 1.36–1.37%)
-   - overprint indigo + vermilion ≥ 0.02% (a floor, not yet calibrated;
-     both inks live in the decide cards, the highlight under the h1 and
-     the KPI numerals — the pair is the identity, one ink alone is not)
+   - riso-brief cobalt + coral ≥ 0.02% (a floor, not yet calibrated; the
+     pixel count reads cobalt and coral only — the highlighter panel is a
+     ground and is not counted, so judge it yourself: a first screen with
+     no highlighter "decide" block, or violet in its place, should mean
+     nothing is left to decide)
 
    visual-audit already runs the pixel count; your job is qualitative:
    does the first viewport SAY "this is a <skill> page" at a glance?
@@ -141,9 +145,10 @@ else scores composition, copy, and illustration — stay in your lane.
      intended pairing, not a fallback accident, and it is not a finding
    - relief pairs sans↔mono: Noto Sans SC for text and labels, JetBrains
      Mono (falling back to Noto Sans SC) for code, offsets and register names
-   - overprint is Chinese-first: Noto Sans SC for headings, tables and
-     figures, Noto Serif SC for running text, IBM Plex Mono for numerals.
-     A script or hand-lettering face on an overprint page is an error
+   - riso-brief is Chinese-first and all sans: Noto Sans SC (400–900) for
+     everything from the oversized answer sentence to table cells, IBM Plex
+     Mono beside it. A serif (Noto Serif SC included), script or
+     hand-lettering face on a riso-brief page is an error
 
    Flag any regression to `Inter, PingFang SC, ...` as an error.
 
@@ -184,14 +189,16 @@ else scores composition, copy, and illustration — stay in your lane.
      checkmark is the slop tell); marker yellow on a few words only; a
      closing recap strip. Label budget is half the other skills' — ≤14
      labels at the 1080 container
-   - overprint: the decide cards (indigo "settled" and vermilion "newly
-     heard" side by side, the purple advice card overprinted between them);
-     margin notes instead of bracketed sources; one shared set of marks
-     (double circle = what the meeting said, square = source, five ticks =
-     how hard a number is, single circle = verdict, triangle = risk); the
-     registration mark at each section head; figures whose captions quote
-     numbers computed from the same data. A summary that puts "(source: …)"
-     inside its sentences, or colours a chart by category, is not this skill
+   - riso-brief: the small question and the oversized answer sentence on
+     the first screen; the "decide" block printed as one highlighter-yellow
+     panel beside it; the row of counts; a numbered dot for every source,
+     drawn by grade (written / seen by us / self-reported / relayed /
+     inferred / unconfirmed), with the source text in the margin; the strip
+     at the top of the page that counts all sources into those grades;
+     every chart drawn at a wide and a narrow size, with numbers computed
+     from the same data. A summary that puts "(source: …)" inside its
+     sentences, colours a chart by category, or looks hand-drawn is not
+     this skill
    - relief: raised for things, sunken for places / conditions / grooves —
      a figure where depth carries no meaning is not this skill; block fill
      equal to the page ground (a coloured block loses its relief); links as

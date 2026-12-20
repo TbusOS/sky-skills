@@ -36,9 +36,17 @@ const KEEP_HEADERS = ['content-type', 'access-control-allow-origin'];
 const LOCAL = /^https?:\/\/(localhost|127\.|\[::1\])/;
 const defaultMatch = (url, type) => url.startsWith('https://') && !LOCAL.test(url) && (type === 'font' || type === 'stylesheet');
 
+// 用哪个浏览器:默认是 Playwright 自带的 Chromium。没下载它的机器(只装了系统的 Chrome)设
+// PW_CHANNEL=chrome(或 msedge 等 Playwright 认的 channel 名),就改用本机已装的那个。
+// 不设时返回空对象,行为和以前完全一样。只管「起哪个浏览器」,不碰任何检查的判定。
+export function channelOptions(env = process.env) {
+  const channel = (env.PW_CHANNEL || '').trim();
+  return channel ? { channel } : {};
+}
+
 export function launchOptions(env = process.env) {
   const server = env.HTTPS_PROXY || env.https_proxy || env.HTTP_PROXY || env.http_proxy;
-  return server ? { proxy: { server, bypass: env.NO_PROXY || env.no_proxy || '' } } : {};
+  return { ...(server ? { proxy: { server, bypass: env.NO_PROXY || env.no_proxy || '' } } : {}), ...channelOptions(env) };
 }
 
 let api = null;
@@ -98,6 +106,9 @@ async function selfTest() {
   check('没有代理变量 → 不加 proxy', JSON.stringify(launchOptions({})) === '{}', JSON.stringify(launchOptions({})));
   const lo = launchOptions({ https_proxy: 'http://proxy.example:3128', no_proxy: 'localhost,.lan' });
   check('有 https_proxy → 传给 Chromium，带上 no_proxy', lo.proxy?.server === 'http://proxy.example:3128' && lo.proxy?.bypass === 'localhost,.lan', JSON.stringify(lo));
+  check('没设 PW_CHANNEL → 不加 channel(行为和以前一样)', !('channel' in launchOptions({})) && JSON.stringify(channelOptions({})) === '{}' && JSON.stringify(channelOptions({ PW_CHANNEL: '  ' })) === '{}', JSON.stringify(channelOptions({})));
+  const ch = launchOptions({ PW_CHANNEL: 'chrome', https_proxy: 'http://proxy.example:3128' });
+  check('★ 设了 PW_CHANNEL=chrome → channel 传给 launch,代理照旧', ch.channel === 'chrome' && ch.proxy?.server === 'http://proxy.example:3128' && channelOptions({ PW_CHANNEL: 'chrome' }).channel === 'chrome', JSON.stringify(ch));
   check('默认只收 https 的字体和样式表', defaultMatch('https://fonts.gstatic.com/a.woff2', 'font') && !defaultMatch('https://x.org/a.js', 'script')
     && !defaultMatch('http://x.org/a.css', 'stylesheet') && !defaultMatch('https://localhost:8000/a.css', 'stylesheet'), '');
 
@@ -107,7 +118,7 @@ async function selfTest() {
   const css = `http://127.0.0.1:${server.address().port}/a.css`;
   const dir = mkdtempSync(join(tmpdir(), 'sky-font-cache-'));
   const page = join(dir, 'p.html'); writeFileSync(page, `<link rel="stylesheet" href="${css}"><p>t</p>`);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(channelOptions());
   const load = async cached => {
     const ctx = await browser.newContext();
     if (cached) await useFontCache(ctx, { dir: join(dir, 'cache'), match: u => u === css, proxy: undefined });

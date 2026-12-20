@@ -14,7 +14,7 @@
 //
 // Usage:
 //   node audit.mjs <path-or-url>
-//                  [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|overprint]
+//                  [--skill=anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief]
 //                  [--out=<dir>]
 //                  [--repo=<path>]            // webroot for serving CSS/img
 //                  [--include='**/*.html']    // glob (NB: simple substring, not glob)
@@ -39,6 +39,7 @@
 //   1 = at least one file has an error
 
 import { spawnSync } from 'node:child_process';
+import { channelOptions } from './_net.mjs';
 import { readdirSync, statSync, mkdirSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname, relative, basename, join, extname } from 'node:path';
 import process from 'node:process';
@@ -132,7 +133,7 @@ async function fetchURL(url) {
   const fileName = (url.replace(/[^a-z0-9]+/gi, '-').slice(0, 60) || 'page') + '.html';
   const fp = join(dir, fileName);
   console.log(`fetching ${url} via Playwright …`);
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(channelOptions());
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
@@ -155,7 +156,7 @@ function printHelp() {
     '  https://example.com/p   fetch via Playwright into a tmp file, then audit',
     '',
     'flags:',
-    '  --skill=<name>          force skill (anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|overprint); auto-detect otherwise',
+    '  --skill=<name>          force skill (anthropic|apple|ember|sage|glass|eclat|lectern|atelier|primer|relief|graphite|riso-brief); auto-detect otherwise',
     '  --out=<dir>             where to write reports (default <repo>/shots/)',
     '  --repo=<path>           webroot for visual-audit static server',
     '  --include=<substr>      filename filter (default ".html")',
@@ -299,7 +300,12 @@ function runVisualAudit(htmlAbs) {
   // One page not tripping a waiver says nothing about the rest of the set, so
   // the per-page stale-waiver line is only kept for a single-page audit.
   const waiveArgs = waives.length ? [...waives, ...(finalTargets.length > 1 ? ['--waive-quiet'] : [])] : [];
-  const args = [VISUAL, '--ignore-intentional', ...waiveArgs, htmlAbs];
+  // --skill is passed on. visual-audit refuses a page whose style it cannot
+  // recognise (2026-12-20; it used to skip the brand and cross-skill checks
+  // without saying so), and a project that named its style here — on the flag
+  // or in DESIGN.md — has already answered that question.
+  const skillArgs = skill ? [`--skill=${skill}`] : [];
+  const args = [VISUAL, '--ignore-intentional', ...skillArgs, ...waiveArgs, htmlAbs];
   const r = spawnSync('node', args, { cwd: repoAbs, encoding: 'utf8' });
   const out = parseVisual(r);
   // A bilingual page is audited in Chinese too, the same rule bin/design-review
@@ -309,7 +315,7 @@ function runVisualAudit(htmlAbs) {
   let bilingual = false;
   try { bilingual = !allowMonolingual && /class=["'][^"']*\blang-zh\b/.test(readFileSync(htmlAbs, 'utf8')); } catch { /* unreadable: the first run already said so */ }
   if (!bilingual) return out;
-  const zr = spawnSync('node', [VISUAL, '--ignore-intentional', '--lang=zh', ...waiveArgs, htmlAbs], { cwd: repoAbs, encoding: 'utf8' });
+  const zr = spawnSync('node', [VISUAL, '--ignore-intentional', '--lang=zh', ...skillArgs, ...waiveArgs, htmlAbs], { cwd: repoAbs, encoding: 'utf8' });
   const zh = parseVisual(zr);
   if (zr.status === 4) {
     zh.findings.push({ severity: 'error', kind: 'lang-not-applied',
