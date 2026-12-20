@@ -16,13 +16,12 @@ export default [
       { when: '5 月中', if: '样机测下来比现在的系统慢', then: '停下,续签现在的系统一年' },
     ] } },
   { id: 'threshold-flip', cat: 'decision', use: '几个翻转条件,哪个最近',
-    title: '{=f.n} 个翻转条件里,离线最近的是{=f.closest.name},只差 {=f.closest.marginPct}%',
-    caption: '每一行是一个条件:竖线是那条线,圆点是现在的位置,中间蓝色的一段是还剩的余量。过线的一侧都摆在右边,离线最近的排在最上面。',
+    title: '离线最近的是{=f.closest.name},余量 {=f.closest.marginPct}%;另有 {=f.nPending} 个还没测',
+    caption: '每一行是一个条件。所有行共用一把尺:横轴是余量占线的百分比,竖线是线,蓝色一段越短离线越近。还没测的一行排在最后,画虚线框,不进排名。',
     spec: { type: 'threshold', items: [
-      { name: '榆木的总价', note: '到栖川的价就不选它', value: 2240, limit: 2350, unit: '元', better: 'low' },
       { name: '电芯价', note: '书面报价高于它就改谈栖川', value: 1180, limit: 1290, unit: '元', better: 'low' },
-      { name: '试产良率', note: '低于它就推迟首批', value: 96, limit: 92, unit: '个点', better: 'high' },
-      { name: '到出货的余量', note: '用完就赶不上渠道要货', value: 8, limit: 0, unit: '天', better: 'high', scale: 130 },
+      { name: '试产良率', note: '低于它就推迟首批', value: null, limit: 92, unit: '个百分点', better: 'high', when: '3 月 12 日验证' },
+      { name: '出货到渠道要货的余量', note: '用完就赶不上渠道要货', value: 8, limit: 0, unit: '天', better: 'high', scale: 130 },
     ] } },
   { id: 'threshold-crossed', cat: 'decision', use: '已经有条件过线了',
     title: '{=f.nCrossed} 个条件已经过线:{=f.crossed[0]}',
@@ -30,6 +29,6 @@ export default [
     spec: { type: 'threshold', items: [
       { name: '月活', note: '低于它就停掉这条线', value: 4200, limit: 5000, unit: '人', better: 'high' },
       { name: '每单亏损', note: '高于它就涨价', value: 3.2, limit: 4, unit: '元', better: 'low', d: 1 },
-      { name: '退货率', note: '高于它就下架', value: 6.5, limit: 8, unit: '个点', better: 'low', d: 1 },
+      { name: '退货率', note: '高于它就下架', value: 6.5, limit: 8, unit: '个百分点', better: 'low', d: 1 },
     ] } },
 ];

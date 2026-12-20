@@ -341,7 +341,7 @@
 
 ### `threshold` 离那条线还有多远
 
-- `threshold-flip`:几个翻转条件，哪个最近。标题:「4 个翻转条件里,离线最近的是试产良率,只差 4.3%」
+- `threshold-flip`:几个翻转条件，哪个最近。标题:「离线最近的是出货到渠道要货的余量,余量 6.2%;另有 1 个还没测」
 - `threshold-crossed`:已经有条件过线了。标题:「1 个条件已经过线:月活」
 
 字段:
@@ -351,10 +351,14 @@
 能取的数:
 
 - `n`: number
+- `nMeasured`: number
+- `nPending`: number
+- `pending`: […]
 - `nCrossed`: number
 - `crossed`: […]
-- `closest`: { name, value, limit, unit, note, d, low, margin, marginPct, crossed }
-- `farthest`: { name, value, limit, unit, note, d, low, margin, marginPct, crossed }
+- `nSafe`: number
+- `closest`: { name, value, limit, unit, margin, marginPct }
+- `farthest`: { name, value, limit, unit, margin, marginPct }
 - `order`: […]
 
 ## 谁说的:谁站哪边，结论站在什么上面
