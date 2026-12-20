@@ -97,7 +97,7 @@
     var safeMax = Math.max.apply(null, [0].concat(safe.map(function (i) { return i.marginPct; }))), crossMax = Math.max.apply(null, [0].concat(it.filter(function (i) { return i.crossed; }).map(function (i) { return -i.marginPct; })));
     var step = nice(Math.max(safeMax, crossMax, 1) / 4), safeEnd = safeMax > 0 ? Math.ceil(safeMax / step) * step : (crossMax > 0 ? 0 : step), crossEnd = crossMax > 0 ? Math.ceil(crossMax / step) * step : step * .5;
     var N = c.narrow, lw = N ? 0 : 200, rw = N ? 0 : 178, x0 = lw + (N ? 4 : 12), x1 = c.W - rw - (N ? 4 : 12), k = (x1 - x0) / (safeEnd + crossEnd), xl = x0 + safeEnd * k;
-    var X = function (p) { return xl - p * k; }, top = N ? 46 : 34, rh = N ? 112 : 86, bh = 12 * c.wt, h = top + rows.length * rh;
+    var X = function (p) { return xl - p * k; }, top = N ? 46 : 34, rh = N ? 120 : 86, bh = 12 * c.wt, h = top + rows.length * rh;
     var pctTxt = function (i) { return i.byScale ? '按 ' + c.fmt(i.base, i.d) + (i.unit ? ' ' + i.unit : ' ') + '算 ' + Math.abs(i.marginPct) + '%' : (i.crossed ? '超出线的 ' : '余量占线的 ') + Math.abs(i.marginPct) + '%'; };
     var gapTxt = function (i) { return i.margin === 0 ? ['正好在线上'] : i.crossed ? [i.low ? '已超出 ' : '低于底线 ', -i.margin] : [i.low ? '还可再加 ' : '高于底线 ', i.margin]; };
     // 刻度和网格:每 step 一条细线,线本身那一格写「线」
@@ -114,7 +114,8 @@
     });
     if (!N) c.t(c.W, 14, '离线还有多远', { size: 12, cls: 't3', a: 'end' });
     rows.forEach(function (i, n) {
-      var y = top + n * rh, cy = y + (N ? 52 : 40), hot = i === safe[0];
+      // 窄图:名字和「还可再加…」在第一行,圆点上面的数要落在它下面,中间留够一行的空
+      var y = top + n * rh, cy = y + (N ? 60 : 40), hot = i === safe[0];
       c.l(0, y, c.W, y, n === 0 ? 'sk' : 'sr', n === 0 ? 1.5 : 1);
       if (N) { c.t(0, y + 22, i.name, { size: c.fs + 1, cls: 'w7' }); if (i.note) c.t(0, cy + 44, i.note, { size: 12, cls: 't3' }); }
       else { c.t(0, cy - 2, i.name, { size: c.fs + 1, cls: 'w7' }); if (i.note) c.t(0, cy + 18, i.note, { size: 12, cls: 't3' }); }
