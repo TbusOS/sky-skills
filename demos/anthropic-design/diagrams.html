@@ -2587,7 +2587,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:840px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="How a GPU actually touches pixel data on a phone-class system on chip. The CPU cluster sits top left with its caches and MMU; the GPU fills the top right, drawn open so its four shader cores, its sixteen by sixteen pixel tile buffer, its two hundred and fifty six kilobyte level two cache, its own memory management unit and its single AXI master port are all visible. A note inside it states that one 1080p RGBA frame is 8.3 megabytes and nothing on that die can hold one. Across the middle runs a single DDR bar, one physical address space divided into five tenants: the command buffer, the GPU's page tables, textures and meshes, framebuffer A which is the front buffer, and framebuffer B which is the back buffer, each with its size and base address. Every arrow in the figure ends on that bar. Badge one, the CPU writes the command buffer through its cache. Badge two, the CPU rings one doorbell register over APB. Badge three, the GPU's own MMU fetches its page tables from DDR. Badge four, the GPU reads textures through its single master port. Badge five, finished tiles are written back to framebuffer B, the only pixel write the GPU performs. Badge six, a fence is signalled back to the CPU. Badge seven, at the same time the display controller's DMA is reading framebuffer A and feeding the DSI and D-PHY out to the panel. An aside notes the contrast with a discrete PCIe graphics card, where an upload really is a copy into separate video memory. The conclusion is that nothing is ever moved into the GPU: the GPU is simply a second bus master issuing addresses into the same DDR the CPU uses" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:840px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="How a GPU actually touches pixel data on a phone-class system on chip. The CPU cluster sits top left with its caches and MMU; the GPU fills the top right, drawn open so its four shader cores, its sixteen by sixteen pixel tile buffer, its five hundred and twelve kibibyte level two cache, its own memory management unit and its single AXI master port are all visible. A note inside it states that one 1080p RGBA frame is 8.3 megabytes and nothing on that die can hold one. Across the middle runs a single DDR bar, one physical address space divided into five tenants: the command buffer, the GPU's page tables, textures and meshes, framebuffer A which is the front buffer, and framebuffer B which is the back buffer, each with its size and base address. Every arrow in the figure ends on that bar. Badge one, the CPU writes the command buffer through its cache. Badge two, the CPU rings one doorbell register over APB. Badge three, the GPU's own MMU fetches its page tables from DDR. Badge four, the GPU reads textures through its single master port. Badge five, finished tiles are written back to framebuffer B, the only pixel write the GPU performs. Badge six, a fence is signalled back to the CPU. Badge seven, at the same time the display controller's DMA is reading framebuffer A and feeding the DSI and D-PHY out to the panel. An aside notes the contrast with a discrete PCIe graphics card, where an upload really is a copy into separate video memory. The conclusion is that nothing is ever moved into the GPU: the GPU is simply a second bus master issuing addresses into the same DDR the CPU uses" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
           <pattern id="gdfDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
           <marker id="gdfArrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
@@ -2613,8 +2613,8 @@
         <text x="56" y="174" font-size="12" fill="#6b6a5f">it fills the command buffer, then writes</text>
         <text x="56" y="191" font-size="12" fill="#6b6a5f">one doorbell register. that is its whole</text>
         <text x="56" y="208" font-size="12" fill="#6b6a5f">part &#8212; it never touches a pixel again.</text>
-        <text x="56" y="232" font-size="12" fill="#8f4a2f">flush the cache, or the GPU reads</text>
-        <text x="56" y="248" font-size="12" fill="#8f4a2f">bytes that are still sitting in it</text>
+        <text x="56" y="232" font-size="12" fill="#8f4a2f">no coherent link: flush, or the GPU</text>
+        <text x="56" y="248" font-size="12" fill="#8f4a2f">misses bytes still in the cache</text>
         <rect x="430" y="64" width="650" height="188" rx="12" fill="none" stroke="#d97757" stroke-width="1.4" stroke-dasharray="6 4"/>
         <text x="446" y="88" font-size="13" font-weight="600" fill="#8f4a2f">GPU &#183; AXI master 1 &#183; drawn open</text>
         <rect x="446" y="102" width="80" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
@@ -2631,10 +2631,10 @@
         <text x="750" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">core 3</text>
         <rect x="806" y="102" width="118" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
         <text x="865" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">tile buffer</text>
-        <text x="865" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">16&#215;16 px &#183; 2 KiB</text>
+        <text x="865" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">16&#215;16 px &#183; 16 KiB</text>
         <rect x="938" y="102" width="126" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
         <text x="1001" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">L2 cache</text>
-        <text x="1001" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">256 KiB</text>
+        <text x="1001" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">512 KiB</text>
         <rect x="446" y="168" width="190" height="46" rx="8" fill="#faf9f5" stroke="#d97757"/>
         <text x="541" y="187" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">GPU MMU</text>
         <text x="541" y="204" text-anchor="middle" font-size="12" fill="#6b6a5f">page tables live in DDR</text>
@@ -2661,11 +2661,11 @@
         <text x="437" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8021_0000</text>
         <rect x="570" y="296" width="250" height="76" rx="10" fill="#faf9f5" stroke="#b9c4a4"/>
         <text x="695" y="323" text-anchor="middle" font-size="13" font-weight="600" fill="#4d5a3c">fb A &#183; front</text>
-        <text x="695" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MiB</text>
+        <text x="695" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MB</text>
         <text x="695" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8321_0000</text>
         <rect x="820" y="296" width="250" height="76" rx="10" fill="#faf9f5" stroke="#b9c4a4"/>
         <text x="945" y="323" text-anchor="middle" font-size="13" font-weight="600" fill="#4d5a3c">fb B &#183; back</text>
-        <text x="945" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MiB</text>
+        <text x="945" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MB</text>
         <text x="945" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8B21_0000</text>
         <text x="40" y="388" font-size="12" fill="#8c8a7d">DDR &#183; one physical address space, five tenants, 6.4 GB/s shared between them</text>
         <g fill="none" stroke="#d97757" stroke-width="2.4">
@@ -2716,8 +2716,8 @@
       <figcaption class="gal-cap">
         <span class="gal-cap-text">
           <span class="gal-tag"><span class="lang-en">hardware · where the GPU actually sits</span><span class="lang-zh">硬件 · GPU 到底在哪一环</span></span>
-          <span class="lang-en">The same DDR with one more bus master. The GPU is drawn open so its tile buffer (2&#160;KiB) and L2 (256&#160;KiB) can be read against one 8.3&#160;MB frame — there is nowhere inside to put it. All seven badges land on the same address bar, which is the whole argument: the GPU is not a place data goes, it is a second master issuing addresses into memory. Template: <code>templates/diagrams/gpu-dataflow.svg</code>.</span>
-          <span class="lang-zh">同一块 DDR，多一个总线主设备。GPU 画成敞开的，好让人把它的 tile buffer（2&#160;KiB）和 L2（256&#160;KiB）跟一帧 8.3&#160;MB 放在一起看——里面根本没地方装。七个徽章全部落在同一条地址条上，这就是整张图要说的：GPU 不是数据去的地方，它是第二个往内存里发地址的主设备。模板：<code>templates/diagrams/gpu-dataflow.svg</code>。</span>
+          <span class="lang-en">The same DDR with one more bus master. The GPU is drawn open so its tile buffer (16&#160;KiB) and L2 (512&#160;KiB) can be read against one 8.3&#160;MB frame — there is nowhere inside to put it. All seven badges land on the same address bar, which is the whole argument: the GPU is not a place data goes, it is a second master issuing addresses into memory. Template: <code>templates/diagrams/gpu-dataflow.svg</code>.</span>
+          <span class="lang-zh">同一块 DDR，多一个总线主设备。GPU 画成敞开的，好让人把它的 tile buffer（16&#160;KiB）和 L2（512&#160;KiB）跟一帧 8.3&#160;MB 放在一起看——里面根本没地方装。七个徽章全部落在同一条地址条上，这就是整张图要说的：GPU 不是数据去的地方，它是第二个往内存里发地址的主设备。模板：<code>templates/diagrams/gpu-dataflow.svg</code>。</span>
         </span>
         <button type="button" class="anth-button anth-button--ghost gal-copy" data-copy-svg><span class="lang-en">Copy SVG</span><span class="lang-zh">复制 SVG</span></button>
       </figcaption>
@@ -3155,7 +3155,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="Three address spaces stacked vertically so the same block of memory can be followed through all of them. The top bar is the process virtual address space, holding code, a mapped buffer and the heap. Below it a translation box marked CPU MMU, page tables in DRAM. The middle bar is the system physical address space, holding DRAM at the left, then a hatched window band marked device window which is a view onto another space rather than storage, then more DRAM and a region of registers. Below it a second translation box marked device MMU with its own page tables. The bottom bar is the device address space, holding the device's own local memory and a hatched window band marked host window which is a view back onto system DRAM. Dashed vertical leaders join the same block of content where it appears in each space, showing that one buffer has three different addresses at once. Boundary values hang outside each bar on black pill labels joined to the boundary they name. The closing lines state that a hatched band never stores anything, that a translation box is where an address changes meaning, and that a pointer is only meaningful together with the space it belongs to" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="Three address spaces stacked vertically so the same block of memory can be followed through all of them. The top bar is the process virtual address space, holding code, a mapped buffer and the heap. Below it a translation box marked CPU MMU, page tables in DRAM. The middle bar is the system physical address space, holding DRAM at the left, then the buffer itself, the one place these bytes are really stored, then more DRAM and a region of registers. Below it a second translation box marked device MMU with its own page tables. The bottom bar is the device address space, holding the device's own local memory and a hatched window band marked host window which is a view back onto system DRAM. Dashed vertical leaders join the same block of content where it appears in each space, showing that one buffer has three different addresses at once. Boundary values hang outside each bar on black pill labels joined to the boundary they name. The closing lines state that a hatched band never stores anything, that a translation box is where an address changes meaning, and that a pointer is only meaningful together with the space it belongs to" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
           <pattern id="asD" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
           <pattern id="asH" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2f5c8a" stroke-width="1.6" opacity="0.35"/></pattern>
@@ -3207,9 +3207,9 @@
         <text x="905" y="312" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a2f">registers</text>
         <text x="905" y="327" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">MMIO</text>
         <rect x="150" y="288" width="830" height="52" rx="7" fill="none" stroke="#141413" stroke-width="1.8"/>
-        <rect x="380" y="288" width="200" height="52" fill="url(#asH)"/>
-        <rect x="380" y="288" width="200" height="52" fill="none" stroke="#2f5c8a" stroke-width="1.6" stroke-dasharray="5 3"/>
-        <text x="480" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">device window</text>
+        <rect x="380" y="288" width="200" height="52" fill="#e2ecf5"/>
+        <rect x="380" y="288" width="200" height="52" fill="none" stroke="#2f5c8a" stroke-width="1.8"/>
+        <text x="480" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">the buffer itself</text>
         <rect x="538.5" y="249" width="83.0" height="18" rx="9" fill="#141413"/>
         <text x="580" y="262" text-anchor="middle" font-size="10" font-family="'JetBrains Mono', monospace" fill="#ffffff">0x8020_0000</text>
         <line x1="580" y1="267" x2="580" y2="288" stroke="#6b6a5f" stroke-width="1.2" stroke-dasharray="3 3"/>
@@ -3250,7 +3250,7 @@
         <circle cx="580" cy="462" r="10.5" fill="#d97757"/>
         <text x="580" y="466" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
         <text x="32" y="560" text-anchor="start" font-size="11.5" fill="#8c8a7d">&#9312; one buffer, seen by the process &#183; &#9313; the same bytes in physical memory &#183; &#9314; and again, under the address the device must use</text>
-        <text x="32" y="577" text-anchor="start" font-size="11.5" fill="#8c8a7d">a hatched band stores nothing &#8212; a read there lands in the space below. a translation box is where an address changes meaning.</text>
+        <text x="32" y="577" text-anchor="start" font-size="11.5" fill="#8c8a7d">a hatched band stores nothing &#8212; a read there lands in system memory. a translation box is where an address changes meaning.</text>
         <text x="32" y="594" text-anchor="start" font-size="11.5" fill="#8c8a7d">so a pointer alone is never enough: it is only meaningful together with the space it came from.</text>
         <rect x="890" y="566" width="217" height="30" rx="7" fill="#ffffff" stroke="#141413" stroke-width="1.6"/>
         <path d="M890 573 a7 7 0 0 1 7-7 h20 v30 h-20 a7 7 0 0 1 -7 -7 Z" fill="#141413"/>
@@ -3609,10 +3609,10 @@
         <text x="531" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">shaders</text>
         <rect x="602" y="90" width="128" height="50" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
         <text x="666" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#6b6a5f">tile buffer</text>
-        <text x="666" y="129" text-anchor="middle" font-size="11.5" fill="#6b6a5f">2 KiB</text>
+        <text x="666" y="129" text-anchor="middle" font-size="11.5" fill="#6b6a5f">16 KiB</text>
         <rect x="742" y="90" width="128" height="50" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
         <text x="806" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#6b6a5f">L2</text>
-        <text x="806" y="129" text-anchor="middle" font-size="11.5" fill="#6b6a5f">256 KiB</text>
+        <text x="806" y="129" text-anchor="middle" font-size="11.5" fill="#6b6a5f">512 KiB</text>
         <text x="700" y="178" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8f4a2f">a frame is 8.3 MB &#8212; neither of those can hold one</text>
         <rect x="56" y="262" width="150" height="58" fill="#f1efe8"/>
         <text x="131" y="289" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b6a5f">commands</text>
@@ -3628,11 +3628,11 @@
         <line x1="626" y1="262" x2="626" y2="320" stroke="#141413" stroke-width="1.5"/>
         <rect x="626" y="262" width="220" height="58" fill="#e2ecf5"/>
         <text x="736" y="289" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">fb A &#183; front</text>
-        <text x="736" y="304" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">8.3 MiB</text>
+        <text x="736" y="304" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">8.3 MB</text>
         <line x1="846" y1="262" x2="846" y2="320" stroke="#141413" stroke-width="1.5"/>
         <rect x="846" y="262" width="218" height="58" fill="#eef1e7"/>
         <text x="955" y="289" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4d5a3c">fb B &#183; back</text>
-        <text x="955" y="304" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">8.3 MiB</text>
+        <text x="955" y="304" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">8.3 MB</text>
         <rect x="56" y="262" width="1008" height="58" rx="7" fill="none" stroke="#141413" stroke-width="1.8"/>
         <rect x="584.5" y="341" width="83.0" height="18" rx="9" fill="#141413"/>
         <text x="626" y="354" text-anchor="middle" font-size="10" font-family="'JetBrains Mono', monospace" fill="#ffffff">0x8321_0000</text>
@@ -3958,7 +3958,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-label="An explanation of what one frame is and why it cannot fit inside the chip. On the left, a phone screen is drawn with its dimensions, one thousand and eighty pixels across by two thousand four hundred down, and a magnified corner shows that a single pixel is four bytes, one each for red, green, blue and alpha. Multiplying gives ten million three hundred and sixty-eight thousand bytes, or nine point eight nine mebibytes, for one frame. The right-hand side is the argument: a ruler nine hundred pixels wide represents that one frame, and the three on-chip memories are drawn on the same scale beneath it. The GPU level two cache, five hundred and twelve kibibytes, is forty-five pixels. The display controller's line buffer, sixteen lines of two thousand and forty-eight pixels, is eleven pixels. The GPU tile buffer, sixteen kibibytes, is one and a half pixels wide and is almost invisible. A magnified inset shows the same three enlarged twenty times so they can be read at all. The conclusion is that no on-chip memory is within two orders of magnitude of holding one frame, which is why every frame lives in external DRAM and why both the GPU and the display controller reach out to it rather than holding a frame themselves" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" role="img" aria-label="An explanation of what one frame is and why it cannot fit inside the chip. On the left, a phone screen is drawn with its dimensions, one thousand and eighty pixels across by two thousand four hundred down, and a magnified corner shows that a single pixel is four bytes, one each for red, green, blue and alpha. Multiplying gives ten million three hundred and sixty-eight thousand bytes, or nine point eight nine mebibytes, for one frame. The right-hand side is the argument: a ruler six hundred and sixty pixels wide represents that one frame, and the three on-chip memories are drawn on the same scale beneath it. The GPU level two cache, five hundred and twelve kibibytes, is thirty-three pixels. The display controller's line buffer, sixteen lines of two thousand and forty-eight pixels, is eight pixels. The GPU tile buffer, sixteen kibibytes, is one pixel wide and is almost invisible. A magnified inset shows the same three enlarged twelve times so they can be read at all. The conclusion is that the largest on-chip memory is twenty times too small to hold one frame, which is why every frame lives in external DRAM and why both the GPU and the display controller reach out to it rather than holding a frame themselves" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
           <pattern id="wafD" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
           <pattern id="wafH" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2f5c8a" stroke-width="1.6" opacity="0.35"/></pattern>
@@ -4017,8 +4017,8 @@
         <text x="520.1244444444444" y="409" text-anchor="start" font-size="11" fill="#6b6a5f">display line buffer</text>
         <rect x="410" y="424" width="12.5" height="20" rx="3" fill="#f4d9cd" stroke="#8f4a2f" stroke-width="1.4"/>
         <text x="432.5155555555556" y="439" text-anchor="start" font-size="11" fill="#6b6a5f">GPU tile buffer</text>
-        <text x="40" y="472" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">no memory inside the chip is within a hundred times of holding one frame. that is the whole reason the rest of this works the way it does.</text>
-        <text x="40" y="502" text-anchor="start" font-size="11.5" fill="#8c8a7d">the largest on-chip memory anywhere in the display path is 53 times too small. on-chip SRAM costs tens of times more silicon area</text>
+        <text x="40" y="472" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">no memory inside the chip can hold one frame: the largest is twenty times too small. that is the whole reason the rest of this works the way it does.</text>
+        <text x="40" y="502" text-anchor="start" font-size="11.5" fill="#8c8a7d">the line buffer, the only memory in the display path itself, is 79 times too small. on-chip SRAM costs tens of times more silicon area</text>
         <text x="40" y="519" text-anchor="start" font-size="11.5" fill="#8c8a7d">per bit than DRAM, so a chip that could hold a frame would be a chip nobody could afford to buy. the line buffer figure is from</text>
         <text x="40" y="536" text-anchor="start" font-size="11.5" fill="#8c8a7d">&#8230;_drm_vop2.c:500 &#8212; &#8220;a Cluster window has 2048 x 16 line buffer&#8221;. sixteen lines, not one frame.</text>
         <rect x="40" y="560" width="268" height="30" rx="7" fill="#ffffff" stroke="#141413" stroke-width="1.6"/>
@@ -4036,7 +4036,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-label="How a mobile GPU renders a frame it cannot hold. On the left the screen is drawn as a grid of small tiles, ten thousand one hundred and twenty-five of them at sixteen by sixteen pixels each, with one tile highlighted as the one currently being worked on. In the middle that tile is magnified to show what happens inside the chip: the triangles that touch this tile are rasterised, depth tested and blended entirely within the sixteen kibibyte on-chip tile buffer, and none of that intermediate work ever reaches memory. On the right, only when the tile is finished is it written out to DRAM, exactly once, four kibibytes of it. Below is the comparison with immediate mode rendering as used on desktop cards, where every layer of overdraw costs a read and a write of external memory, so three layers of overdraw cost six memory accesses per pixel instead of one write. The closing point is that tiling exists because of bandwidth rather than compute: on a phone the memory bus is shared by every block on the chip, so avoiding a memory access is worth more than avoiding a multiply" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-label="How a mobile GPU renders a frame it cannot hold. On the left the screen is drawn as a grid of small tiles, ten thousand two hundred of them, sixty-eight by one hundred and fifty with the last column half off the edge, at sixteen by sixteen pixels each, with one tile highlighted as the one currently being worked on. In the middle that tile is magnified to show what happens inside the chip: the triangles that touch this tile are rasterised, depth tested and blended entirely within the sixteen kibibyte on-chip tile buffer, and none of that intermediate work ever reaches memory. On the right, only when the tile is finished is it written out to DRAM, exactly once, one kibibyte of it. Below is the comparison with immediate mode rendering as used on desktop cards, drawn here without any cache, where every layer of overdraw costs a read and a write of external memory, so three layers of overdraw cost six memory accesses per pixel instead of one write. The closing point is that tiling exists because of bandwidth rather than compute: on a phone the memory bus is shared by every block on the chip, so avoiding a memory access is worth more than avoiding a multiply" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
         <style>
           .tlr-f { stroke-dasharray: 12 8; animation: tlrM 1.15s linear infinite; }
@@ -4063,7 +4063,7 @@
         <rect width="1120" height="640" rx="16" fill="url(#tlrD)"/>
         <text x="32" y="34" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">TILING &#183; HOW A GPU DRAWS A FRAME IT CANNOT HOLD</text>
         <text x="40" y="76" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">the tile buffer holds 16 KiB and a frame is 9.89 MiB. so the GPU never works on a frame.</text>
-        <text x="40" y="96" text-anchor="start" font-size="11.5" fill="#6b6a5f">it works on one 16&#215;16 tile at a time, and there are 10 125 of them.</text>
+        <text x="40" y="96" text-anchor="start" font-size="11.5" fill="#6b6a5f">it works on one 16&#215;16 tile at a time, and there are 10 200 of them.</text>
         <rect x="32" y="118" width="300" height="328" rx="11" fill="none" stroke="#b9c4a4" stroke-width="1.4" stroke-dasharray="6 4"/>
         <rect x="87.8" y="109" width="188.5" height="18" rx="9" fill="#141413"/>
         <text x="182" y="122" text-anchor="middle" font-size="10" fill="#ffffff">the screen, as the GPU sees it</text>
@@ -4193,7 +4193,7 @@
         <text x="166.0" y="407" font-size="11" fill="#6b6a5f">now</text>
         <rect x="198.5" y="398" width="11" height="11" rx="2.5" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.2"/>
         <text x="214.5" y="407" font-size="11" fill="#6b6a5f">waiting</text>
-        <text x="182" y="432" text-anchor="middle" font-size="11.5" fill="#6b6a5f">10 125 tiles &#183; 16&#215;16 pixels each</text>
+        <text x="182" y="432" text-anchor="middle" font-size="11.5" fill="#6b6a5f">10 200 tiles &#183; 16&#215;16 pixels each</text>
         <circle cx="76" cy="158" r="10.5" fill="#d97757"/>
         <text x="76" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
         <path d="M316 200 L476 172" fill="none" stroke="#6b6a5f" stroke-width="1.3" stroke-dasharray="4 3"/>
@@ -4224,13 +4224,13 @@
         <text x="835" y="250" text-anchor="middle" font-size="10" font-family="'JetBrains Mono', monospace" fill="#ffffff">once</text>
         <rect x="872" y="240" width="208" height="56" rx="8" fill="#eef1e7" stroke="#b9c4a4" stroke-width="1.4"/>
         <text x="976" y="265" text-anchor="middle" font-size="12" font-weight="600" fill="#4d5a3c">write to DRAM</text>
-        <text x="976" y="282" text-anchor="middle" font-size="11.5" fill="#6b6a5f">4 KiB, one burst</text>
+        <text x="976" y="282" text-anchor="middle" font-size="11.5" fill="#6b6a5f">1 KiB, one burst</text>
         <circle cx="896" cy="254" r="10.5" fill="#d97757"/>
         <text x="896" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">5</text>
         <text x="976" y="320" text-anchor="middle" font-size="11" fill="#6b6a5f">and only now does this tile</text>
         <text x="976" y="336" text-anchor="middle" font-size="11" fill="#6b6a5f">exist outside the chip</text>
         <path d="M40 442 L1080 442" fill="none" stroke="#6b6a5f" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <text x="40" y="470" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">THE ALTERNATIVE &#183; immediate mode, which is what a desktop card does</text>
+        <text x="40" y="470" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">THE ALTERNATIVE &#183; immediate mode with nothing cached, the plainest form of what a desktop card does</text>
         <text x="40" y="494" text-anchor="start" font-size="11.5" fill="#6b6a5f">every layer of overdraw is a read-modify-write of external memory. three layers deep, that is six memory accesses per pixel</text>
         <text x="40" y="512" text-anchor="start" font-size="11.5" fill="#6b6a5f">instead of one write. it is the right trade when memory bandwidth is yours alone; on a phone it is shared with five other blocks.</text>
         <text x="40" y="546" text-anchor="start" font-size="11.5" fill="#8c8a7d">tiling is a bandwidth decision, not a compute decision. that is why it shows up on phones first and why the tile buffer is small on purpose:</text>
@@ -4244,14 +4244,14 @@
       <figcaption class="gal-cap">
         <span class="gal-cap-text">
           <span class="gal-tag"><span class="lang-en">hardware · tiling, 16 KiB at a time</span><span class="lang-zh">硬件 · 分块，一次 16 KiB</span></span>
-          <span class="lang-en">How a GPU draws a frame it cannot hold. The screen is 10 125 tiles; one tile is rasterised, depth tested and blended to completion inside the on-chip tile buffer, and only the finished tile is written out. The comparison underneath is immediate mode, where three layers of overdraw cost six external accesses per pixel. Tiling is a bandwidth decision, not a compute one, which is why it appeared on phones first. Steps &#9313;, &#9314; and &#9315; all happen on-chip; &#9316; is the only one that touches memory. Template: <code>templates/diagrams/gpu-tile-render.svg</code>.</span>
-          <span class="lang-zh">GPU 怎么画一帧它装不下的东西。屏幕是 10 125 个小格，一格的光栅化、深度测试、混合全在片上的 tile 缓冲里做完，只有做完的那一格才写出去。下面对比的是立即模式：三层重叠就是每像素六次外部访存。<strong>分块是个带宽决策不是算力决策</strong>——这也是它先出现在手机上的原因。图里 ②③④ 三步全在片上做完，只有 ⑤ 碰了一次内存——这一格的全部访存就是那一次。模板：<code>templates/diagrams/gpu-tile-render.svg</code>。</span>
+          <span class="lang-en">How a GPU draws a frame it cannot hold. The screen is 10 200 tiles; one tile is rasterised, depth tested and blended to completion inside the on-chip tile buffer, and only the finished tile is written out. The comparison underneath is immediate mode with no cache in between, where three layers of overdraw cost six external accesses per pixel. Tiling is a bandwidth decision, not a compute one, which is why it appeared on phones first. Steps &#9313;, &#9314; and &#9315; all happen on-chip; &#9316; is the only one that touches memory. Template: <code>templates/diagrams/gpu-tile-render.svg</code>.</span>
+          <span class="lang-zh">GPU 怎么画一帧它装不下的东西。屏幕是 10 200 个小格，一格的光栅化、深度测试、混合全在片上的 tile 缓冲里做完，只有做完的那一格才写出去。下面对比的是不带缓存的立即模式：三层重叠就是每像素六次外部访存。<strong>分块是个带宽决策不是算力决策</strong>——这也是它先出现在手机上的原因。图里 ②③④ 三步全在片上做完，只有 ⑤ 碰了一次内存——这一格的全部访存就是那一次。模板：<code>templates/diagrams/gpu-tile-render.svg</code>。</span>
         </span>
         <button type="button" class="anth-button anth-button--ghost gal-copy" data-copy-svg><span class="lang-en">Copy SVG</span><span class="lang-zh">复制 SVG</span></button>
       </figcaption>
     </figure>
     <figure class="gal-fig" data-allow-tall>
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" role="img" aria-label="The inside of a display controller, drawn from the block diagram in an upstream Linux display-controller driver. Across the top is a bar of DRAM divided into four layer buffers that are on screen at the same time: the status bar, the application, a video layer and the cursor, followed by other allocations. Four flowing blue lines drop straight down from those four buffers into four of the six hardware windows below. Each window has its own fetch DMA and its own line buffer sixteen lines deep, so each one pulls its own layer out of memory independently. Two further windows are drawn greyed out because this screen does not need them. All six windows feed a layer selector, then a single overlay block that blends any number of the six layers together. The overlay is highlighted because it is the point of the figure: the blending happens here, inside the chip, and the blended result is never written back to memory. Below the overlay a video port generates the horizontal sync, vertical sync and data enable timing, and below that an output selector routes the pixels to one of MIPI DSI, HDMI, embedded DisplayPort or LVDS, with the MIPI DSI port highlighted as the one a phone uses. A callout compares this with the alternative of having the GPU composite the layers into a new buffer, which would cost one extra full-frame write plus one extra full-frame read, about one point two gigabytes per second of pure memory traffic that this design avoids entirely" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" role="img" aria-label="The inside of a display controller, drawn from the block diagram in an upstream Linux display-controller driver. Across the top is a bar of DRAM divided into four layer buffers that are on screen at the same time: the status bar, the application, a video layer and the cursor, followed by other allocations. Four flowing blue lines drop straight down from those four buffers into four of the six hardware windows below. Each window has its own fetch DMA and its own line buffer, sixteen lines deep in the two Cluster windows, so each one pulls its own layer out of memory independently. Two further windows are drawn greyed out because this screen does not need them. All six windows feed a layer selector, then a single overlay block that blends any number of the six layers together. The overlay is highlighted because it is the point of the figure: the blending happens here, inside the chip, and the blended result is never written back to memory. Below the overlay a video port generates the horizontal sync, vertical sync and data enable timing, and below that an output selector routes the pixels to one of MIPI DSI, HDMI, embedded DisplayPort or LVDS, with the MIPI DSI port highlighted as the one a phone uses. A callout compares this with the alternative of having the GPU composite the layers into a new buffer, which would cost one extra full-frame write plus one extra full-frame read, about one point two gigabytes per second of pure memory traffic that this design avoids entirely" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
         <style>
           .dci-f { stroke-dasharray: 12 8; animation: dciM 1.15s linear infinite; }
@@ -4317,14 +4317,14 @@
         <rect x="396" y="236" width="150" height="78" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
         <text x="471" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#2f5c8a">Esmart 0</text>
         <text x="471" y="289" text-anchor="middle" font-size="11.5" fill="#6b6a5f">fetch DMA</text>
-        <text x="471" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ 16-line buffer</text>
+        <text x="471" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ line buffer</text>
         <path d="M471 182 L471 236" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="dci-f" marker-end="url(#dciAB)"/>
         <circle cx="411" cy="250" r="10.5" fill="#d97757"/>
         <text x="411" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
         <rect x="570" y="236" width="150" height="78" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
         <text x="645" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#2f5c8a">Esmart 1</text>
         <text x="645" y="289" text-anchor="middle" font-size="11.5" fill="#6b6a5f">fetch DMA</text>
-        <text x="645" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ 16-line buffer</text>
+        <text x="645" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ line buffer</text>
         <path d="M645 182 L645 236" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="dci-f" marker-end="url(#dciAB)"/>
         <circle cx="585" cy="250" r="10.5" fill="#d97757"/>
         <text x="585" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
@@ -4377,7 +4377,7 @@
         <text x="748" y="616" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b6a5f">LVDS</text>
         <text x="1000" y="618" text-anchor="end" font-size="11" fill="#6b6a5f">one gets picked</text>
         <text x="40" y="664" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">the blended result is never written back to memory. it goes straight out of the chip as a pixel stream.</text>
-        <text x="40" y="692" text-anchor="start" font-size="11.5" fill="#8c8a7d">structure follows the block diagram the vendor put in the driver itself (&#8230;_drm_vop2.c:41&#8211;68). the sixteen-line</text>
+        <text x="40" y="692" text-anchor="start" font-size="11.5" fill="#8c8a7d">structure follows the block diagram the vendor put in the driver itself (&#8230;_drm_vop2.c:41&#8211;68). the 16-line Cluster</text>
         <text x="40" y="709" text-anchor="start" font-size="11.5" fill="#8c8a7d">buffer is from line 500 of the same file. this is why a phone can show video under a translucent status bar at 60 Hz without</text>
         <text x="40" y="726" text-anchor="start" font-size="11.5" fill="#8c8a7d">the GPU waking up at all: the layers were never merged into one image, they were added together on the way past.</text>
       </svg></div>
@@ -4391,7 +4391,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="An explanation that front buffer and back buffer are roles rather than addresses. Three columns show three consecutive frames, separated by vertical dashed vsync markers. In every column the same two blocks of memory are drawn at exactly the same coordinates, labelled with their fixed physical addresses, hex eight zero zero zero zero zero zero zero and hex eight zero eight zero zero zero zero zero. What changes between columns is only which block is coloured blue and which is coloured orange. Blue means the display controller is currently reading that block, which is what the word front buffer means. Orange means the GPU is currently writing that block, which is what the word back buffer means. In the first frame the lower block is the front buffer and the upper is the back buffer; after the first vsync the two swap; after the second vsync they swap back. Beneath each column is the value held in the display controller's frame buffer base address register, and that value alternates between the two addresses. Flowing lines show the display reading from whichever block is currently blue and the GPU writing to whichever is currently orange, so the lines move between blocks while the blocks themselves never move. The closing statement is that neither block of memory was ever copied, moved or renamed: a single thirty-two bit register changed value, and the two roles changed places" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" role="img" aria-label="An explanation that front buffer and back buffer are roles rather than addresses. Three columns show three consecutive frames, separated by vertical dashed vsync markers. In every column the same two blocks of memory are drawn at exactly the same coordinates, labelled with their fixed physical addresses, hex eight zero zero zero zero zero zero zero and hex eight zero eight zero zero zero zero zero. What changes between columns is only which block is coloured blue and which is coloured orange. Blue means the display controller is currently reading that block, which is what the word front buffer means. Orange means the GPU is currently writing that block, which is what the word back buffer means. In the first frame the lower block is the front buffer and the upper is the back buffer; after the first vsync the two swap; after the second vsync they swap back. Beneath each column is the value held in the display controller's frame buffer base address register, always the address of the block that is currently the front buffer, so it alternates between the two. Flowing lines show the display reading from whichever block is currently blue and the GPU writing to whichever is currently orange, so the lines move between blocks while the blocks themselves never move. The closing statement is that neither block of memory was ever copied, moved or renamed: a single thirty-two bit register changed value, and the two roles changed places" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
         <style>
           .bfr-f { stroke-dasharray: 12 8; animation: bfrM 1.15s linear infinite; }
@@ -4437,7 +4437,7 @@
         <path d="M430 273 L458 273" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAB)"/>
         <path d="M458 187 L430 187" fill="none" stroke="#d97757" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAO)"/>
         <rect x="178" y="350" width="252" height="52" rx="8" fill="#f0e4d8" stroke="#d9bf94" stroke-width="1.4"/>
-        <text x="304" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8000_0000</text>
+        <text x="304" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8080_0000</text>
         <text x="304" y="390" text-anchor="middle" font-size="11.5" fill="#6b6a5f">frame buffer base address register</text>
         <text x="614" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">frame N+1</text>
         <rect x="488" y="156" width="252" height="62" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
@@ -4449,7 +4449,7 @@
         <path d="M740 187 L768 187" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAB)"/>
         <path d="M768 273 L740 273" fill="none" stroke="#d97757" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAO)"/>
         <rect x="488" y="350" width="252" height="52" rx="8" fill="#f0e4d8" stroke="#d9bf94" stroke-width="1.4"/>
-        <text x="614" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8080_0000</text>
+        <text x="614" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8000_0000</text>
         <text x="614" y="390" text-anchor="middle" font-size="11.5" fill="#6b6a5f">frame buffer base address register</text>
         <text x="924" y="130" text-anchor="middle" font-size="12.5" font-weight="600" fill="#141413">frame N+2</text>
         <rect x="798" y="156" width="252" height="62" rx="8" fill="#f4d9cd" stroke="#d97757" stroke-width="1.4"/>
@@ -4461,7 +4461,7 @@
         <path d="M1050 273 L1078 273" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAB)"/>
         <path d="M1078 187 L1050 187" fill="none" stroke="#d97757" stroke-width="2.8" class="bfr-f" marker-end="url(#bfrAO)"/>
         <rect x="798" y="350" width="252" height="52" rx="8" fill="#f0e4d8" stroke="#d9bf94" stroke-width="1.4"/>
-        <text x="924" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8000_0000</text>
+        <text x="924" y="373" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">0x8080_0000</text>
         <text x="924" y="390" text-anchor="middle" font-size="11.5" fill="#6b6a5f">frame buffer base address register</text>
         <line x1="476" y1="122" x2="476" y2="414" stroke="#8f4a2f" stroke-width="1.6" stroke-dasharray="4 4"/>
         <rect x="452.8" y="104" width="46.5" height="18" rx="9" fill="#8f4a2f"/>
@@ -4949,7 +4949,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig">
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-label="A map of the vocabulary onto the hardware. Across the top is the display path as five boxes: the GPU, DRAM, the display controller, the MIPI DSI controller with its physical layer, and the panel. Under each box is a column listing the terms that belong to that piece of hardware. Under the GPU: tile-based rendering and bus master. Under DRAM: frame, framebuffer, front buffer and back buffer, because all four of those words describe ranges of memory rather than pieces of silicon. Under the display controller: scanout, line buffer, fetch DMA and blending. Under the DSI and physical layer: the two bus names, APB for register writes and AXI for pixels. Under the panel: the tearing effect signal. A separate group at the bottom holds four terms that belong to no box at all, because they are moments rather than places: vsync, page flip, tearing and underflow. Separating those from the hardware terms is the point of the figure, because treating a moment as if it were a location is what makes the pipeline hard to reason about" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" role="img" aria-label="A map of the vocabulary onto the hardware. Across the top is the display path as five boxes: the GPU, DRAM, the display controller, the MIPI DSI controller with its physical layer, and the panel. Under each box is a column listing the terms that belong to that piece of hardware. Under the GPU: tile-based rendering and bus master. Under DRAM: frame, framebuffer, front buffer and back buffer, because all four of those words describe ranges of memory rather than pieces of silicon. Under the display controller: scanout, line buffer, fetch DMA and blending. Nothing hangs under the DSI and physical layer. The two bus names, AXI for pixels and APB for register writes, sit apart in grey, because they name the wires that join blocks inside the chip. Under the panel: the tearing effect signal. A separate group at the bottom holds four terms that belong to no box at all, because they are moments rather than places: vsync, page flip, tearing and underflow. Separating those from the hardware terms is the point of the figure, because treating a moment as if it were a location is what makes the pipeline hard to reason about" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs>
         <style>
           .vcb-f { stroke-dasharray: 12 8; animation: vcbM 1.15s linear infinite; }
@@ -5016,17 +5016,17 @@
         <text x="580" y="299" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">fetch DMA</text>
         <rect x="472" y="316" width="216" height="26" rx="6" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.2"/>
         <text x="580" y="333" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">blending</text>
-        <rect x="708" y="214" width="176" height="26" rx="6" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.2"/>
-        <text x="796" y="231" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">APB &#183; registers</text>
-        <rect x="708" y="248" width="176" height="26" rx="6" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.2"/>
-        <text x="796" y="265" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2f5c8a">AXI &#183; pixels</text>
+        <rect x="600" y="354" width="232" height="26" rx="6" fill="#f1efe8" stroke="#c8c4b6" stroke-width="1.2"/>
+        <text x="716" y="371" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b6a5f">AXI &#183; on-chip wires for pixels</text>
+        <rect x="848" y="354" width="232" height="26" rx="6" fill="#f1efe8" stroke="#c8c4b6" stroke-width="1.2"/>
+        <text x="964" y="371" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b6a5f">APB &#183; on-chip wires for registers</text>
         <rect x="904" y="214" width="176" height="26" rx="6" fill="#f0e4d8" stroke="#d9bf94" stroke-width="1.2"/>
         <text x="992" y="231" text-anchor="middle" font-size="11.5" font-weight="600" fill="#8a6a2f">TE signal</text>
         <text x="40" y="372" text-anchor="start" font-size="11.5" fill="#6b6a5f">each of these names a piece of hardware, or a range of addresses inside one. you can point at it.</text>
         <path d="M40 396 L1080 396" fill="none" stroke="#6b6a5f" stroke-width="1.2" stroke-dasharray="4 4"/>
         <rect x="40" y="418" width="244" height="54" rx="8" fill="#f0e4d8" stroke="#d9bf94" stroke-width="1.4"/>
         <text x="162" y="442" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f">vsync</text>
-        <text x="162" y="459" text-anchor="middle" font-size="11.5" fill="#6b6a5f">the gap between two frames</text>
+        <text x="162" y="459" text-anchor="middle" font-size="11.5" fill="#6b6a5f">a pulse in the gap between frames</text>
         <line x1="52" y1="412" x2="52" y2="476" stroke="#8f4a2f" stroke-width="1.6" stroke-dasharray="3 3"/>
         <rect x="44.0" y="394" width="16.0" height="18" rx="9" fill="#8f4a2f"/>
         <text x="52" y="407" text-anchor="middle" font-size="10" font-family="'JetBrains Mono', monospace" fill="#ffffff"></text>
@@ -5491,7 +5491,7 @@
         <text x="746" y="208" font-size="12" font-weight="600" fill="#141413">driver chatter, live</text>
         <text x="746" y="223" font-size="10.5" fill="#6b6a5f">turn one file's debug prints on</text>
         <rect x="718" y="236" width="344" height="22" rx="11" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
-        <text x="730" y="251" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#141413">dynamic_debug/control &#8592; +p</text>
+        <text x="730" y="251" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#141413">dynamic_debug/control &#8592; file panel.c +p</text>
         <text x="1050" y="251" text-anchor="end" font-size="10.5" font-weight="600" fill="#8a5a2a">writes</text>
         <rect x="340" y="288" width="740" height="202" rx="12" fill="#e5e9dd" stroke="#5d7045" stroke-width="1.1" stroke-dasharray="4 3"/>
         <rect x="340" y="300" width="4" height="178" rx="2" fill="#5d7045"/>
@@ -5565,7 +5565,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig" data-allow-tall>
-      <div class="anth-scroll" style="--pan-w:970px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 748" role="img" aria-label="A logarithmic ruler placing twelve latencies on one axis that runs from one nanosecond to one second, ten decades wide. Each latency is a coloured dot on the axis with a stalk rising to a labelled pill, staggered over three rows so that closely spaced events do not collide. Colour groups them: processor work in ink, memory in blue, storage in green, network in gold, and one frame at sixty hertz in orange, drawn with a full-height line because it is the threshold a person can actually perceive. Below the axis a row of six cards restates the same numbers on a human scale, taking one nanosecond to be one second, so an L1 hit is one second, a DRAM access is a minute and a third, a syscall is eight minutes, an NVMe read is fourteen hours, one frame is a hundred and ninety-three days and a cross-continent round trip is four and three-quarter years. Underneath that sits a small strip showing the same twelve points plotted on a linear axis instead, where eleven of them collapse into a single mark at the far left, which is the reason a logarithmic axis is used at all. Closing notes state that the figures are typical orders of magnitude rather than measurements, that a log axis must always be labelled as one because equal spacing means times ten, and that the human-scale column is what makes the difference felt rather than merely read" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:970px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 748" role="img" aria-label="A logarithmic ruler placing twelve latencies on one axis that runs from one nanosecond to one second, ten decades wide. Each latency is a coloured dot on the axis with a stalk rising to a labelled pill, staggered over three rows so that closely spaced events do not collide. Colour groups them: processor work in ink, memory in blue, storage in green, network in gold, and one frame at sixty hertz in orange, drawn with a full-height line because it is the deadline the eye sets. Below the axis a row of six cards restates the same numbers on a human scale, taking one nanosecond to be one second, so an L1 hit is one second, a DRAM access is a minute and a third, a syscall is eight minutes, an NVMe read is fourteen hours, one frame is a hundred and ninety-three days and a cross-continent round trip is four and three-quarter years. Underneath that sits a small strip showing the same twelve points plotted on a linear axis instead, where nine of them collapse into a single mark at the far left, which is the reason a logarithmic axis is used at all. Closing notes state that the figures are typical orders of magnitude rather than measurements, that a log axis must always be labelled as one because equal spacing means times ten, and that the human-scale column is what makes the difference felt rather than merely read" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs><pattern id="mrDot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern></defs>
         <rect width="1120" height="748" rx="16" fill="#faf9f5" stroke="#eceadf"/><rect width="1120" height="748" rx="16" fill="url(#mrDot)"/>
         <text x="32" y="34" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">ORDERS OF MAGNITUDE &#183; TEN DECADES ON ONE AXIS</text>
@@ -5711,7 +5711,7 @@
         <rect x="916.9" y="211" width="114" height="22" rx="11" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
         <text x="973.9" y="226" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8a5a2a">cross-continent</text>
         <circle cx="973.9" cy="342" r="4.5" fill="#8a5a2a"/>
-        <text x="874.4" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2613f">the only one a person can perceive</text>
+        <text x="874.4" y="140" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c2613f">the deadline your eye sets</text>
         <circle cx="120" cy="392" r="4.5" fill="#141413"/><text x="134" y="396" font-size="11" fill="#6b6a5f">processor</text>
         <circle cx="222" cy="392" r="4.5" fill="#2f5c8a"/><text x="236" y="396" font-size="11" fill="#6b6a5f">memory</text>
         <circle cx="318" cy="392" r="4.5" fill="#5d7045"/><text x="332" y="396" font-size="11" fill="#6b6a5f">storage</text>
@@ -5741,7 +5741,7 @@
         <rect x="932" y="452" width="168" height="74" rx="9" fill="#ffffff" stroke="#d8d4c8" stroke-width="1.2"/>
         <text x="946" y="474" font-size="11" font-weight="600" fill="#141413">cross-continent</text>
         <text x="946" y="490" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#8c8a7d">150 ms</text>
-        <text x="946" y="513" font-size="14" font-weight="700" fill="#141413">4.7 years</text>
+        <text x="946" y="513" font-size="14" font-weight="700" fill="#141413">4.8 years</text>
         <text x="32" y="554" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#8c8a7d">THE SAME TWELVE POINTS ON A LINEAR AXIS &#183; WHY THIS FIGURE IS NOT LINEAR</text>
         <line x1="120" y1="590" x2="1060" y2="590" stroke="#a8a496" stroke-width="1.4"/>
         <circle cx="120.0" cy="590" r="4" fill="#141413" opacity="0.75"/>
@@ -5758,7 +5758,7 @@
         <circle cx="1060.0" cy="590" r="4" fill="#8a5a2a" opacity="0.75"/>
         <text x="120" y="610" font-size="11" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">0</text>
         <text x="1060" y="610" text-anchor="end" font-size="11" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">150 ms</text>
-        <text x="136" y="584" font-size="11.5" font-weight="600" fill="#c2613f">eleven of the twelve land on this one mark</text>
+        <text x="136" y="584" font-size="11.5" font-weight="600" fill="#c2613f">nine of the twelve land on this one mark</text>
         <text x="32" y="636" font-size="11.5" fill="#8c8a7d">these are typical orders of magnitude, not measurements &#8212; the point is the distance between them, not the digits. measure your own board before quoting any figure.</text>
         <text x="32" y="653" font-size="11.5" fill="#8c8a7d">a log axis has to say so on its face: equal spacing means times ten, and a reader who misses that reads every gap as ten times too small.</text>
         <text x="32" y="670" font-size="11.5" fill="#8c8a7d">the human-scale row is what turns the ruler into an argument. &#8220;a hundred thousand times slower&#8221; is a phrase; &#8220;one second against a hundred and ninety-three days&#8221; is a picture.</text>
@@ -5770,8 +5770,8 @@
       <figcaption class="gal-cap">
         <span class="gal-cap-text">
           <span class="gal-tag"><span class="lang-en">performance · ten decades on one axis</span><span class="lang-zh">性能 · 一根轴放下十个数量级</span></span>
-          <span class="lang-en">Twelve numbers spanning a factor of 150 million do not fit on a linear axis &mdash; the strip at the bottom shows what happens if you try, with eleven of them collapsed onto one mark. A log axis fits them, at the price of one obligation: it has to say on its face that equal spacing means ten times, or the reader silently reads every gap as ten times too small. The row of human-scale cards is what turns the ruler into an argument. &ldquo;A hundred thousand times slower&rdquo; is a phrase; &ldquo;one second against a hundred and ninety-three days&rdquo; is a picture. Template: <code>templates/diagrams/magnitude-ruler.svg</code>.</span>
-          <span class="lang-zh">十二个数字跨了 1.5 亿倍，线性刻度放不下——底下那条小图就是硬放的结果，十一个点叠在同一个位置上。对数轴放得下，代价是一条义务：必须在图上写明「等距 = 十倍」，否则读者会不出声地把每一段都读小十倍。下面那排「换成人类尺度」的卡片，才是让这把尺子变成论据的东西。「慢十万倍」是一句话，「一秒 对 一百九十三天」是一张图。模板：<code>templates/diagrams/magnitude-ruler.svg</code>。</span>
+          <span class="lang-en">Twelve numbers spanning a factor of 150 million do not fit on a linear axis &mdash; the strip at the bottom shows what happens if you try, with nine of them collapsed onto one mark. A log axis fits them, at the price of one obligation: it has to say on its face that equal spacing means ten times, or the reader silently reads every gap as ten times too small. The row of human-scale cards is what turns the ruler into an argument. &ldquo;A hundred thousand times slower&rdquo; is a phrase; &ldquo;one second against a hundred and ninety-three days&rdquo; is a picture. Template: <code>templates/diagrams/magnitude-ruler.svg</code>.</span>
+          <span class="lang-zh">十二个数字跨了 1.5 亿倍，线性刻度放不下——底下那条小图就是硬放的结果，九个点叠在同一个位置上。对数轴放得下，代价是一条义务：必须在图上写明「等距 = 十倍」，否则读者会不出声地把每一段都读小十倍。下面那排「换成人类尺度」的卡片，才是让这把尺子变成论据的东西。「慢十万倍」是一句话，「一秒 对 一百九十三天」是一张图。模板：<code>templates/diagrams/magnitude-ruler.svg</code>。</span>
         </span>
         <button type="button" class="anth-button anth-button--ghost gal-copy" data-copy-svg><span class="lang-en">Copy SVG</span><span class="lang-zh">复制 SVG</span></button>
       </figcaption>
@@ -9088,33 +9088,33 @@
         <rect x="452.0" y="372" width="620.0" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
         <text x="762.0" y="386" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">main</text>
         <text x="762.0" y="401" text-anchor="middle" font-size="10.5" fill="#2f5c8a">100%</text>
-        <rect x="452.0" y="332" width="483.6" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
-        <text x="693.8" y="346" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">handle_request</text>
-        <text x="693.8" y="361" text-anchor="middle" font-size="10.5" fill="#2f5c8a">78%</text>
-        <rect x="935.6" y="332" width="136.4" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
-        <text x="1003.8" y="346" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">background_flush</text>
-        <text x="1003.8" y="361" text-anchor="middle" font-size="10.5" fill="#2f5c8a">22%</text>
-        <rect x="452.0" y="292" width="192.2" height="34" rx="3" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
-        <text x="548.1" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#8a5a2a">parse_json</text>
-        <text x="548.1" y="321" text-anchor="middle" font-size="10.5" fill="#8a5a2a">31%</text>
-        <rect x="644.2" y="292" width="210.8" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
-        <text x="749.6" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">db_query</text>
-        <text x="749.6" y="321" text-anchor="middle" font-size="10.5" fill="#2f5c8a">34%</text>
-        <rect x="855.0" y="292" width="80.6" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
-        <text x="895.3" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">render</text>
-        <text x="895.3" y="321" text-anchor="middle" font-size="10.5" fill="#2f5c8a">13%</text>
-        <rect x="935.6" y="292" width="117.8" height="34" rx="3" fill="#e5e9dd" stroke="#5d7045" stroke-width="1.2"/>
-        <text x="994.5" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#5d7045">write</text>
-        <text x="994.5" y="321" text-anchor="middle" font-size="10.5" fill="#5d7045">19%</text>
-        <rect x="452.0" y="252" width="74.4" height="34" rx="3" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
-        <text x="489.2" y="266" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#8a5a2a">memcpy</text>
-        <text x="489.2" y="281" text-anchor="middle" font-size="10.5" fill="#8a5a2a">12%</text>
-        <rect x="644.2" y="252" width="173.6" height="34" rx="3" fill="#f7e4dc" stroke="#c2613f" stroke-width="1.8"/>
-        <text x="731.0" y="266" text-anchor="middle" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', monospace" fill="#c2613f">net_recv</text>
-        <text x="731.0" y="281" text-anchor="middle" font-size="10.5" fill="#c2613f">28%</text>
-        <path d="M731.0 226 V 246" fill="none" stroke="#c2613f" stroke-width="1.8" marker-end="url(#fgArrO)"/>
-        <rect x="605.0" y="196" width="252" height="26" rx="13" fill="#f7e4dc" stroke="#c2613f" stroke-width="1.4"/>
-        <text x="731.0" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#c2613f">the widest plateau, not the tallest tower</text>
+        <rect x="588.4" y="332" width="483.6" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
+        <text x="830.2" y="346" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">handle_request</text>
+        <text x="830.2" y="361" text-anchor="middle" font-size="10.5" fill="#2f5c8a">78%</text>
+        <rect x="452.0" y="332" width="136.4" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
+        <text x="520.2" y="346" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">background_flush</text>
+        <text x="520.2" y="361" text-anchor="middle" font-size="10.5" fill="#2f5c8a">22%</text>
+        <rect x="799.2" y="292" width="192.2" height="34" rx="3" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
+        <text x="895.3" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#8a5a2a">parse_json</text>
+        <text x="895.3" y="321" text-anchor="middle" font-size="10.5" fill="#8a5a2a">31%</text>
+        <rect x="588.4" y="292" width="210.8" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
+        <text x="693.8" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">db_query</text>
+        <text x="693.8" y="321" text-anchor="middle" font-size="10.5" fill="#2f5c8a">34%</text>
+        <rect x="991.4" y="292" width="80.6" height="34" rx="3" fill="#e2ecf5" stroke="#2f5c8a" stroke-width="1.2"/>
+        <text x="1031.7" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#2f5c8a">render</text>
+        <text x="1031.7" y="321" text-anchor="middle" font-size="10.5" fill="#2f5c8a">13%</text>
+        <rect x="452.0" y="292" width="117.8" height="34" rx="3" fill="#e5e9dd" stroke="#5d7045" stroke-width="1.2"/>
+        <text x="510.9" y="306" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#5d7045">write</text>
+        <text x="510.9" y="321" text-anchor="middle" font-size="10.5" fill="#5d7045">19%</text>
+        <rect x="799.2" y="252" width="74.4" height="34" rx="3" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.2"/>
+        <text x="836.4" y="266" text-anchor="middle" font-size="10.5" font-weight="600" font-family="'JetBrains Mono', monospace" fill="#8a5a2a">memcpy</text>
+        <text x="836.4" y="281" text-anchor="middle" font-size="10.5" fill="#8a5a2a">12%</text>
+        <rect x="588.4" y="252" width="173.6" height="34" rx="3" fill="#f7e4dc" stroke="#c2613f" stroke-width="1.8"/>
+        <text x="675.2" y="266" text-anchor="middle" font-size="10.5" font-weight="700" font-family="'JetBrains Mono', monospace" fill="#c2613f">net_recv</text>
+        <text x="675.2" y="281" text-anchor="middle" font-size="10.5" fill="#c2613f">28%</text>
+        <path d="M675.2 226 V 246" fill="none" stroke="#c2613f" stroke-width="1.8" marker-end="url(#fgArrO)"/>
+        <rect x="549.2" y="196" width="252" height="26" rx="13" fill="#f7e4dc" stroke="#c2613f" stroke-width="1.4"/>
+        <text x="675.2" y="213" text-anchor="middle" font-size="11" font-weight="700" fill="#c2613f">the widest plateau, not the tallest tower</text>
         <line x1="452" y1="420" x2="1072" y2="420" stroke="#141413" stroke-width="1.4"/>
         <line x1="452.0" y1="416" x2="452.0" y2="424" stroke="#141413" stroke-width="1"/>
         <text x="452.0" y="439" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">0%</text>
@@ -9155,7 +9155,7 @@
       </figcaption>
     </figure>
     <figure class="gal-fig" data-allow-tall>
-      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-label="Three panels above a curve, all about the same thing: how long a queue gets as the server approaches saturation. Each panel shows one server box with work waiting in front of it, drawn as small squares, at three levels of utilisation. At fifty per cent one item waits and the panel is calm. At eighty per cent four items wait. At ninety-five per cent nineteen items wait and the row runs off the edge of the panel. Below them a single chart plots average wait against utilisation from zero to nearly one hundred per cent. The line is flat and unremarkable until about seventy per cent, then bends sharply upward, and a dashed vertical marker at eighty per cent is labelled as the knee. Four points on the curve are called out with their values: one at fifty per cent, four at eighty, nine at ninety, nineteen at ninety-five. Closing notes state that the last twenty per cent of utilisation is not the last twenty per cent of the trouble, that this shape comes from one server and random arrivals so a real system with bursts bends earlier and harder, and that a queue drawing without this curve underneath lets a reader believe a busy system is merely a proportionally slower one" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+      <div class="anth-scroll" style="--pan-w:1010px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" role="img" aria-label="Three panels above a curve, all about the same thing: how long a queue gets as the server approaches saturation. Each panel shows one server box with work waiting in front of it, drawn as small squares, at three levels of utilisation. At fifty per cent a new arrival finds one item ahead of it on average and the panel is calm. At eighty per cent it finds four. At ninety-five per cent it finds nineteen and the row runs off the edge of the panel. Below them a single chart plots average wait against utilisation from zero to nearly one hundred per cent. The line is flat and unremarkable until about seventy per cent, then bends sharply upward, and a dashed vertical marker at eighty per cent is labelled as the knee. Four points on the curve are called out with their values: one at fifty per cent, four at eighty, nine at ninety, nineteen at ninety-five. Closing notes state that the last twenty per cent of utilisation is not the last twenty per cent of the trouble, that this shape comes from one server and random arrivals so a real system with bursts bends earlier and harder, and that a queue drawing without this curve underneath lets a reader believe a busy system is merely a proportionally slower one" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
         <defs><pattern id="quDot" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
         <marker id="quA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#6b6a5f"/></marker></defs>
         <rect width="1120" height="680" rx="16" fill="#faf9f5" stroke="#eceadf"/><rect width="1120" height="680" rx="16" fill="url(#quDot)"/>
@@ -9170,7 +9170,7 @@
         <rect x="250" y="158" width="13" height="24" rx="2" fill="#e5e9dd" stroke="#5d7045" stroke-width="1.1"/>
         <path d="M54 170 H 70" fill="none" stroke="#6b6a5f" stroke-width="1.2" marker-end="url(#quA)"/>
         <text x="54" y="146" font-size="10" fill="#6b6a5f">arrivals</text>
-        <text x="56" y="216" font-size="11.5" font-weight="700" fill="#5d7045">1 waiting</text>
+        <text x="56" y="216" font-size="11.5" font-weight="700" fill="#5d7045">1 ahead of you</text>
         <text x="56" y="234" font-size="11" fill="#6b6a5f">the queue empties between arrivals</text>
         <rect x="392" y="76" width="336" height="196" rx="10" fill="#ffffff" stroke="#e3e0d4" stroke-width="1.2"/>
         <text x="412" y="102" font-size="14" font-weight="600" fill="#141413">80% busy</text>
@@ -9184,8 +9184,8 @@
         <rect x="552" y="158" width="13" height="24" rx="2" fill="#f0e4d8" stroke="#8a5a2a" stroke-width="1.1"/>
         <path d="M410 170 H 426" fill="none" stroke="#6b6a5f" stroke-width="1.2" marker-end="url(#quA)"/>
         <text x="410" y="146" font-size="10" fill="#6b6a5f">arrivals</text>
-        <text x="412" y="216" font-size="11.5" font-weight="700" fill="#8a5a2a">4 waiting</text>
-        <text x="412" y="234" font-size="11" fill="#6b6a5f">four waiting, and it feels fine on a graph</text>
+        <text x="412" y="216" font-size="11.5" font-weight="700" fill="#8a5a2a">4 ahead of you</text>
+        <text x="412" y="234" font-size="11" fill="#6b6a5f">four ahead, and it feels fine on a graph</text>
         <rect x="748" y="76" width="336" height="196" rx="10" fill="#ffffff" stroke="#e3e0d4" stroke-width="1.2"/>
         <text x="768" y="102" font-size="14" font-weight="600" fill="#141413">95% busy</text>
         <text x="768" y="120" font-size="10.5" fill="#6b6a5f">&#8220;we still have headroom&#8221;</text>
@@ -9204,8 +9204,8 @@
         <text x="812" y="176" text-anchor="end" font-size="11" font-weight="700" fill="#c2613f">+10</text>
         <path d="M766 170 H 782" fill="none" stroke="#6b6a5f" stroke-width="1.2" marker-end="url(#quA)"/>
         <text x="766" y="146" font-size="10" fill="#6b6a5f">arrivals</text>
-        <text x="768" y="216" font-size="11.5" font-weight="700" fill="#c2613f">19 waiting</text>
-        <text x="768" y="234" font-size="11" fill="#6b6a5f">nineteen waiting. nothing broke &#8212; it just queued</text>
+        <text x="768" y="216" font-size="11.5" font-weight="700" fill="#c2613f">19 ahead of you</text>
+        <text x="768" y="234" font-size="11" fill="#6b6a5f">nineteen ahead. nothing broke &#8212; it just queued</text>
         <text x="32" y="308" font-size="10.5" font-weight="600" letter-spacing="0.9" fill="#8c8a7d">AVERAGE WAIT AGAINST UTILISATION &#183; ONE SERVER, RANDOM ARRIVALS</text>
         <line x1="140" y1="520" x2="1060" y2="520" stroke="#141413" stroke-width="1.6"/>
         <line x1="140" y1="520" x2="140" y2="334" stroke="#141413" stroke-width="1.6"/>
@@ -10783,7 +10783,7 @@
     </figure>
 
     <figure class="gal-fig">
-<div class="anth-scroll" style="--pan-w:840px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="One line from a CI job, cd web and-and TAG equals CI_TAG with a default of dev, semicolon, a subshell that runs cd docs and make, semicolon, npm run build with a tag of dollar TAG, followed through five processing steps. Every row draws the same line at the same coordinates: each segment keeps its column from top to bottom, and the only thing that changes is which cells are dark, meaning this step changed them. A right-hand column lists the state each step leaves behind for the rest of the line. Step A splits the line into four segments on the and-and and the semicolons but not inside the parentheses. Step B follows cd: the first segment moves the working directory from slash ci to slash ci slash web, while the cd inside the parentheses is marked as ending at the closing parenthesis. Step C assigns TAG, which becomes dev because CI_TAG is not set. Step D expands dollar TAG in the last segment, which becomes npm run build dash-dash tag dev. Step E shows where each segment really ran, and the npm segment is outlined: it runs in slash ci slash web, not in the docs directory. Below a dashed rule the same line is run again with CI_TAG set to 2.1.0, and only the two cells that depend on it change. A closing note says the command that actually runs is not written anywhere in the raw line" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<div class="anth-scroll" style="--pan-w:840px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="One line from a CI job, cd web and-and TAG equals CI_TAG with a default of dev, semicolon, a subshell that runs cd docs and make, semicolon, npm publish with a tag of dollar TAG, followed through five processing steps. Every row draws the same line at the same coordinates: each segment keeps its column from top to bottom, and the only thing that changes is which cells are dark, meaning this step changed them. A right-hand column lists the state each step leaves behind for the rest of the line. Step A splits the line into four segments on the and-and and the semicolons but not inside the parentheses. Step B follows cd: the first segment moves the working directory from slash ci to slash ci slash web, while the cd inside the parentheses is marked as ending at the closing parenthesis. Step C assigns TAG, which becomes dev because CI_TAG is not set. Step D expands dollar TAG in the last segment, which becomes npm publish dash-dash tag dev. Step E shows where each segment really ran, and the npm segment is outlined: it runs in slash ci slash web, not in the docs directory. Below a dashed rule the same line is run again with CI_TAG set to next, and only the two cells that depend on it change. A closing note says the command that actually runs is not written anywhere in the raw line" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
   <defs>
     <pattern id="tstDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
   </defs>
@@ -10802,7 +10802,7 @@
   <text x="266" y="67.5" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">cd web</text>
   <text x="357" y="67.5" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">TAG=${CI_TAG:-dev}</text>
   <text x="527" y="67.5" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">(cd docs &amp;&amp; make)</text>
-  <text x="689" y="67.5" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm run build --tag $TAG</text>
+  <text x="689" y="67.5" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm publish --tag $TAG</text>
   <text x="333.0" y="67.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">&amp;&amp;</text>
   <text x="507.0" y="67.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">;</text>
   <text x="669.0" y="67.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">;</text>
@@ -10823,7 +10823,7 @@
   <rect x="517" y="106" width="142" height="30" rx="6" fill="#e7e4d9" stroke="#141413" stroke-width="1.4"/>
   <text x="527" y="125.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">(cd docs &amp;&amp; make)</text>
   <rect x="679" y="106" width="193" height="30" rx="6" fill="#e7e4d9" stroke="#141413" stroke-width="1.4"/>
-  <text x="689" y="125.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm run build --tag $TAG</text>
+  <text x="689" y="125.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm publish --tag $TAG</text>
   <text x="333.0" y="125.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="125.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
   <text x="669.0" y="125.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10844,7 +10844,7 @@
   <text x="527" y="183.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">(cd docs &amp;&amp; make)</text>
   <rect x="514" y="161" width="148" height="36" rx="8" fill="none" stroke="#c9913f" stroke-width="1.4" stroke-dasharray="4 3"/>
   <rect x="679" y="164" width="193" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-  <text x="689" y="183.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm run build --tag $TAG</text>
+  <text x="689" y="183.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm publish --tag $TAG</text>
   <text x="333.0" y="183.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="183.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
   <text x="669.0" y="183.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10866,7 +10866,7 @@
   <rect x="517" y="222" width="142" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
   <text x="527" y="241.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">(cd docs &amp;&amp; make)</text>
   <rect x="679" y="222" width="193" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-  <text x="689" y="241.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm run build --tag $TAG</text>
+  <text x="689" y="241.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm publish --tag $TAG</text>
   <text x="333.0" y="241.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="241.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
   <text x="669.0" y="241.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10889,7 +10889,7 @@
   <rect x="517" y="280" width="142" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
   <text x="527" y="299.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">(cd docs &amp;&amp; make)</text>
   <rect x="679" y="280" width="193" height="30" rx="6" fill="#e7e4d9" stroke="#141413" stroke-width="1.4"/>
-  <text x="689" y="299.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm run build --tag dev</text>
+  <text x="689" y="299.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm publish --tag dev</text>
   <text x="333.0" y="299.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="299.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
   <text x="669.0" y="299.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10910,7 +10910,7 @@
   <rect x="517" y="338" width="142" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
   <text x="527" y="357.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">(cd docs &amp;&amp; make)</text>
   <rect x="679" y="338" width="193" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-  <text x="689" y="357.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm run build --tag dev</text>
+  <text x="689" y="357.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">npm publish --tag dev</text>
   <rect x="676" y="335" width="199" height="36" rx="8" fill="none" stroke="#d97757" stroke-width="1.8"/>
   <text x="333.0" y="357.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="357.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10924,17 +10924,17 @@
   <line x1="32" y1="398" x2="1088" y2="398" stroke="#c9c5b8" stroke-dasharray="6 5"/>
   <!-- contrast: same line, one input changed; only the dependent cells go dark -->
   <circle cx="42" cy="427" r="5" fill="#a8a496"/>
-  <text x="60" y="424" font-size="13" font-weight="600" fill="#141413">Same line, CI_TAG=2.1.0</text>
+  <text x="60" y="424" font-size="13" font-weight="600" fill="#141413">Same line, CI_TAG=next</text>
   <text x="60" y="441" font-size="12" fill="#6b6a5f">only the cells that</text>
   <text x="60" y="458" font-size="12" fill="#6b6a5f">depend on it change</text>
   <rect x="256" y="412" width="63" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
   <text x="266" y="431.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">cd web</text>
   <rect x="347" y="412" width="150" height="30" rx="6" fill="#e7e4d9" stroke="#141413" stroke-width="1.4"/>
-  <text x="357" y="431.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">TAG=2.1.0</text>
+  <text x="357" y="431.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">TAG=next</text>
   <rect x="517" y="412" width="142" height="30" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
   <text x="527" y="431.5" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">(cd docs &amp;&amp; make)</text>
   <rect x="679" y="412" width="193" height="30" rx="6" fill="#e7e4d9" stroke="#141413" stroke-width="1.4"/>
-  <text x="689" y="431.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm run build --tag 2.1.0</text>
+  <text x="689" y="431.5" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm publish --tag next</text>
   <text x="333.0" y="431.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">&amp;&amp;</text>
   <text x="507.0" y="431.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
   <text x="669.0" y="431.5" text-anchor="middle" font-size="12" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">;</text>
@@ -10942,7 +10942,7 @@
   <text x="944" y="424" font-size="12" font-weight="400" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#8c8a7d">/ci/web</text>
   <text x="904" y="440" font-size="12" fill="#8c8a7d">vars</text>
   <circle cx="896" cy="436" r="3" fill="#6a9bcc"/>
-  <text x="944" y="440" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#4a7bab">TAG=2.1.0</text>
+  <text x="944" y="440" font-size="12" font-weight="600" font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#4a7bab">TAG=next</text>
   <g font-size="12" fill="#6b6a5f">
     <rect x="32" y="480" width="22" height="14" rx="3" fill="#e7e4d9" stroke="#141413" stroke-width="1.2"/><text x="62" y="491">changed by this step</text>
     <rect x="210" y="480" width="22" height="14" rx="3" fill="#ffffff" stroke="#d8d4c8"/><text x="240" y="491">same as the row above</text>
@@ -10950,7 +10950,7 @@
     <rect x="568" y="480" width="22" height="14" rx="3" fill="none" stroke="#c9913f" stroke-width="1.4" stroke-dasharray="4 3"/><text x="598" y="491">scope that does not carry</text>
     <rect x="782" y="480" width="22" height="14" rx="3" fill="none" stroke="#d97757" stroke-width="1.8"/><text x="812" y="491">the answer</text>
   </g>
-  <text x="32" y="522" font-size="12" fill="#6b6a5f">The command that actually runs, <tspan font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm run build --tag dev</tspan> in <tspan font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">/ci/web</tspan>, is not written anywhere in the raw line.</text>
+  <text x="32" y="522" font-size="12" fill="#6b6a5f">The command that actually runs, <tspan font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">npm publish --tag dev</tspan> in <tspan font-family="'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace" fill="#141413">/ci/web</tspan>, is not written anywhere in the raw line.</text>
   <text x="32" y="540" font-size="12" fill="#6b6a5f">It exists only once the carried state is applied &#8212; and the cells stay put so the eye reads one column down instead of re-parsing every row.</text>
 </svg></div>
       <figcaption class="gal-cap">
