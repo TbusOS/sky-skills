@@ -1,6 +1,7 @@
 # 要接 riso-brief 自动出页时,才看这份
 
-平时写 `内容稿.md` 就够(SKILL.md 第 7 节),画风 skill 照着它画。
+平时写 `内容稿.md` 就够,画风 skill 照着它画。
+文字稿的标题就是结论;riso-brief 的 `title` 要放问题、`answer` 放结论,搬过去时把标题放进 `answer`,`title` 另写这一页回答的问题。
 下面三种文件是给 riso-brief 的构建脚本读的:数只在内容稿里写一次,页面从这里取,不手抄。
 
 ## 1. 材料清单 `sources.md`

@@ -9,7 +9,7 @@
     python3 check_content.py --self-test
 
 没过要改的(退出码 1):
-  C0 有答案句        标题下面第一段(md)、answer(json)、riso-brief 的 .rb-answer(html);认不出就写跳过
+  C0 有答案句        标题就是结论,或标题下面第一段(md)、answer(json)、riso-brief 的 .rb-answer(html);认不出就写跳过
   C1 免责句密度      正文里挂着「未查到 / 待确认 / 还不知道 / 只限 / 不能直接」这类话的段落太多
   C2 首屏不放出处统计 首屏里出现「有多硬」「共 N 处出处」这类元数据
   C3 每节先给判断    一节开头只写了做了什么,或者标题问了没回答。标题只是标签的只提醒;来源、名词、口径这类节不查
@@ -31,7 +31,7 @@
 退出码:0 没有要改的(可能有提醒);1 有没过的;2 用法错、文件打不开。
 
 都是按词表和句式认的:换个说法就查不出来,也查不出数算得对不对、漏没漏大事。
-全过不等于写得好。把关靠 SKILL.md 2.5 的三查和读者测试。
+全过不等于写得好。把关靠 references/after-draft.md 的九条和读者测试。
 """
 import html as htmllib
 import json
@@ -55,7 +55,7 @@ JUDGE = re.compile(
     r'省|贵了|便宜了|涨|降|超过|不到|只够|翻倍|一半')
 DATE = re.compile(r'\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\s*[-/.月]\s*\d{1,2}|周[一二三四五六日天]|下周|本周|月底|月初|月中|\d{1,2}\s*月|明天|后天|今天')
 WHO = re.compile(r'负责|牵头|跟进人|owner|Owner|由\s*\S{1,8}\s*(做|负责|跟进|出|交)|@\S+')
-NEXT_HEAD = re.compile(r'下一步|下两周|下周|接下来|待办|Next|next|To-?do|to-?do')
+NEXT_HEAD = re.compile(r'下一步|谁做什么|分工|下两周|下周|接下来|待办|Next|next|To-?do|to-?do')
 OPEN_HEAD = re.compile(r'待确认|没把握|还没定|没核实|待核实|还要验证|没有回答|没顾上|没有碰|没做的|没做完|Open questions|风险')
 REPORTED = re.compile(r'^\S{1,12}\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?\s*(提出|问|说|发|让|要)')  # 「某人 12-15 提出……」开头,转述起因,不是判断
 
@@ -435,7 +435,10 @@ def from_md(s):
                 c['next'] = [{'text': t, 'who': '', 'by': ''} for t in c['items']]
     texts = [t for _, t in lead if not MD_AUD.match(t)]
     cand = [(st, t) for st, t in lead if not MD_AUD.match(t) and not META_LINE.match(t)]
-    ans = next((t for st, t in cand if st and len(t) >= 6), cand[0][1] if cand else '')
+    ans = next((t for st, t in cand if st and len(t) >= 6), '')
+    if not ans and len(title) >= 8 and not _question(title) and not _label(title) and JUDGE.search(title):
+        ans = title  # 标题本身就是结论
+    ans = ans or (cand[0][1] if cand else '')
     return {'kind': 'md', 'answer': ans, 'answer_known': True, 'hero': texts, 'sections': secs, 'next': [], 'sources': None,
             'headings': [h for h in heads if h], 'alltext': s, 'audience': aud, 'title': title}
 
@@ -801,7 +804,7 @@ def report(target, res):
     for k, (st, msg) in res.items():
         print('  %-3s %s %s:%s' % (k, {'pass': '过', 'fail': '没过', 'skip': '跳过', 'warn': '提醒'}[st], NAMES[k], msg))
     if not by['fail']:
-        print('  这里查不出:数算得对不对、漏没漏大事、判断值不值钱。那三样照 SKILL.md 2.5 自己查。')
+        print('  这里查不出:数算得对不对、漏没漏大事、判断值不值钱。那几样照 references/after-draft.md 自己查。')
     return 1 if by['fail'] else 0
 
 
@@ -983,6 +986,8 @@ def self_test():
     md = lambda a='', b='': GOOD_MD.replace(a, b) if a else GOOD_MD
     cases.append(('md 好的文字稿', 'x.md', md(), GOOD_SOURCES, set(), {'warn': set()}))
     cases.append(('md 没有答案句', 'x.md', md('> 选乙厂:做工接近参考机,每套只贵 1 美元。\n\n询价阶段,两家都是书面报价,美元,不含税。\n', ''), GOOD_SOURCES, set(), {'warn': {'C0'}}))
+    cases.append(('md 标题就是结论,没有第一段也算有答案', 'x.md', md('> 选乙厂:做工接近参考机,每套只贵 1 美元。\n\n询价阶段,两家都是书面报价,美元,不含税。\n', '').replace(md().split('\n')[0], '# 外壳选乙厂,首批不开模'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('md 「谁做什么」当待办查', 'x.md', md('| 采购 | 3 月 2 日 |', '| | |').replace('## 下一步', '## 谁做什么'), GOOD_SOURCES, {'C4'}))
     cases.append(('md 表格里缺人缺日子', 'x.md', md('| 采购 | 3 月 2 日 |', '| | |'), GOOD_SOURCES, {'C4'}))
     cases.append(('md 来源一节不要求判断', 'x.md', md('## 来源', '## 来源和做法'), GOOD_SOURCES, set()))
     cases.append(('md 小标题是标签、没判断', 'x.md', md('## 乙厂的做工最接近参考机\n\n两位工程师给乙厂打 8 分,甲厂 5 分,参考机 9 分。', '## 外壳调研\n\n本周整理了两家的资料。'), GOOD_SOURCES, {'C3'}))
