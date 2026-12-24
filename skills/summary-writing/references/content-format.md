@@ -1,11 +1,11 @@
-# 内容稿的三种文件
+# 要接 riso-brief 自动出页时,才看这份
 
-内容稿不带画风:同一份稿,riso-brief、graphite、anthropic 都能画。
-数只在内容稿里写一次,画风 skill 从这里取,不在页面上手抄。
+平时写 `内容稿.md` 就够(SKILL.md 第 7 节),画风 skill 照着它画。
+下面三种文件是给 riso-brief 的构建脚本读的:数只在内容稿里写一次,页面从这里取,不手抄。
 
 ## 1. 材料清单 `sources.md`
 
-一份材料一行。`check_content.py` 的 C5 读这张表。
+一份材料一行。材料多、要交给别人接着做时才写成文件;`check_content.py --sources` 的 C5 读这张表。
 
 ```markdown
 | 材料 | 在哪 | 读了没 | 读到哪 | 备注 |

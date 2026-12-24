@@ -1,35 +1,37 @@
 #!/usr/bin/env python3
 """check_content.py —— 总结写出来有没有结论。只查机器查得准的那部分。
 
-    python3 check_content.py content.json                 # 内容稿(材料清单写在 json 的 sources 字段)
+    python3 check_content.py 内容稿.md                    # 文字稿,默认就用这个
+    python3 check_content.py content.json                 # 要接 riso-brief 时才写的 json
     python3 check_content.py page.html --sources sources.md
-    python3 check_content.py page.html --sources sources.md --skip C4
-    python3 check_content.py page.html --sources sources.md --audience team \\
-        --allow-names team.txt --block-names external.txt    # 给团队、老板、外部看的页面
+    python3 check_content.py 内容稿.md --audience team \\
+        --allow-names team.txt --block-names external.txt    # 给团队、老板、外部看的
     python3 check_content.py --self-test
 
-查八项:
-  C0 有答案句        内容稿要有 answer;HTML 认得出答案句(riso-brief 的 .rb-answer)才查,认不出就说跳过
+没过要改的(退出码 1):
+  C0 有答案句        标题下面第一段(md)、answer(json)、riso-brief 的 .rb-answer(html);认不出就写跳过
   C1 免责句密度      正文里挂着「未查到 / 待确认 / 还不知道 / 只限 / 不能直接」这类话的段落太多
-  C2 首屏不放出处统计 首屏(答案句、导语、首屏块)里出现「有多硬」「共 N 处出处」这类元数据
-  C3 每节先给判断    每节的标题加第一段,只写了做了什么,没有一句判断
-  C4 下一步有人有日子 下一步、待办里的每条,要写谁做或哪天前
-  C5 材料清单读全了  材料清单文件在,每一行写了读没读;读了一部分要写读到哪,没读要写为什么
+  C2 首屏不放出处统计 首屏里出现「有多硬」「共 N 处出处」这类元数据
+  C3 每节先给判断    一节开头只写了做了什么,或者标题问了没回答。标题只是标签的只提醒;来源、名词、口径这类节不查
+  C4 下一步有人有日子 下一步、待办里的每条,要写谁做或哪天前。表头行不算;整篇没有下一步只提醒
   C6 来源式小标题    小标题按「谁说了什么 / 手上有几条 / 还碰过几家 / 这周见了谁」排,不是一句判断。
                      「原话 / 牵线的人 / 人脉 / 联系人」这一类只在 --audience team 时报(个人版可以留)
   C7 外部人名        只在 --audience team 时查:--block-names 名单里的名字出现就报;
                      「王总 / 李经理 / 赵老师 / 孙工」这类称呼,不在 --allow-names 名单里的也报
+  C8 空话            答案句、小标题、判断句是「稳步推进 / 取得进展 / 打下基础」,下一步是「继续跟进」却没说跟进什么
+提醒自己看一眼的(不影响退出码):
+  C5 材料清单        没给清单只提醒;给了清单就查每一行写没写读没读、读到哪、没读为什么(这几样不全算没过)
+  C9 前后反着说      一处写「甲比乙便宜」,另一处写「乙比甲便宜」;或者答案说选甲因为便宜,正文里的数是乙低
+  C10 说满了         「很多人 / 大多数 / 大半 / 普遍」同一句里没有数
 
-读者:--audience self|team,默认取内容稿的 audience 字段,没有就是 self。老板、外部都按 team 查。
+读者:--audience self|team。不写就取内容稿里的(json 的 audience 字段;md 里「读者:团队」这样一行),
+没有就是 self。老板、外部都按 team 查。
 名单文件:一行一个名字,# 开头的行是注释,空行不算。团队成员被叫成「李工」的,把「李工」也写进 allow 名单。
 
-退出码:0 全过;1 有没过的;2 用法错、文件打不开。
+退出码:0 没有要改的(可能有提醒);1 有没过的;2 用法错、文件打不开。
 
-C1 和 C3 是启发式:按词表数,查不出「换了说法的免责」和「没用这些词的判断」,
-也可能把一句恰好带「建议」二字的流水账当成判断放过去。它们只负责把最明显的空话拦下来,
-真正的把关是 SKILL.md 第 2 节的读者测试。
-C6 也是按词表认的,换个说法的来源式标题查不出来;标题里同时有一句判断(带「比…高」「只有」「不做」这类词)就放过。
-C7 只认名单里的名字和「姓 + 称呼」,名单外、不带称呼的外部人名查不出来,要人看。
+都是按词表和句式认的:换个说法就查不出来,也查不出数算得对不对、漏没漏大事。
+全过不等于写得好。把关靠 SKILL.md 2.5 的三查和读者测试。
 """
 import html as htmllib
 import json
@@ -56,6 +58,30 @@ WHO = re.compile(r'负责|牵头|跟进人|owner|Owner|由\s*\S{1,8}\s*(做|负�
 NEXT_HEAD = re.compile(r'下一步|下两周|下周|接下来|待办|Next|next|To-?do|to-?do')
 OPEN_HEAD = re.compile(r'待确认|没把握|还没定|没核实|待核实|还要验证|没有回答|没顾上|没有碰|没做的|没做完|Open questions|风险')
 REPORTED = re.compile(r'^\S{1,12}\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?\s*(提出|问|说|发|让|要)')  # 「某人 12-15 提出……」开头,转述起因,不是判断
+
+# 结构性的节:标题本来就是标签,不要求带判断
+STRUCT_HEAD = re.compile(
+    r'来源|出处|参考(资料|文献)|附录|口径|怎么算的|做法说明|数据说明|名词|先说几个词|术语|结论摘要|结论$|摘要$'
+    r'|要(你|我|老板)?定的|要定的|等.{0,4}定|需要配合|规格表|成本表|对比表|我的建议|总思路|目录|一行范围|这份给谁看|^标题$|^首屏|^页脚|^链接')
+META_LINE = re.compile(r'^(\d{4}\s*[-/.年]\s*\d|草稿|版本|v\d|作者|写给|读者|单位|范围|状态|标签|说明|口径)', re.I)  # md 标题下面的说明行,不是答案句
+TABLE_WHO = re.compile(r'谁|负责|owner|who', re.I)
+TABLE_BY = re.compile(r'哪天|日期|日子|时间|期限|截止|by|when|due', re.I)
+# C8 空话:去掉数以后什么也没说的话
+FILLER = re.compile(
+    r'(稳步|有序|顺利|扎实|全面|积极|正常)(地)?(推进|开展|进行|落实)|(继续|持续|不断)(保持|推进|跟进|完善|优化|做好|努力|开展|加强|发力|开发|调研|推动|提升|落实)'
+    r'|进一步(完善|加强|推进|优化|提升|落实|跟进)|取得(了)?\S{0,6}(进展|成效|成果|突破)|打下(了)?\S{0,6}基础|奠定(了)?\S{0,6}基础'
+    r'|(比较|较为|更加?|进一步)(顺利|全面|扎实|充分|深入|完善)|保持(节奏|势头|现状推进)|整体(向好|可控|顺利|进展)|各项工作|稳中有进|再接再厉|质量(也)?更高$')
+# C10 说满了:没有数的多数词
+SWEEP = re.compile(r'很多人|不少人|许多人|大多数|大部分|绝大多数|大半|普遍|几乎(所有|都|每)|所有人|人人都|大家都|没有人(会|愿意|想)')
+SWEEP_OK = re.compile(r'\d|[两三四五六七八九十百千]\s*(人|家|场|条|份|个|位|次|成)|一半')
+# C9 比较句:甲比乙便宜
+COMPARE = re.compile(
+    r'([A-Za-z0-9\u4e00-\u9fff]{1,10}?)比([A-Za-z0-9\u4e00-\u9fff]{1,10}?)(?:每[\u4e00-\u9fff]{1,2}|还|更|要|都|明显|略|再|平均)*'
+    r'(?:\s*\d+(?:\.\d+)?\s*(?:美元|元|万元|%|倍|分|天|周)?)?(便宜|贵|高|低|快|慢|多|少|好|差)')
+OPPOSITE = {'便宜': ('价', -1), '贵': ('价', 1), '高': ('高低', 1), '低': ('高低', -1), '快': ('快慢', 1), '慢': ('快慢', -1),
+            '多': ('多少', 1), '少': ('多少', -1), '好': ('好坏', 1), '差': ('好坏', -1)}
+PRICED = re.compile(r'([A-Za-z\u4e00-\u9fff]{1,6}?)\s*(\d+(?:\.\d+)?)\s*(美元|万元|元)')
+CHOSE = re.compile(r'选(?:择|了|用)?\s*([A-Za-z\u4e00-\u9fff]{1,6}?)(?=[,，。;；、:：]|$|因为|来|做).{0,20}?(便宜|省)')
 
 # C6 来源式小标题:按「谁说的 / 手上有什么 / 见了谁」排,而不是按事排。四类,第五类只在 team 时报
 SRC_KINDS = [
@@ -294,8 +320,13 @@ def from_html(s):
                 t = li.text()
                 if len(t) >= 4:
                     nxt.append({'text': t, 'who': '', 'by': ''})
-        if not nxt and NEXT_HEAD.search(title):
-            for li in sn.find(lambda n: n.tag in ('li', 'tr')):
+        if not nxt and NEXT_HEAD.search(title) and not OPEN_HEAD.search(title):
+            for tb in sn.find(lambda n: n.tag == 'table'):
+                trs = [[c.text() for c in tr.find(lambda n: n.tag in ('td', 'th'))] for tr in tb.find(lambda n: n.tag == 'tr')]
+                trs = [r for r in trs if r]
+                if len(trs) > 1:
+                    nxt += _table_items(trs[0], trs[1:])
+            for li in sn.find(lambda n: n.tag == 'li'):
                 t = li.text()
                 if len(t) >= 4:
                     nxt.append({'text': t, 'who': '', 'by': ''})
@@ -307,14 +338,116 @@ def from_html(s):
             'headings': [h for h in heads if h], 'alltext': all_text(s), 'audience': None}
 
 
-# ---------------------------------------------------------------- 六项检查
+MD_ROW = re.compile(r'^\s*\|(.+)\|\s*$')
+MD_AUD = re.compile(r'^\s*[>*-]*\s*\**(?:读者|写给|audience)\**\s*[:：]\s*\**\s*(\S+)', re.I)
+
+
+def _md_plain(t):
+    t = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', t)
+    t = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', t)
+    return re.sub(r'[*_`]{1,3}', '', t).strip()
+
+
+def _cells(line):
+    return [_md_plain(c) for c in re.split(r'(?<!\\)\|', MD_ROW.match(line).group(1))]
+
+
+def _table_items(head, rows):
+    """下一步写成表格:按表头找「谁」「哪天」两列;找不到就把整行当一句话"""
+    wi = next((i for i, h in enumerate(head) if TABLE_WHO.search(h)), None)
+    bi = next((i for i, h in enumerate(head) if TABLE_BY.search(h)), None)
+    out = []
+    for r in rows:
+        if not any(r):
+            continue
+        get = lambda i: r[i] if i is not None and i < len(r) else ''
+        rest = [c for i, c in enumerate(r) if i not in (wi, bi)]
+        out.append({'text': ' '.join(r), 'what': max(rest, key=len) if rest else '', 'who': get(wi), 'by': get(bi)})
+    return out
+
+
+def from_md(s):
+    s = re.sub(r'\A---\n.*?\n---\n', '', s, flags=re.S)
+    s = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    aud, title, lead, secs, cur, heads = None, '', [], [], None, []
+    lines, i, code = s.split('\n'), 0, False
+    buf = []
+
+    def flush():
+        if buf:
+            t = _md_plain(' '.join(x.strip() for x in buf))
+            strong = buf[0].lstrip().startswith(('>', '**'))
+            if t:
+                (cur['paras'].append(t) if cur else lead.append((strong, t.lstrip('> ').strip())))
+            buf.clear()
+    while i < len(lines):
+        ln = lines[i]
+        if ln.strip().startswith('```'):
+            flush(); code = not code; i += 1; continue
+        if code:
+            i += 1; continue
+        m = MD_AUD.match(ln)
+        if m and aud is None:
+            aud = 'self' if m.group(1).startswith(('自己', '个人', 'self')) else 'team'
+        h = re.match(r'^(#{1,4})\s+(.*)$', ln)
+        if h:
+            flush(); t = _md_plain(h.group(2)); lv = len(h.group(1))
+            if lv == 1 and not title:
+                title = t
+            elif lv <= 2:
+                cur = {'title': t, 'judge': '', 'paras': [], 'next': [], 'tables': [], 'items': [], 'subs': [], 'open': bool(OPEN_HEAD.search(t))}
+                secs.append(cur); heads.append(t)
+            else:
+                heads.append(t)
+                if cur:
+                    cur['subs'].append(t)
+            i += 1; continue
+        if MD_ROW.match(ln):
+            flush(); rows = []
+            while i < len(lines) and MD_ROW.match(lines[i]):
+                rows.append(_cells(lines[i])); i += 1
+            rows = [r for r in rows if not all(re.fullmatch(r':?-+:?', c or '-') for c in r)]
+            if rows and cur:
+                cur['tables'].append((rows[0], rows[1:]))
+                cur['paras'] += [' '.join(r) for r in rows[1:]]
+            continue
+        li = re.match(r'^\s*(?:[-*+]|\d+[.、)])\s+(.*)$', ln)
+        if li:
+            flush(); t = _md_plain(li.group(1))
+            if t:
+                if cur:
+                    cur['paras'].append(t); cur['items'].append(t)
+                else:
+                    lead.append((False, t))
+            i += 1; continue
+        if ln.strip():
+            buf.append(ln)
+        else:
+            flush()
+        i += 1
+    flush()
+    for c in secs:
+        c['first'] = next((p for p in c['paras'] if len(p) >= 8), '')
+        if NEXT_HEAD.search(c['title']) and not c['open']:
+            for head, rows in c['tables']:
+                c['next'] += _table_items(head, rows)
+            if not c['next']:
+                c['next'] = [{'text': t, 'who': '', 'by': ''} for t in c['items']]
+    texts = [t for _, t in lead if not MD_AUD.match(t)]
+    cand = [(st, t) for st, t in lead if not MD_AUD.match(t) and not META_LINE.match(t)]
+    ans = next((t for st, t in cand if st and len(t) >= 6), cand[0][1] if cand else '')
+    return {'kind': 'md', 'answer': ans, 'answer_known': True, 'hero': texts, 'sections': secs, 'next': [], 'sources': None,
+            'headings': [h for h in heads if h], 'alltext': s, 'audience': aud, 'title': title}
+
+
+# ---------------------------------------------------------------- 逐项检查
 
 def c0(doc):
     if doc['kind'] == 'html' and not doc['answer_known']:
-        return 'skip', '认不出答案句(不是 riso-brief 页面),没查'
+        return 'skip', '认不出答案句(不是 riso-brief 页面),没查。查文字稿最准:把内容稿 .md 给我'
     a = (doc['answer'] or '').strip()
     if not a:
-        return 'fail', '没有答案句:首屏要有一句话回答这一页的问题'
+        return ('warn' if doc['kind'] == 'md' else 'fail'), '没有答案句:标题下面要有一句话回答这一页的问题'
     if HEDGE.search(a):
         return 'fail', '答案句里就挂着免责:「%s」' % a[:40]
     return 'pass', '答案句:「%s」' % a[:40]
@@ -358,10 +491,13 @@ def _process(t):
 def c3(doc):
     """一节不过的三种:标题是短标签、标题是问句而第一段没回答、第一段只写了做了什么。
     标题本身是一句陈述(「四家都超上限,差别在超多少」)就算有判断,不管第一段。"""
-    secs = [s for s in doc['sections'] if not s['open'] and not NEXT_HEAD.search(s['title'])]
+    secs = [s for s in doc['sections'] if not s['open'] and not NEXT_HEAD.search(s['title'])
+            and not (doc['kind'] != 'json' and STRUCT_HEAD.search(s['title']))]
+    if not doc['sections']:
+        return 'fail', '一节都没认出来(md 用「## 小标题」分节)'
     if not secs:
-        return 'fail', '一节都没认出来'
-    bad = []
+        return 'pass', '只有来源、名词、待办这类节,没有要查的'
+    bad, soft = [], []
     for s in secs:
         title, first = s['title'].strip(), (s['judge'] or s['first']).strip()
         if doc['kind'] == 'json':
@@ -370,26 +506,31 @@ def c3(doc):
             elif _question(first) or (_process(first) and not JUDGE.search(first)):
                 bad.append('「%s」的 judgement 只写了做了什么或是问句' % title[:20])
             continue
+        subs = s.get('subs') or []
+        if len(subs) >= 2 and sum(not _label(x) and not _process(x) for x in subs) * 2 >= len(subs):
+            continue  # 「成果」下面每件事各有一个判断式小标题,这一节就算有判断
         if not title and not first:
             bad.append('有一节是空的')
         elif _label(title) and not (first and JUDGE.search(first) and not _process(first)):
-            bad.append('「%s」标题只是个标签,第一段也没给判断' % title[:20])
+            (bad if not first or _process(first) else soft).append('「%s」标题只是个标签,第一段也没给判断' % title[:20])
         elif _question(title) and (not first or _process(first) or not JUDGE.search(first)):
             bad.append('「%s」标题是问句,第一段没回答' % title[:24])
         elif not _question(title) and not _label(title):
             continue
     if bad:
         return 'fail', '%d 节里 %d 节开头没有判断:%s' % (len(secs), len(bad), ';'.join(bad[:5]))
+    if soft:
+        return 'warn', '%d 节里 %d 节的标题是标签,第一段没看出判断(规格、清单类的节可以不管):%s' % (len(secs), len(soft), ';'.join('「%s」' % x.split('」')[0][1:] for x in soft[:5]))
     return 'pass', '%d 节开头都有判断' % len(secs)
 
 
 def c4(doc):
     items = list(doc['next']) + [x for s in doc['sections'] for x in s['next']]
     if not items:
-        return 'fail', '没找到下一步或待办(标题含「下一步 / 下两周 / 接下来 / 待办」的一节,或内容稿的 next)'
+        return 'warn', '没找到下一步或待办(标题含「下一步 / 下两周 / 接下来 / 待办」的一节)。规格、资料类的可以没有'
     bad = []
     for x in items:
-        ok = (x['who'] or x['by']) if doc['kind'] == 'json' else (DATE.search(x['text']) or WHO.search(x['text']))
+        ok = (x['who'] or x['by']) or (doc['kind'] != 'json' and (DATE.search(x['text']) or WHO.search(x['text'])))
         if not ok:
             bad.append('「%s」' % x['text'][:24])
     if bad:
@@ -402,7 +543,7 @@ STATUS = {'读完', '部分', '没读'}
 
 def c5(path):
     if not path:
-        return 'fail', '没给材料清单(内容稿的 sources 字段,或 --sources)。动笔前先列清单'
+        return 'warn', '没给材料清单(--sources)。读过哪些、哪些没读完,自己心里要有数'
     if not os.path.isfile(path):
         return 'fail', '材料清单不存在:%s' % path
     rows, head = [], None
@@ -519,6 +660,104 @@ def c7(doc, audience, allow=(), block=()):
 
 # ---------------------------------------------------------------- 跑
 
+def _sentences(doc, heads=True):
+    """全文按句拆开:答案句、首屏、小标题、正文"""
+    ts = [doc['answer']] + list(doc['hero'])
+    for x in doc['sections']:
+        ts += ([x['title']] if heads else []) + [x['judge']] + list(x['paras'])
+    seen, out = set(), []
+    for t in ts:
+        for q in re.split(r'[。;；!！\n]', t or ''):
+            q = q.strip()
+            if len(q) >= 4 and q not in seen:
+                seen.add(q); out.append(q)
+    return out
+
+
+GENERIC = re.compile(r'本周|这周|上周|下周|今天|整体|总体|各项|工作|团队|我们|进度|进展|项目|方面|这块|情况|后续|目前|已经|比|更|的|了|也|得|在|和|与')
+
+
+def vague(t):
+    """有空话词,去掉空话词和虚词以后剩不下 8 个字,又没有数"""
+    if not t or not FILLER.search(t) or re.search(r'\d', t):
+        return False
+    rest = GENERIC.sub('', FILLER.sub('', t))
+    return len(re.findall(r'[\u4e00-\u9fffA-Za-z]', rest)) < 8
+
+
+def c8(doc):
+    bad, hard = [], False
+    if vague(doc['answer']):
+        bad.append('答案句「%s」' % doc['answer'][:26]); hard = True
+    for x in doc['sections']:
+        if x['open'] or STRUCT_HEAD.search(x['title']):
+            continue
+        for t in (x['title'], x['judge'] or x['first']):
+            if vague(t):
+                bad.append('「%s」' % t[:26])
+    for n in list(doc['next']) + [n for x in doc['sections'] for n in x['next']]:
+        t = n.get('what') or n['text']
+        if vague(t):
+            bad.append('下一步「%s」' % t[:20]); hard = True
+    if not bad:
+        return 'pass', '答案句、小标题、下一步没有空话'
+    msg = '%d 处说了等于没说:%s。写清推了哪件事、到哪一步、差什么' % (len(bad), ';'.join(bad[:5]))
+    return ('fail' if hard or len(bad) >= 2 else 'warn'), msg
+
+
+LEAD_WORDS = re.compile(r'^(但是?|而且?|因为|说明|所以|其中|不过|只有|这次|现在|目前|同样|同一|这|那|是|让|按|从|对)+')
+
+
+def _same(a, b):
+    a, b = LEAD_WORDS.sub('', a), LEAD_WORDS.sub('', b)
+    if not a or not b:
+        return False
+    short, long_ = sorted((a, b), key=len)
+    return short == long_ or (len(short) >= 2 and (long_.startswith(short) or long_.endswith(short)))
+
+
+def c9(doc):
+    """同一对东西,两处比出来的方向相反。带条件的句子(如果、按…算)不算,只提醒,不拦"""
+    rel = []
+    for q in _sentences(doc):
+        if re.search(r'如果|要是|假如|的话|按.{0,12}算|之前|以前|原来|去年|上周', q):
+            continue
+        for m in COMPARE.finditer(q):
+            ax, sg = OPPOSITE[m.group(3)]
+            rel.append((m.group(1), m.group(2), ax, sg, q))
+        ps = [(LEAD_WORDS.sub('', a), float(v), u) for a, v, u in PRICED.findall(q)]
+        for i in range(len(ps) - 1):
+            (a, x, u), (b, y, w) = ps[i], ps[i + 1]
+            if u == w and a and b and x != y and not _same(a, b) and len(ps) == 2:
+                rel.append((a, b, '价', 1 if x > y else -1, q))
+    bad = []
+    for i, (a, b, ax, sg, q) in enumerate(rel):
+        for c, d, ax2, sg2, q2 in rel[i + 1:]:
+            if ax != ax2 or q == q2:
+                continue
+            if (_same(a, d) and _same(b, c) and sg == sg2) or (_same(a, c) and _same(b, d) and sg != sg2):
+                bad.append('「%s」和「%s」' % (q[:30], q2[:30]))
+    for q in [doc['answer']] + list(doc['hero']):
+        m = CHOSE.search(q or '')
+        if m:
+            for a, b, ax, sg, q2 in rel:
+                dear = a if sg > 0 else b
+                if ax == '价' and _same(dear, m.group(1)):
+                    bad.append('答案说选「%s」因为便宜,正文「%s」' % (m.group(1), q2[:30]))
+    bad = list(dict.fromkeys(bad))
+    if bad:
+        return 'warn', '%d 处像是反着说的,回去看一眼:%s' % (len(bad), ';'.join(bad[:3]))
+    return 'pass', '没找到前后反着说的比较'
+
+
+def c10(doc):
+    bad = [q for q in _sentences(doc) if SWEEP.search(q) and not SWEEP_OK.search(q)]
+    if bad:
+        ex = ';'.join('「%s」' % q[max(0, SWEEP.search(q).start() - 8):SWEEP.search(q).end() + 14] for q in bad[:4])
+        return 'warn', '%d 句用了多数词却没给数:%s。写成「几个里的几个」,或者写明是谁说的' % (len(bad), ex)
+    return 'pass', '多数词都带着数'
+
+
 def load_names(path):
     """名单文件:一行一个名字;# 开头的行是注释;空行不算"""
     out = []
@@ -531,7 +770,9 @@ def load_names(path):
 
 def run(target, sources=None, skip=(), audience=None, allow=(), block=()):
     raw = open(target, encoding='utf-8').read()
-    if target.endswith('.json'):
+    if target.endswith(('.md', '.markdown', '.txt')):
+        doc, src = from_md(raw), sources
+    elif target.endswith('.json'):
         doc = from_json(json.loads(raw))
         src = sources or (os.path.join(os.path.dirname(os.path.abspath(target)), doc['sources'])
                           if doc['sources'] else None)
@@ -540,24 +781,28 @@ def run(target, sources=None, skip=(), audience=None, allow=(), block=()):
         src = sources
     aud = audience or doc.get('audience') or 'self'
     res = {'C0': c0(doc), 'C1': c1(doc), 'C2': c2(doc), 'C3': c3(doc), 'C4': c4(doc), 'C5': c5(src),
-           'C6': c6(doc, aud), 'C7': c7(doc, aud, allow, block)}
+           'C6': c6(doc, aud), 'C7': c7(doc, aud, allow, block), 'C8': c8(doc), 'C9': c9(doc), 'C10': c10(doc)}
     for k in skip:
         res[k] = ('skip', '你指定跳过')
     return res
 
 
 NAMES = {'C0': '有答案句', 'C1': '免责句密度', 'C2': '首屏不放出处统计', 'C3': '每节先给判断',
-         'C4': '下一步有人有日子', 'C5': '材料清单读全了', 'C6': '小标题不按来源排', 'C7': '外部人名'}
+         'C4': '下一步有人有日子', 'C5': '材料清单读全了', 'C6': '小标题不按来源排', 'C7': '外部人名',
+         'C8': '没有空话', 'C9': '前后没反着说', 'C10': '没说满'}
 
 
 def report(target, res):
-    fails = [k for k, (st, _) in res.items() if st == 'fail']
-    skips = [k for k, (st, _) in res.items() if st == 'skip']
-    head = '没过 %d 项(%s)' % (len(fails), ' '.join(fails)) if fails else '全过'
-    print('check_content %s:%s%s' % (target, head, ',跳过 %s' % ' '.join(skips) if skips else ''))
+    by = {st: [k for k, (x, _) in res.items() if x == st] for st in ('fail', 'warn', 'skip')}
+    head = '没过 %d 项(%s)' % (len(by['fail']), ' '.join(by['fail'])) if by['fail'] else '没有要改的'
+    if by['warn']:
+        head += ',%d 条提醒(%s)' % (len(by['warn']), ' '.join(by['warn']))
+    print('check_content %s:%s%s' % (target, head, ',跳过 %s' % ' '.join(by['skip']) if by['skip'] else ''))
     for k, (st, msg) in res.items():
-        print('  %s %-4s %s:%s' % (k, {'pass': '过', 'fail': '没过', 'skip': '跳过'}[st], NAMES[k], msg))
-    return 1 if fails else 0
+        print('  %-3s %s %s:%s' % (k, {'pass': '过', 'fail': '没过', 'skip': '跳过', 'warn': '提醒'}[st], NAMES[k], msg))
+    if not by['fail']:
+        print('  这里查不出:数算得对不对、漏没漏大事、判断值不值钱。那三样照 SKILL.md 2.5 自己查。')
+    return 1 if by['fail'] else 0
 
 
 # ---------------------------------------------------------------- 自测
@@ -648,6 +893,52 @@ NEAR_MISS = ('本周总结:最高总价 12 万,两周总思路不变;施工和�
              '结构工程师跟进,对于老板来说先看做工。')
 
 
+GOOD_MD = '''# 外壳交给哪家做?
+
+读者:团队
+
+> 选乙厂:做工接近参考机,每套只贵 1 美元。
+
+询价阶段,两家都是书面报价,美元,不含税。
+
+## 乙厂的做工最接近参考机
+
+两位工程师给乙厂打 8 分,甲厂 5 分,参考机 9 分。
+
+| 项 | 甲厂 | 乙厂 |
+|---|---|---|
+| 每套 | 8 美元 | 9 美元 |
+
+## 贵的 1 美元,少退两台就回来了
+
+- 500 套多花 500 美元;一台退货要赔 260 美元。
+
+## 下一步
+
+| 做什么 | 谁 | 哪天前 |
+|---|---|---|
+| 乙厂先出 50 套试产 | 采购 | 3 月 2 日 |
+| 拿试产件跑跌落 | 结构工程师 | 3 月 9 日 |
+
+## 来源
+
+报价单两份,评分表一份。
+'''
+EMPTY_MD = '''# 这周做得怎么样?
+
+> 本周各项工作稳步推进,整体进展比上周更好
+
+## 供应商工作比上周更扎实
+
+供应商这块推进得比较顺利,比上周更深入。
+
+## 下一步
+
+- 继续跟进供应商,小王,下周
+- 继续完善调研,小王,下周
+'''
+
+
 def self_test():
     cases = []  # (名字, 文件名, 内容, 材料清单内容或 None, 应该没过的项[, 读者和名单])
     cases.append(('好的内容稿', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES, set()))
@@ -662,7 +953,7 @@ def self_test():
     cases.append(('HTML 一节标题和首段都是流水账', 'p.html', GOOD_HTML.replace('电芯换供应商每台省 6 美元', '电芯调研').replace('乙厂电芯比甲厂每颗便宜 0.5 美元,值得换。', '本周完成了两家电芯厂的拜访。'), GOOD_SOURCES, {'C3'}))
     cases.append(('下一步没人没日子', 'c.json', json.dumps(_case_json(_no_owner), ensure_ascii=False), GOOD_SOURCES, {'C4'}))
     cases.append(('HTML 下一步没人没日子', 'p.html', GOOD_HTML.replace('采购负责,2 月 26 日', '再说'), GOOD_SOURCES, {'C4'}))
-    cases.append(('HTML 没有下一步', 'p.html', GOOD_HTML.replace('<h2>下一步</h2>', '<h2>建议先改外壳做工</h2>'), GOOD_SOURCES, {'C4'}))
+    cases.append(('HTML 没有下一步只提醒', 'p.html', GOOD_HTML.replace('<h2>下一步</h2>', '<h2>建议先改外壳做工</h2>'), GOOD_SOURCES, set(), {'warn': {'C4'}}))
     cases.append(('材料清单缺「读了没」', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES.replace('读了没', '状态'), {'C5'}))
     cases.append(('材料读了一部分没写读到哪', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES.replace('第 1 页价格表', ''), {'C5'}))
     cases.append(('没读也没写为什么', 'c.json', json.dumps(GOOD_JSON, ensure_ascii=False), GOOD_SOURCES.replace('和本周无关', ''), {'C5'}))
@@ -688,6 +979,28 @@ def self_test():
     cases.append(('C7 团队成员在 allow 里', 'p.html', _html_add('<p>李工说外壳能改到 9 分,陆明远同意。</p>'), GOOD_SOURCES, set(), dict(team, allow=ALLOW_TXT, block=BLOCK_TXT)))
     cases.append(('C7 像称呼其实不是', 'p.html', _html_add('<p>%s</p>' % NEAR_MISS), GOOD_SOURCES, set(), team))
     cases.append(('C7 内容稿 team 只写角色', 'c.json', _json_dump(lambda d: d.update(audience='team')), GOOD_SOURCES, set()))
+    # md 文字稿、去误报、空话、反着说、说满
+    md = lambda a='', b='': GOOD_MD.replace(a, b) if a else GOOD_MD
+    cases.append(('md 好的文字稿', 'x.md', md(), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('md 没有答案句', 'x.md', md('> 选乙厂:做工接近参考机,每套只贵 1 美元。\n\n询价阶段,两家都是书面报价,美元,不含税。\n', ''), GOOD_SOURCES, set(), {'warn': {'C0'}}))
+    cases.append(('md 表格里缺人缺日子', 'x.md', md('| 采购 | 3 月 2 日 |', '| | |'), GOOD_SOURCES, {'C4'}))
+    cases.append(('md 来源一节不要求判断', 'x.md', md('## 来源', '## 来源和做法'), GOOD_SOURCES, set()))
+    cases.append(('md 小标题是标签、没判断', 'x.md', md('## 乙厂的做工最接近参考机\n\n两位工程师给乙厂打 8 分,甲厂 5 分,参考机 9 分。', '## 外壳调研\n\n本周整理了两家的资料。'), GOOD_SOURCES, {'C3'}))
+    cases.append(('md 节名是标签、首段没流水账', 'x.md', md('## 乙厂的做工最接近参考机', '## 做工'), GOOD_SOURCES, set(), {'warn': {'C3'}}))
+    cases.append(('md 标题下是日期说明行', 'x.md', md('读者:团队\n', '> 2026-03-01 · 草稿:没询价、没实测\n'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('md 节名是标签、下面小标题有判断', 'x.md', md('## 乙厂的做工最接近参考机\n\n', '## 成果\n\n本周完成了两家的询价。\n\n### 乙厂的做工最接近参考机\n\n').replace('## 贵的 1 美元', '### 贵的 1 美元'), GOOD_SOURCES, set()))
+    cases.append(('md 没把握的事不当待办', 'x.md', md('## 来源', '## 没把握的事下一步怎么验\n\n- 乙厂含不含税\n\n## 来源'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('md 读者写团队,查外部称呼', 'x.md', md('两位工程师给乙厂打', '王总说两位工程师给乙厂打'), GOOD_SOURCES, {'C7'}))
+    cases.append(('HTML 表头行不当待办', 'p.html', GOOD_HTML.replace('<ul><li>乙厂寄 20 颗样品做循环测试,采购负责,2 月 26 日</li><li>带参考机去丙厂谈改做工,3 月 2 日前</li></ul>',
+                  '<table><tr><th>做什么</th><th>谁</th><th>哪天前</th></tr><tr><td>乙厂寄 20 颗样品</td><td>采购</td><td>2 月 26 日</td></tr></table>'), GOOD_SOURCES, set()))
+    cases.append(('C8 全是空话', 'x.md', EMPTY_MD, GOOD_SOURCES, {'C8'}))
+    cases.append(('C8 继续跟进但说清了什么', 'x.md', md('乙厂先出 50 套试产', '继续跟进乙厂的报价单里写没写含税和有效期'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('C9 答案选甲说便宜,数是乙低', 'x.md', md('> 选乙厂:做工接近参考机,每套只贵 1 美元。', '> 选乙厂,每套便宜 1 美元。').replace('500 套多花 500 美元', '甲厂 8 美元,乙厂 9 美元,500 套差 500'), GOOD_SOURCES, set(), {'warn': {'C9'}}))
+    cases.append(('C9 两处比较反着说', 'x.md', md('一台退货要赔 260 美元', '乙厂比甲厂贵。甲厂比乙厂贵'), GOOD_SOURCES, set(), {'warn': {'C9'}}))
+    cases.append(('C9 带条件的不算', 'x.md', md('一台退货要赔 260 美元', '乙厂比甲厂贵。如果含税,甲厂比乙厂贵'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('C10 很多人,没有数', 'x.md', md('一台退货要赔 260 美元', '很多人都嫌甲厂的做工差'), GOOD_SOURCES, set(), {'warn': {'C10'}}))
+    cases.append(('C10 多数词带着数', 'x.md', md('一台退货要赔 260 美元', '大多数人嫌甲厂做工差:12 个里 9 个'), GOOD_SOURCES, set(), {'warn': set()}))
+    cases.append(('没给材料清单只提醒', 'x.md', md(), None, set(), {'warn': {'C5'}}))
     ok = 0
     with tempfile.TemporaryDirectory() as td:
         for case in cases:
@@ -707,13 +1020,16 @@ def self_test():
                     np_ = os.path.join(sub, key + '.txt')
                     open(np_, 'w', encoding='utf-8').write(opts[key])
                     names[key] = load_names(np_)
-            res = run(p, sources=sp if fn.endswith('.html') else None, audience=opts.get('audience'),
+            res = run(p, sources=sp if fn.endswith(('.html', '.md')) else None, audience=opts.get('audience'),
                       allow=names['allow'], block=names['block'])
             got = {k for k, (st, _) in res.items() if st == 'fail'}
-            good = got == want
+            warned = {k for k, (st, _) in res.items() if st == 'warn'}
+            good = got == want and ('warn' not in opts or warned == opts['warn'])
             ok += good
             print('%s %-24s 应没过 %-6s 实际没过 %s' % ('✓' if good else '✗', name, ','.join(sorted(want)) or '无',
                                                    ','.join(sorted(got)) or '无'))
+            if 'warn' in opts and not good:
+                print('      应提醒 %s 实际提醒 %s' % (','.join(sorted(opts['warn'])) or '无', ','.join(sorted(warned)) or '无'))
             if not good:
                 for k, (st, msg) in res.items():
                     print('      %s %s %s' % (k, st, msg))
@@ -725,8 +1041,8 @@ def self_test():
         ok += good
         print('%s %-24s 应读出 张三,李四 实际读出 %s' % ('✓' if good else '✗', '名单跳过注释和空行', ','.join(got_names)))
     total = len(cases) + 1
-    neg = sum(1 for c in cases if c[4])
-    print('自测 %d/%d 通过(其中 %d 条是故意写坏、必须报的)' % (ok, total, neg))
+    neg = sum(1 for c in cases if c[4] or (len(c) > 5 and c[5].get('warn')))
+    print('自测 %d/%d 通过(其中 %d 条是故意写坏、必须报或必须提醒的)' % (ok, total, neg))
     return 0 if ok == total else 1
 
 
