@@ -47,7 +47,7 @@ TARGETS = [
     ('build-manifest', 'anthropic', 'skills/anthropic-design/templates/diagrams/call-site-locator.svg', 'file'),
     ('build-manifest', 'anthropic', 'demos/anthropic-design/diagrams.html', 'block'),
     ('build-manifest', 'apple', 'skills/apple-design/templates/diagrams/call-site-locator.svg', 'file'),
-    ('build-manifest', 'apple', 'demos/apple-design/diagrams.html', 'block'),
+    # apple 的图集页由 site/apple-design/diagrams/build.mjs 从上面那个模板文件读进去，不在这里写
 ]
 
 MAX_DEPTH = 6          # 0..6 = 7 层
@@ -908,16 +908,16 @@ def render_apple(fig):
                 note = note_of(lv)
                 ny = cy + 26 if note else cy + 35
                 nw = len(lv.name) * 8.1
-                g.text(x + 20, ny, lv.name, 13.5, '#86868b' if (dim or removed) else '#1d1d1f',
+                g.text(x + 20, ny, lv.name, 13.5, '#6e6e73' if (dim or removed) else '#1d1d1f',
                        weight=600, family=P_MONO, length=nw)
                 if removed:
                     g.add(f'  <line x1="{x + 18:g}" y1="{ny - 4.5:g}" x2="{x + 22 + nw:g}" y2="{ny - 4.5:g}" '
-                          f'stroke="#86868b" stroke-width="1.4"/>')
+                          f'stroke="#6e6e73" stroke-width="1.4"/>')
                 for k, t in enumerate(note_lines(lv)):
-                    g.text(x + 20, cy + 46 + k * 20, t, 12.5, '#1d1d1f' if focus else '#86868b')
+                    g.text(x + 20, cy + 46 + k * 20, t, 12.5, '#1d1d1f' if focus else '#6e6e73')
                 if lv.noline:
                     for k, t in enumerate(noline_lines(lv)):
-                        g.text(file_x, cy + 34 + k * 18, t, 12.5, '#aeaeb2')
+                        g.text(file_x, cy + 34 + k * 18, t, 12.5, '#6e6e73')
                 else:
                     loc = f'{sp[("lv", id(lv))]}:{lv.line}'
                     g.text(file_x, cy + 34, loc, 12.5, '#6e6e73', family=P_MONO, length=len(loc) * MS)
@@ -939,26 +939,26 @@ def render_apple(fig):
                     for piece, kind2 in marked(ln, q, None):
                         if kind2 == 'share':
                             g.add(f'  <rect x="{qx + 16 + pos * MS - 1.5:g}" y="{by - 14:g}" '
-                                  f'width="{len(piece) * MS + 3:g}" height="19" rx="3" fill="#0071e3" opacity="0.26"/>')
-                        # 明度台阶代替色相：普通 #86868b，决定结局的字和共享的词 #ffffff
-                        fill = '#ffffff' if kind2 else '#86868b'
+                                  f'width="{len(piece) * MS + 3:g}" height="19" rx="3" fill="#0066cc" opacity="0.26"/>')
+                        # 明度台阶代替色相：普通 #98989d，决定结局的字和共享的词 #ffffff
+                        fill = '#ffffff' if kind2 else '#98989d'
                         wt = ' font-weight="600"' if kind2 == 'mark' else ''
                         spans.append(f'<tspan fill="{fill}"{wt}>{esc(piece)}</tspan>')
                         pos += len(piece)
                     if ln:
-                        g.text(qx + 16, by, ''.join(spans), 12.5, '#86868b', family=P_MONO,
+                        g.text(qx + 16, by, ''.join(spans), 12.5, '#98989d', family=P_MONO,
                                length=len(ln) * MS, preserve=True)
                 used = qh
                 if lv.quote.share and fig.couple and not side:
                     chips.append(('right', gx + gw - 24, qy + 16))
                     g.add(f'  <rect x="{gx + gw - 24 - chip_w:g}" y="{qy:g}" width="{chip_w:g}" height="32" rx="10" '
-                          f'fill="#eaf3fe" stroke="#0071e3" stroke-width="1.5"/>')
+                          f'fill="#eaf3fe" stroke="#0066cc" stroke-width="1.5"/>')
                     g.text(gx + gw - 24 - chip_w / 2, qy + 21, fig.couple, 12.5, '#1d1d1f', weight=600,
                            anchor='middle', family=P_MONO)
                 if lv.why:
                     lines = wrap_words(lv.why[0], (gx + gw - 24 - qx) / 6.9)
                     for k, t in enumerate(lines):
-                        g.text(qx, qy + qh + 22 + k * 20, ('↑ ' if k == 0 else '   ') + t, 12.5, '#86868b')
+                        g.text(qx, qy + qh + 22 + k * 20, ('↑ ' if k == 0 else '   ') + t, 12.5, '#6e6e73')
                     used += 12 + len(lines) * 20
                 cy += used + GAP
             else:
@@ -970,7 +970,7 @@ def render_apple(fig):
                       f'stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#cslArrG)"/>')
                 val = (f'<tspan font-family="{P_MONO}" font-weight="600" fill="#1d1d1f">{esc(r.value)}</tspan>'
                        f'<tspan dx="8">{esc(r.text[0])}</tspan>') if r.value else esc(r.text[0])
-                g.text(fx + 12, cy + 16.5, val, 12.5, '#86868b')
+                g.text(fx + 12, cy + 16.5, val, 12.5, '#6e6e73')
                 cy += 28 + GAP
         drawn.append([gx, gy, gw, cy, g, ch])
         if not side:
@@ -980,24 +980,24 @@ def render_apple(fig):
         for d in drawn:
             gx = d[0]
             d[4].add(f'  <rect x="{gx + PAD:g}" y="{chip_y:g}" width="{chip_w:g}" height="32" rx="10" '
-                     f'fill="#eaf3fe" stroke="#0071e3" stroke-width="1.5"/>')
+                     f'fill="#eaf3fe" stroke="#0066cc" stroke-width="1.5"/>')
             d[4].text(gx + PAD + chip_w / 2, chip_y + 21, fig.couple, 12.5, '#1d1d1f', weight=600,
                       anchor='middle', family=P_MONO)
             d[3] = chip_y + 32 + 8
         a, b = drawn[0], drawn[1]
         x1, x2, ly = a[0] + PAD + chip_w, b[0] + PAD, chip_y + 16
-        line = (f'  <path d="M{x1 + 2:g},{ly:g} H{x2 - 3:g}" fill="none" stroke="#0071e3" stroke-width="1.5" '
+        line = (f'  <path d="M{x1 + 2:g},{ly:g} H{x2 - 3:g}" fill="none" stroke="#0066cc" stroke-width="1.5" '
                 f'marker-end="url(#cslBlue)"/>')
         if fig.couple_note:
             note = Svg()
-            note.text(x1 + 16, ly - 10, fig.couple_note[0], 12.5, '#86868b')
+            note.text(x1 + 16, ly - 10, fig.couple_note[0], 12.5, '#6e6e73')
             line += '\n' + '\n'.join(note.parts)
     body = Svg()
     bottom = 0
     for gx, gy, gw, cy, g, ch in drawn:
         gh = (max(d[3] for d in drawn) if side else cy) - gy + 20
         body.add(f'  <rect x="{gx:g}" y="{gy:g}" width="{gw:g}" height="{gh:g}" rx="18" fill="#f5f5f7"/>')
-        body.text(gx + PAD, gy + 32, ch.heading[0], 12.5, '#86868b', weight=500)
+        body.text(gx + PAD, gy + 32, ch.heading[0], 12.5, '#6e6e73', weight=500)
         body.parts += g.parts
         bottom = max(bottom, gy + gh)
     if side and fig.couple:
@@ -1006,12 +1006,12 @@ def render_apple(fig):
         (_, ax, ay), (_, bx, by) = chips[0], chips[1]
         gx2 = ax + 22
         body.add(f'  <path d="M{ax:g},{ay:g} H{gx2 - 8:g} Q{gx2:g},{ay:g} {gx2:g},{ay + 8:g} V{by - 8:g} '
-                 f'Q{gx2:g},{by:g} {gx2 - 8:g},{by:g} H{bx + 3:g}" fill="none" stroke="#0071e3" '
+                 f'Q{gx2:g},{by:g} {gx2 - 8:g},{by:g} H{bx + 3:g}" fill="none" stroke="#0066cc" '
                  f'stroke-width="1.5" marker-end="url(#cslBlue)"/>')
     y = bottom + 30
     H = y + (22 if fig.foot else 0)
     if fig.foot:
-        body.text(M, y + 4, fig.foot[0], 12.5, '#86868b')
+        body.text(M, y + 4, fig.foot[0], 12.5, '#6e6e73')
     head = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:g}" role="img" '
         f'aria-label="{attr(aria(fig))}" font-family="{P_SANS}">',
@@ -1019,7 +1019,7 @@ def render_apple(fig):
         f' from references/callsites/{fig.id}/figure.chain — edit the source, not this file -->',
         '  <defs>',
         '    <marker id="cslBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">',
-        '      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0071e3"/>',
+        '      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/>',
         '    </marker>',
         '    <marker id="cslArrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">',
         '      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/>',
@@ -1031,9 +1031,9 @@ def render_apple(fig):
         f'  <rect width="{W}" height="{H:g}" fill="#ffffff"/>',
     ]
     top = Svg()
-    top.text(M, 34, fig.title[0], 12.5, '#86868b', weight=600, spacing='1.2')
+    top.text(M, 34, fig.title[0], 12.5, '#6e6e73', weight=600, spacing='1.2')
     if fig.subtitle[0]:
-        top.text(M, 54, fig.subtitle[0], 12.5, '#aeaeb2')
+        top.text(M, 54, fig.subtitle[0], 12.5, '#6e6e73')
     return '\n'.join(head + top.parts + body.parts + ['</svg>'])
 
 
