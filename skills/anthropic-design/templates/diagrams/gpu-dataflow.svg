@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="How a GPU actually touches pixel data on a phone-class system on chip. The CPU cluster sits top left with its caches and MMU; the GPU fills the top right, drawn open so its four shader cores, its sixteen by sixteen pixel tile buffer, its two hundred and fifty six kilobyte level two cache, its own memory management unit and its single AXI master port are all visible. A note inside it states that one 1080p RGBA frame is 8.3 megabytes and nothing on that die can hold one. Across the middle runs a single DDR bar, one physical address space divided into five tenants: the command buffer, the GPU's page tables, textures and meshes, framebuffer A which is the front buffer, and framebuffer B which is the back buffer, each with its size and base address. Every arrow in the figure ends on that bar. Badge one, the CPU writes the command buffer through its cache. Badge two, the CPU rings one doorbell register over APB. Badge three, the GPU's own MMU fetches its page tables from DDR. Badge four, the GPU reads textures through its single master port. Badge five, finished tiles are written back to framebuffer B, the only pixel write the GPU performs. Badge six, a fence is signalled back to the CPU. Badge seven, at the same time the display controller's DMA is reading framebuffer A and feeding the DSI and D-PHY out to the panel. An aside notes the contrast with a discrete PCIe graphics card, where an upload really is a copy into separate video memory. The conclusion is that nothing is ever moved into the GPU: the GPU is simply a second bus master issuing addresses into the same DDR the CPU uses" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="How a GPU actually touches pixel data on a phone-class system on chip. The CPU cluster sits top left with its caches and MMU; the GPU fills the top right, drawn open so its four shader cores, its sixteen by sixteen pixel tile buffer, its five hundred and twelve kibibyte level two cache, its own memory management unit and its single AXI master port are all visible. A note inside it states that one 1080p RGBA frame is 8.3 megabytes and nothing on that die can hold one. Across the middle runs a single DDR bar, one physical address space divided into five tenants: the command buffer, the GPU's page tables, textures and meshes, framebuffer A which is the front buffer, and framebuffer B which is the back buffer, each with its size and base address. Every arrow in the figure ends on that bar. Badge one, the CPU writes the command buffer through its cache. Badge two, the CPU rings one doorbell register over APB. Badge three, the GPU's own MMU fetches its page tables from DDR. Badge four, the GPU reads textures through its single master port. Badge five, finished tiles are written back to framebuffer B, the only pixel write the GPU performs. Badge six, a fence is signalled back to the CPU. Badge seven, at the same time the display controller's DMA is reading framebuffer A and feeding the DSI and D-PHY out to the panel. An aside notes the contrast with a discrete PCIe graphics card, where an upload really is a copy into separate video memory. The conclusion is that nothing is ever moved into the GPU: the GPU is simply a second bus master issuing addresses into the same DDR the CPU uses" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
   <defs>
     <pattern id="gdfDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
     <marker id="gdfArrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
@@ -25,8 +25,8 @@
   <text x="56" y="174" font-size="12" fill="#6b6a5f">it fills the command buffer, then writes</text>
   <text x="56" y="191" font-size="12" fill="#6b6a5f">one doorbell register. that is its whole</text>
   <text x="56" y="208" font-size="12" fill="#6b6a5f">part &#8212; it never touches a pixel again.</text>
-  <text x="56" y="232" font-size="12" fill="#8f4a2f">flush the cache, or the GPU reads</text>
-  <text x="56" y="248" font-size="12" fill="#8f4a2f">bytes that are still sitting in it</text>
+  <text x="56" y="232" font-size="12" fill="#8f4a2f">no coherent link: flush, or the GPU</text>
+  <text x="56" y="248" font-size="12" fill="#8f4a2f">misses bytes still in the cache</text>
   <rect x="430" y="64" width="650" height="188" rx="12" fill="none" stroke="#d97757" stroke-width="1.4" stroke-dasharray="6 4"/>
   <text x="446" y="88" font-size="13" font-weight="600" fill="#8f4a2f">GPU &#183; AXI master 1 &#183; drawn open</text>
   <rect x="446" y="102" width="80" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
@@ -43,10 +43,10 @@
   <text x="750" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">core 3</text>
   <rect x="806" y="102" width="118" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
   <text x="865" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">tile buffer</text>
-  <text x="865" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">16&#215;16 px &#183; 2 KiB</text>
+  <text x="865" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">16&#215;16 px &#183; 16 KiB</text>
   <rect x="938" y="102" width="126" height="48" rx="8" fill="#f4d9cd" stroke="#d97757"/>
   <text x="1001" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">L2 cache</text>
-  <text x="1001" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">256 KiB</text>
+  <text x="1001" y="139" text-anchor="middle" font-size="12" fill="#6b6a5f">512 KiB</text>
   <rect x="446" y="168" width="190" height="46" rx="8" fill="#faf9f5" stroke="#d97757"/>
   <text x="541" y="187" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">GPU MMU</text>
   <text x="541" y="204" text-anchor="middle" font-size="12" fill="#6b6a5f">page tables live in DDR</text>
@@ -73,11 +73,11 @@
   <text x="437" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8021_0000</text>
   <rect x="570" y="296" width="250" height="76" rx="10" fill="#faf9f5" stroke="#b9c4a4"/>
   <text x="695" y="323" text-anchor="middle" font-size="13" font-weight="600" fill="#4d5a3c">fb A &#183; front</text>
-  <text x="695" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MiB</text>
+  <text x="695" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MB</text>
   <text x="695" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8321_0000</text>
   <rect x="820" y="296" width="250" height="76" rx="10" fill="#faf9f5" stroke="#b9c4a4"/>
   <text x="945" y="323" text-anchor="middle" font-size="13" font-weight="600" fill="#4d5a3c">fb B &#183; back</text>
-  <text x="945" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MiB</text>
+  <text x="945" y="342" text-anchor="middle" font-size="12" fill="#6b6a5f">8.3 MB</text>
   <text x="945" y="360" text-anchor="middle" font-size="12" fill="#8c8a7d">0x8B21_0000</text>
   <text x="40" y="388" font-size="12" fill="#8c8a7d">DDR &#183; one physical address space, five tenants, 6.4 GB/s shared between them</text>
   <g fill="none" stroke="#d97757" stroke-width="2.4">

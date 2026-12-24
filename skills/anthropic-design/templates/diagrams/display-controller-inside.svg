@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" role="img" aria-label="The inside of a display controller, drawn from the block diagram in an upstream Linux display-controller driver. Across the top is a bar of DRAM divided into four layer buffers that are on screen at the same time: the status bar, the application, a video layer and the cursor, followed by other allocations. Four flowing blue lines drop straight down from those four buffers into four of the six hardware windows below. Each window has its own fetch DMA and its own line buffer sixteen lines deep, so each one pulls its own layer out of memory independently. Two further windows are drawn greyed out because this screen does not need them. All six windows feed a layer selector, then a single overlay block that blends any number of the six layers together. The overlay is highlighted because it is the point of the figure: the blending happens here, inside the chip, and the blended result is never written back to memory. Below the overlay a video port generates the horizontal sync, vertical sync and data enable timing, and below that an output selector routes the pixels to one of MIPI DSI, HDMI, embedded DisplayPort or LVDS, with the MIPI DSI port highlighted as the one a phone uses. A callout compares this with the alternative of having the GPU composite the layers into a new buffer, which would cost one extra full-frame write plus one extra full-frame read, about one point two gigabytes per second of pure memory traffic that this design avoids entirely" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" role="img" aria-label="The inside of a display controller, drawn from the block diagram in an upstream Linux display-controller driver. Across the top is a bar of DRAM divided into four layer buffers that are on screen at the same time: the status bar, the application, a video layer and the cursor, followed by other allocations. Four flowing blue lines drop straight down from those four buffers into four of the six hardware windows below. Each window has its own fetch DMA and its own line buffer, sixteen lines deep in the two Cluster windows, so each one pulls its own layer out of memory independently. Two further windows are drawn greyed out because this screen does not need them. All six windows feed a layer selector, then a single overlay block that blends any number of the six layers together. The overlay is highlighted because it is the point of the figure: the blending happens here, inside the chip, and the blended result is never written back to memory. Below the overlay a video port generates the horizontal sync, vertical sync and data enable timing, and below that an output selector routes the pixels to one of MIPI DSI, HDMI, embedded DisplayPort or LVDS, with the MIPI DSI port highlighted as the one a phone uses. A callout compares this with the alternative of having the GPU composite the layers into a new buffer, which would cost one extra full-frame write plus one extra full-frame read, about one point two gigabytes per second of pure memory traffic that this design avoids entirely" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
   <defs>
   <style>
     .dci-f { stroke-dasharray: 12 8; animation: dciM 1.15s linear infinite; }
@@ -65,14 +65,14 @@
   <rect x="396" y="236" width="150" height="78" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
   <text x="471" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#2f5c8a">Esmart 0</text>
   <text x="471" y="289" text-anchor="middle" font-size="11.5" fill="#6b6a5f">fetch DMA</text>
-  <text x="471" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ 16-line buffer</text>
+  <text x="471" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ line buffer</text>
   <path d="M471 182 L471 236" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="dci-f" marker-end="url(#dciAB)"/>
   <circle cx="411" cy="250" r="10.5" fill="#d97757"/>
   <text x="411" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
   <rect x="570" y="236" width="150" height="78" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
   <text x="645" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#2f5c8a">Esmart 1</text>
   <text x="645" y="289" text-anchor="middle" font-size="11.5" fill="#6b6a5f">fetch DMA</text>
-  <text x="645" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ 16-line buffer</text>
+  <text x="645" y="309" text-anchor="middle" font-size="10.5" font-family="'JetBrains Mono', monospace" fill="#6b6a5f">+ line buffer</text>
   <path d="M645 182 L645 236" fill="none" stroke="#2f5c8a" stroke-width="2.8" class="dci-f" marker-end="url(#dciAB)"/>
   <circle cx="585" cy="250" r="10.5" fill="#d97757"/>
   <text x="585" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
@@ -125,7 +125,7 @@
   <text x="748" y="616" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b6a5f">LVDS</text>
   <text x="1000" y="618" text-anchor="end" font-size="11" fill="#6b6a5f">one gets picked</text>
   <text x="40" y="664" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">the blended result is never written back to memory. it goes straight out of the chip as a pixel stream.</text>
-  <text x="40" y="692" text-anchor="start" font-size="11.5" fill="#8c8a7d">structure follows the block diagram the vendor put in the driver itself (&#8230;_drm_vop2.c:41&#8211;68). the sixteen-line</text>
+  <text x="40" y="692" text-anchor="start" font-size="11.5" fill="#8c8a7d">structure follows the block diagram the vendor put in the driver itself (&#8230;_drm_vop2.c:41&#8211;68). the 16-line Cluster</text>
   <text x="40" y="709" text-anchor="start" font-size="11.5" fill="#8c8a7d">buffer is from line 500 of the same file. this is why a phone can show video under a translucent status bar at 60 Hz without</text>
   <text x="40" y="726" text-anchor="start" font-size="11.5" fill="#8c8a7d">the GPU waking up at all: the layers were never merged into one image, they were added together on the way past.</text>
 </svg>
