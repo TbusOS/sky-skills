@@ -19,7 +19,7 @@ export default [
   cap: { en: 'Tile size is the ranking: the biggest tile is the thing people will remember, the smallest is a footnote. Only one tile is blue, and it holds the number you want repeated.', zh: '格子的大小就是排名：最大的一格是想让人记住的，最小的是附注。只有一格是蓝的，里面放最想让别人转述的那个数。' },
   draw(f) {
     const g = 16, X = 24, Y = 24;
-    const tile = (x, y, w, h, fill = C.zone) => f.rect(x, y, w, h, { r: 24, fill });
+    const tile = (x, y, w, h, fill = C.zone) => f.rect(x, y, w, h, { r: 24, fill, box: 1 });
     // 大格:产品本身
     tile(X, Y, 520, 340);
     f.text(X + 32, Y + 50, 'Air, on your desk.', { size: 30, weight: 600 });
@@ -43,7 +43,7 @@ export default [
     f.icon('battery', rx + rw - 54, Y + 24);
     tile(rx, Y + 162 + g, rw, 162);
     f.stat(rx + 26, Y + 256, '410', 'g', null, { size: 60 });
-    f.text(rx + 28, Y + 294, 'light enough to move with one hand', { size: 14, fill: C.mut });
+    f.text(rx + 28, Y + 294, 'moves with one hand', { size: 14, fill: C.mut });
     // 下排四格
     const y2 = Y + 340 + g, h2 = 660 - 24 - y2;
     tile(X, y2, 252, h2);
@@ -71,7 +71,7 @@ export default [
   },
 },
 {
-  name: 'option-compare', w: 1120, h: 580,
+  name: 'option-compare', w: 1120, h: 600,
   aria: 'Three ways to source the display module compared as columns; the recommended semi-custom column is tinted and the row that decides is marked',
   tag: { en: 'Option comparison · options are columns', zh: '方案对比 · 选项做列' },
   cap: { en: 'Options are columns, facts are rows, so one glance down a column is one option. The tinted column is the recommendation, the marked row is the one that decided it, and the footer says when the answer would change.', zh: '选项做列、事实做行，往下看一列就是一个方案。浅蓝那列是建议，打标记的那行是决定因素，图脚写明什么情况下结论会变。' },
@@ -86,7 +86,7 @@ export default [
       ['Second source', { mark: 'yes' }, { mark: 'yes' }, { mark: 'no' }],
     ];
     const b = f.table(24, 100, cols, rows, { rh: 62, head: 58 });
-    f.foot(['The catalogue part fails the body height, whatever it costs. The full-custom part fits but its samples miss week 8 by eight weeks.', 'What would change this: above about 45,000 units the custom part pays back its extra $77,000 at $1.70 saved per unit.'], { y: b + 40 });
+    f.foot(['The catalogue part fails the body height, whatever it costs. The full-custom part fits but its samples miss week 8 by eight weeks.', 'It is not cheaper yet: with set-up spread over 5,000 units it comes to $16.20 against $14.20, and pays back at 11,250.', 'What would change this: above about 45,000 units the custom part pays back its extra $77,000 at $1.70 saved per unit.'], { y: b + 40 });
   },
 },
 {
@@ -278,7 +278,7 @@ export default [
     f.para(64, 122, 620, 'Do we order the semi-custom display module?', { size: 30, weight: 600, lh: 38 });
     f.text(60, 282, 'Yes.', { size: 116, weight: 600, fill: C.blue, spacing: '-0.03em' });
     f.text(66, 318, 'That is my recommendation.', { size: 15, fill: C.mut });
-    [['It fits', '1.8 mm keeps the body at 22 mm. The catalogue part does not.'], ['It costs less per unit', '$12.60 against $14.20, after $18,000 up front.'], ['It keeps a second source', 'Two makers use the same glass.']].forEach(([a, b], i) => { const y = 112 + i * 76; f.badge(716, y, i + 1, { tone: 'ink' }); f.text(740, y + 5, a, { size: 16, weight: 600 }); f.para(740, y + 28, 316, b, { size: 13.5, fill: C.mut, lh: 19 }); });
+    [['It fits', '1.8 mm keeps the body at 22 mm. The catalogue part does not.'], ['It pays back at 11,250 units', 'The first 5,000 cost $2.00 more each, set-up included.'], ['It keeps a second source', 'Two makers use the same glass.']].forEach(([a, b], i) => { const y = 112 + i * 76; f.badge(716, y, i + 1, { tone: 'ink' }); f.text(740, y + 5, a, { size: 16, weight: 600 }); f.para(740, y + 28, 316, b, { size: 13.5, fill: C.mut, lh: 19 }); });
     f.rect(48, 352, 1024, 100, { r: 18, fill: C.white });
     [['Decide by', 'Thursday, 18:00', 'the mould drawing waits for the outline'], ['If we are wrong', '$18,000 and six weeks', 'we fall back to the catalogue part'], ['If there is no answer', 'We order on Friday', 'you can still stop it until Monday noon']].forEach(([a, b, c], i) => { const x = 76 + i * 340; if (i) f.line(x - 24, 370, x - 24, 434); f.text(x, 382, a, { size: 13, fill: C.mut }); f.text(x, 406, b, { size: 17, weight: 600 }); f.text(x, 430, c, { size: 13, fill: C.mut }); });
   },
@@ -314,7 +314,7 @@ export default [
     const Q = [['“I open the window when she coughs. By then it is late.”', 'P03 · 12:40'], ['“The app told me at 3 am. I was asleep.”', 'P11 · 08:15'], ['“I bought two. They disagree by 400.”', 'P17 · 21:02'], ['“If it needs an account, it goes back in the box.”', 'P08 · 30:47']];
     Q.forEach(([q, s], i) => { const y = 110 + i * 86; f.card(24, y, 372, 74); f.para(44, y + 30, 332, q, { size: 14, lh: 19 }); f.text(376, y + 60, s, { size: 12.5, fill: C.mut, anchor: 'end' }); });
     f.card(24, 460, 372, 74, { ghost: true }); f.para(44, 490, 332, '“I would rather not know, honestly.”', { size: 14 }); f.text(376, 520, 'P20 · 17:33', { size: 12.5, fill: C.mut, anchor: 'end' });
-    const PT = [['They find out too late', '11 of 24 people', 150], ['One number is not believed', '6 of 24 people', 283], ['Setup is where it dies', '9 of 24 people', 369]];
+    const PT = [['They find out too late', '11 of 24 people', 150], ['One number is not believed', '9 of 24 people', 283], ['Setup is where it dies', '12 of 24 people', 369]];
     [[147, 0], [233, 0], [319, 1], [405, 2]].forEach(([y, p]) => { const ty = PT[p][2] + 36; f.arrow([[396, y], [430, y], [430, ty], [462, ty]], { tone: p ? 'gray' : 'blue' }); });
     PT.forEach(([a, b, y], i) => f.card(464, y, 270, 72, { title: a, sub: b }));
     f.arrow([[734, 186], [776, 186], [776, 272], [818, 272]], { tone: 'blue' }); f.arrow([[734, 319], [776, 319], [776, 296], [818, 296]], { r: 6 }); f.arrow([[734, 405], [776, 405], [776, 320], [818, 320]]);
@@ -336,7 +336,7 @@ export default [
     f.text(24, 92, 'things it measures', { size: 13, fill: C.mut });
     f.rect(x(112), y(3.75), x(182) - x(112), y(2.55) - y(3.75), { r: 16, fill: C.tint });
     [[29, 1], [39, 1], [49, 1.0], [59, 2], [79, 2], [89, 1], [99, 2], [129, 2], [199, 4], [229, 5], [249, 4], [279, 5], [329, 6], [379, 6]].forEach(([p, s]) => f.circle(x(p), y(s), 8, { fill: C.rail }));
-    [[29, 1, 'single CO₂ or dust stickers', 0, 34, 'start'], [129, 2, 'best-seller, two sensors', 0, -16, 'start'], [229, 5, 'smart-home hubs', -14, -16, 'end'], [379, 6, 'lab-style stations', -14, 32, 'end']].forEach(([p, s, t, dx, dy, a]) => f.text(x(p) + dx, y(s) + dy, t, { size: 13.5, anchor: a === 'start' ? undefined : a }));
+    [[29, 1, 'single CO₂ or dust stickers', 0, 34, 'start'], [79, 2, 'best-seller, two sensors', 0, -16, 'start'], [229, 5, 'smart-home hubs', -14, -16, 'end'], [379, 6, 'lab-style stations', -14, 32, 'end']].forEach(([p, s, t, dx, dy, a]) => f.text(x(p) + dx, y(s) + dy, t, { size: 13.5, anchor: a === 'start' ? undefined : a }));
     f.circle(x(149), y(3), 11, { fill: C.blue }); f.text(x(149) + 20, y(3) - 9, 'us, $149', { size: 15, weight: 600, fill: C.blue });
   },
 },

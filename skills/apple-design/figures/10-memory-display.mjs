@@ -229,7 +229,7 @@ export default [
     const y = 568; f.line(292, y - 58, 1096, y - 58);
     f.text(288, y - 28, 'Trips to memory for one pixel painted three layers deep', { size: 14, weight: 600 });
     const sq = (x, yy, t, foc) => { f.rect(x, yy, 58, 26, { r: 7, fill: foc ? C.blue : C.zone2, box: 1 }); f.text(x + 29, yy + 18, t, { size: 13, weight: 600, fill: foc ? C.white : C.ink, anchor: 'middle' }); };
-    f.text(288, y + 6, 'Straight to memory, as a desktop card does', { size: 13.5 }); ['read', 'write', 'read', 'write', 'read', 'write'].forEach((t, i) => sq(664 + i * 63, y - 12, t));
+    f.text(288, y + 6, 'Straight to memory, nothing kept on the chip', { size: 13.5 }); ['read', 'write', 'read', 'write', 'read', 'write'].forEach((t, i) => sq(664 + i * 63, y - 12, t));
     f.text(288, y + 48, 'Tile by tile', { size: 13.5 }); sq(664, y + 30, 'write', true); f.text(740, y + 48, 'a phone shares this bus with every other block', { size: 13, fill: C.mut });
     f.foot('Tiling saves bandwidth, not arithmetic. The tile buffer is small on purpose: it has to fit a pocket’s power budget.');
   },
@@ -248,9 +248,9 @@ export default [
     f.card(24, 116, 140, 70, { title: 'CPU', sub: 'fills commands', align: 'center' });
     f.rect(187, 84, 909, 112, { r: 18, fill: C.zone }); f.text(205, 107, 'GPU, opened up', { size: 13, weight: 600, fill: C.mut });
     f.card(203, 118, 130, 68, { title: 'GPU MMU', align: 'center' });
-    f.card(354, 118, 162, 68, { title: 'L2 cache', sub: '256 KiB', align: 'center' });
+    f.card(354, 118, 162, 68, { title: 'L2 cache', sub: '512 KiB', align: 'center' });
     f.card(548, 118, 224, 68, { title: 'Shader cores', sub: 'compute, keep nothing', align: 'center' });
-    f.card(874, 118, 200, 68, { title: 'Tile buffer', sub: '2 KiB, one tile', align: 'center' });
+    f.card(874, 118, 200, 68, { title: 'Tile buffer', sub: '16 KiB, one tile', align: 'center' });
     f.arrow([[516, 152], [546, 152]]); f.arrow([[772, 152], [872, 152]]);
     f.arrow([[78, 186], [78, 252]], { tone: 'ink' }); f.arrow([[104, 254], [104, 192]], { tone: 'ink' });
     f.arrow([[237, 254], [237, 190]], { tone: 'ink' }); f.arrow([[435, 254], [435, 190]], { tone: 'ink' });
@@ -264,7 +264,7 @@ export default [
     f.rect(1038, dy - 52, 58, 104, { r: 9, fill: C.ink }); scene(f, 'p', 1042, dy - 48, 50, 96, 0.5, { r: 6 });
     // 左下:装不下
     f.text(22, 456, MB(FHD), { size: 44, weight: 600, spacing: '-0.02em' }); f.text(24, 484, 'is one frame', { size: 14, fill: C.mut });
-    f.text(262, 456, '256 KiB', { size: 44, weight: 600, spacing: '-0.02em' }); f.text(264, 484, 'is the most the GPU can hold', { size: 14, fill: C.mut });
+    f.text(262, 456, '512 KiB', { size: 44, weight: 600, spacing: '-0.02em' }); f.text(264, 484, 'is the most the GPU can hold', { size: 14, fill: C.mut });
     f.foot(['The CPU link is two arrows because it both reads and writes. One double-headed arrow would only say that the direction is unknown.', 'Segment widths are not to scale; sizes are printed.']);
   },
 },
@@ -284,14 +284,14 @@ export default [
     // CPU
     f.rect(24, 96, 306, 196, { r: 18, fill: C.zone }); f.text(46, 130, 'CPU cluster', { size: 17, weight: 600 });
     f.para(46, 158, 264, 'Fills the command buffer, rings one doorbell, and never touches a pixel again.', { size: 13.5, fill: C.mut, lh: 20 });
-    f.para(46, 236, 264, 'It must flush its cache first, or the GPU reads the old bytes.', { size: 13.5, lh: 20 });
+    f.para(46, 236, 264, 'Without coherent memory it flushes its cache first, or the GPU reads old bytes.', { size: 13.5, lh: 20 });
     // GPU
     f.rect(790, 96, 306, bottom + 10 - 96, { r: 18, fill: C.zone }); f.text(826, 130, 'GPU, opened up', { size: 17, weight: 600 });
     [0, 1, 2, 3].forEach(i => { f.rect(826 + i * 63, 150, 55, 55, { r: 10, fill: C.white, shadow: true, box: 1 }); f.icon('chip', 841.5 + i * 63, 165.5); });
     f.text(826, 228, 'four shader cores', { size: 13, fill: C.mut });
     f.card(826, 248, 244, 66, { title: 'GPU MMU', sub: 'its own page tables, kept in DDR' });
-    f.card(826, 326, 244, 66, { title: 'L2 cache', sub: '256 KiB, 1/32 of a frame' });
-    f.card(826, 404, 244, 66, { title: 'Tile buffer', sub: '2 KiB, one 16 × 16 tile' });
+    f.card(826, 326, 244, 66, { title: 'L2 cache', sub: '512 KiB, 1/16 of a frame' });
+    f.card(826, 404, 244, 66, { title: 'Tile buffer', sub: '16 KiB, one 16 × 16 tile' });
     f.para(826, 512, 250, `A frame is ${MB(FHD)}. It fits in none of these, so it stays in DDR.`, { size: 17, weight: 600, lh: 25 });
     f.rect(784, cy[1] - 24, 12, cy[4] - cy[1] + 48, { r: 6, fill: C.blue });
     const line = (i, a, b, t, tone, n) => { f.arrow([[a, cy[i]], [b, cy[i]]], { tone, w: tone === 'blue' ? 2.4 : 1.5 }); f.badge((a + b) / 2 + (a > b ? 6 : -4), cy[i], n, { tone: tone === 'blue' ? 'blue' : 'ink' }); f.text((a + b) / 2 + (a > b ? 6 : -4), cy[i] - 18, t, { size: 13, anchor: 'middle' }); };
@@ -524,7 +524,7 @@ export default [
     [[147, 0, 296], [290, 1, 274], [453, 2, 286], [509, 3, 308]].forEach(([sy, i, mx]) => { const ty = wy(i) + wh / 2; f.arrow(Math.abs(sy - ty) < 1 ? [[254, sy], [wx - 2, sy]] : [[254, sy], [mx, sy], [mx, ty], [wx - 2, ty]], { tone: 'ink', r: 8 }); });
     W.forEach(([n, on], i) => {
       const y = wy(i); if (on) f.card(wx, y, ww, wh); else f.rect(wx, y, ww, wh, { r: 14, fill: C.zone, box: 1 });
-      f.text(wx + 18, y + (on ? 26 : 26), n, { size: 14, weight: 600, fill: on ? C.ink : C.mut }); f.text(wx + 18, y + 45, on ? 'fetches 16 lines' : 'not needed here', { size: 12.5, fill: C.mut });
+      f.text(wx + 18, y + (on ? 26 : 26), n, { size: 14, weight: 600, fill: on ? C.ink : C.mut }); f.text(wx + 18, y + 45, on ? (i < 2 ? '16-line buffer' : 'own line buffer') : 'not needed here', { size: 12.5, fill: C.mut });
       if (on) { let d = ''; for (let l = 0; l < 16; l++) d += `M${wx + 136},${(y + 13 + l * 2.3).toFixed(1)} h44 `; f.path(d, { tone: 'ink', w: 1, cap: 'butt' }); f.arrow([[wx + ww, y + wh / 2], [598, y + wh / 2]], { tone: 'ink' }); }
     });
     // 叠加
@@ -633,7 +633,7 @@ export default [
     f.text(24, yt + 5, 'line 0', { size: 13, fill: C.mut }); f.text(24, yb + 4, 'line 2,399', { size: 13, fill: C.mut }); f.text(24, (yt + yb) / 2 + 5, 'the scan', { size: 13, weight: 600 });
     f.path(`M${x0},${yt} L${x0 + sw},${yb} M${x0 + fw},${yt} L${x0 + fw + sw},${yb}`, { tone: 'ink', w: 2.4 });
     const u0 = 0.44, u1 = 0.56, P = u => [x0 + 2 * fw + sw * u, yt + (yb - yt) * u]; f.poly([P(0), P(u0)], { tone: 'ink', w: 2.4 }); f.poly([P(u1), P(1)], { tone: 'ink', w: 2.4 });
-    const M = [['vsync', ['the gap between', 'two frames'], x0 + sw + 17, 575], ['tearing', ['a flip that landed', 'in the middle of a scan'], x0 + fw + sw * .46, yt + (yb - yt) * .46], ['page flip', ['one register write,', 'taken up in the gap'], x0 + fw + sw + 17, 575], ['underflow', ['the fetch came late,', 'the line is missing'], x0 + 2 * fw + sw * .5, yt + (yb - yt) * .5]];
+    const M = [['vsync', ['a pulse in the gap', 'between two frames'], x0 + sw + 17, 575], ['tearing', ['a flip that landed', 'in the middle of a scan'], x0 + fw + sw * .46, yt + (yb - yt) * .46], ['page flip', ['one register write,', 'taken up in the gap'], x0 + fw + sw + 17, 575], ['underflow', ['the fetch came late,', 'the line is missing'], x0 + 2 * fw + sw * .5, yt + (yb - yt) * .5]];
     M.forEach(([n, g, x, my], i) => { f.text(x, 456, n, { size: 15, weight: 600, fill: C.blue, anchor: 'middle' }); g.forEach((l, k) => f.text(x, 474 + k * 16, l, { size: 12.5, fill: C.mut, anchor: 'middle' })); f.line(x, 498, x, my - 7, { tone: 'blue', w: 1.4 }); if (i === 3) f.circle(x, my, 6, { fill: C.white, stroke: C.blue, sw: 2.4 }); else f.circle(x, my, 6.5, { fill: C.blue }); });
     f.text(x0, 672, 'time, three frames', { size: 13, fill: C.mut });
   },
@@ -687,7 +687,7 @@ export default [
     f.para(24, 638, 270, 'Half of “the driver is broken” turns out to be a clock that was never enabled.', { size: 13.5, fill: C.mut, lh: 20 });
     // 右:三组
     const D = '/sys/kernel/debug/', zx = 330, zw = 766, w = 360;
-    const Z = [['Display path', [['Display controller', 'reads the framebuffer, makes the timing', D + 'dri/0/state'], ['Panel connector', 'is the panel even enabled?', '/sys/class/drm/card0-DSI-1/enabled'], ['Shared buffers', 'who allocated them, who still holds them', D + 'dma_buf/bufinfo'], ['Driver messages', 'turns on one file’s debug prints', D + 'dynamic_debug/control ← +p', 1]]], ['Clock, power, pins', [['Clock tree', 'is the pixel clock running at all?', D + 'clk/clk_summary'], ['Regulators', 'which rails are on, and who asked', D + 'regulator/regulator_summary'], ['Pin multiplexing', 'is the pin still a GPIO?', D + 'pinctrl/*/pinmux-pins'], ['GPIO lines', 'direction and level of each line', D + 'gpio']]], ['Interrupts and binding', [['Interrupts', 'is the count going up, and on which CPU?', '/proc/interrupts'], ['Driver binding', 'this link exists only once it is bound', '/sys/bus/platform/devices/<dev>/driver']]]];
+    const Z = [['Display path', [['Display controller', 'reads the framebuffer, makes the timing', D + 'dri/0/state'], ['Panel connector', 'is the panel even enabled?', '/sys/class/drm/card0-DSI-1/enabled'], ['Shared buffers', 'who allocated them, who still holds them', D + 'dma_buf/bufinfo'], ['Driver messages', 'turns on one file’s debug prints', '… dynamic_debug/control ← file panel.c +p', 1]]], ['Clock, power, pins', [['Clock tree', 'is the pixel clock running at all?', D + 'clk/clk_summary'], ['Regulators', 'which rails are on, and who asked', D + 'regulator/regulator_summary'], ['Pin multiplexing', 'is the pin still a GPIO?', D + 'pinctrl/*/pinmux-pins'], ['GPIO lines', 'direction and level of each line', D + 'gpio']]], ['Interrupts and binding', [['Interrupts', 'is the count going up, and on which CPU?', '/proc/interrupts'], ['Driver binding', 'this link exists only once it is bound', '/sys/bus/platform/devices/<dev>/driver']]]];
     let y = 92, k = 0;
     Z.forEach(([t, items]) => {
       const rows = items.length / 2, h = 36 + rows * 90; f.rect(zx, y, zw, h, { r: 18, fill: C.zone }); f.text(zx + 18, y + 25, t, { size: 13, weight: 600, fill: C.mut });

@@ -65,7 +65,7 @@ export default [
     const spare = RAILS.map(r => 1 - r[3] / r[4]), worst = spare.indexOf(Math.min(...spare)), pct = v => `${Math.round(v * 100)}%`;
     f.title(`The CO₂ sensor rail runs out first: only ${pct(spare[worst])} is spare`, 'power tree of the main board; design values, screen on, radio busy');
     const y0 = 122, rh = 53, Y = i => y0 + i * rh + rh / 2, bus = 336, cx = 378, rx = 512, bx = 622, bw = 190;
-    f.text(cx, 106, 'regulator', { size: 12.5, fill: C.mut }); f.text(rx, 106, 'rail', { size: 12.5, fill: C.mut }); f.text(bx, 106, 'load against rating, tick is typical', { size: 12.5, fill: C.mut }); f.text(956, 106, 'feeds', { size: 12.5, fill: C.mut });
+    f.text(cx, 106, 'regulator', { size: 12.5, fill: C.mut }); f.text(rx, 106, 'rail', { size: 12.5, fill: C.mut }); f.text(bx, 106, 'worst case against rating, tick is typical', { size: 12.5, fill: C.mut }); f.text(956, 106, 'feeds', { size: 12.5, fill: C.mut });
     // 左边:两个来源
     f.rect(24, 176, 92, 36, { r: 18, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(44, 189.5, 52, 9, { r: 4, fill: C.ink });
     f.text(24, 160, 'USB-C', { size: 15, weight: 600 }); f.text(24, 232, '5 V, 3 A, 15 W', { size: 13, fill: C.mut });
@@ -91,13 +91,13 @@ export default [
       f.text(ix + 43, y - 2, kind, { size: 13.5, weight: 500 }); f.text(ix + 43, y + 14, pct(eta), { size: 12.5, fill: C.mut });
       f.text(rx, y + 1, v.toFixed(2).replace(/(\.\d)0$/, '$1') + ' V', { size: 19, weight: 600, fill: foc ? C.blue : C.ink }); f.text(rx, y + 17, name, { size: 12.5, fill: C.mut });
       f.rect(bx, y - 8, bw, 16, { r: 8, fill: C.zone2 }); f.rect(bx, y - 8, bw * pk / cap, 16, { r: 8, fill: col(tone) }); f.line(bx + bw * typ / cap, y - 8, bx + bw * typ / cap, y + 8, { tone: 'white', w: 2 });
-      const A = a => a < 0.3 ? `${Math.round(a * 1000)} mA` : `${a.toFixed(1)} A`;
+      const A = a => a < 0.3 ? `${Math.round(a * 1000)} mA` : `${a.toFixed(Math.abs(a * 10 - Math.round(a * 10)) < 1e-6 ? 1 : 2)} A`;
       f.text(bx + bw + 14, y - 1, pct(spare[i]) + ' spare', { size: 13.5, weight: 600, fill: foc ? C.blue : C.ink }); f.text(bx + bw + 14, y + 15, `${A(pk)} of ${A(cap)}`, { size: 12.5, fill: C.mut });
       feeds.forEach((s, k) => f.text(956, y - 2 + k * 17, s, { size: 12.5 }));
     });
     // 功率小计
     const P = POWER, y = 566; f.rect(24, y, 1072, 78, { r: 18, fill: C.zone });
-    [[48, r1(P.input).toFixed(1), 'W in', 'from the adapter, battery full'], [430, r1(P.sys).toFixed(1), 'W on VSYS', 'after the charger'], [790, r1(P.out).toFixed(1), 'W at the chips', `after the regulators, ${pct(P.out / P.input)} of what came in`]].forEach(([x, n, u, s], i) => {
+    [[48, r1(P.input).toFixed(1), 'W in', 'on a typical day, battery full'], [430, r1(P.sys).toFixed(1), 'W on VSYS', 'after the charger'], [790, r1(P.out).toFixed(1), 'W at the chips', `after the regulators, ${pct(P.out / P.input)} of what came in`]].forEach(([x, n, u, s], i) => {
       f.text(x, y + 40, n, { size: 28, weight: 600 }); f.text(x + tw(n, 28, 600) + 8, y + 40, u, { size: 14, weight: 600 }); f.text(x, y + 62, s, { size: 12.5, fill: C.mut });
       if (i) { f.arrow([[x - 104, y + 32], [x - 26, y + 32]], { tone: 'mut' }); f.text(x - 66, y + 22, pct(i === 1 ? CHG : P.out / P.sys), { size: 12.5, fill: C.mut, anchor: 'middle' }); }
     });
@@ -231,7 +231,7 @@ export default [
     caps.forEach(([a, b]) => f.rect(x(a), y(b), 1.4 * k, 0.8 * k, { r: 1.5, fill: C.rail }));
     // 接插件
     f.path(`M${x(-1)},${y(40)} H${x(6.3)} V${y(49)} H${x(-1)} a10,10 0 0 1 -10,-10 V${y(40) + 10} a10,10 0 0 1 10,-10 Z`, { fill: C.white, tone: 'ink', w: 1.6 }); f.rect(x(-0.9), y(42), 2.6 * k, 5 * k, { r: 6, fill: C.ink }); f.text(x(0.6), y(38.6), 'USB-C', { size: 14, weight: 600 });
-    part(27, 1.2, 28, 5); for (let i = 0; i < 26; i++) f.line(x(28.3 + i), y(6.2), x(28.3 + i), y(7), { tone: 'mut', w: 1.6 }); label(41, 3.7, 'Display, 50 pins');
+    part(27, 1.2, 28, 5); for (let i = 0; i < 30; i++) f.line(x(28.4 + i * 0.87), y(6.2), x(28.4 + i * 0.87), y(7), { tone: 'mut', w: 1.6 }); label(41, 3.7, 'Display, 30 pins');
     part(15, 57, 13, 4.4); label(21.5, 59.2, 'Battery', null, { size: 13 }); part(73, 57, 15, 4.4, { sw: 1.6 }); label(80.5, 59.2, 'Sensors', null, { size: 13 }); part(56, 57, 9.5, 4.4); label(60.75, 59.2, 'Speaker', null, { size: 13 });
     // 大件
     part(12, 36.8, 5, 5, { fill: C.ink }); part(19.6, 36.8, 5, 5, { fill: C.line, r: 6 }); part(28, 36.8, 6, 6, { fill: C.ink });
@@ -396,7 +396,7 @@ export default [
     const ocv = s => { let i = 1; while (i < OCV.length - 1 && OCV[i][0] < s) i++; const T = OCV.map((p, j) => { const a = OCV[Math.max(0, j - 1)], b = OCV[Math.min(OCV.length - 1, j + 1)]; return (b[1] - a[1]) / (b[0] - a[0]); }); const [x0, y0] = OCV[i - 1], [x1, y1] = OCV[i], h = x1 - x0, t = (s - x0) / h; return (1 + 2 * t) * (1 - t) ** 2 * y0 + t * (1 - t) ** 2 * h * T[i - 1] + t * t * (3 - 2 * t) * y1 + t * t * (t - 1) * h * T[i]; };
     const R = s => 0.1 * (1 + 0.6 * Math.exp(-s / 0.06)), Q = 5000, CUT = 3.4;
     const V = (q, I) => { const s = 1 - q / Q; return ocv(s) - I * R(s); };
-    const L = [[0.165, 'Screen dimmed', 'mut'], [1.6, 'Screen on, radio busy', 'mut'], [3.2, 'Everything at once', 'ink']].map(([I, n, tone]) => { let q = 0; while (V(q, I) > CUT && q < Q) q += 1; return { I, n, tone, q, h: q / 1000 / I }; });
+    const L = [[0.165, 'Screen dimmed', 'mut'], [1.6, 'Screen on, radio busy', 'mut'], [3.2, 'Heavy load', 'ink']].map(([I, n, tone]) => { let q = 0; while (V(q, I) > CUT && q < Q) q += 1; return { I, n, tone, q, h: q / 1000 / I }; });
     const lost = Q - L[2].q, m = v => Math.round(v / 10) * 10, cm = v => v.toLocaleString('en-US');
     f.title(`Pull 3.2 A and ${cm(m(lost))} mAh never leave the cell`, 'one 5,000 mAh cell at 25 °C, 100 mΩ including protection and connector; computed, not measured');
     const x = linear(0, Q, 72, 800), y = linear(3.0, 4.4, 500, 104);
@@ -425,12 +425,12 @@ export default [
   tag: { en: 'Thermal ladder · one gap, 50 degrees', zh: '热阻阶梯 · 一道空气缝差 50 度' },
   cap: { en: 'Rung height is temperature, and each step is watts times thermal resistance. Start at the room and climb. The outer rungs are identical on both sides, because the same heat has to leave through the same frame; only the blue step moved.', zh: '横档的高低就是温度，每一级等于功率乘热阻，从室温往上爬。左右两边外侧几级一模一样，因为同样多的热都得从同一个铝框出去，变的只有蓝色那一级。' },
   draw(f) {
-    const P = 2.5, room = 35, pad = 1e-3 / (3 * 14e-3 * 14e-3), gap = 1 / (1 / (1e-3 / (0.026 * 14e-3 * 14e-3)) + 1 / 22.3);
+    const P = 2.5, room = 35, pad = r1(1e-3 / (3 * 14e-3 * 14e-3)), gap = r1(1 / (1 / (1e-3 / (0.026 * 14e-3 * 14e-3)) + 1 / 22.3));
     const steps = g => [['Junction to case', 4.0], ['Case to frame', g], ['Across the frame', 1.6], ['Frame to air', 3.2]];
     const names = ['Junction', 'Top of the chip', 'Frame, inside', 'Frame, outside', 'Room air'];
     const T = g => { const s = steps(g), t = [room]; for (let i = 3; i >= 0; i--) t.unshift(t[0] + P * s[i][1]); return t; };
     const A = T(gap), B = T(pad), y = linear(35, 107, 520, 158);
-    f.title(`One millimetre of air costs ${Math.round(P * gap)} °C; a pad gives ${Math.round(A[0] - B[0])} of them back`, 'main SoC at a steady 2.5 W in a 35 °C room, computed from a 14 × 14 mm chip face');
+    f.title(`One millimetre of air costs ${Math.round(P * gap)} °C; a pad gives ${Math.round(A[0] - B[0])} of them back`, 'main SoC at its worst-case 2.5 W in a 35 °C room, computed from a 14 × 14 mm chip face');
     const side = (X, t, g, title, note, withPad) => {
       f.text(X, 112, title, { size: 17, weight: 600 }); f.text(X, 132, note, { size: 13, fill: C.mut });
       // 剖面:板子在上,芯片朝下,热往下走
@@ -688,6 +688,7 @@ export default [
     { const x = X(1) + 70; S.diode(f, x, cy + 42, 'u', 64); wire(x, X(2) + 34, cy - 22); S.gnd(f, x, cy + 42); f.path(`M${x - 46},${cy - 14} l22,14 m-7,1 l7,-1 l-4,-6 M${x - 46},${cy + 4} l22,14 m-7,1 l7,-1 l-4,-6`, { tone: 'blue', w: 1.5 }); }
     { const x = X(2) + 58; S.amp(f, x, cy - 12, 52, 56); f.text(x + 7, cy - 18, '−', { size: 15, weight: 600 }); f.text(x + 6, cy + 9, '+', { size: 14, weight: 600 }); wire(X(2) + 34, x, cy - 22); wire(x + 52, X(3) + 32, cy - 12); wire(x - 16, x, cy + 4); f.line(x - 16, cy + 4, x - 16, cy + 22, { tone: 'ink', w: 1.6 }); S.gnd(f, x - 16, cy + 22);
       f.path(`M${x - 14},${cy - 22} V${cy - 56} M${x + 68},${cy - 12} V${cy - 56}`, { tone: 'ink', w: 1.6 }); S.res(f, x - 14, cy - 56, 'r', 82); S.dot(f, x - 14, cy - 22); S.dot(f, x + 68, cy - 12); f.text(x + 27, cy - 68, '1 MΩ', { size: 12.5, fill: C.mut, anchor: 'middle' }); }
+    S.amp(f, X(2) + 142, cy - 12, 34, 38); f.text(X(2) + 156, cy - 40, '×10', { size: 12.5, fill: C.mut, anchor: 'middle' });
     { const x = X(3) + 32; f.path(`M${x},${cy - 12} L${x + 18},${cy - 38} H${x + 98} V${cy + 14} H${x + 18} Z`, { fill: C.white, tone: 'ink', w: 1.6 }); f.text(x + 56, cy - 7, 'ADC', { size: 14, weight: 600, anchor: 'middle' }); f.path(`M${x + 98},${cy - 16} H${X(4) + 30} M${x + 98},${cy - 8} H${X(4) + 30}`, { tone: 'ink', w: 1.6 }); f.path(`M${x + 114},${cy - 3} l8,-18`, { tone: 'ink', w: 1.4 }); f.text(x + 118, cy + 14, '12', { size: 12.5, fill: C.mut, anchor: 'middle' }); }
     { const x = X(4) + 30; f.rect(x, cy - 40, 100, 56, { r: 6, fill: C.white, stroke: C.ink, sw: 1.6 }); f.text(x + 22, cy - 5, 'Σ', { size: 24, weight: 500, anchor: 'middle' }); f.text(x + 62, cy - 7, '÷ 8', { size: 15, weight: 600, anchor: 'middle' }); f.path(`M${x + 100},${cy - 16} H${X(5) + 8} M${x + 100},${cy - 8} H${X(5) + 8}`, { tone: 'ink', w: 1.6 }); }
     // 屏幕
@@ -707,7 +708,7 @@ export default [
     f.text(X(0) + 8, by - 34, 'the particle', { size: 12.5, fill: C.mut }); f.text(X(0) + 8, by - 12, `${small} pA`, { size: 20, weight: 600, fill: C.blue });
     col3(1, 0, run[0], `shot noise`, 'of stray light'); col3(2, run[0], run[1], `${res.toFixed(0)} resistor`, `${amp} op-amp`); col3(3, run[1], run[2], `${adc.toFixed(0)} rounding`, 'to 12 bits');
     { const x = X(4) + 8; f.rect(x, by - after * k, 54, after * k, { fill: C.ink }); f.path(`M${x},${by - run[2] * k} h54`, { tone: 'gray', w: 1.4, dash: '4 4' }); f.text(x + 64, by - after * k + 13, after.toFixed(0), { size: 20, weight: 600 }); f.text(x + 64, by - after * k - 8, `÷ √${AVG}`, { size: 12.5, fill: C.mut }); }
-    f.text(X(5) + 8, by - 58, `${(peak / after).toFixed(0)}×`, { size: 40, weight: 600 }); f.text(X(5) + 8, by - 34, 'signal over noise,', { size: 12.5 }); f.text(X(5) + 8, by - 17, `${(small / run[2]).toFixed(1)}× before the filter`, { size: 12.5, fill: C.mut });
+    f.text(X(5) + 8, by - 58, `${(peak / after).toFixed(0)}×`, { size: 40, weight: 600 }); f.text(X(5) + 8, by - 34, `${peak.toFixed(0)} pA over ${after.toFixed(0)},`, { size: 12.5 }); f.text(X(5) + 8, by - 17, `${(small / run[2]).toFixed(1)}× before the filter`, { size: 12.5, fill: C.mut });
     f.foot('Averaging works only because one particle lasts longer than eight samples. A faster fan would shorten the pulse and take that away.', { y: 642 });
   },
 },
@@ -723,7 +724,7 @@ export default [
       ['ohm', 'Ohms to ground', 'every rail, supply unplugged', '> 30 Ω CPU, > 1 kΩ 3.3 V', 'any rail reads below 10 Ω', 0],
       ['bolt', 'Power on', 'supply at 5.00 V, limit 200 mA', 'about 25 mA, then steady', 'the limit lamp comes on', 25],
       ['chart', 'Rails', 'voltmeter on the test pads', '0.90, 1.10, 1.80, 3.30 V', 'one is more than 5% off', 38],
-      ['clock', 'Clocks', 'scope, low-capacitance probe', '24.000 MHz, 32.768 kHz', 'no swing after 10 ms', 42],
+      ['clock', 'Clocks', 'scope, low-capacitance probe', '24.000 MHz, 32.768 kHz', '24 MHz still flat at 10 ms', 42],
       ['refresh', 'Reset', 'RESET_N against the last rail', 'rises once, 10 ms later', 'it pulses: watchdog', 55],
       ['terminal', 'First character', 'UART at 115,200 baud', 'text within 100 ms', 'silence, or wrong letters', 140],
       ['memory', 'DRAM', 'training, then all 2 GB', '0 errors in a full pass', 'the same bit fails twice', 310],

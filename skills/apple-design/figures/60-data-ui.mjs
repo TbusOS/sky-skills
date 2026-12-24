@@ -26,7 +26,7 @@ export default [
   cap: { en: 'The number is the message, the bars are the evidence, and the evidence stays quiet. Only the bar the number comes from is blue. The percentage is computed from the first and last bar in the source.', zh: '大数字是要说的话，柱子是证据，证据要安静。只有算出这个数的那一根是蓝的。百分比由源码拿第一根和最后一根算出来，不手填。' },
   draw(f) {
     const N = [6.4, 6.6, 5.9, 6.2, 5.1, 4.6, 4.8, 3.9, 3.4, 3.1, 2.6, 2.4, 2.2, 2.1], a = N[0], z = N.at(-1);
-    f.title('Two weeks in, two thirds of the stale air is gone', 'hours per night above 1,000 ppm of CO₂ in one bedroom, example data');
+    f.title('Two weeks in, two thirds of the stale hours are gone', 'hours per night above 1,000 ppm of CO₂ in one bedroom, example data');
     f.text(14, 316, `${Math.round((1 - z / a) * 100)}%`, { size: 208, weight: 600, spacing: '-0.04em' });
     f.para(26, 368, 440, ['less time in stale air,', `night ${N.length} against night 1`], { size: 21, weight: 600, lh: 29 });
     f.text(26, 432, `${a} hours became ${z}.`, { size: 15, fill: C.mut });

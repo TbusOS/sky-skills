@@ -78,7 +78,7 @@ export default [
   tag: { en: 'Tolerance stack · nominal, worst, likely', zh: '公差链 · 名义、最坏、大概率' },
   cap: { en: 'The stack is drawn to scale, so you see which part owns the depth. Underneath, the leftover gap is magnified and shown three ways on one zero line: as drawn, everything against you, and what a real batch does.', zh: '叠层按比例画，谁占地方一眼看得出。下面把剩下的缝放大，用同一条零线给出三个答案：图纸上的、全部最倒霉的、真实一批货会出现的。' },
   draw(f) {
-    const P = [['Frame', 0.7, .05], ['Display', 1.8, .10], ['Foam', 0.3, .10], ['Plate', 1.0, .05], ['Dust sensor', 15.2, .30], ['Back shell', 2.4, .10]], B = [22, .15];
+    const P = [['Frame lip', 0.7, .05], ['Display', 1.8, .10], ['Foam', 0.3, .10], ['Plate', 1.0, .05], ['Dust sensor', 15.2, .30], ['Back shell', 2.4, .10]], B = [22, .15];
     const sum = P.reduce((a, p) => a + p[1], 0), gap = B[0] - sum, wc = P.reduce((a, p) => a + p[2], 0) + B[1], rss = Math.sqrt(P.reduce((a, p) => a + p[2] ** 2, 0) + B[1] ** 2);
     f.title(`On paper it fits by ${gap.toFixed(2)} mm; at worst it is ${Math.abs(gap - wc).toFixed(2)} mm too thick`, 'depth through the thickest part of the body, millimetres');
     const x = linear(0, 22, 24, 1096), y = 128, H = 104; let r = 0;
@@ -158,7 +158,7 @@ export default [
     f.path(shell(x + 54, y - 26), { fill: C.ink });
     [x + 110, x + 238].forEach(px => { f.rect(px - 6, y - 118, 12, 210, { fill: C.white, stroke: C.ink, sw: 1.4 }); f.arrow([[px, y + 128], [px, y + 98]], { tone: 'ink' }); });
     f.leader(x + 244, y + 60, 1004, y + 60, 'Ejector pins', 'four, inside'); f.pill(x + 174, y - 230, 'cavity, polished', { tone: 'white' }); f.pill(x + 174, y - 40, 'core', { tone: 'white' });
-    f.text(1004, y - 116, 'Draft', { size: 14, weight: 600 }); f.text(1004, y - 96, '2° outside', { size: 13, fill: C.mut }); f.text(1004, y - 78, '1° inside', { size: 13, fill: C.mut });
+    f.text(1004, y - 134, 'Draft', { size: 14, weight: 600 }); f.text(1004, y - 114, 'drawn steeper', { size: 13, fill: C.mut }); f.text(1004, y - 96, '2° outside', { size: 13, fill: C.mut }); f.text(1004, y - 78, '1° inside', { size: 13, fill: C.mut });
     f.foot(['A texture needs more draft: about 1° extra for every 0.02 mm of depth, or the wall scuffs as it leaves.', 'Decide the seam before the shape is final. Moving it later means a new cavity block, not an edit.']);
   },
 },
@@ -202,12 +202,12 @@ export default [
     const wx = X + 246; f.rect(wx, Y + 10, 9, H - 20, { fill: C.ink });
     // 进出风口
     for (let i = 0; i < 9; i++) f.rect(X + 58 + i * 17, Y + H - 13, 8, 16, { r: 4, fill: C.rail }); for (let i = 0; i < 8; i++) f.rect(X - 3, Y + 60 + i * 15, 16, 7, { r: 3.5, fill: C.rail });
-    for (let i = 0; i < 18; i++) f.rect(wx + 62 + i * 18, Y - 3, 8, 16, { r: 4, fill: C.rail }); for (let i = 0; i < 18; i++) f.rect(wx + 62 + i * 18, Y + H - 13, 8, 16, { r: 4, fill: C.rail });
+    for (let i = 0; i < 16; i++) f.rect(wx + 62 + i * 20, Y - 3, 8, 16, { r: 4, fill: C.rail }); for (let i = 0; i < 16; i++) f.rect(wx + 62 + i * 20, Y + H - 13, 8, 16, { r: 4, fill: C.rail });
     const comp = (x, y, w, h, t, s, dark) => { f.rect(x, y, w, h, { r: 12, fill: dark ? C.ink : C.zone2, box: 1 }); f.text(x + w / 2, y + h / 2 + (s ? -2 : 5), t, { size: 14, weight: 600, fill: dark ? C.white : C.ink, anchor: 'middle' }); if (s) f.text(x + w / 2, y + h / 2 + 17, s, { size: 12.5, fill: dark ? C.darktext : C.ink, anchor: 'middle' }); };
     comp(X + 108, Y + 268, 122, 84, 'PM2.5', '25 mm fan'); comp(X + 108, Y + 166, 122, 60, 'CO₂', null); comp(X + 108, Y + 72, 122, 56, 'Temp, humidity', null);
     f.flow([[X + 66, Y + H + 24], [X + 66, Y + 100], [X - 22, Y + 100]], {}); f.arrow([[X + 66, Y + 310], [X + 106, Y + 310]], { tone: 'blue' });
     f.arrow([[X + 66, Y + 196], [X + 106, Y + 196]], { tone: 'blue' }); f.arrow([[X + 66, Y + 120], [X + 66, Y + 100], [X + 106, Y + 100]], { tone: 'blue' });
-    comp(wx + 60, Y + 190, 132, 92, 'Processor', '2.5 W', 1); comp(wx + 214, Y + 236, 166, 122, 'Battery', '5,000 mAh'); comp(wx + 60, Y + 306, 132, 52, 'Charger', '1.2 W', 1);
+    comp(wx + 60, Y + 190, 132, 92, 'Processor', '2.5 W at most', 1); comp(wx + 214, Y + 236, 166, 122, 'Battery', '5,000 mAh'); comp(wx + 60, Y + 306, 132, 52, 'Charger', '1.2 W', 1);
     [wx + 82, wx + 126, wx + 170].forEach(x => { f.arrow([[x, Y + 180], [x, Y + 30]], { tone: 'mut', w: 1.6 }); }); f.arrow([[wx + 126, Y + H + 24], [wx + 126, Y + 366]], { tone: 'mut', w: 1.6 });
     f.text(wx + 214, Y + 96, 'warm air rises', { size: 14, weight: 600 }); f.text(wx + 214, Y + 116, 'no fan needed here', { size: 13, fill: C.mut });
     const tx = 742; f.text(tx, 146, '+0.3 °C', { size: 44, weight: 600, fill: C.blue }); f.para(tx, 176, 340, 'at the temperature sensor with the wall, after two hours at full brightness', { size: 14, fill: C.mut, lh: 21 });
@@ -233,7 +233,7 @@ export default [
     f.text(x(7), y(P(7)) - 14, 'the fan', { size: 14, weight: 600 }); f.text(x(35.6) + 8, y(sys(k1)(35.5)) + 5, 'box, clean filter', { size: 14, fill: C.mut }); f.text(x(18.6) + 9, y(sys(k2)(18.6)) + 1, 'box, dusty filter', { size: 14, fill: C.mut });
     f.line(x(q1), y(P(q1)), x(q1), 470, { tone: 'gray', dash: '3 4' }); f.line(x(q2), y(P(q2)), x(q2), 470, { tone: 'blue', dash: '3 4', w: 1.4 });
     f.circle(x(q1), y(P(q1)), 7, { fill: C.white, stroke: C.ink, sw: 2.2 }); f.circle(x(q2), y(P(q2)), 8, { fill: C.blue });
-    f.arrow([[x(q1) - 8, 446], [x(q2) + 6, 446]], { tone: 'blue' }); f.pill((x(q1) + x(q2)) / 2, 446, `−${(q1 - q2).toFixed(1)} m³/h`, { tone: 'white', weight: 600 });
+    f.arrow([[x(q1) - 8, 446], [x(q2) + 6, 446]], { tone: 'blue' }); f.pill((x(q1) + x(q2)) / 2, 446, `−${(+q1.toFixed(1) - +q2.toFixed(1)).toFixed(1)} m³/h`, { tone: 'white', weight: 600 });
     const tx = 836; f.stat(tx, 158, q1.toFixed(1), 'm³/h', 'clean, day one', { size: 46 }); f.stat(tx, 258, q2.toFixed(1), 'm³/h', 'dusty, day ninety', { size: 46, fill: C.blue }); f.stat(tx, 358, '40', 'm³/h', 'on the label, open air', { size: 46 });
     f.line(tx, 408, 1096, 408); f.para(tx, 436, 256, ['Same fan, same speed, same noise.', 'Only the resistance changed.'], { size: 13.5, lh: 21, fill: C.mut });
     f.foot('Plan the heat sink for the dusty point, not the clean one. Doubling the filter area cuts its resistance to about a quarter.');
@@ -245,7 +245,7 @@ export default [
   tag: { en: 'Hinge torque · holds after 10,000 turns', zh: '转轴扭矩 · 翻一万次还撑得住' },
   cap: { en: 'The hinge only has to beat two things: the weight of the screen and a finger on its top edge. The margin that matters is the worst one, flat on the desk after 10,000 cycles, and that is where the bracket is.', zh: '转轴只要赢两样东西：屏幕自身的重量，和按在上沿的一根手指。真正要看的是最差的那个余量：放平、而且翻过一万次之后，括线就标在那里。' },
   draw(f) {
-    const m = 0.41, g = 9.81, L = 0.108, push = 1, T0 = 0.55, lo = 0.85, wear = 0.8, grav = a => m * g * L / 2 * Math.cos(deg(a)), need = a => grav(a) + push * L, worn = T0 * lo * wear;
+    const m = 0.41, g = 9.81, L = 0.108, push = 1, T0 = 0.55, lo = 0.85, wear = 0.8, grav = a => m * g * (L / 2 * Math.cos(deg(a)) - 0.011 * Math.sin(deg(a))), need = a => grav(a) + push * L, worn = T0 * lo * wear;
     f.title('After 10,000 turns the hinge still holds against a finger', `body ${m * 1000} g, ${push} N tap on the top edge, hinge rated ${T0.toFixed(2)} N·m ± 15%`);
     // 侧视
     const hx = 118, hy = 410, k = 2.35, len = 108 * k, th = 22 * k;
@@ -270,11 +270,11 @@ export default [
 },
 {
   name: 'drop-test', w: 1120, h: 580,
-  aria: 'Six drop orientations of the device above a floor line with pass or crack results, and the shock pulse for bare plastic against a rubber edge; the failing bottom edge is blue',
+  aria: 'Six drop orientations of the device above a floor line with pass or crack results, and the shock pulse for bare plastic against an edge with a rubber lip; the failing bottom edge is blue',
   tag: { en: 'Drop test · which face, how hard', zh: '跌落测试 · 哪个面、多大冲击' },
-  cap: { en: 'Every drop is drawn in the pose it lands in, in the order it was done, so the report can be read without knowing the face codes. The pulse underneath explains the fix: same energy, spread over twice the time, half the peak.', zh: '每次跌落都按落地姿势画，按先后顺序排，不用记面的编号也看得懂。下面的脉冲解释了为什么这样改有用：能量一样，时间拉长一倍，峰值就减半。' },
+  cap: { en: 'Every drop is drawn in the pose it lands in, in the order it was done, so the report can be read without knowing the face codes. The pulse underneath explains the fix: same energy, a third more time to stop, a quarter off the peak.', zh: '每次跌落都按落地姿势画，按先后顺序排，不用记面的编号也看得懂。下面的脉冲解释了为什么这样改有用：能量一样，停下来的时间长三分之一，峰值就低四分之一。' },
   draw(f) {
-    const h = 0.76, g = 9.81, v = Math.sqrt(2 * g * h), G = ms => Math.PI * v / (2 * g * ms / 1000), a = G(2), b = G(4);
+    const h = 0.76, g = 9.81, v = Math.sqrt(2 * g * h), G = ms => Math.PI * v / (2 * g * ms / 1000), give = 1.3, t2 = 2 + 2 * give / v, a = G(2), b = G(t2);
     f.title('Five faces survive a desk-height fall; the bottom edge does not', `one DVT unit, ${h * 1000} mm onto steel, ${v.toFixed(1)} m/s at impact`);
     const fl = 268, cw = 178, k = 0.86, W = 172 * k, H = 108 * k, D = 22 * k;
     f.rect(24, fl, 1072, 7, { r: 3, fill: C.ink });
@@ -283,9 +283,9 @@ export default [
     T.forEach(([n, d], i) => { const cx = 24 + cw * i + cw / 2, foc = i === 5; d(cx); f.arrow([[cx, fl - 20], [cx, fl - 3]], { tone: foc ? 'blue' : 'ink' }); f.badge(cx - 58, fl + 34, i + 1, { tone: foc ? 'blue' : 'line' }); f.text(cx - 40, fl + 39, n, { size: 14.5, weight: 600 }); f.text(cx - 40, fl + 59, foc ? 'cracks at the clip' : 'no damage', { size: 13, fill: foc ? C.blue : C.mut, weight: foc ? 600 : 400 }); });
     const x = linear(0, 6, 84, 470), y = linear(0, 340, 520, 372);
     f.axisX(520, 84, 470, x, [0, 2, 4, 6].map(t => [t, t + ' ms'])); [100, 200, 300].forEach(t => { f.line(84, y(t), 470, y(t), { tone: 'line', w: 0.7 }); f.text(74, y(t) + 4.5, t + ' g', { size: 12.5, fill: C.mut, anchor: 'end' }); });
-    const pulse = (ms, o) => f.curve(Array.from({ length: 30 }, (_, i) => [x(ms * i / 29), y(G(ms) * Math.sin(Math.PI * i / 29))]), o); pulse(4, { tone: 'ink', w: 2.4 }); pulse(2, { tone: 'blue', w: 2.4 });
-    f.text(x(1.75) + 4, y(252) + 5, `bare edge, ${a.toFixed(0)} g`, { size: 14, weight: 600, fill: C.blue }); f.text(x(3.2) + 8, y(b * .7) - 2, `1.5 mm rubber lip, ${b.toFixed(0)} g`, { size: 14, weight: 600 });
-    f.text(560, 400, 'The fix', { size: 17, weight: 600 }); f.para(560, 426, 520, ['A soft lip doubles the time the edge takes to stop. Twice the time, half the peak:', `${a.toFixed(0)} g becomes ${b.toFixed(0)} g with nothing else changed.`], { size: 14, lh: 22 });
+    const pulse = (ms, o) => f.curve(Array.from({ length: 30 }, (_, i) => [x(ms * i / 29), y(G(ms) * Math.sin(Math.PI * i / 29))]), o); pulse(t2, { tone: 'ink', w: 2.4 }); pulse(2, { tone: 'blue', w: 2.4 });
+    f.text(x(1.75) + 4, y(252) + 5, `bare edge, ${a.toFixed(0)} g`, { size: 14, weight: 600, fill: C.blue }); f.text(x(2.45) + 6, y(b * .42), `with a rubber lip, ${b.toFixed(0)} g`, { size: 14, weight: 600 });
+    f.text(560, 400, 'The fix', { size: 17, weight: 600 }); f.para(560, 426, 520, [`A 2 mm rubber lip gives way by ${give} mm. The edge then stops in ${t2.toFixed(1)} ms instead of 2.0,`, `and the peak falls from ${a.toFixed(0)} g to ${b.toFixed(0)} g: ${Math.round((1 - b / a) * 100)}% less, with nothing else changed.`], { size: 14, lh: 22 });
     f.para(560, 486, 520, ['Peak assumes a half-sine pulse and no bounce: π × speed ÷ (2 × g × duration).', 'Pulse length is measured with an accelerometer taped inside the shell.'], { size: 13, lh: 20, fill: C.mut });
   },
 },
@@ -366,7 +366,7 @@ export default [
     f.text(24, y + 60, 'week 0', { size: 12.5, fill: C.mut }); f.text(1096, y + 60, '12', { size: 12.5, fill: C.mut, anchor: 'end' });
     [[0, 1, 'Flow study', C.zone2], [1, 5, 'Cut steel, spark, polish', C.line], [5.5, 7, 'Fix, re-cut', C.line], [7.5, 9, 'Harden, texture', C.line], [9.5, 11, 'Pilot run', C.line]].forEach(([a, b, t, c]) => { f.rect(x(a) + 2, y, x(b) - x(a) - 4, 34, { r: 9, fill: c, box: 1 }); f.text(x(a) + 12, y + 22, t, { size: 13, weight: 600 }); });
     const shell = (cx, cy, short) => f.path(short ? `M${cx - 90},${cy + 56} v-88 q0,-22 22,-22 h96 q-14,20 4,40 q16,18 -2,40 q-8,14 4,30 z` : `M${cx - 90},${cy + 56} v-88 q0,-22 22,-22 h136 q22,0 22,22 v88 q0,12 -12,12 h-156 q-12,0 -12,-12 z`, { fill: C.zone2, tone: 'ink', w: 1.6 });
-    const T = [[5.25, 'T0', 'does it fill?', ['Short on one side.', 'Gate moved 6 mm, vent added.'], 190, 1], [7.25, 'T1', 'is it the right shape?', ['Sink over two ribs.', 'Ribs cut from 1.6 to 1.2 mm.'], 560, 0], [9.25, 'T2', 'is it good enough to sell?', ['Texture even, no flash.', '50 shots measured, all in.'], 930, 0]];
+    const T = [[5.25, 'T0', 'does it fill?', ['Short on one side.', 'Gate moved 6 mm, vent added.'], 190, 1], [7.25, 'T1', 'is it the right shape?', ['Two clips too weak.', 'Arms cut from 1.0 to 1.2 mm.'], 560, 0], [9.25, 'T2', 'is it good enough to sell?', ['Texture even, no flash.', '50 shots measured, all in.'], 930, 0]];
     T.forEach(([w, n, q, s, cx, short], i) => {
       const foc = i === 1, cy = 330; f.path(`M${x(w)},${y + 17} V${y + 70} ${''}`, { tone: foc ? 'blue' : 'gray', w: foc ? 2 : 1.2 }); f.arrow([[x(w), y + 66], [x(w), y + 82], [cx, y + 82], [cx, y + 108]], { tone: foc ? 'blue' : 'gray' }); f.circle(x(w), y + 17, 11, { fill: foc ? C.blue : C.white, stroke: foc ? undefined : C.ink, sw: 1.8 });
       shell(cx, cy, short);

@@ -47,7 +47,7 @@ export default [
     });
     f.text(x(top.a), ry(top.i) + 27, `${top.n} × ${+(own[top.i] / top.n).toFixed(1)} ms, in a row`, { size: 13, weight: 600, fill: C.blue });
     // 压平
-    const sy = yb + 26, P = [[0, S[5].a, 'auth, cart'], [S[5].a, top.a, 'tax'], [top.a, top.b, `${top.n} promo queries`], [top.b, total, 'the rest']];
+    const sy = yb + 26, P = [[0, S[5].a, 'auth, cart'], [S[5].a, top.a, 'tax, quote'], [top.a, top.b, `${top.n} promo queries`], [top.b, total, 'the rest']];
     f.text(24, sy + 20, 'The blue path, laid flat', { size: 14, weight: 600 }); f.text(24, sy + 39, `adds up to ${sum(P.map(p => p[1] - p[0]))} ms`, { size: 13, fill: C.mut });
     P.forEach(([a, b, l], i) => { const foc = i === 2, X = x(a), w = x(b) - X - 3; f.rect(X, sy, w, 52, { r: 8, fill: foc ? C.blue : C.zone2, box: 1 }); f.text(X + 12, sy + 22, l, { size: 13, weight: 600, fill: foc ? C.white : C.ink }); f.text(X + 12, sy + 41, `${b - a} ms${foc ? ` of ${total}` : ''}`, { size: 13, fill: foc ? C.white : C.ink }); });
     const one = Math.round(own[top.i] / top.n);
@@ -150,7 +150,7 @@ export default [
     f.rect(x(crash), ty, x(end) - x(crash) - 2, 40, { r: 8, fill: C.tint, stroke: C.blue, sw: 1.2 }); f.text(x(crash) + 14, ty + 25, `no renewal, ${ttl} min left on the clock`, { size: 13, weight: 600 });
     f.rect(x(end), ty, 20, 40, { r: 6, fill: C.ink }); f.rect(x(end) + 22, ty, 1096 - x(end) - 22, 40, { r: 8, fill: C.white, stroke: C.rail, sw: 1.2 }); f.text(x(end) + 38, ty + 25, 'warm again, for the next agent', { size: 13, weight: 600 });
     const note = (m, t, ls) => { f.text(x(m), ty + 72, `${m} min`, { size: 22, weight: 600 }); f.text(x(m), ty + 95, t, { size: 14, weight: 600 }); ls.forEach((l, i) => f.text(x(m), ty + 116 + i * 19, l, { size: 13, fill: C.mut })); };
-    note(0, 'Ready', ['~/wt/agent-17 on its own branch', 'ports 4710–4719, nobody else has them']); note(crash, 'The agent crashes', ['nobody is told, and nobody has to be', 'the last renewal set the end time']); note(end, 'The lease runs out', ['stop processes, push the branch,', 'delete the worktree, free the ports']);
+    note(0, 'Ready', ['~/wt/agent-17 on its own branch', 'ports 4710–4719, nobody else has them']); note(crash, 'The agent crashes', ['right after a renewal; nobody is told', 'that renewal set the end time']); note(end, 'The lease runs out', ['stop processes, push the branch,', 'delete the worktree, free the ports']);
   },
 },
 {
@@ -428,12 +428,12 @@ export default [
   cap: { en: 'Read it like the wire: what you send on the left, what can come back on the right. The one blue line is the header that makes a retry safe, and the table below it says exactly what a second send returns.', zh: '照着网络上真实走的内容来读：左边是发出去的，右边是可能收到的。唯一的蓝行是让重试变安全的那个请求头，下面的表写清楚同一个请求再发一次会得到什么。' },
   draw(f) {
     f.title('The same key sent twice charges the card once', 'create a payment, one call, example values');
-    const LH = 21, y0 = 96, line = i => y0 + 56 + i * LH;
-    f.terminal(24, y0, 420, 340, 'request', [{ t: 'POST /v1/payments HTTP/1.1', tone: 'hi' }, 'Host: api.example.com', 'Authorization: Bearer <token>', { t: 'Idempotency-Key: 6f1c2a9e-41d7', tone: 'blue' }, 'Content-Type: application/json', '', '{', '  "amount": 14900,', '  "currency": "usd",', '  "customer": "cus_81",', '  "memo": "Order 3107",', '  "metadata": { "cart": "c_55" }', '}'], { lh: LH, size: 13 });
+    const LH = 21, y0 = 96, line = i => y0 + 56 + i * LH, body = ['{', '  "amount": 14900,', '  "currency": "usd",', '  "customer": "cus_81",', '  "memo": "Order 3107",', '  "metadata": { "cart": "c_55" }', '}'];
+    f.terminal(24, y0, 420, 350, 'request', [{ t: 'POST /v1/payments HTTP/1.1', tone: 'hi' }, 'Host: api.example.com', 'Authorization: Bearer <token>', { t: 'Idempotency-Key: 6f1c2a9e-41d7', tone: 'blue' }, 'Content-Type: application/json', `Content-Length: ${body.join('\n').length}`, '', ...body], { lh: LH, size: 13 });
     // 右侧旁注,和代码同一行高
     const note = (i, tag, t, blue) => { const y = line(i) - 4.5; f.line(450, y, 470, y, { tone: blue ? 'blue' : 'line', w: blue ? 1.8 : 1.2 }); if (tag) { f.text(478, y + 4.8, tag, { size: 13, weight: 600, fill: tag === 'optional' ? C.mut : C.ink }); f.text(546, y + 4.8, t, { size: 13, fill: C.mut }); } else f.text(478, y + 4.8, t, { size: 13, weight: 600, fill: blue ? C.blue : C.ink }); };
     note(2, null, 'a server key, never in a browser'); note(3, null, 'one key per payment, made by you', true);
-    note(7, 'required', 'whole cents, 50 or more'); note(8, 'required', 'three letters'); note(9, 'required', 'must exist already'); note(10, 'optional', 'up to 140 letters'); note(11, 'optional', 'sent back unchanged');
+    note(8, 'required', 'whole cents, 50 or more'); note(9, 'required', 'three letters'); note(10, 'required', 'must exist already'); note(11, 'optional', 'up to 140 letters'); note(12, 'optional', 'sent back unchanged');
     const RX = 744, RW = 1096 - RX;
     f.terminal(RX, y0, RW, 232, 'when it works', [{ t: 'HTTP/1.1 201 Created', tone: 'hi' }, 'Idempotency-Replayed: false', '', '{', '  "id": "pay_5521",', '  "status": "pending",', '  "amount": 14900', '}'], { lh: LH, size: 13 });
     const ey = y0 + 250, EH = 270; f.terminal(RX, ey, RW, EH, 'when it does not', [{ t: 'HTTP/1.1 422 Unprocessable Content', tone: 'hi' }, '', '{ "error": {', '  "code": "amount_too_small",', '  "field": "amount",', '  "message": "Minimum is 50.",', '  "request_id": "req_90f2"', '} }'], { lh: 25, size: 13 });

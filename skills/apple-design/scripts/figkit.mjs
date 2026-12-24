@@ -374,7 +374,7 @@ export class Fig {
     const { size = 56, fill = C.ink } = o;
     this.text(x, y, num, { size, weight: 600, fill, spacing: '-0.02em' });
     const w = tw(num, size, 600) * 0.95 - String(num).length * size * 0.02;   // 大字号字面更窄,再减去收紧的字距
-    if (unit) this.text(x + w + size * 0.1, y, unit, { size: Math.max(14, size * 0.36), weight: 600, fill });
+    if (unit) this.text(x + w + size * 0.19, y, unit, { size: Math.max(14, size * 0.36), weight: 600, fill });
     if (label) this.para(x, y + 26, o.w || 220, label, { size: 13.5, fill: C.mut, lh: 19 });
     return this;
   }

@@ -95,14 +95,14 @@ const PART = {
   shell(I, y) {
     I.prism('y', rr(0, 0, 172, 108, 12), y - 18, y, T.light, { cavity: { out: rr(2.4, 2.4, 167.2, 103.2, 9.6), depth: 15.6, tone: T.soft, inside() {
       for (let i = 0; i < 9; i++) I.stroke('y', [[117 + i * 5, 50], [117 + i * 5, 84]], y - 15.6, C.mut, 2.4);
-      I.stroke('y', rr(6, 6, 104, 68, 4), y - 15.6, C.rail, 1, { close: true });
+      I.stroke('y', rr(15, 6, 95, 68, 4), y - 15.6, C.rail, 1, { close: true });
       [[10, 10], [162, 10], [10, 98], [162, 98]].forEach(([u, v]) => { I.prism('y', circ(u, v, 4, 20), y - 15.6, y - 2, T.light); I.face('y', circ(u, v, 1.7, 16), y - 2, C.mut); });
     } } });
   },
   battery(I, y) {
-    I.prism('y', rr(16, 72, 12, 4, 0), y - 3.6, y - 1.6, T.steel); I.prism('y', rr(34, 72, 12, 4, 0), y - 3.6, y - 1.6, T.steel);
-    I.prism('y', rr(8, 8, 100, 64, 5), y - 5.4, y, T.blue);
-    I.stroke('y', rr(13, 13, 90, 54, 3), y, C.white, 0.9, { close: true });
+    I.prism('y', rr(24, 72, 12, 4, 0), y - 3.6, y - 1.6, T.steel); I.prism('y', rr(42, 72, 12, 4, 0), y - 3.6, y - 1.6, T.steel);
+    I.prism('y', rr(16, 8, 92, 64, 5), y - 5.4, y, T.blue);
+    I.stroke('y', rr(21, 13, 82, 54, 3), y, C.white, 0.9, { close: true });
   },
   sensors(I, y) {                                             // 粉尘(带 25 mm 风扇)、二氧化碳、温湿度
     I.prism('y', rr(114, 44, 46, 46, 3), y - 15.2, y, T.light); fanFace(I, 137, 67, 12.5, y);
@@ -145,7 +145,7 @@ export default [
   tag: { en: 'Exploded view · what comes off first', zh: '爆炸图 · 先拆哪个' },
   cap: { en: 'Every part slides along one axis and the gaps are equal, so the order is the only thing the picture claims. The numbers follow your hands, not the page: they count what you take off. Blue is the part you came for.', zh: '所有零件沿同一根轴拉开，间距相等，图里只说一件事：先后顺序。编号跟着手走，数的是第几个拆下来，不是从上往下排。蓝色是你要拿的那一件。' },
   draw(f) {
-    f.title('Two parts come off, and the battery is out', 'desk air monitor, pulled apart along one axis, equal gaps');
+    f.title('Two parts come off, and the battery is out', 'desk air monitor, first engineering build, pulled apart along one axis');
     const k = 1.56, step = 74, ox = 528, oy = 262, I = iso(f, ox, oy, k), names = Object.keys(REAL);
     const Y = n => (names.indexOf(n) - 1) * step, axis = [86, 54];
     f.css(`@media (prefers-reduced-motion:no-preference){.%p-m{animation:%p-m 9s cubic-bezier(.6,0,.2,1) infinite}.%p-ax{animation:%p-ax 9s linear infinite}.%p-in{animation:%p-in 9s linear infinite}@keyframes %p-in{0%,57%{opacity:1}62%,78%{opacity:0}83%,100%{opacity:1}}@keyframes %p-m{0%,46%{transform:translate(0,0)}64%,76%{transform:translate(var(--dx),var(--dy))}94%,100%{transform:translate(0,0)}}@keyframes %p-ax{0%,46%{opacity:1}50%,90%{opacity:0}94%,100%{opacity:1}}}`);
@@ -178,7 +178,7 @@ export default [
   tag: { en: 'Cross-section · what sets the thickness', zh: '剖面图 · 厚度是谁定的' },
   cap: { en: 'The small front view says where the knife went and which way you are looking. Below the section, two spots are stretched out and measured layer by layer; both add up to 22 mm, and only one of them has nothing to give.', zh: '右上角的正视图说明从哪里切、朝哪边看。剖面下面取了两个位置，一层一层量给你看：两边加起来都是 22 毫米，其中一边一点余量都没有。' },
   draw(f) {
-    f.title('The dust sensor decides the 22 mm, not the battery', 'desk air monitor cut across the middle, drawn to scale');
+    f.title('The dust sensor decides the 22 mm, not the battery', 'desk air monitor, first engineering build, cut across the middle, to scale');
     // 剖切位置
     const pk = 0.84, px = 940, py = 30;
     f.rect(px, py, 172 * pk, 108 * pk, { r: 10, fill: C.white, stroke: C.rail, sw: 1.4 }); f.rect(px + 9 * pk, py + 11 * pk, 154 * pk, 86 * pk, { r: 4, fill: C.zone2 });
@@ -197,7 +197,7 @@ export default [
     R(6, 14.2, 104, 1.4, { fill: C.rail });
     BOARD.forEach(([, u, v, w, h, t]) => { if (v < 42 && v + h > 42) R(6 + u, 15.6, w, t, { r: 1, fill: C.ink }); });
     [38, 66].forEach(u => R(6 + u, 15.6, 2.4, 0.7, { fill: C.mut }));
-    R(8, 3, 100, 5.4, { r: 10, fill: C.line, stroke: C.mut }); f.text(X(58), Y(5.7) + 5, 'Battery', { size: 14, weight: 600, anchor: 'middle' });
+    R(16, 3, 92, 5.4, { r: 10, fill: C.line, stroke: C.mut }); f.text(X(62), Y(5.7) + 5, 'Battery', { size: 14, weight: 600, anchor: 'middle' });
     // 粉尘传感器:风扇在上,光路在下
     R(114, 3, 46, 15.2, { r: 5, fill: C.blue });
     R(134.6, 11.8, 4.8, 5, { r: 4, fill: C.white }); [125, 128, 131, 140.4, 143.4, 146.4].forEach(u => f.path(`M${X(u)},${Y(12.6)} l${2.4 * k},${-3 * k}`, { stroke: C.white, w: 2.4 }));
@@ -219,7 +219,7 @@ export default [
       });
       if (Math.abs(a - 22) > 1e-9) throw new Error('叠层加起来不是 22:' + a);
     };
-    core(1, 104, 390, 'Through the battery', 'without the dust sensor, 16.8 mm would do', [['', 0.7, 'air'], ['Display', 1.8, C.ink], ['', 1.9, 'air'], ['Main board', 3.4, C.rail], ['Air', 5.8, 'air'], ['Battery', 5.4, C.line], ['', 0.6, 'air'], ['Back shell', 2.4, C.zone2]]);
+    core(1, 104, 390, 'Through the battery', 'without the dust sensor, 16.2 mm would do', [['', 0.7, 'air'], ['Display', 1.8, C.ink], ['', 1.9, 'air'], ['Main board', 3.4, C.rail], ['Air', 5.8, 'air'], ['Battery', 5.4, C.line], ['', 0.6, 'air'], ['Back shell', 2.4, C.zone2]]);
     core(2, 137, 498, 'Through the dust sensor', 'nothing left to give', [['', 0.7, 'air'], ['Display', 1.8, C.ink], ['', 1.3, 'air'], ['Dust sensor', 15.2, C.blue], ['', 0.6, 'air'], ['Back shell', 2.4, C.zone2]], true);
   },
 },
@@ -285,7 +285,7 @@ export default [
   tag: { en: 'Isometric · layout and height in one drawing', zh: '等距轴测 · 摆在哪、多高，一张说完' },
   cap: { en: 'Isometric earns its place only when where things sit and how tall they are both matter. All three axes share one scale, so any edge can be measured; labels stay upright. Blue is the chip the front view cannot show.', zh: '只有“摆在哪”和“多高”都要说的时候，才值得画等距图。三根轴用同一个比例，哪条边都能量；字一律正着写。蓝色是正视图里看不到的那一颗。' },
   draw(f) {
-    f.title('From the front, the memory is not there', 'first main-board layout of the desk air monitor, two views');
+    f.title('From the front, the memory is not there', 'main board of the first engineering build, two views');
     const I = iso(f, 690, 100, 4.2), W = 104, D = 80, tb = 1.4, y = v => D - v;
     I.box(0, 0, 0, W, D, tb, T.mid, 3);
     [[4, 4], [100, 4], [100, 76], [4, 76]].forEach(([a, b]) => { I.face('z', circ(a, b, 2.6, 28), tb, C.white, { stroke: C.rail }); I.face('z', circ(a, b, 1.6, 24), tb, C.line); });
@@ -494,7 +494,7 @@ export default [
     ];
     L.forEach(([c, t, a, b], i) => { const r = 424 + i * 52; f.line(24, r, 872, r, { tone: 'line', w: 0.8 }); f.rect(28, r + 17, 12, 18, { r: 3, fill: c }); f.text(54, r + 31, t, { size: 15, weight: 600, fill: i ? C.ink : C.blue }); f.text(160, r + 24, a, { size: 13.5, weight: 500 }); f.text(160, r + 42, b, { size: 13, fill: C.mut }); });
     // 反面看:1 脚换边
-    const mx = 930, my = 444; f.rect(mx, my + 28, 160, 44, { r: 5, fill: C.zone2 }); for (let i = 0; i < 15; i++) f.rect(mx + 9 + i * 9.8, my + 28, 4.6, 30, { r: 1, fill: C.zone, stroke: C.line });
+    const mx = 930, my = 444; f.rect(mx, my + 28, 160, 44, { r: 5, fill: C.zone2 }); for (let i = 0; i < 30; i++) f.rect(mx + 8 + i * 4.9, my + 28, 2.6, 30, { r: 1, fill: C.zone, stroke: C.line });
     f.poly([[mx + 160 - 17, my + 14], [mx + 160 - 5, my + 14], [mx + 160 - 11, my + 23]], { close: true, fill: C.ink }); f.text(mx + 136, my + 24, 'pin 1', { size: 13, weight: 600, anchor: 'end' });
     f.para(mx, my + 96, 166, 'From the back, pin 1 is on the right.', { size: 13.5, lh: 19 });
   },
@@ -609,7 +609,7 @@ export default [
     // 线性对照
     const L = linear(0, 150, 24, 1096), y = 510; f.text(24, 470, 'The same twelve on an ordinary ruler', { size: 15, weight: 600 }); f.line(24, y, 1096, y, { tone: 'gray', w: 1.4 });
     E.forEach(([ns]) => f.circle(L(ns / 1e6), y, 5, { fill: ns === 16.7e6 ? C.blue : C.ink }));
-    f.text(24, y + 28, 'ten of them are under this one dot', { size: 13.5 }); f.text(1096, y + 28, '150 ms', { size: 13, fill: C.mut, anchor: 'end' }); f.text(L(16.7), y - 15, 'one frame', { size: 13.5, weight: 600, fill: C.blue, anchor: 'middle' });
+    f.text(24, y + 28, 'nine of them are under this one dot', { size: 13.5 }); f.text(1096, y + 28, '150 ms', { size: 13, fill: C.mut, anchor: 'end' }); f.text(L(16.7), y - 15, 'one frame', { size: 13.5, weight: 600, fill: C.blue, anchor: 'middle' });
     [0, 25, 50, 75, 100, 125, 150].forEach(v => f.line(L(v), y, L(v), y - 8, { tone: 'gray' }));
   },
 },

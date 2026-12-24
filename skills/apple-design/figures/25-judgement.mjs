@@ -222,7 +222,7 @@ export default [
   tag: { en: 'Verdict tree · same rules, two readers', zh: '判定树 · 同一份规则，两种读法' },
   cap: { en: 'The tree is on the left, one column per tool, one verdict per line. Agreement stays grey, so the disagreement reads as a coloured row and not as a sentence. The terminal shows what it costs.', zh: '左边是目录树，一个工具一列，一行一个判定。两边一致的都是灰的，不一致的就是有颜色的那两行。右边终端里是后果。' },
   draw(f) {
-    f.title('Two tools read the same two lines, and a secret ends up in the image', '.gitignore and .dockerignore both say  node_modules  and  .env');
+    f.title('Two tools read the same two lines, and a secret ends up in the image', '.gitignore and .dockerignore both say  node_modules  and  .env;  the Dockerfile says  COPY . .');
     const x0 = 24, x1 = 700, CG = 476, CD = 614, y0 = 142, rh = 45;
     f.text(CG, 112, 'git', { size: 16, weight: 600, anchor: 'middle' }); f.text(CD, 112, 'docker build', { size: 16, weight: 600, anchor: 'middle' });
     f.line(x0, y0 - 8, x1, y0 - 8);
