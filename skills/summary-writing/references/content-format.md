@@ -62,9 +62,9 @@
 | `lead` | | 答案下面一两句 | 答案的依据,或者要读者做什么 |
 | `decide[]` | | 要人定的事:`title` `advice` `who` `by` | 只放还没定的;写建议,不写「请你定」 |
 | `sections[].title` | 是 | 小标题,写成判断 | 「电芯换乙厂,每台省 6 美元」,不写「电芯调研」,也不写「乙厂说过什么」「这周手上的几条价」(C6) |
-| `sections[].judgement` | 是 | 这一节的一句判断 | 五个问题里的「说明什么」 |
+| `sections[].judgement` | 是 | 这一节的一句判断 | 这组数说明什么 |
 | `sections[].data[]` | | 数据:`text` `src` `grade`,可加 `value` `unit` | 数带单位、币种、含不含税;`grade` 是出处档(见下)。`audience` 是 `team` 时,`text` 和 `src` 里外部的人写「公司 + 角色」 |
-| `sections[].strategy` | | 策略因此怎么变 | 五个问题里的第四问;没变就写「不变,因为…」 |
+| `sections[].strategy` | | 策略因此怎么变 | 没变就写「不变,因为…」 |
 | `sections[].next[]` | | `what` `who` `by` | 谁做、哪天前;两样至少写一样 |
 | `open[]` | | 待确认:`what` `missing` `ask` `by` | 全页的免责都收到这里 |
 | `next[]` | | 全局的下一步 | 同上 |
