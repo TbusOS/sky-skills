@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 724" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A vertical tower of DDR addresses in the centre with the CPU and the display on its left and the opened GPU on its right; seven numbered accesses all end on the tower, and the three that leave the GPU port are blue">
+  <defs>
+    <filter id="gpudataflow-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+    <marker id="gpudataflow-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+    <marker id="gpudataflow-arrink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#1d1d1f"/></marker>
+    <filter id="gpudataflow-softS" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.1"/></filter>
+    <marker id="gpudataflow-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+    <clipPath id="gpudataflow-scp"><rect x="29" y="402" width="64" height="126" rx="7"/></clipPath>
+  </defs>
+  <rect width="1120" height="724" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">Nothing is ever moved into the GPU</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">one frame on a phone-class chip: the GPU is one more block that sends out addresses</text>
+  <rect x="420" y="166" width="280" height="456" rx="20" fill="#1d1d1f"/>
+  <rect x="430" y="176" width="260" height="64" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="448" y="204" font-size="15" font-weight="600" fill="#1d1d1f">Command buffer</text>
+  <text x="672" y="204" font-size="13" fill="#6e6e73" text-anchor="end">64 KiB</text>
+  <text x="448" y="225" font-size="13" fill="#6e6e73" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0x8000_0000</text>
+  <rect x="430" y="243" width="260" height="64" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="448" y="271" font-size="15" font-weight="600" fill="#1d1d1f">Page tables</text>
+  <text x="672" y="271" font-size="13" fill="#6e6e73" text-anchor="end">2 MiB</text>
+  <text x="448" y="292" font-size="13" fill="#6e6e73" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0x8001_0000</text>
+  <rect x="430" y="310" width="260" height="104" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="448" y="358" font-size="15" font-weight="600" fill="#1d1d1f">Textures, meshes</text>
+  <text x="672" y="358" font-size="13" fill="#6e6e73" text-anchor="end">48 MiB</text>
+  <text x="448" y="379" font-size="13" fill="#6e6e73" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0x8021_0000</text>
+  <rect x="430" y="417" width="260" height="96" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="448" y="461" font-size="15" font-weight="600" fill="#1d1d1f">Front buffer</text>
+  <text x="672" y="461" font-size="13" fill="#6e6e73" text-anchor="end">8.3 MB</text>
+  <text x="448" y="482" font-size="13" fill="#6e6e73" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0x8321_0000</text>
+  <rect x="430" y="516" width="260" height="96" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="448" y="560" font-size="15" font-weight="600" fill="#1d1d1f">Back buffer</text>
+  <text x="672" y="560" font-size="13" fill="#6e6e73" text-anchor="end">8.3 MB</text>
+  <text x="448" y="581" font-size="13" fill="#6e6e73" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0x8B21_0000</text>
+  <text x="560" y="644" font-size="13" font-weight="600" fill="#1d1d1f" text-anchor="middle">DDR, one address space for everyone</text>
+  <rect x="24" y="96" width="306" height="196" rx="18" fill="#f5f5f7"/>
+  <text x="46" y="130" font-size="17" font-weight="600" fill="#1d1d1f">CPU cluster</text>
+  <text x="46" y="158" font-size="13.5" fill="#6e6e73">Fills the command buffer, rings one</text>
+  <text x="46" y="178" font-size="13.5" fill="#6e6e73">doorbell, and never touches a pixel again.</text>
+  <text x="46" y="236" font-size="13.5" fill="#1d1d1f">Without coherent memory it flushes its</text>
+  <text x="46" y="256" font-size="13.5" fill="#1d1d1f">cache first, or the GPU reads old bytes.</text>
+  <rect x="790" y="96" width="306" height="526" rx="18" fill="#f5f5f7"/>
+  <text x="826" y="130" font-size="17" font-weight="600" fill="#1d1d1f">GPU, opened up</text>
+  <rect x="826" y="150" width="55" height="55" rx="10" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <g transform="translate(841.5,165.5)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+  <rect x="889" y="150" width="55" height="55" rx="10" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <g transform="translate(904.5,165.5)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+  <rect x="952" y="150" width="55" height="55" rx="10" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <g transform="translate(967.5,165.5)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+  <rect x="1015" y="150" width="55" height="55" rx="10" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <g transform="translate(1030.5,165.5)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+  <text x="826" y="228" font-size="13" fill="#6e6e73">four shader cores</text>
+  <rect x="826" y="248" width="244" height="66" rx="14" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <text x="844" y="276.4" font-size="15" font-weight="600" fill="#1d1d1f">GPU MMU</text>
+  <text x="844" y="296.4" font-size="12.5" fill="#6e6e73">its own page tables, kept in DDR</text>
+  <rect x="826" y="326" width="244" height="66" rx="14" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <text x="844" y="354.4" font-size="15" font-weight="600" fill="#1d1d1f">L2 cache</text>
+  <text x="844" y="374.4" font-size="12.5" fill="#6e6e73">512 KiB, 1/16 of a frame</text>
+  <rect x="826" y="404" width="244" height="66" rx="14" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <text x="844" y="432.4" font-size="15" font-weight="600" fill="#1d1d1f">Tile buffer</text>
+  <text x="844" y="452.4" font-size="12.5" fill="#6e6e73">16 KiB, one 16 × 16 tile</text>
+  <text x="826" y="512" font-size="17" font-weight="600" fill="#1d1d1f">A frame is 8.3 MB. It fits in</text>
+  <text x="826" y="537" font-size="17" font-weight="600" fill="#1d1d1f">none of these, so it stays in</text>
+  <text x="826" y="562" font-size="17" font-weight="600" fill="#1d1d1f">DDR.</text>
+  <rect x="784" y="251" width="12" height="337" rx="6" fill="#0066cc"/>
+  <path d="M784,275 L706,275" fill="none" stroke="#0066cc" stroke-width="2.4" marker-end="url(#gpudataflow-arrblue)"/>
+  <circle cx="751" cy="275" r="11" fill="#0066cc"/>
+  <text x="751" y="279.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="751" y="257" font-size="13" fill="#1d1d1f" text-anchor="middle">walk</text>
+  <path d="M784,362 L706,362" fill="none" stroke="#0066cc" stroke-width="2.4" marker-end="url(#gpudataflow-arrblue)"/>
+  <circle cx="751" cy="362" r="11" fill="#0066cc"/>
+  <text x="751" y="366.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="751" y="344" font-size="13" fill="#1d1d1f" text-anchor="middle">read</text>
+  <path d="M784,564 L706,564" fill="none" stroke="#0066cc" stroke-width="2.4" marker-end="url(#gpudataflow-arrblue)"/>
+  <circle cx="751" cy="564" r="11" fill="#0066cc"/>
+  <text x="751" y="568.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="751" y="546" font-size="13" fill="#1d1d1f" text-anchor="middle">write</text>
+  <path d="M330,208 L414,208" fill="none" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#gpudataflow-arrink)"/>
+  <circle cx="368" cy="208" r="11" fill="#1d1d1f"/>
+  <text x="368" y="212.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="368" y="190" font-size="13" fill="#1d1d1f" text-anchor="middle">write</text>
+  <path d="M330,465 L414,465" fill="none" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#gpudataflow-arrink)"/>
+  <circle cx="368" cy="465" r="11" fill="#1d1d1f"/>
+  <text x="368" y="469.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">7</text>
+  <text x="368" y="447" font-size="13" fill="#1d1d1f" text-anchor="middle">read</text>
+  <path d="M330,112 L788,112" fill="none" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#gpudataflow-arrink)"/>
+  <path d="M788,140 L332,140" fill="none" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#gpudataflow-arrink)"/>
+  <circle cx="380" cy="112" r="11" fill="#1d1d1f"/>
+  <text x="380" y="116.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
+  <circle cx="738" cy="140" r="11" fill="#1d1d1f"/>
+  <text x="738" y="144.4" font-size="12.5" font-weight="600" fill="#ffffff" text-anchor="middle">6</text>
+  <rect x="484.23" y="100" width="151.54" height="24" rx="12" fill="#ffffff" filter="url(#gpudataflow-softS)" data-box="1"/>
+  <text x="560" y="116.38" font-size="12.5" font-weight="500" fill="#1d1d1f" text-anchor="middle">doorbell, one register</text>
+  <rect x="524.43" y="128" width="71.14" height="24" rx="12" fill="#ffffff" filter="url(#gpudataflow-softS)" data-box="1"/>
+  <text x="560" y="144.38" font-size="12.5" font-weight="500" fill="#1d1d1f" text-anchor="middle">finished</text>
+  <rect x="150" y="421" width="180" height="88" rx="14" fill="#ffffff" filter="url(#gpudataflow-soft)" data-box="1"/>
+  <text x="168" y="460.4" font-size="15" font-weight="600" fill="#1d1d1f">Display controller</text>
+  <text x="168" y="480.4" font-size="12.5" fill="#6e6e73">reads all the time</text>
+  <path d="M150,465 L100,465" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#gpudataflow-arrgray)"/>
+  <rect x="24" y="397" width="74" height="136" rx="11" fill="#1d1d1f"/>
+  <rect x="29" y="402" width="64" height="126" rx="7" fill="#ffffff"/>
+  <g clip-path="url(#gpudataflow-scp)">
+  <rect x="29" y="402" width="64" height="126" fill="#e8e8ed"/>
+  <circle cx="61" cy="425.31" r="15.12" fill="#1d1d1f"/>
+  <path d="M29,495.24 L46.92,465 L61,492.72 L75.08,472.56 L93,500.28 V528 H29 Z" fill="#aeaeb2"/>
+  <path d="M29,528 V510.36 L54.6,495.24 L93,515.4 V528 Z" fill="#6e6e73"/>
+  </g>
+  <text x="24" y="557" font-size="13" fill="#6e6e73">DSI and D-PHY, 4 lanes, 1 Gbps each</text>
+  <text x="24" y="680" font-size="13" fill="#6e6e73">“Upload” is a word from desktop cards, which carry memory of their own. On this chip it means: put it at another DDR address.</text>
+  <text x="24" y="700" font-size="13" fill="#6e6e73">All five regions share 6.4 GB/s, which is why the display can suffer when the GPU is busy.</text>
+</svg>

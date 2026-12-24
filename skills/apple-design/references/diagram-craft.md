@@ -6,12 +6,14 @@
 
 > 适用：架构图 / 流程图 / 层级图 / 时间线 / 时序图等一切工程类图示。
 > 与 anthropic 的多色语义路线不同，**apple 图的美感来自"少"**：无彩色为主、蓝色一处、柔影分层、留白比信息多。
-> 模板：`templates/diagrams/`（architecture / flow / hierarchy / timeline / sequence / deployment / state-machine + 内核七件 function-flowchart / algorithm-ringbuffer / register-bitfield / soc-block / hw-timing-waveform / build-pipeline / sched-timeline + 互连拓扑 interconnect-map + 协议分层 protocol-stack + 地址映射 address-map + 芯片与代码七件 system-topology / die-floorplan / datapath / packet-encap / terminal-annotated / struct-graph / bus-fabric + 调用与时序六件 call-graph / call-stack / runtime-timeline / frame-pipeline / multicore-calls / power-sequence,共 **30 件**,全部按本文标准实现；另有 §8 配套的 device-mock.svg 设备线稿底版与 §15 的 glyphs.svg 构件片段集,均不计入图型谱系）。案例库：`demos/apple-design/diagrams.html`（31 张图,每张带 Copy SVG）。
+> 模板：`templates/diagrams/`,按八组分在图集页 `demos/apple-design/diagrams.html` 里:产品和经营 · 数据和界面 · 结构和工业设计 ·
+> 硬件电路 · 软件和 AI agent · 内核、内存和显示 · 看进里面去 · 判断和覆盖。每张带 Copy SVG;有源码的(`figures/*.mjs`)能改数据重画,见 §18。
+> 找图最快的办法是图集页的搜索框,或者 `node scripts/build_figures.mjs --list`。
 
 ## 0. 第一原则：美靠"少"
 
 - **无彩色为主**：白底、`#f5f5f7` 分组、灰阶文字与连线
-- **蓝 `#0071e3` 全图只点一处**：主路径 + 1 张焦点卡 + 决策菱形（同属一个叙事焦点）；蓝色元素 > 2 处即过量
+- **蓝 `#0066cc` 全图只点一处**：主路径 + 1 张焦点卡 + 决策菱形（同属一个叙事焦点）；蓝色元素 > 2 处即过量
 - 颜色覆盖率目标 < 5%；visual-audit 聚合饱和填充 > 30% viewBox 告警（known-bugs §1.27）
 - 不用 dot-grid、不用纹理、不用虚线分组框——背景保持纯净（这是和 anthropic 的核心分界）
 
@@ -19,25 +21,25 @@
 
 | 用途 | 值 |
 |---|---|
-| 焦点 / 主路径 / 徽章 | `#0071e3` |
+| 焦点 / 主路径 / 徽章 | `#0066cc` |
 | 决策菱形 tint | `#eaf3fe` |
 | 主名文字 | `#1d1d1f` |
 | icon / 次级 | `#6e6e73` |
-| 副说明 / 弱标签 | `#86868b` |
+| 副说明 / 弱标签 | `#6e6e73` |
 | 次要连线 / upcoming 环 | `#aeaeb2` |
 | 时间线轴 / 分隔 | `#d2d2d7` |
 | 分组底 | `#f5f5f7` |
 
 ## 2. 深度靠柔影，不靠边框
 
-- 分组容器：`#f5f5f7` + rx 18 + **无边框**；标签 12px 500 `#86868b` 正常大小写（apple 不用 uppercase letter-spacing 标签）
+- 分组容器：`#f5f5f7` + rx 18 + **无边框**；标签 12px 500 `#6e6e73` 正常大小写（apple 不用 uppercase letter-spacing 标签）
 - 节点卡：白底 + rx 14 + **无描边** + 柔影 `feDropShadow dx=0 dy=4 stdDeviation=8 flood-opacity=0.08`——白卡靠影子从浅灰分组里浮起来
 - 焦点卡：白底 + 蓝 1.5px 描边（全图唯一带边框的卡）
 - 圆角体系：分组 18 / 卡 14 / chip 10——比 anthropic 更圆润，贴近硬件语言
 
 ## 3. 节点卡排版
 
-- **字阶反差替代颜色分类**：主名 13.5-15px 600 `#1d1d1f` + 副说明 11.5-12px `#86868b`
+- **字阶反差替代颜色分类**：主名 13.5-15px 600 `#1d1d1f` + 副说明 11.5-12px `#6e6e73`
 - icon 直接浮在卡内左侧（**无 tile 底块**，这点和 anthropic 不同）：24×24 坐标、stroke 1.5-1.6、round cap/join、`fill="none"`、灰 `#6e6e73`；焦点卡 icon 用蓝
 - 留白配额比 anthropic 多 25%：卡高 88（主行）/ 72（次行），组间距 44，分组上下 padding ≥ 36
 
@@ -80,7 +82,7 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 - **消息箭头**：水平线 + 7px 三角；请求实线、响应 1.2px 虚线；**主叙事链蓝色、其余灰色**
 - **step 编号**：消息线起点 r=10 蓝徽章（主链）/ 灰徽章 `#aeaeb2`（支链）
 - **激活条**：lifeline 上 8px 宽白色圆角条 + 柔影，表示处理区间
-- 消息标签 11-12px `#1d1d1f` 置于线上方 6px；返回值标签 11px `#86868b`
+- 消息标签 11-12px `#1d1d1f` 置于线上方 6px；返回值标签 11px `#6e6e73`
 - 文字一律平排（不旋转）；图宽不够就加宽 viewBox，不准缩字号
 
 ## 8. 数据表达优先级 + 设备线稿 mock
@@ -97,8 +99,8 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 
 - **描边**：机身 `#aeaeb2` 1.5px + `fill #ffffff`；屏区 `#d2d2d7` 1px 无填充；细节件（岛 / home 条 / 摄像头点）填 `#d2d2d7`——只用这两档灰，不引入新灰阶
 - **内容区**：几条 stroke-width 8、round linecap 的 `#d2d2d7` 短线，长短错落示意标题/正文即可；模板内有注释标记，使用时替换为实际 UI 线段
-- **焦点**：全图至多 1 条线换 `#0071e3`（如 CTA），或全灰阶零焦点；禁止渐变 / 金属质感 / 高饱和填充 / 实物照片描摹
-- 多设备同图底边基线对齐；标注 11-12px `#86868b` 平排在设备下方，不旋转
+- **焦点**：全图至多 1 条线换 `#0066cc`（如 CTA），或全灰阶零焦点；禁止渐变 / 金属质感 / 高饱和填充 / 实物照片描摹
+- 多设备同图底边基线对齐；标注 11-12px `#6e6e73` 平排在设备下方，不旋转
 
 ## 9. 图密度合约
 
@@ -122,7 +124,7 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 
 ## 12. 内核 / 嵌入式工程图谱系（apple 语法）
 
-> 23 个图型与 anthropic §15 同谱系(芯片与代码七件的 apple 译法见 §16,调用与时序六件见 §17)（function-flowchart / algorithm / register-bitfield / soc-block /
+> 和 anthropic §15 同谱系的早期图型(芯片与代码七件的 apple 译法见 §16,调用与时序六件见 §17;2026-12-25 补齐的其余图型见 §19)（function-flowchart / algorithm / register-bitfield / soc-block /
 > hw-timing-waveform / build-pipeline / sched-timeline / interconnect-map / protocol-stack / address-map），模板在 `templates/diagrams/` 同名 .svg。
 > 模板是起点不是规格——结构、密度、布局按实际内容重设计,谱系之外的内容自创图型即可。
 > 结构性工艺（布局、lane、车道、交替、双箭头标注）参考 anthropic §15;本节只写 apple 的**翻译规则**。
@@ -146,7 +148,7 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 
 1. **类别信息不丢**：anthropic 靠 hue 区分的维度,apple 靠"灰阶值 + 字重 + tint 有无"补偿——波形 lane 用三档灰,寄存器字段靠 tint/白底二分。画完自问:黑白打印仍能读吗?
 2. 位格 / 单元格阵列的 hairline(0.5-1px `#d2d2d7`)是允许的"格栅"例外——无边框原则针对卡片,不针对表格性结构。
-3. 时序参数标注(tSU/tH)、wrap 注释等机制性文字一律 `#86868b` 11-12px;不准为了强调改蓝——蓝的预算已经花给焦点了。
+3. 时序参数标注(tSU/tH)、wrap 注释等机制性文字一律 `#6e6e73` 11-12px;不准为了强调改蓝——蓝的预算已经花给焦点了。
 
 ## 13. 互连拓扑 + 地址空间映射图（interconnect-map）的 apple 译法
 
@@ -190,7 +192,7 @@ Load/Store 线必须落到某一段)见 anthropic `diagram-craft.md` §15.8 —�
 2. **两类箭头在 apple 靠"颜色 + 线宽"分,不靠虚实。** 这是和 anthropic 最大的一处分歧,
    原因在 §4:**apple 少用虚线,虚线只留给回流 / 未定状态**。所以 ——
    - **一直在那儿的结构** = `#aeaeb2` 1.2px **实线**
-   - **本节正在讲的这一次** = 蓝 `#0071e3` 1.8px **实线** + 蓝编号徽章
+   - **本节正在讲的这一次** = 蓝 `#0066cc` 1.8px **实线** + 蓝编号徽章
    - **虚线留给一类东西:根本不存在的那条连接**(协议分层图里的对等线就是它的正主 ——
      "同层之间看起来在对话"恰恰是一条不存在的线,用虚线画它是 apple 虚线配额最正当的用法)。
    照 anthropic 把"本次传输"画成彩虚线,在 apple 语法里读出来是"这条路径不确定 / 是回流",
@@ -206,7 +208,7 @@ Load/Store 线必须落到某一段)见 anthropic `diagram-craft.md` §15.8 —�
 见 anthropic §15.9。apple 改三处:
 
 - **层区不许画虚线框**,`#f5f5f7` 平底 + rx 18 + 无边框(§2)。层与层之间靠**间隙**分开,不靠边框。
-- **层名不做骑边标签**(没有边可骑),改成层区左上方 12.5px 500 `#86868b` **正常大小写**的一行小字
+- **层名不做骑边标签**(没有边可骑),改成层区左上方 12.5px 500 `#6e6e73` **正常大小写**的一行小字
   (`Transaction layer`,不是 `TRANSACTION LAYER` —— apple 不用 uppercase + letter-spacing 标签)。
 - **最底下那根真线加粗到 2.4px 墨色**,和蓝色的传输路径拉开层级:两者都是实线,靠粗细和颜色分。
   黑白打印时粗细仍在,这正是 §12 注 1 要的补偿。
@@ -243,7 +245,7 @@ Load/Store 线必须落到某一段)见 anthropic `diagram-craft.md` §15.8 —�
 ### 16.1 一个强调色的分配问题
 
 anthropic 那七张各用了四种语义色（内存绿 / 计算蓝 / 窗口琥珀 / 焦点橙）。
-apple 只有一个 `#0071e3`，其余全是灰阶 —— 所以**必须先决定这张图的蓝给谁**：
+apple 只有一个 `#0066cc`，其余全是灰阶 —— 所以**必须先决定这张图的蓝给谁**：
 
 | 图 | 蓝给谁 | 为什么 |
 |---|---|---|
@@ -259,7 +261,7 @@ apple 只有一个 `#0071e3`，其余全是灰阶 —— 所以**必须先决定
 ### 16.2 灰阶也要分层
 
 去掉色相之后，类别只剩明度可用。固定三档：
-`#ffffff` 卡面 · `#f5f5f7` 次级块 · `#d2d2d7` 边框 · `#aeaeb2` 结构线 · `#86868b` 说明文字。
+`#ffffff` 卡面 · `#f5f5f7` 次级块 · `#d2d2d7` 边框 · `#aeaeb2` 结构线 · `#6e6e73` 说明文字。
 **不要在这五档之外再造灰** —— 六档以上人眼排不出顺序，图就成了噪点。
 
 ### 16.3 字号台阶
@@ -272,8 +274,8 @@ apple 的 gallery 图位是三家里最窄的（946 px，known-bugs §1.50）。
 ### 16.4 终端卡在 apple 里的处理
 
 `terminal-annotated` 的深色卡片**不跟随主题**：终端就是深色的，
-卡面用 `#1d1d1f`、标题条 `#2c2c2e`、正文 `#d2d2d7`、次要行 `#86868b`。
-高亮块用 `#0071e3` 加 0.26 透明度 —— 这是 apple 里唯一允许"色块盖字"的地方，
+卡面用 `#1d1d1f`、标题条 `#2c2c2e`、正文 `#d2d2d7`、次要行 `#98989d`。
+高亮块用 `#0066cc` 加 0.26 透明度 —— 这是 apple 里唯一允许"色块盖字"的地方，
 因为它盖的是等宽 log，不是版式文字。
 
 ---
@@ -286,13 +288,13 @@ apple 的 gallery 图位是三家里最窄的（946 px，known-bugs §1.50）。
 
 ### 17.1 五种边只剩一个色，用线型顶上
 
-`call-graph` 在 anthropic 用五种颜色区分边。apple 只有一个 `#0071e3`，
+`call-graph` 在 anthropic 用五种颜色区分边。apple 只有一个 `#0066cc`，
 所以**颜色让位给线型和箭头形状**：
 
 | 边 | apple 画法 |
 |---|---|
 | 直接调用 | 实线 · 实心箭头 · `#1d1d1f` |
-| **经 ops 表** | 实线 · **空心箭头** · `#0071e3` ← 唯一的蓝 |
+| **经 ops 表** | 实线 · **空心箭头** · `#0066cc` ← 唯一的蓝 |
 | 异步交接 | **虚线** · 实心箭头 · `#aeaeb2` |
 | 硬件事件 | 闪电折线 · `#aeaeb2` |
 | 完成通知 | **点线** · 实心箭头 · `#aeaeb2` |
@@ -314,10 +316,10 @@ apple 的 gallery 图位是三家里最窄的（946 px，known-bugs §1.50）。
 | power-sequence | **RESET_N + t4 那条约束** | 四条电源轨全灰 |
 | call-site-locator | **那道耦合**：两枚同名标签 + 它们之间那条线 + 代码里那个共享文件名 | 层级卡 / `file:line` 列 / 深色卡全灰 |
 
-### 17.3 淡蓝底上不要放蓝字
+### 17.3 淡蓝底上少放蓝字
 
-`#0071e3` 压在 `#eaf3fe` 上只有 4.4:1，差一点点过不了 AA。
-**填色用 `#eaf3fe`、线条用 `#0071e3`、压在上面的文字一律 `#1d1d1f`。**
+`#0066cc` 压在 `#eaf3fe` 上是 4.97:1，过 AA，但只多出一点（2026-12-25 之前图例用的 `#0071e3` 只有 4.2:1，不过）。
+**填色用 `#eaf3fe`、线条用 `#0066cc`、压在上面的文字默认 `#1d1d1f`**，只有那一处焦点的名字可以用蓝。
 强调不靠字色靠形状 —— 蓝的框本身已经把眼睛拉过去了。
 
 ### 17.4 右对齐的行标签会从左边掉出去
@@ -348,9 +350,9 @@ apple 的 gallery 图位是三家里最窄的（946 px，known-bugs §1.50）。
 再给焦点卡一道蓝边，读者就分不出「这一层最重要」和「这件事是结论」了。
 
 **三、「你要找的那一行」靠明度，不靠色相。** 焦点卡让出了蓝，那一行由深色卡里的
-明度台阶接手：普通代码 `#86868b`、**决定结局的那几个字 `#ffffff`**。
+明度台阶接手：普通代码 `#98989d`、**决定结局的那几个字 `#ffffff`**。
 这正是 §16.2「去掉色相之后类别只剩明度可用」在一张图里的具体用法。
-共享文件名仍然用 `#0071e3` 0.26 的色块 —— 它属于耦合那个叙事，不属于这一个。
+共享文件名仍然用 `#0066cc` 0.26 的色块 —— 它属于耦合那个叙事，不属于这一个。
 
 **四、`file:line` 列左对齐，不右对齐。** §17.4 记过右对齐行标签把左边界顶穿的坑；
 这里同样的问题会出在最长的那个出处上（`check_coverage.sh:98-103`）。
@@ -362,14 +364,57 @@ apple 少用虚线（§4），而且这张图两组各自只有 520 宽，卡片
 留白足够让眼睛自己走完。**点线在这里是多出来的一道笔画**，
 删掉之后图更安静，信息一点没少。
 
-**五、被删掉的那次调用画成虚线幽灵卡**（没有底色，透出分组的 `#f5f5f7`），名字用 `#86868b` 划掉；
+**五、被删掉的那次调用画成虚线幽灵卡**（没有底色，透出分组的 `#f5f5f7`），名字用 `#6e6e73` 划掉；
 它下面的层是白卡、去掉投影、名字变灰 —— 代码在，只是不会跑了。**两种都不用蓝**，
 蓝已经许给了耦合。apple 的虚线只留给「未定 / 回流」（§4），「这次栈上没有它」正属于前一种。
 
 **六、失败往上传到哪**：焦点那棵子树之后多一行，`#aeaeb2` 灰虚线从出事那层的缩进往左伸回落点，
-返回值用 `#1d1d1f` 等宽粗体、说明用 `#86868b`。回流用虚线，和 §4 的规矩一致。
+返回值用 `#1d1d1f` 等宽粗体、说明用 `#6e6e73`。回流用虚线，和 §4 的规矩一致。
 
 **七、手机上不缩小，横向滚动**：图集页里套一层 `.gal-scroll`（`min-width: 840px`，
 按最小字 12.5px 渲染后不低于 9px 算出来的）。不套的话整张图等比缩到 284px 宽，
 最小的字实测只剩 **3.2px**。放进别的页面时用通用的 `.apple-scroll` + `--pan-w`
 （cross-skill-rules §E.6，所有讲解图都这么做）。
+
+## 18. 用源码画:figkit（可选,2026-12-25）
+
+2026-12-25 之后加的图都不是手写的 SVG,是一段 `draw(f)` 函数。想改一张图的内容,改数据比改坐标快:
+
+```bash
+cd skills/apple-design
+node scripts/build_figures.mjs --list                    # 有哪些图
+# 复制 figures/<组>.mjs 里那一段 draw,改字、改数,起个新名字
+node scripts/build_figures.mjs --out /tmp/out 新名字      # 画出来
+node scripts/check_figures.mjs /tmp/out/新名字.svg        # 查压字、出界、撑出卡片、线穿过字
+```
+
+`scripts/figkit.mjs` 省掉的是每次都要重做的几件事:按 SF Pro 实测字宽定卡片和药丸的大小、折线圆角、
+箭头和 id 前缀、尺寸线、引线、坐标轴、表格、五档圆点、进度环、终端卡、五十来个线性图标。**不强制**:
+手写 SVG、别的工具都行,`check_figures.mjs` 对任何 SVG 都能跑。
+
+画之前先答三个问题,答不出就先别画:
+
+1. **标题写哪句结论?** 不写主题名。写「第 5 工位把全线压到每小时 62 台」,不写「产线节拍图」。画完再看:图证明了这句话没有。
+2. **蓝给谁?** 只有一处,给标题里说的那个东西。
+3. **哪些数能算?** 柱高、曲线、公差、扭矩、百分比在源码里算出来,不手填;改了输入,标题里的数跟着变。
+
+流动线用 `f.flow()`:沿实线走的小圆点。不用移动的虚线,因为虚线在这里表示「不存在 / 未定 / 回流」(§14),静止截图会读错。
+
+## 19. 按人找图:谁在画、蓝给谁
+
+结构和手法各图不同,这里只记「蓝给谁」,免得下次重想。数字都是示例,产品类的图共用一个虚构设备,彼此对得上。
+
+| 谁 | 常画的图 | 蓝给谁 |
+|---|---|---|
+| 做产品、跑供应商 | `option-compare` `quote-teardown` `ways-to-build` `supplier-scorecard` `visit-day` | 推荐的那一列 · 说不清的那笔钱 · 自己手里的步骤 · 领先的那家 · 非问不可的那个问题 |
+| 算账、定价 | `bom-waterfall` `price-ladder` `break-even` `landed-path` `market-map` | 毛利 · 自己的价位 · 交点 · 最长的那一段 · 空档 |
+| 周报、计划、要人拍板 | `week-board` `okr-cascade` `decision-brief` `phase-gates` `bento-summary` | 推迟的那一段 · 需要帮忙的那条 · 建议本身 · 现在在哪道门 · 最想被转述的数 |
+| 调研 | `persona-pain` `evidence-ladder` `form-factors` `cert-plan` | 最痛的那一格 · 撑起结论的那条链 · 选中的形态 · 卡住所有市场的那项 |
+| 结构工程师 | `three-view` `tolerance-stack` `wall-and-boss` `snap-fit` `parting-line` `gap-flush` `hinge-torque` `drop-test` | 牵着所有零件的那个尺寸 · 剩下的缝 · 缩印 · 活下来的臂长 · 合模线 · 超差的角 · 磨损后的扭矩 · 摔坏的那个面 |
+| 硬件工程师 | `power-tree` `pcb-stackup` `buck-converter` `eye-diagram` `thermal-ladder` `emi-scan` `pdn-impedance` `bringup-ladder` | 余量最小的那一路,或正在讲的那个回路、那根谱线、那个峰 |
+| 软件工程师 | `trace-waterfall` `race-interleave` `latency-percentiles` `canary-rollout` `heap-growth` `er-schema` | 关键路径 · 丢掉的那次更新 · 用户真正遇到的那一档 · 触发回滚的指标 · 抬高的底线 · 查询要走的连接 |
+| 做 agent 的人 | `agent-loop` `context-budget` `sandbox-pool` `model-memory-fit` `token-speed` | 循环本身 · 占满窗口的那一块 · 租约 · 放得下的那档 · 带宽上限 |
+| 讲原理 | `exploded-view` `cross-section` `see-inside` `scale-ladder` `state-triptych` `stepper` | 正在讲的那一件;底图一直不动 |
+
+产品类的图常要写「建议」和「什么情况下改主意」。`option-compare`、`decision-brief`、`break-even` 的图脚就是这么写的:
+先说结论,再说哪个假设一变结论就翻。

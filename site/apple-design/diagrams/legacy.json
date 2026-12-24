@@ -1,0 +1,365 @@
+[
+ {
+  "name": "architecture",
+  "tag": {
+   "en": "Architecture · layers",
+   "zh": "架构 · 分层"
+  },
+  "cap": {
+   "en": "Four layers in soft-gray groups, white cards floating on shadows.",
+   "zh": "四层结构用浅灰分组，白卡靠柔影浮起。"
+  }
+ },
+ {
+  "name": "hierarchy",
+  "tag": {
+   "en": "Hierarchy · orchestration",
+   "zh": "层级 · 编排"
+  },
+  "cap": {
+   "en": "One coordinator, four workers; the blue stroke marks the only focus card.",
+   "zh": "一个协调者四个 worker；蓝描边标出唯一的焦点卡。"
+  }
+ },
+ {
+  "name": "flow",
+  "tag": {
+   "en": "Flow · decision",
+   "zh": "流程 · 决策"
+  },
+  "cap": {
+   "en": "Blue happy path, gray fail loop, one tinted diamond.",
+   "zh": "蓝色主路径、灰色失败回流、唯一的 tint 菱形。"
+  }
+ },
+ {
+  "name": "function-flowchart",
+  "tag": {
+   "en": "Function flowchart · error lanes",
+   "zh": "函数流程图 · 错误车道"
+  },
+  "cap": {
+   "en": "A driver probe() top to bottom in blue; error handling steps aside into a gray lane and shares one exit.",
+   "zh": "驱动 probe() 从上到下走蓝色；错误处理让到灰色车道，共享一个出口。"
+  }
+ },
+ {
+  "name": "build-pipeline",
+  "tag": {
+   "en": "Build · pipeline",
+   "zh": "编译 · 流程链"
+  },
+  "cap": {
+   "en": "Kernel build from .config to boot.itb; the devicetree branch joins quietly in gray, the deliverable wears the blue stroke.",
+   "zh": "内核编译从 .config 到 boot.itb；设备树分支以灰色安静汇入，交付物戴上蓝描边。"
+  }
+ },
+ {
+  "name": "deployment",
+  "tag": {
+   "en": "Deployment · topology",
+   "zh": "部署 · 拓扑"
+  },
+  "cap": {
+   "en": "Three zones in flat gray; the blue is spent once, on the request path — load balancer into the api focus card, then down to Postgres. Replica counts sit in quiet gray chips.",
+   "zh": "三个区域全是平灰；蓝色只花一次，给请求主路径——负载均衡器进 api 焦点卡，再落到 Postgres。副本数装在安静的灰 chip 里。"
+  }
+ },
+ {
+  "name": "soc-block",
+  "tag": {
+   "en": "SoC · block diagram",
+   "zh": "SoC · 内部框图"
+  },
+  "cap": {
+   "en": "Subsystems as borderless gray groups; one blue path traces CPU through the NoC to DDR.",
+   "zh": "子系统是无边框灰组；唯一的蓝色路径从 CPU 经 NoC 到 DDR。"
+  }
+ },
+ {
+  "name": "interconnect-map",
+  "tag": {
+   "en": "Interconnect · address map",
+   "zh": "互连拓扑 · 地址空间映射"
+  },
+  "cap": {
+   "en": "Topology above, one address space per viewpoint below, and a single blue path carrying the whole point: a CPU core reaches the hatched accelerator window with a plain store, so a pointer crosses without a copy. The accelerator reaches host DDR the same way &mdash; grey, because a page has one focus. The two strips never merge: the same DRAM is <code>0x80_0000_0000</code> to the host and <code>0x18_0000_0000</code> to the device. Segment widths are not to scale.",
+   "zh": "上半是拓扑，下半是每个视角各一条地址空间，唯一那条蓝线就是全图的结论：CPU 核用一条普通 store 就写得到斜纹那一段，指针可以直接递过去，不用拷贝。加速器访问 host DDR 走的是同一个机制——画成灰的，因为一页只留一个焦点。两条带永不合并：同一块 DRAM 在 host 眼里是 <code>0x80_0000_0000</code>，在设备眼里是 <code>0x18_0000_0000</code>。段宽不按比例。"
+  }
+ },
+ {
+  "name": "protocol-stack",
+  "tag": {
+   "en": "Protocol layering · peer view",
+   "zh": "协议分层 · 对等视角"
+  },
+  "cap": {
+   "en": "The two grey dashed lines are agreements, not wires &mdash; nothing carries a TLP from one transaction layer straight to the other. Dashes are reserved here for exactly that: a connection that does not exist. The only solid horizontal line is the lane along the bottom, and the blue path numbered 1 to 6 is the one transfer this page is about: down every layer, across once, up every layer. That is why an analyser taps the lane and never the transaction layer.",
+   "zh": "两条灰虚线是<strong>约定</strong>，不是线 —— 没有任何东西把 TLP 从一侧的传输层直接送到另一侧。虚线在这里正是留给\"根本不存在的那条连接\"。全图唯一一条横向实线是最底下那根 lane；蓝色那条编号 1→6 的路径，是这一页要讲的这一笔传输：一层层下去，过一次线，再一层层上来。协议分析仪只能挂在 lane 上、挂不到传输层，原因就在这张图里。"
+  }
+ },
+ {
+  "name": "address-map",
+  "tag": {
+   "en": "Address map · two viewpoints",
+   "zh": "地址映射 · 两个视角"
+  },
+  "cap": {
+   "en": "Every boundary gets its own leader line, because a boundary is an address while a region is a range &mdash; write <code>4 GiB</code> inside a region and start, end and size all stay readable. Symbol names are set bold, literal constants monospace: <code>TOLUD</code> is a name, <code>0xC000_0000</code> is only what it equals on this board. Blue goes to one thing &mdash; the remap and the two segments it joins: the gigabyte shadowed by the MMIO hole reappears above <code>TOUUD</code>, same DRAM, a second address. Heights are not to scale; low addresses at the bottom.",
+   "zh": "每条边界各拉一条引线，因为<strong>边界是一个地址、区域是一段范围</strong> —— 把 <code>4 GiB</code> 写在某段中间，起点 / 终点 / 大小三种读法都成立。符号名用粗体，字面常量用等宽：<code>TOLUD</code> 是名字，<code>0xC000_0000</code> 只是它在这块板上等于多少。蓝色只给一件事 —— 那条重映射线和它连起的两段：被 MMIO 空洞盖住的那 1 GiB，在 <code>TOUUD</code> 之上重新露面，同一块 DRAM，第二个门牌号。高度不按比例，低地址在下。"
+  }
+ },
+ {
+  "name": "glyphs",
+  "tag": {
+   "en": "Glyph sheet",
+   "zh": "构件字形集"
+  },
+  "cap": {
+   "en": "A rounded rectangle can stand for anything, so on its own it says nothing. Each glyph here is a noun with one fixed meaning: comb teeth promise a bounded in-order queue, ruler ticks promise serialized bytes, a tab straddling a boundary promises the interface belongs to that die. Draw one where the thing is not actually there and the figure states something false. Blue marks the one live state per glyph &mdash; the write pointer, the populated slot, the link LED. Vendor logos stay out: model text keeps the file editable.",
+   "zh": "一个圆角矩形能代表任何东西，所以它单独出现时什么也没说。这里每个字形都是一个<strong>意义固定的名词</strong>：梳齿承诺\"深度有限、按序进出\"，尺状刻度承诺\"这是被序列化的字节\"，骑在边界上的小标签承诺\"这个接口属于这块 die\"。在没有那样东西的地方画上它，就是在图上写了一句假话。蓝色每个字形只点一处\"活着\"的状态 —— 写指针、插了卡的那个槽、link 起来的 LED。厂商 logo 一律不进：写型号文字，文件才改得动。"
+  }
+ },
+ {
+  "name": "register-bitfield",
+  "tag": {
+   "en": "Register · bit fields",
+   "zh": "寄存器 · 位域"
+  },
+  "cap": {
+   "en": "Hairline bit lattice, fields in two gray values, and the enable bits — the ones you actually flip — in blue.",
+   "zh": "细线位格，字段用两档灰区分，真正要翻的使能位给蓝色。"
+  }
+ },
+ {
+  "name": "hw-timing-waveform",
+  "tag": {
+   "en": "Waveform · bus timing",
+   "zh": "波形 · 总线时序"
+  },
+  "cap": {
+   "en": "An SPI transaction with data lanes in three grays; chip-select is blue because the transfer window is the story.",
+   "zh": "SPI 传输，数据信号用三档灰；片选给蓝色——传输窗口才是叙事主角。"
+  }
+ },
+ {
+  "name": "system-topology",
+  "tag": {
+   "en": "System topology · address windows",
+   "zh": "板级拓扑 · 地址窗口"
+  },
+  "cap": {
+   "en": "The PCIe tree and the physical address space in one frame. Every wire carries its link width and bus number, every device card its BDF and BAR size, and a dashed leader drops from each card onto its own segment of the bar. Split these into two figures and the reader has to hold the mapping in their head — which is exactly the part that goes wrong.",
+   "zh": "PCIe 树和物理地址空间画在同一张图里。每根线标接口宽度和总线号，每张设备卡标 BDF 和 BAR 大小，虚线引线从卡落到地址条上属于它的那一段。拆成两张图，读者就得自己在脑子里做这个映射——而出错的恰恰是这一步。"
+  }
+ },
+ {
+  "name": "die-floorplan",
+  "tag": {
+   "en": "Die floorplan · tile mesh",
+   "zh": "片内布局 · 瓦片网格"
+  },
+  "cap": {
+   "en": "Twenty tiles, each a core under its own cache slice, joined by mesh rails whose crossings are the ring stops. A tile joins the mesh at its stop, not at its edge — that distinction is why one request's latency depends on how many stops it crosses. Badges 1 to 3 trace a single miss out to the memory controller.",
+   "zh": "二十块瓦片，每块是一个核加它自己那片缓存，瓦片之间跑互连轨，交叉点就是站点。瓦片挂在自己的站点上、不是连在轨边上——一次访问的延迟取决于跳了几站，靠的就是这个区别。徽章 1–3 追一次未命中一路走到内存控制器。"
+  }
+ },
+ {
+  "name": "datapath",
+  "tag": {
+   "en": "Datapath · comparators, mux, gate",
+   "zh": "数据通路 · 比较器与选择器"
+  },
+  "cap": {
+   "en": "A four-way set-associative lookup drawn at gate level: the address splits, a decoder picks the set, four comparators race, and the match lines both drive the multiplexer and feed the OR gate that raises HIT. Way 1 is invalid, so its comparator can never assert — that one deliberate dead lane is what makes the valid bit legible. Badges A to E.",
+   "zh": "四路组相联查找画到器件一级：地址拆分、译码器选中一组、四个比较器同时比、匹配线一边驱动多路选择器一边进或门抬起 HIT。way 1 的 valid 是 0，它的比较器永远不会成立——故意留死这一路，valid 位才讲得清。徽章 A–E。"
+  }
+ },
+ {
+  "name": "packet-encap",
+  "tag": {
+   "en": "Packet encapsulation · byte ruler",
+   "zh": "逐层封装 · 字节标尺"
+  },
+  "cap": {
+   "en": "One packet down three layers on a single byte ruler at eight pixels per byte, so each bar's width is its byte count. Two dashed guidelines pin the original eighty bytes: everything a lower layer adds appears outside them, never inside. Fields narrower than their own label get bracketed out to the margin rather than shrunk.",
+   "zh": "同一个报文走过三层，画在一把 8 px/字节的标尺上，所以每根条的宽度就是它的字节数。两条竖虚线钉住最初那 80 字节：下层加的东西一律长在外面，绝不进到里面。窄到装不下标签的字段用括线引到边上写，不缩字号。"
+  }
+ },
+ {
+  "name": "terminal-annotated",
+  "tag": {
+   "en": "Annotated console · real output",
+   "zh": "终端实录 · 原样标注"
+  },
+  "cap": {
+   "en": "Fourteen lines of real PCI enumeration, marked up and never retyped. Five badges pin lines to notes; the highlight blocks sit under the glyphs and are positioned from character indices, because every line is pinned to an exact textLength. The story: a 256 MiB BAR behind a bridge window firmware sized at 1 MiB, and the minus twelve that follows. The healthy NVMe lines stay in frame on purpose.",
+   "zh": "十四行真实的 PCI 枚举输出，只加标注、一个字符不改。五个徽章把行钉到右栏说明；高亮块画在文字下面，位置由字符下标算出来——每行都用 textLength 锁死了字符步进。讲的事：一个 256 MiB 的 BAR 挂在 firmware 只给了 1 MiB 的桥窗口后面，接着就是 -12。正常的 nvme 那几行是故意留在画面里的。"
+  }
+ },
+ {
+  "name": "struct-graph",
+  "tag": {
+   "en": "Struct graph · pointer fields",
+   "zh": "结构体指针图 · 字段级"
+  },
+  "cap": {
+   "en": "task_struct to mm_struct to the maple tree to three VMAs, with every arrow leaving the field that actually holds the pointer and landing on the target's title bar. Start precise, end whole — that asymmetry is the point. One sibling is drawn in full, the other two keep only what tells them apart. Names checked against include/linux/mm_types.h at v6.6.",
+   "zh": "task_struct → mm_struct → maple tree → 三个 VMA，每根箭头从真正持有指针的那一行出发，落在目标卡片的标题栏上。起点精确到字段、终点是整个对象——这个不对称就是重点。兄弟对象只详画一个，其余只留区分它们的那几行。字段名对过 v6.6 的 include/linux/mm_types.h。"
+  }
+ },
+ {
+  "name": "bus-fabric",
+  "tag": {
+   "en": "Bus fabric · rails and widths",
+   "zh": "总线挂载 · 位宽"
+  },
+  "cap": {
+   "en": "Masters above the rail, slaves below, the bridge dropping to a narrower rail with its own peripherals. Each drop carries its width as a slash and a number; the rail carries the names of the channels riding it. One read is traced out solid and back dashed, twelve pixels clear of the rail — at eight it vanished into it. The footer says out loud that rails are a drawing, not a topology claim.",
+   "zh": "主设备在轨上方、从设备在下方，桥再往下接一条更窄的轨和它自己的外设。每条引下线用斜杠加数字标位宽，轨上写跑在它上面的通道名。一次读事务去程实线、回程虚线，离轨 12 px——8 px 时实测糊进轨里看不见。图脚明写：轨是一种画法，不是拓扑论断。"
+  }
+ },
+ {
+  "name": "call-graph",
+  "tag": {
+   "en": "Call graph · five kinds of edge",
+   "zh": "调用关系图 · 五种边"
+  },
+  "cap": {
+   "en": "Three drivers, and every edge drawn by kind: a thin solid arrow is a direct call on the same stack, a hollow head means the target is a struct member resolved at runtime, a dashed arrow is an asynchronous handoff that changes execution context, a lightning bolt is a hardware event, a dotted arrow is a completion travelling back. The point is the last line: grep only finds the solid black ones.",
+   "zh": "三个驱动，每条边按种类画：细实线是同栈直接调用，空心箭头表示目标是运行时才定的结构体成员，虚线是换了执行上下文的异步交接，闪电是硬件事件，点线是完成通知往回走。结论在图脚：grep 只找得到黑色实线那几条。"
+  }
+ },
+ {
+  "name": "call-stack",
+  "tag": {
+   "en": "Call stack · where it stops being a chain",
+   "zh": "调用栈 · 断在哪里"
+  },
+  "cap": {
+   "en": "A nine-frame oops backtrace with a fault line across it. Below the line is the kworker skeleton, which is not a caller chain in any useful sense — process_one_work called whatever was queued, not this. The caller you actually want ran queue_work() earlier in another context, and it is drawn as a dashed ghost card off to the side because it is not on this stack at all.",
+   "zh": "九帧 oops backtrace，中间横着一条断层线。线以下是 kworker 骨架，那不是调用链——`process_one_work` 调用的是队列里排到的任何东西。你真正要找的调用者早些时候在别的上下文里跑了 `queue_work()`，它被画成旁边一张虚线幽灵卡，因为它根本不在这张栈上。"
+  }
+ },
+ {
+  "name": "call-site-locator",
+  "tag": {
+   "en": "Call-site locator &#183; why it stops at one line",
+   "zh": "调用链定位 &#183; 为什么卡在这一行"
+  },
+  "cap": {
+   "en": "Two chains, side by side because neither calls the other &mdash; stacking them reads as &#8220;first this, then that&#8221;. Every level carries the <code>file:line</code> where it is called; the one that has none says why. The dashed card is the deleted call, and the pale card under it no longer runs. The dark cards are read from the files by the generator rather than retyped, and within them brightness does the job colour cannot: the deciding words are white, the rest grey. The blue goes to the coupling and nothing else. Generated from <code>design-review/references/callsites/build-manifest/figure.chain</code>; template: <code>templates/diagrams/call-site-locator.svg</code>.",
+   "zh": "两条链并排，因为它们彼此不调用 &mdash;&mdash; 上下叠会读成「先这个，再那个」。每一层挂的是它<b>被调用的那一行</b>的 <code>file:line</code>，给不出的那一层说清为什么。虚线框是被删掉的那次调用，它下面那张浅卡已经不会跑了。深色卡里的原文由生成器从文件里读出来，不是手抄；在卡里，颜色做不到的事交给明度：决定结局的字是白的，其余是灰的。蓝色只给耦合，别的一概不给。源：<code>design-review/references/callsites/build-manifest/figure.chain</code>；"
+  }
+ },
+ {
+  "name": "runtime-timeline",
+  "tag": {
+   "en": "Runtime timeline · four contexts",
+   "zh": "运行时泳道 · 四个上下文"
+  },
+  "cap": {
+   "en": "One DMA completion handed along hardirq, softirq, kworker and the user thread on a shared microsecond axis. Three brackets under the axis carry the numbers: 8 µs from interrupt to handler, 6 µs from raising the tasklet to running it, and 65 µs from queue_work() to the worker actually running. A workqueue is not a slightly slower tasklet — it is an order of magnitude later, because the worker waits for the scheduler like any other thread.",
+   "zh": "一次 DMA 完成依次走过硬中断、软中断、kworker 和用户线程，共用一根微秒轴。轴下三条括线给数字：中断到 handler 8 µs，raise 到 tasklet 跑起来 6 µs，`queue_work()` 到 worker 真跑 65 µs。workqueue 不是「慢一点的 tasklet」，是晚一个数量级——worker 就是个普通线程，要排队等调度。"
+  }
+ },
+ {
+  "name": "frame-pipeline",
+  "tag": {
+   "en": "Frame pipeline · one 60 Hz period",
+   "zh": "一帧的数据通路 · 60 Hz"
+  },
+  "cap": {
+   "en": "Six hardware lanes over one frame period with vsync and TE underneath on the same axis. The memory lane is split in two because it serves both at once — the GPU writing the back buffer and scanout reading the front buffer — and that contention is why scanout underruns when the GPU is busy. Badge 1 the vsync interrupt latches the framebuffer address, badge 2 the GPU signals its fence, badge 3 the page flip is queued, badge 4 scanout finishes, badge 5 the next vsync makes the back buffer live. Cross badge 5 and the panel simply repeats the frame.",
+   "zh": "六条硬件泳道铺在一个帧周期上，下面同轴画 vsync 和 TE。内存那条拆成两根小条，因为它同时在服务两边——GPU 在写后台缓冲、扫描输出在读前台缓冲——GPU 一忙扫描输出就 underrun，原因就是这个争用。徽章 1 vsync 中断锁住帧缓冲地址，2 GPU 发出 fence，3 翻页入队，4 扫描输出结束，5 下一个 vsync 让后台缓冲上台。越过徽章 5，面板就重复上一帧。"
+  }
+ },
+ {
+  "name": "multicore-calls",
+  "tag": {
+   "en": "Cross-core calls · who waits for whom",
+   "zh": "跨核调用 · 谁在等谁"
+  },
+  "cap": {
+   "en": "Four CPU lanes on one microsecond axis. CPU 0 holds a spinlock and sends an IPI to the others, then waits for every acknowledgement. CPU 3 had interrupts disabled for a long stretch, so its ack arrives last and sets how long CPU 0 blocks. Draw the ack arrows, not just the fan-out: a fan-out alone reads as fire-and-forget, and the acks are what turn it into a wait.",
+   "zh": "四条 CPU 泳道共用一根微秒轴。CPU 0 拿着自旋锁、向其余核发 IPI，然后等每一个应答。CPU 3 有一段长时间关中断，它的应答最晚到，于是 CPU 0 阻塞多久由它说了算。<strong>应答箭头必须画出来</strong>：只画扇出读作发完就走，画上应答才成为一次等待。"
+  }
+ },
+ {
+  "name": "power-sequence",
+  "tag": {
+   "en": "Panel power sequence",
+   "zh": "上电时序 · 屏"
+  },
+  "cap": {
+   "en": "Rails, clock, reset, link state, init commands and backlight, laid out by event rather than by linear time — the constraints span four orders of magnitude, so a true-scale axis would render the 10 µs reset pulse as zero pixels. The brackets carry the real numbers with their inequality signs, and the bar along the top says which panel callback owns which stretch. Power-down is the exact reverse, every step, including the waits.",
+   "zh": "电源轨、时钟、复位、链路状态、初始化命令、背光，按事件排而不按线性时间——约束跨了四个数量级，按真实比例画的话 10 µs 那段复位脉冲是 0 像素。括线带着不等号给真实数字，顶上那条横条说明每一段归哪个面板回调管。下电是严格逆序，每一步都要，包括那些等待。"
+  }
+ },
+ {
+  "name": "sequence",
+  "tag": {
+   "en": "Sequence · api",
+   "zh": "时序 · API"
+  },
+  "cap": {
+   "en": "Requests in blue, returns in dashed gray, activation bars floating on shadows. Follow the badges: &#9315; is the one to notice &mdash; the gateway acks at 12&nbsp;ms, long before the worker has produced a token, so the client waits on a stream instead of on the whole run.",
+   "zh": "请求走蓝色，返回走灰虚线，激活条靠柔影浮起。按编号读，关键在 <strong>④</strong>：网关在 12&nbsp;ms 就应答了，那时 worker 一个 token 都还没产出——客户端于是等的是一条流，不是整次运行。"
+  }
+ },
+ {
+  "name": "sched-timeline",
+  "tag": {
+   "en": "Scheduler · timeline",
+   "zh": "调度 · 时间线"
+  },
+  "cap": {
+   "en": "Three CPU lanes; the traced task wears blue across cores and its migration arrow shows the load balancer at work.",
+   "zh": "三条 CPU 泳道；被追踪的任务跨核保持蓝色，迁移箭头画出负载均衡的动作。"
+  }
+ },
+ {
+  "name": "algorithm-ringbuffer",
+  "tag": {
+   "en": "Algorithm · data structure",
+   "zh": "算法 · 数据结构"
+  },
+  "cap": {
+   "en": "A kfifo ring buffer: tinted cells hold data, the blue pointer marks where new bytes land.",
+   "zh": "kfifo 环形缓冲：tint 格存数据，蓝色指针标出新字节落点。"
+  }
+ },
+ {
+  "name": "timeline",
+  "tag": {
+   "en": "Timeline · milestones",
+   "zh": "时间线 · 里程碑"
+  },
+  "cap": {
+   "en": "Shipped milestones in ink, upcoming ones hollow, one blue marker for now.",
+   "zh": "已交付的里程碑用墨色，未到的用空心，唯一的蓝色标记现在。"
+  }
+ },
+ {
+  "name": "state-machine",
+  "tag": {
+   "en": "State machine · lifecycle",
+   "zh": "状态机 · 生命周期"
+  },
+  "cap": {
+   "en": "Blue belongs to the happy path: entry through Idle and the Running focus card to Done. Pause, resume and error stay gray; the reset loop is the one dashed return.",
+   "zh": "蓝色只属于 happy path：从入口经 Idle 和 Running 焦点卡到 Done。pause、resume、error 全留灰；reset 回流是全图唯一的虚线。"
+  }
+ },
+ {
+  "name": "device-mock",
+  "tag": {
+   "en": "Device outlines · phone, laptop, tablet",
+   "zh": "设备线稿 · 手机、笔记本、平板"
+  },
+  "cap": {
+   "en": "Three empty devices on one baseline, two greys and nothing else. Copy the one you need and put real interface lines inside; the finished screens are in the figures next to it.",
+   "zh": "三台空设备站在一条基线上，只用两档灰。要哪台拿哪台，往里面填真实的界面线条；画完整的界面看旁边几张。"
+  }
+ }
+]

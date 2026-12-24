@@ -1,0 +1,374 @@
+<!-- stepper.html: one interactive figure. Copy the whole <figure> block, the script included.
+     Contract checked by design-review (visual-audit: interactive-figure-blank-default):
+       · exactly one [data-step] panel is visible before any click
+       · the matching control carries aria-current
+     Without scripting the figure stays on step 1, which is a complete figure on its own.
+     The five pictures share every coordinate; only the blue moves. To change the content, edit all five the same way.
+     All ids start with "stepper", all classes with "ap-stepper", so the block can sit next to the other figures on a page. -->
+<figure class="ap-stepper">
+  <style>
+    .ap-stepper { margin: 0; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+    .ap-stepper__bar { display: flex; width: max-content; max-width: 100%; box-sizing: border-box; margin: 0 auto 24px; padding: 3px; gap: 2px; border-radius: 999px; background: #e8e8ed; overflow-x: auto; scrollbar-width: none; }
+    .ap-stepper__bar::-webkit-scrollbar { display: none; }
+    .ap-stepper__btn { flex: 1 0 auto; min-width: 104px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: #1d1d1f; font-family: inherit; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color .2s, box-shadow .2s; }
+    .ap-stepper__btn[aria-current] { background: #ffffff; box-shadow: 0 1px 4px rgba(0, 0, 0, .16); }
+    .ap-stepper__btn:focus-visible { outline: 2px solid #0066cc; outline-offset: -2px; }
+    .ap-stepper__pan { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ap-stepper__pan svg { display: block; width: 100%; min-width: 780px; height: auto; }
+    .ap-stepper__note { max-width: 640px; min-height: 4.5em; margin: 16px auto 0; font-size: 17px; line-height: 1.5; text-align: center; color: #6e6e73; }
+    .ap-stepper__note strong { color: #1d1d1f; font-weight: 600; }
+    .ap-stepper__cap { max-width: 640px; margin: 8px auto 0; font-size: 14px; line-height: 1.5; text-align: center; color: #6e6e73; }
+    @media (max-width: 600px) {
+      .ap-stepper__bar { width: 100%; }
+      .ap-stepper__btn { min-width: 0; min-height: 44px; padding: 0 7px; font-size: 13px; }
+      .ap-stepper__note { min-height: 7.5em; text-align: left; }
+      .ap-stepper__cap { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ap-stepper__btn { transition: none; } }
+  </style>
+  <div class="ap-stepper__bar" role="group" aria-label="Steps of the transfer">
+    <button type="button" class="ap-stepper__btn" data-step-to="1" aria-current="step">Describe</button>
+    <button type="button" class="ap-stepper__btn" data-step-to="2">Start</button>
+    <button type="button" class="ap-stepper__btn" data-step-to="3">Fetch</button>
+    <button type="button" class="ap-stepper__btn" data-step-to="4">Move</button>
+    <button type="button" class="ap-stepper__btn" data-step-to="5">Interrupt</button>
+  </div>
+  <div class="ap-stepper__panel" data-step="1" data-focus="0.2">
+    <div class="ap-stepper__pan" tabindex="0" role="region" aria-label="Diagram, step 1; scrolls sideways on narrow screens">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 326" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Step 1 of 5, describe, on one unchanging picture of a memory transfer: the descriptor in memory is blue, together with the line that the processor writes it through; everything else is grey.">
+        <defs>
+          <filter id="stepper1-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+          <marker id="stepper1-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+          <marker id="stepper1-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+        </defs>
+        <style>.stepper1-flow{stroke-dasharray:.01 32;stroke-linecap:round;opacity:0}@media (prefers-reduced-motion:no-preference){.stepper1-flow{opacity:1;animation:stepper1-flow 1.4s linear infinite}@keyframes stepper1-flow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}}</style>
+        <rect width="1060" height="326" fill="#ffffff"/>
+        <rect x="24" y="172" width="620" height="130" rx="18" fill="#f5f5f7"/>
+        <text x="44" y="198" font-size="14" font-weight="600" fill="#1d1d1f">Memory</text>
+        <rect x="24" y="20" width="180" height="92" rx="14" fill="#ffffff" filter="url(#stepper1-soft)" data-box="1"/>
+        <g transform="translate(42,54)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+        <text x="78" y="71" font-size="16" font-weight="600" fill="#1d1d1f">Processor</text>
+        <rect x="756" y="104" width="280" height="198" rx="14" fill="#ffffff" filter="url(#stepper1-soft)" data-box="1"/>
+        <text x="778" y="134" font-size="16" font-weight="600" fill="#1d1d1f">DMA engine</text>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#stepper1-arrblue)"/>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#0066cc" stroke-width="6" class="stepper1-flow"/>
+        <text x="124" y="134" font-size="13.5" font-weight="600" fill="#0066cc">fills it in</text>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper1-arrgray)"/>
+        <text x="226" y="76" font-size="13.5" fill="#6e6e73">sets the start bit</text>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper1-arrgray)"/>
+        <text x="360" y="148" font-size="13.5" fill="#6e6e73">reads the descriptor</text>
+        <path d="M628,258 L774,258" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper1-arrgray)"/>
+        <text x="700" y="249" font-size="13.5" fill="#6e6e73" text-anchor="middle">data</text>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper1-arrgray)"/>
+        <text x="226" y="36" font-size="13.5" fill="#6e6e73">interrupt: finished</text>
+        <rect x="44" y="212" width="160" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="56" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="79.4" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="102.8" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="126.2" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="149.6" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="173" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <text x="124" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">driver ring</text>
+        <rect x="220" y="212" width="164" height="70" rx="10" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <text x="236" y="238" font-size="14" font-weight="600" fill="#1d1d1f">descriptor</text>
+        <text x="236" y="260" font-size="13.5" fill="#6e6e73">address, length</text>
+        <rect x="400" y="212" width="226" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="413" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="438.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="463.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="489.2" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="514.6" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="540" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="565.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="590.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <text x="513" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">data buffer, 4 KB</text>
+        <rect x="776" y="147" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="170" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_CTRL</text>
+        <text x="1004" y="170" font-size="13" fill="#6e6e73" text-anchor="end">start</text>
+        <rect x="776" y="191" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="214" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_DESC</text>
+        <text x="1004" y="214" font-size="13" fill="#6e6e73" text-anchor="end">where to look</text>
+        <rect x="776" y="240" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="263" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">FIFO</text>
+        <text x="1004" y="263" font-size="13" fill="#6e6e73" text-anchor="end">bytes in flight</text>
+      </svg>
+    </div>
+    <p class="ap-stepper__note"><strong>The driver fills in a descriptor.</strong> Where the data is, how long it is. These are plain memory writes; the engine has not been told anything yet.</p>
+  </div>
+  <div class="ap-stepper__panel" data-step="2" data-focus="0.85" hidden>
+    <div class="ap-stepper__pan" tabindex="0" role="region" aria-label="Diagram, step 2; scrolls sideways on narrow screens">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 326" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Step 2 of 5, start, on one unchanging picture of a memory transfer: the line from the processor to the DMA_CTRL register is blue, and so is the register; everything else is grey.">
+        <defs>
+          <filter id="stepper2-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+          <marker id="stepper2-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+          <marker id="stepper2-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+        </defs>
+        <style>.stepper2-flow{stroke-dasharray:.01 32;stroke-linecap:round;opacity:0}@media (prefers-reduced-motion:no-preference){.stepper2-flow{opacity:1;animation:stepper2-flow 1.4s linear infinite}@keyframes stepper2-flow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}}</style>
+        <rect width="1060" height="326" fill="#ffffff"/>
+        <rect x="24" y="172" width="620" height="130" rx="18" fill="#f5f5f7"/>
+        <text x="44" y="198" font-size="14" font-weight="600" fill="#1d1d1f">Memory</text>
+        <rect x="24" y="20" width="180" height="92" rx="14" fill="#ffffff" filter="url(#stepper2-soft)" data-box="1"/>
+        <g transform="translate(42,54)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+        <text x="78" y="71" font-size="16" font-weight="600" fill="#1d1d1f">Processor</text>
+        <rect x="756" y="104" width="280" height="198" rx="14" fill="#ffffff" filter="url(#stepper2-soft)" data-box="1"/>
+        <text x="778" y="134" font-size="16" font-weight="600" fill="#1d1d1f">DMA engine</text>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper2-arrgray)"/>
+        <text x="124" y="134" font-size="13.5" fill="#6e6e73">fills it in</text>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#stepper2-arrblue)"/>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#0066cc" stroke-width="6" class="stepper2-flow"/>
+        <text x="226" y="76" font-size="13.5" font-weight="600" fill="#0066cc">sets the start bit</text>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper2-arrgray)"/>
+        <text x="360" y="148" font-size="13.5" fill="#6e6e73">reads the descriptor</text>
+        <path d="M628,258 L774,258" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper2-arrgray)"/>
+        <text x="700" y="249" font-size="13.5" fill="#6e6e73" text-anchor="middle">data</text>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper2-arrgray)"/>
+        <text x="226" y="36" font-size="13.5" fill="#6e6e73">interrupt: finished</text>
+        <rect x="44" y="212" width="160" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="56" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="79.4" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="102.8" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="126.2" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="149.6" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="173" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <text x="124" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">driver ring</text>
+        <rect x="220" y="212" width="164" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <text x="236" y="238" font-size="14" font-weight="600" fill="#1d1d1f">descriptor</text>
+        <text x="236" y="260" font-size="13.5" fill="#6e6e73">address, length</text>
+        <rect x="400" y="212" width="226" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="413" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="438.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="463.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="489.2" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="514.6" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="540" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="565.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="590.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <text x="513" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">data buffer, 4 KB</text>
+        <rect x="776" y="147" width="240" height="36" rx="9" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <text x="790" y="170" font-size="13.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_CTRL</text>
+        <text x="1004" y="170" font-size="13" fill="#6e6e73" text-anchor="end">start</text>
+        <rect x="776" y="191" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="214" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_DESC</text>
+        <text x="1004" y="214" font-size="13" fill="#6e6e73" text-anchor="end">where to look</text>
+        <rect x="776" y="240" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="263" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">FIFO</text>
+        <text x="1004" y="263" font-size="13" fill="#6e6e73" text-anchor="end">bytes in flight</text>
+      </svg>
+    </div>
+    <p class="ap-stepper__note"><strong>The processor sets one bit.</strong> A single register write, and after it the processor is free to do something else. That is the point of the whole design.</p>
+  </div>
+  <div class="ap-stepper__panel" data-step="3" data-focus="0.6" hidden>
+    <div class="ap-stepper__pan" tabindex="0" role="region" aria-label="Diagram, step 3; scrolls sideways on narrow screens">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 326" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Step 3 of 5, fetch, on one unchanging picture of a memory transfer: the line from the descriptor to the DMA_DESC register is blue, and so are both of its ends; everything else is grey.">
+        <defs>
+          <filter id="stepper3-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+          <marker id="stepper3-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+          <marker id="stepper3-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+        </defs>
+        <style>.stepper3-flow{stroke-dasharray:.01 32;stroke-linecap:round;opacity:0}@media (prefers-reduced-motion:no-preference){.stepper3-flow{opacity:1;animation:stepper3-flow 1.4s linear infinite}@keyframes stepper3-flow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}}</style>
+        <rect width="1060" height="326" fill="#ffffff"/>
+        <rect x="24" y="172" width="620" height="130" rx="18" fill="#f5f5f7"/>
+        <text x="44" y="198" font-size="14" font-weight="600" fill="#1d1d1f">Memory</text>
+        <rect x="24" y="20" width="180" height="92" rx="14" fill="#ffffff" filter="url(#stepper3-soft)" data-box="1"/>
+        <g transform="translate(42,54)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+        <text x="78" y="71" font-size="16" font-weight="600" fill="#1d1d1f">Processor</text>
+        <rect x="756" y="104" width="280" height="198" rx="14" fill="#ffffff" filter="url(#stepper3-soft)" data-box="1"/>
+        <text x="778" y="134" font-size="16" font-weight="600" fill="#1d1d1f">DMA engine</text>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper3-arrgray)"/>
+        <text x="124" y="134" font-size="13.5" fill="#6e6e73">fills it in</text>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper3-arrgray)"/>
+        <text x="226" y="76" font-size="13.5" fill="#6e6e73">sets the start bit</text>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#stepper3-arrblue)"/>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#0066cc" stroke-width="6" class="stepper3-flow"/>
+        <text x="360" y="148" font-size="13.5" font-weight="600" fill="#0066cc">reads the descriptor</text>
+        <path d="M628,258 L774,258" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper3-arrgray)"/>
+        <text x="700" y="249" font-size="13.5" fill="#6e6e73" text-anchor="middle">data</text>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper3-arrgray)"/>
+        <text x="226" y="36" font-size="13.5" fill="#6e6e73">interrupt: finished</text>
+        <rect x="44" y="212" width="160" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="56" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="79.4" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="102.8" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="126.2" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="149.6" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="173" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <text x="124" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">driver ring</text>
+        <rect x="220" y="212" width="164" height="70" rx="10" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <text x="236" y="238" font-size="14" font-weight="600" fill="#1d1d1f">descriptor</text>
+        <text x="236" y="260" font-size="13.5" fill="#6e6e73">address, length</text>
+        <rect x="400" y="212" width="226" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="413" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="438.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="463.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="489.2" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="514.6" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="540" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="565.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="590.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <text x="513" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">data buffer, 4 KB</text>
+        <rect x="776" y="147" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="170" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_CTRL</text>
+        <text x="1004" y="170" font-size="13" fill="#6e6e73" text-anchor="end">start</text>
+        <rect x="776" y="191" width="240" height="36" rx="9" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <text x="790" y="214" font-size="13.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_DESC</text>
+        <text x="1004" y="214" font-size="13" fill="#6e6e73" text-anchor="end">where to look</text>
+        <rect x="776" y="240" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="263" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">FIFO</text>
+        <text x="1004" y="263" font-size="13" fill="#6e6e73" text-anchor="end">bytes in flight</text>
+      </svg>
+    </div>
+    <p class="ap-stepper__note"><strong>The engine reads the descriptor.</strong> It follows the address in DMA_DESC and now knows which bytes to move, without asking anybody.</p>
+  </div>
+  <div class="ap-stepper__panel" data-step="4" data-focus="0.72" hidden>
+    <div class="ap-stepper__pan" tabindex="0" role="region" aria-label="Diagram, step 4; scrolls sideways on narrow screens">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 326" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Step 4 of 5, move, on one unchanging picture of a memory transfer: the data buffer and the straight line from it into the engine are blue; everything else is grey.">
+        <defs>
+          <filter id="stepper4-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+          <marker id="stepper4-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+          <marker id="stepper4-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+        </defs>
+        <style>.stepper4-flow{stroke-dasharray:.01 32;stroke-linecap:round;opacity:0}@media (prefers-reduced-motion:no-preference){.stepper4-flow{opacity:1;animation:stepper4-flow 1.4s linear infinite}@keyframes stepper4-flow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}}</style>
+        <rect width="1060" height="326" fill="#ffffff"/>
+        <rect x="24" y="172" width="620" height="130" rx="18" fill="#f5f5f7"/>
+        <text x="44" y="198" font-size="14" font-weight="600" fill="#1d1d1f">Memory</text>
+        <rect x="24" y="20" width="180" height="92" rx="14" fill="#ffffff" filter="url(#stepper4-soft)" data-box="1"/>
+        <g transform="translate(42,54)" fill="none" stroke="#6e6e73" color="#6e6e73" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+        <text x="78" y="71" font-size="16" font-weight="600" fill="#1d1d1f">Processor</text>
+        <rect x="756" y="104" width="280" height="198" rx="14" fill="#ffffff" filter="url(#stepper4-soft)" data-box="1"/>
+        <text x="778" y="134" font-size="16" font-weight="600" fill="#1d1d1f">DMA engine</text>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper4-arrgray)"/>
+        <text x="124" y="134" font-size="13.5" fill="#6e6e73">fills it in</text>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper4-arrgray)"/>
+        <text x="226" y="76" font-size="13.5" fill="#6e6e73">sets the start bit</text>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper4-arrgray)"/>
+        <text x="360" y="148" font-size="13.5" fill="#6e6e73">reads the descriptor</text>
+        <path d="M628,258 L774,258" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#stepper4-arrblue)"/>
+        <path d="M628,258 L774,258" fill="none" stroke="#0066cc" stroke-width="6" class="stepper4-flow"/>
+        <text x="700" y="249" font-size="13.5" font-weight="600" fill="#0066cc" text-anchor="middle">data</text>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper4-arrgray)"/>
+        <text x="226" y="36" font-size="13.5" fill="#6e6e73">interrupt: finished</text>
+        <rect x="44" y="212" width="160" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="56" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="79.4" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="102.8" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="126.2" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="149.6" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="173" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <text x="124" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">driver ring</text>
+        <rect x="220" y="212" width="164" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <text x="236" y="238" font-size="14" font-weight="600" fill="#1d1d1f">descriptor</text>
+        <text x="236" y="260" font-size="13.5" fill="#6e6e73">address, length</text>
+        <rect x="400" y="212" width="226" height="70" rx="10" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <rect x="413" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="438.4" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="463.8" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="489.2" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="514.6" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="540" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="565.4" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <rect x="590.8" y="226" width="21" height="19" rx="4" fill="#0066cc"/>
+        <text x="513" y="270" font-size="13.5" fill="#1d1d1f" text-anchor="middle">data buffer, 4 KB</text>
+        <rect x="776" y="147" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="170" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_CTRL</text>
+        <text x="1004" y="170" font-size="13" fill="#6e6e73" text-anchor="end">start</text>
+        <rect x="776" y="191" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="214" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_DESC</text>
+        <text x="1004" y="214" font-size="13" fill="#6e6e73" text-anchor="end">where to look</text>
+        <rect x="776" y="240" width="240" height="36" rx="9" fill="#eaf3fe" stroke="#0066cc" stroke-width="1.8"/>
+        <text x="790" y="263" font-size="13.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">FIFO</text>
+        <text x="1004" y="263" font-size="13" fill="#6e6e73" text-anchor="end">bytes in flight</text>
+      </svg>
+    </div>
+    <p class="ap-stepper__note"><strong>The engine moves the bytes.</strong> The only step in which data travels, and the only one the processor has no part in.</p>
+  </div>
+  <div class="ap-stepper__panel" data-step="5" data-focus="0.1" hidden>
+    <div class="ap-stepper__pan" tabindex="0" role="region" aria-label="Diagram, step 5; scrolls sideways on narrow screens">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 326" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Step 5 of 5, interrupt, on one unchanging picture of a memory transfer: the line from the engine back to the processor is blue, and so is the processor; everything else is grey.">
+        <defs>
+          <filter id="stepper5-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+          <marker id="stepper5-arrgray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/></marker>
+          <marker id="stepper5-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/></marker>
+        </defs>
+        <style>.stepper5-flow{stroke-dasharray:.01 32;stroke-linecap:round;opacity:0}@media (prefers-reduced-motion:no-preference){.stepper5-flow{opacity:1;animation:stepper5-flow 1.4s linear infinite}@keyframes stepper5-flow{from{stroke-dashoffset:32}to{stroke-dashoffset:0}}}</style>
+        <rect width="1060" height="326" fill="#ffffff"/>
+        <rect x="24" y="172" width="620" height="130" rx="18" fill="#f5f5f7"/>
+        <text x="44" y="198" font-size="14" font-weight="600" fill="#1d1d1f">Memory</text>
+        <rect x="24" y="20" width="180" height="92" rx="14" fill="#ffffff" stroke="#0066cc" stroke-width="1.5" filter="url(#stepper5-soft)" data-box="1"/>
+        <g transform="translate(42,54)" fill="none" stroke="#0066cc" color="#0066cc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/></g>
+        <text x="78" y="71" font-size="16" font-weight="600" fill="#1d1d1f">Processor</text>
+        <rect x="756" y="104" width="280" height="198" rx="14" fill="#ffffff" filter="url(#stepper5-soft)" data-box="1"/>
+        <text x="778" y="134" font-size="16" font-weight="600" fill="#1d1d1f">DMA engine</text>
+        <path d="M114,112 L114,132 Q114,142 124,142 L252,142 Q262,142 262,152 L262,210" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper5-arrgray)"/>
+        <text x="124" y="134" font-size="13.5" fill="#6e6e73">fills it in</text>
+        <path d="M204,84 L706,84 Q716,84 716,94 L716,155 Q716,165 726,165 L774,165" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper5-arrgray)"/>
+        <text x="226" y="76" font-size="13.5" fill="#6e6e73">sets the start bit</text>
+        <path d="M340,210 L340,166 Q340,156 350,156 L666,156 Q676,156 676,166 L676,199 Q676,209 686,209 L774,209" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper5-arrgray)"/>
+        <text x="360" y="148" font-size="13.5" fill="#6e6e73">reads the descriptor</text>
+        <path d="M628,258 L774,258" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#stepper5-arrgray)"/>
+        <text x="700" y="249" font-size="13.5" fill="#6e6e73" text-anchor="middle">data</text>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#stepper5-arrblue)"/>
+        <path d="M896,104 L896,54 Q896,44 886,44 L208,44" fill="none" stroke="#0066cc" stroke-width="6" class="stepper5-flow"/>
+        <text x="226" y="36" font-size="13.5" font-weight="600" fill="#0066cc">interrupt: finished</text>
+        <rect x="44" y="212" width="160" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="56" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="79.4" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="102.8" y="226" width="19" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="126.2" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="149.6" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <rect x="173" y="226" width="19" height="19" rx="4" fill="#e8e8ed"/>
+        <text x="124" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">driver ring</text>
+        <rect x="220" y="212" width="164" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <text x="236" y="238" font-size="14" font-weight="600" fill="#1d1d1f">descriptor</text>
+        <text x="236" y="260" font-size="13.5" fill="#6e6e73">address, length</text>
+        <rect x="400" y="212" width="226" height="70" rx="10" fill="#ffffff" stroke="#d2d2d7" stroke-width="1.2"/>
+        <rect x="413" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="438.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="463.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="489.2" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="514.6" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="540" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="565.4" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <rect x="590.8" y="226" width="21" height="19" rx="4" fill="#d2d2d7"/>
+        <text x="513" y="270" font-size="13.5" fill="#6e6e73" text-anchor="middle">data buffer, 4 KB</text>
+        <rect x="776" y="147" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="170" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_CTRL</text>
+        <text x="1004" y="170" font-size="13" fill="#6e6e73" text-anchor="end">start</text>
+        <rect x="776" y="191" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="214" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">DMA_DESC</text>
+        <text x="1004" y="214" font-size="13" fill="#6e6e73" text-anchor="end">where to look</text>
+        <rect x="776" y="240" width="240" height="36" rx="9" fill="#f5f5f7"/>
+        <text x="790" y="263" font-size="13.5" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">FIFO</text>
+        <text x="1004" y="263" font-size="13" fill="#6e6e73" text-anchor="end">bytes in flight</text>
+      </svg>
+    </div>
+    <p class="ap-stepper__note"><strong>The engine raises an interrupt.</strong> The transfer is already over. This step is only how the processor finds out.</p>
+  </div>
+  <figcaption class="ap-stepper__cap">One picture, five steps. Nothing moves between them except the blue.</figcaption>
+  <script>
+  (function () {
+    document.querySelectorAll('figure.ap-stepper').forEach(function (fig) {
+      if (fig.dataset.ready) return;
+      fig.dataset.ready = '1';
+      var bar = fig.querySelector('.ap-stepper__bar'), btns = [].slice.call(bar.querySelectorAll('[data-step-to]')), panels = fig.querySelectorAll('[data-step]');
+      function show(i, focus) {
+        var btn = btns[i];
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-step') !== btn.getAttribute('data-step-to');
+          // on a narrow screen, bring the blue part of this step into view
+          if (!p.hidden) { var pan = p.querySelector('.ap-stepper__pan'); pan.scrollLeft = pan.scrollWidth * p.getAttribute('data-focus') - pan.clientWidth / 2; }
+        });
+        btns.forEach(function (b) { if (b === btn) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        bar.scrollLeft = btn.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2;
+        if (focus) btn.focus({ preventScroll: true });
+      }
+      bar.addEventListener('click', function (e) { var b = e.target.closest('[data-step-to]'); if (b) show(btns.indexOf(b)); });
+      bar.addEventListener('keydown', function (e) {
+        var i = btns.indexOf(document.activeElement), n = btns.length;
+        var to = e.key === 'ArrowRight' ? Math.min(i + 1, n - 1) : e.key === 'ArrowLeft' ? Math.max(i - 1, 0) : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+        if (i < 0 || to < 0) return;
+        e.preventDefault(); show(to, true);
+      });
+    });
+  })();
+  </script>
+</figure>
