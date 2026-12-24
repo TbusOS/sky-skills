@@ -660,7 +660,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
   <div class="wrap">
     <span class="kicker rv"><span class="lang-en">Diagram library</span><span class="lang-zh">图例库</span></span>
     <h2 class="rv"><span class="lang-en">155 figures you copy instead of draw.</span><span class="lang-zh">155 张现成的图,抄过去就能用。</span></h2>
-    <p class="lede rv"><span class="lang-en">Counted with <code>ls skills/*/templates/diagrams/*.svg</code>: 78 anthropic, 33 apple, 25 glass, 8 ember, 8 sage, 3 primer — call chains, register bitfields, timing waveforms, address maps, state machines. Every tile below is one of those files. Hover to pause.</span><span class="lang-zh">用 <code>ls skills/*/templates/diagrams/*.svg</code> 数的:anthropic 78、apple 33、glass 25、ember 8、sage 8、primer 3 —— 调用链、寄存器位域、时序波形、地址映射、状态机。下面每一格都是其中一个文件。鼠标移上去会停。</span></p>
+    <p class="lede rv"><span class="lang-en">Counted with <code>ls skills/*/templates/diagrams/*.svg</code>: 78 anthropic, 158 apple, 25 glass, 8 ember, 8 sage, 3 primer — call chains, register bitfields, tolerance stacks, power trees, cost waterfalls. Every tile below is one of those files. Hover to pause.</span><span class="lang-zh">用 <code>ls skills/*/templates/diagrams/*.svg</code> 数的:anthropic 78、apple 158、glass 25、ember 8、sage 8、primer 3 —— 调用链、寄存器位域、公差链、电源树、成本瀑布。下面每一格都是其中一个文件。鼠标移上去会停。</span></p>
   </div>
   <div class="marquee rv" id="marquee">
     <div class="mrow" style="--t:110s"><div class="mtrack" data-row="0"></div></div>
@@ -669,7 +669,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
   <div class="wrap">
     <div class="gals rv">
       <a href="demos/anthropic-design/diagrams.html"><span class="lang-en">anthropic gallery · 87 figures</span><span class="lang-zh">anthropic 图集 · 87 张</span></a>
-      <a href="demos/apple-design/diagrams.html"><span class="lang-en">apple gallery · 32 figures</span><span class="lang-zh">apple 图集 · 32 张</span></a>
+      <a href="demos/apple-design/diagrams.html"><span class="lang-en">apple gallery · 159 figures</span><span class="lang-zh">apple 图集 · 159 张</span></a>
       <a href="demos/glass-design/diagrams.html"><span class="lang-en">glass gallery · 25 figures</span><span class="lang-zh">glass 图集 · 25 张</span></a>
       <a href="demos/ember-design/diagrams.html"><span class="lang-en">ember gallery · 8 figures</span><span class="lang-zh">ember 图集 · 8 张</span></a>
       <a href="demos/sage-design/diagrams.html"><span class="lang-en">sage gallery · 8 figures</span><span class="lang-zh">sage 图集 · 8 张</span></a>
@@ -1283,7 +1283,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
   // ── diagram marquee: real template files from the repo ──
   safe(function marquee() {
     var R0 = [['anthropic', 'call-site-locator'], ['anthropic', 'register-bitfield'], ['anthropic', 'hw-timing-waveform'], ['anthropic', 'soc-block'], ['anthropic', 'state-machine'], ['anthropic', 'address-spaces'], ['anthropic', 'sched-timeline'], ['anthropic', 'protocol-stack'], ['anthropic', 'exploded-view'], ['anthropic', 'flame-graph'], ['anthropic', 'power-sequence'], ['anthropic', 'coverage-dots']];
-    var R1 = [['apple', 'architecture'], ['glass', 'bitfield'], ['ember', 'flow'], ['sage', 'sched-timeline'], ['apple', 'address-map'], ['glass', 'build-pipeline'], ['anthropic', 'verdict-tree'], ['apple', 'algorithm-ringbuffer'], ['glass', 'architecture'], ['anthropic', 'magnitude-ruler'], ['anthropic', 'path-gates'], ['anthropic', 'die-floorplan']];
+    var R1 = [['apple', 'exploded-view'], ['glass', 'bitfield'], ['apple', 'hinge-torque'], ['sage', 'sched-timeline'], ['apple', 'bom-waterfall'], ['glass', 'build-pipeline'], ['apple', 'eye-diagram'], ['ember', 'flow'], ['apple', 'agent-loop'], ['glass', 'architecture'], ['anthropic', 'magnitude-ruler'], ['anthropic', 'path-gates'], ['anthropic', 'die-floorplan']];
     [R0, R1].forEach(function (R, ri) {
       var tr = document.querySelector('.mtrack[data-row="' + ri + '"]');
       var html = R.map(function (r) {

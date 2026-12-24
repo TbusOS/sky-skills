@@ -1,7 +1,7 @@
 ---
 name: apple-design
-description: "apple.com 风格的讲解页 / 产品页 / 技术介绍页 HTML。定死的是它的配色和克制:白 #FFFFFF 与浅灰 #F5F5F7 交替、正文 #1D1D1F、次要字 #6E6E73、蓝 #0066CC 是全页唯一的强调色,层级靠灰阶和留白;版式、字体、动画由模型按内容自由发挥(推荐系统无衬线,Apple 设备上就是 SF Pro)。配图例库(templates/diagrams/ 33 张现成 SVG + diagram-craft.md + 图集页)和「让人看懂」三种做法的范例 demos/apple-design/explainer.html(首屏动画演示机制 · 证据模块 · 读者能点选的解释器)。检查只查客观缺陷:design-review/scripts/check_objective.mjs。TRIGGER: 'apple 风格' / 'apple style' / '苹果官网风格' / 'like apple.com' / SF Pro / apple 极简 / 产品叙事 / 巨字号统计. DO NOT TRIGGER: iOS / macOS 原生 App UI、深色玻璃展示(glass-design)、anthropic 配色(anthropic-design)。"
-last-verified: 2026-10-07
+description: "apple.com 风格的讲解页 / 产品页 / 技术介绍页 HTML。定死的是它的配色和克制:白 #FFFFFF 与浅灰 #F5F5F7 交替、正文 #1D1D1F、次要字 #6E6E73、蓝 #0066CC 是全页唯一的强调色,层级靠灰阶和留白;版式、字体、动画由模型按内容自由发挥(推荐系统无衬线,Apple 设备上就是 SF Pro)。配图例库(templates/diagrams/ 158 张现成 SVG:产品和经营 · 数据和界面 · 结构和工业设计 · 硬件电路 · 软件和 AI agent · 内核和显示 · 看内部 · 判断,多数带源码,改数据就能重画)和「让人看懂」三种做法的范例 demos/apple-design/explainer.html(首屏动画演示机制 · 证据模块 · 读者能点选的解释器)。检查只查客观缺陷:design-review/scripts/check_objective.mjs。TRIGGER: 'apple 风格' / 'apple style' / '苹果官网风格' / 'like apple.com' / SF Pro / apple 极简 / 产品叙事 / 巨字号统计 / 白底工程图 / 方案对比图 / 拆报价 / 成本瀑布 / 三视图 / 公差链 / 电源树 / 眼图 / agent 循环图. DO NOT TRIGGER: iOS / macOS 原生 App UI、深色玻璃展示(glass-design)、anthropic 配色(anthropic-design)。"
+last-verified: 2026-12-25
 ---
 
 # Apple 风格的讲解页
@@ -54,9 +54,17 @@ last-verified: 2026-10-07
 | 系统结构 / 分层 / 依赖 | 架构图 | 时间演进 / 版本 / 里程碑 | 时间线 |
 | 产品 / UI 描述 | 设备线稿 mock（diagram-craft §8 + `templates/diagrams/device-mock.svg`） | 连续纯文字 > 2 屏 | ≥ 1 个视觉元素 |
 | 函数控制流 / 寄存器位域 | 函数流程图 / 位域图 | SoC 结构 / 信号时序 / 编译链 / 调度 | 对应内核图型（diagram-craft §12） |
+| 选方案 / 拆报价 / 定价 / 要人拍板 | `option-compare` `quote-teardown` `bom-waterfall` `price-ladder` `decision-brief` | 周报 / 计划 / 调研 | `week-board` `okr-cascade` `phase-gates` `evidence-ladder` `market-map` |
+| 结构、模具、可靠性 | `three-view` `tolerance-stack` `snap-fit` `parting-line` `hinge-torque` `drop-test` | 电源、信号、散热、布局 | `power-tree` `buck-converter` `eye-diagram` `thermal-ladder` `pcb-stackup` `emi-scan` |
+| 服务慢、出错、上线 | `trace-waterfall` `race-interleave` `latency-percentiles` `canary-rollout` | AI agent、本地模型 | `agent-loop` `context-budget` `sandbox-pool` `model-memory-fit` `token-speed` |
+| 切开 / 拆散 / 放大看 | `cross-section` `exploded-view` `see-inside` `scale-ladder` | 界面和数据 | `ui-browser` `ui-dashboard` `performance-curve` `small-multiples` `stage-funnel` |
 | 排查一个具体故障 / 论证「改这里会影响那里」 | 调用链定位图（§17.5，每层挂 `file:line`、关键行贴原文；**不手画**，`gen_call_site_figure.py --style=apple` 从源文本生成） | 两条链共用了一个东西但彼此不调用 | 同上，并排画 · 蓝只给那道耦合 |
 
-- `templates/diagrams/`:33 张现成 SVG(含 `device-mock.svg` 设备线稿底版),图集 `demos/apple-design/diagrams.html`(每张带 Copy SVG)。
+- `templates/diagrams/`:158 张现成 SVG,外加可点的 `stepper.html`。图集 `demos/apple-design/diagrams.html` 分八组,能搜,每张带 Copy SVG。
+- 图例是参考,不是菜单:内容不像任何一张时就自己画,只守配色和「蓝只给一处」。
+- **改内容不用改坐标**:2026-12-25 起加的图在 `figures/*.mjs` 里有源码。复制那一段 `draw`,改字、改数,
+  `node scripts/build_figures.mjs --out <目录> <图名>` 画出来;`--list` 看有哪些。工具包 `scripts/figkit.mjs`(按字宽定大小、尺寸线、坐标轴、表格、图标)可用可不用。
+- 画完跑 `node scripts/check_figures.mjs <图.svg>`:压字、出界、撑出卡片、线穿过字、配色之外的颜色。手写的 SVG 也能查。
 - `references/diagram-craft.md`:画图手法(灰阶为本、蓝色一处、柔影白卡、先定尺寸再画)。
 - 调用链定位图不手画:`python3 ~/.claude/skills/design-review/scripts/gen_call_site_figure.py <源文本> --style=apple`。
 - 手机上的宽图包进 `<div class="apple-scroll" style="--pan-w:NNNpx">` 左右拖,`--pan-w` 是最小字刚好 9px 时图的宽度;不需要读字的图片类标 `data-allow-shrink`。
@@ -71,8 +79,8 @@ node ~/.claude/skills/design-review/scripts/check_objective.mjs page.html [...]
 O6 图里的字对比度(暂时只提醒)。
 版式、字体、组件写法一概不查。每项怎么判、为什么这么判,见 `anthropic-design/SKILL.md` 第 4 节。
 
-O2 用的 axe 不查 SVG 里文字的对比度,O6 补的就是这一块。图例模板里的 `#86868b` 灰字在白底上只有 3.62,
-新画的图别照抄,用 `--apple-text-secondary` 的值 `#6e6e73`(白底 5.07、`#f5f5f7` 底 4.66)。
+O2 用的 axe 不查 SVG 里文字的对比度,O6 补的就是这一块。图里的次要字用 `#6e6e73`(白底 5.07、`#f5f5f7` 底 4.66);
+早先的图例用过 `#86868b`(白底只有 3.62)和 `#0071e3`,2026-12-25 已经统一换掉。
 
 ## 5. 可选:想要风格上的第二意见时
 
