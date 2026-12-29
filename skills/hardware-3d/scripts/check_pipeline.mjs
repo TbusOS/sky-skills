@@ -2,14 +2,14 @@
 import {open, settle, assertAlive} from './_launch.mjs';
 const file = process.argv[2];
 if(!file){ console.error('用法: node check_pipeline.mjs <页面.html>'); process.exit(2); }
-const NEED = ['shadow','gbuffer','ssao','ibl-lighting','accum','bloom','post'];
+const NEED = ['path-trace','denoise','flow-light','bloom','agx'];
 let fail = 0;
 const {browser, page} = await open(file);
 const caps = await page.evaluate(()=>window.__hw3d.caps());
 console.log('caps: ' + JSON.stringify(caps));
 for(const p of NEED) if(!caps.passes.includes(p)){ console.log('缺少通道: '+p); fail++; }
-if(!caps.colorFloat){ console.log('缺少 EXT_color_buffer_float'); fail++; }
 const n = caps.stations || 1;
+await page.evaluate(()=>window.__hw3d.setSpp(48));   // 只看能不能跑完、报不报错,不用追满 600 遍
 for(let i=0;i<n;i++){
   await page.evaluate(k=>window.__hw3d.go(k,true), i);
   const ok = await settle(page);

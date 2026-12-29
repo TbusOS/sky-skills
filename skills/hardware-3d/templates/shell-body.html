@@ -1,56 +1,47 @@
-<!-- hw3d 页面外壳 DOM。配 assets/hw3d-ui.css + hw3d-ui.js 使用。
-     标题/副标题按题目改;其余结构别动 —— JS 靠这些 id 挂载。
-     公开站点的页面必须双语:文字用 <span class="lang-en">/<span class="lang-zh"> 成对写,
-     <html> 上带 lang="en" data-lang="en",切换靠 #langBtn。 -->
 <canvas id="gl"></canvas>
-<svg id="leaders"></svg>
+<svg id="leaders" aria-hidden="true"></svg>
 <div id="labels"></div>
+<div id="loading"><span class="lang-en">Setting up the lights…</span><span class="lang-zh">正在布光…</span></div>
 
-<header class="title">
-  <h1><span class="lang-en">GPU: from silicon to screen</span><span class="lang-zh">GPU：从硅片到屏幕</span></h1>
-  <p><span class="lang-en">How one frame is computed inside a graphics card, and how it is lit up · photoreal 3D</span><span class="lang-zh">一块显卡里，一帧画面是怎么被算出来、又怎么被点亮的 · 写实 3D 讲解</span></p>
-</header>
+<nav class="acts" id="acts"></nav>
 
-<nav class="acts panel" id="acts"></nav>
-<nav class="stations panel" id="stations"></nav>
-
-<aside class="caption panel" id="caption">
-  <button class="cap-x" id="cHide" title="Collapse (H) · 收起说明卡（H）" aria-expanded="true"><span class="lang-en">Hide ⌄</span><span class="lang-zh">收起 ⌄</span></button>
-  <div class="k" id="cK"><span class="lang-en">Act one</span><span class="lang-zh">第一幕</span> · 01 / 14</div>
-  <h2 id="cT">—</h2>
-  <div class="body" id="cB"></div>
+<section class="caption" id="caption">
+  <button class="cap-x" id="cHide" aria-expanded="true"></button>
+  <div class="k" id="cK"></div>
+  <h2 id="cT"></h2>
+  <div class="body" id="cB" tabindex="0"></div>
   <div class="clk" id="clk">
-    <button id="cPlay" title="Pause / resume · 暂停 / 继续">⏸</button>
-    <button id="cStep" title="Step one tick · 单步:走一拍">⏭ <span class="lang-en">one tick</span><span class="lang-zh">一拍</span></button>
+    <button id="cPlay" title="Pause / resume · 暂停 / 继续"><span class="lang-en">Pause</span><span class="lang-zh">暂停</span></button>
+    <button id="cStep" title="Step one tick · 走一拍"><span class="lang-en">Step</span><span class="lang-zh">走一拍</span></button>
     <label><span class="lang-en">Speed</span><span class="lang-zh">速度</span> <input id="cSpd" type="range" min="25" max="300" value="100"></label>
-    <span id="cTick" class="mono"><span class="lang-en">tick </span><span class="lang-zh">拍 </span><span id="cTickN">0</span></span>
   </div>
   <div class="nav">
-    <button id="bPrev">← <span class="lang-en">Back</span><span class="lang-zh">上一站</span></button>
-    <button id="bNext" class="pri"><span class="lang-en">Next</span><span class="lang-zh">下一站</span> →</button>
+    <button id="bPrev"><span class="lang-en">Back</span><span class="lang-zh">上一站</span></button>
+    <button id="bNext" class="pri"></button>
+    <div class="stations" id="stations"></div>
   </div>
-</aside>
+</section>
 
-<aside class="hud panel mini" id="hud">
-  <button class="hud-x" id="hHide" title="Expand (R) · 展开渲染状态（R）" aria-expanded="false"><span class="lang-en">Show ⌃</span><span class="lang-zh">展开 ⌃</span></button>
-  <b><span class="lang-en">Render state</span><span class="lang-zh">渲染状态</span></b>
-  <div class="row"><span><span class="lang-en">Samples</span><span class="lang-zh">累积采样</span></span><span id="hSpp" class="mono">0 / 0</span></div>
-  <div class="row"><span><span class="lang-en">Frame time</span><span class="lang-zh">帧时间</span></span><span id="hMs" class="mono">—</span></div>
-  <div class="row"><span><span class="lang-en">Triangles</span><span class="lang-zh">三角形</span></span><span id="hTri" class="mono">—</span></div>
-  <div class="row"><span><span class="lang-en">Aperture (DOF)</span><span class="lang-zh">光圈(景深)</span></span><span id="hFst" class="mono">—</span></div>
-  <input id="hAp" type="range" min="0" max="100" value="50" title="0 = everything sharp, 50 = as shot, 100 = twice · 0 = 全清晰,50 = 镜头默认,100 = 两倍">
-  <label class="row"><span><span class="lang-en">Focal plane along the board (tilt-shift)</span><span class="lang-zh">焦平面贴板面(移轴)</span></span><input id="hTs" type="checkbox"></label>
+<section class="hud mini" id="hud">
+  <button class="hud-x" id="hHide" aria-expanded="false"></button>
+  <b><span class="lang-en">Exposure</span><span class="lang-zh">曝光进度</span></b>
+  <div class="row"><span><span class="lang-en">Samples per pixel</span><span class="lang-zh">每像素光线</span></span><span id="hSpp" class="mono">0</span></div>
+  <div class="row"><span><span class="lang-en">Frame time</span><span class="lang-zh">每帧用时</span></span><span id="hMs" class="mono">—</span></div>
+  <div class="row"><span><span class="lang-en">Shapes in the scene</span><span class="lang-zh">场景里的零件形状</span></span><span id="hTri" class="mono">—</span></div>
+  <div class="row"><span><span class="lang-en">Aperture</span><span class="lang-zh">光圈</span></span><span id="hFst" class="mono">—</span></div>
+  <input id="hAp" type="range" min="0" max="100" value="50" aria-label="Aperture · 光圈">
+  <label class="row"><span><span class="lang-en">Focus along the board (tilt-shift)</span><span class="lang-zh">焦平面贴着板面(移轴)</span></span><input id="hTs" type="checkbox"></label>
   <div class="bar"><i id="hBar"></i></div>
-</aside>
+</section>
 
-<div class="tip"><span class="lang-en"><kbd>←</kbd> <kbd>→</kbd> station &nbsp; <kbd>drag</kbd> orbit &nbsp; <kbd>wheel</kbd> zoom &nbsp; <kbd>H</kbd>/<kbd>R</kbd> hide panels<br>Let go and the image keeps accumulating — the longer you wait, the cleaner it gets</span><span class="lang-zh"><kbd>←</kbd> <kbd>→</kbd> 切站 &nbsp; <kbd>拖动</kbd> 转视角 &nbsp; <kbd>滚轮</kbd> 推拉 &nbsp; <kbd>H</kbd>/<kbd>R</kbd> 收起面板<br>松手后画面会持续累积采样，越等越干净</span></div>
+<div class="tip" id="tip"><span class="lang-en"><kbd>drag</kbd> look around &nbsp; <kbd>wheel</kbd> closer &nbsp; <kbd>←</kbd> <kbd>→</kbd> stations &nbsp; <kbd>H</kbd> hide text</span><span class="lang-zh"><kbd>拖动</kbd> 转视角 &nbsp; <kbd>滚轮</kbd> 推近 &nbsp; <kbd>←</kbd> <kbd>→</kbd> 切站 &nbsp; <kbd>H</kbd> 收起文字</span></div>
 
 <button class="lang-toggle" id="langBtn" type="button">中文</button>
-<button class="gloss-btn" id="gBtn" title="Glossary · 术语表">❓</button>
+<button class="gloss-btn" id="gBtn" type="button"><span class="lang-en">Glossary</span><span class="lang-zh">术语表</span></button>
 <aside class="gloss" id="gPanel">
-  <button class="x" id="gClose">×</button>
+  <button class="x" id="gClose" aria-label="Close · 关闭">×</button>
   <h3><span class="lang-en">Glossary</span><span class="lang-zh">术语表</span></h3>
-  <div class="sub"><span class="lang-en">Abbreviation · full name · one sentence</span><span class="lang-zh">英文缩写 · 中文名 · 一句话解释</span></div>
+  <div class="sub"><span class="lang-en">Short name, full name, one sentence</span><span class="lang-zh">缩写、全名、一句话</span></div>
   <dl id="gList"></dl>
 </aside>
 <div id="err"></div>

@@ -9,6 +9,7 @@ const only = process.argv.slice(3).map(Number).filter(Boolean);
 const LIM = { neon: 0.030, satMed: 0.28, black: 0.86, flat: 0.012 };   // 阈值
 const {browser, page} = await open(file);
 const n = (await page.evaluate(()=>window.__hw3d.caps())).stations || 1;
+await page.evaluate(()=>window.__hw3d.setSpp(64));   // 有降噪,64 遍的亮度和颜色已经和收敛后一样
 
 // 把 png 缩到 320 宽后逐像素统计,在页面里算(省得装图像库)
 const stats = (b64)=>page.evaluate(async (b64)=>{

@@ -370,12 +370,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 .art-relief i { border-radius: 10px; box-shadow: 5px 5px 10px #c9b58f, -5px -5px 10px #fffaf0; background: #efe3cd; }
 .art-relief i:nth-child(2), .art-relief i:nth-child(7) { box-shadow: inset 4px 4px 8px #c9b58f, inset -4px -4px 8px #fffaf0; }
 .art-relief i:nth-child(4) { background: linear-gradient(145deg, #f9922f, #dd731a); }
-.art-3d { background: radial-gradient(60% 70% at 50% 30%, #2b3a52, #0e1420); display: grid; place-items: center; perspective: 400px; }
-.art-3d .die { width: 92px; height: 92px; transform: rotateX(56deg) rotateZ(45deg); background: linear-gradient(135deg, #3a4e6c, #1d2a3d); border: 1px solid #5aa0eb; box-shadow: 0 0 30px rgba(90,160,235,.35); position: relative; }
-.art-3d .die::before { content: ""; position: absolute; inset: 24px; border: 1px solid #5aa0eb; background: rgba(90,160,235,.15); }
-.art-3d .bit { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: #ffd27a; box-shadow: 0 0 12px #ffd27a; left: 6px; top: 40px; }
-.js .in .art-3d .bit { animation: bus 2.6s linear infinite; }
-@keyframes bus { 0% { left: 6px; top: 40px; } 50% { left: 76px; top: 40px; } 100% { left: 76px; top: 76px; } }
+.art-3d { background: #15171b url(demos/hardware-3d/cover.jpg) center / cover no-repeat; }
 
 /* ── install ── */
 .i-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(22px, 3vw, 44px); margin-top: 34px; align-items: start; }
@@ -715,9 +710,9 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
           <div class="ll"><a href="demos/relief-design/index.html"><span class="lang-en">See demo</span><span class="lang-zh">看 demo</span></a><a href="skills/relief-design/references/canonical/diagram.html"><span class="lang-en">Diagram shapes</span><span class="lang-zh">框图形状</span></a></div></div>
       </article>
       <article class="lcard rv">
-        <div class="lart art-3d" aria-hidden="true"><div class="die"><span class="bit"></span></div></div>
+        <div class="lart art-3d" aria-hidden="true"></div>
         <div class="lbody"><time datetime="2026-09-06">2026-09-06</time><h3>hardware-3d</h3>
-          <p><span class="lang-en">Photoreal chip explainers in one HTML file, with data moving through the die tick by tick.</span><span class="lang-zh">一个 HTML 文件里的写实芯片讲解,数据按时钟一拍一拍在芯片里走。</span></p>
+          <p><span class="lang-en">Hardware explainers that look photographed, with data moving through the chip tick by tick.</span><span class="lang-zh">看着像照片的硬件讲解页,数据一拍一拍在芯片里走。</span></p>
           <div class="ll"><a href="demos/hardware-3d/index.html"><span class="lang-en">See demo</span><span class="lang-zh">看 demo</span></a></div></div>
       </article>
     </div>
