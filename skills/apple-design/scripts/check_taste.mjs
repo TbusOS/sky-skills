@@ -3,6 +3,7 @@
 //
 //   node check_taste.mjs              # apple
 //   node check_taste.mjs anthropic
+//   node check_taste.mjs relief
 //
 // 每条量一个客观的数(平均饱和度、最小字号、平均线粗、圆角总和、影子浓度),要求 小 < 默认 < 大。
 // 另有三条反向的:强调色不许跟着变;给一个不认识的量,图必须一点不变;默认值画出来必须和图例库逐字节相同。
@@ -15,9 +16,9 @@ import { fileURLToPath } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url)), THEME = process.argv[2] || 'apple', K = createRequire(import.meta.url)('../assets/taste-profile.js').KNOBS;
 const kit = await import('./figkit.mjs'); kit.useTheme(THEME); const accent = kit.C.blue;
 const { loadFigures, render } = await import('./build_figures.mjs'), all = await loadFigures();
-const hand = THEME === 'apple' ? [] : JSON.parse(readFileSync(join(HERE, '..', '..', `${THEME}-design`, 'scripts', 'hand-drawn.json'), 'utf8'));
+const hand = THEME === 'anthropic' ? JSON.parse(readFileSync(join(HERE, '..', '..', 'anthropic-design', 'scripts', 'hand-drawn.json'), 'utf8')) : [];
 // 源码在加载时就把少数颜色取走了(等距件的灰阶),所以只挑画的时候才取色的几张
-const pick = ['bom-waterfall', 'okr-cascade', 'week-board', 'option-compare', 'persona-pain'].map(n => all.find(f => f.name === n)).filter(f => f && !hand.includes(f.name));
+const pick = (THEME === 'relief' ? ['agent-lanes', 'permission-map', 'line-map', 'attention-budget', 'ab-slots'] : ['bom-waterfall', 'okr-cascade', 'week-board', 'option-compare', 'persona-pain']).map(n => all.find(f => f.name === n)).filter(f => f && !hand.includes(f.name));
 const nums = (s, re) => [...s.matchAll(re)].map(m => +m[1]), avg = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const sat = c => { const v = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return Math.max(...v) - Math.min(...v); };
 const M = {

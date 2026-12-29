@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 648" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One display frame passing through three kernel modules: solid arrows are direct calls, two hanging cables with plugs are calls through a function table and are the accent, an in-tray is a work queue, a lightning bolt is an interrupt and a bell is a completion" data-extra-colors="#c4d4cb #d1c8d4 #e3d2b0">
+  <defs>
+    <filter id="callgraph-emdown" x="-5%" y="-10%" width="110%" height="120%"><feFlood flood-color="#8f7f63" flood-opacity="0.6"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="3.6"/><feOffset dx="3.2" dy="3.2"/><feComposite in2="SourceAlpha" operator="in" result="a"/><feFlood flood-color="#fffaf0" flood-opacity=".9"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="3.6"/><feOffset dx="-3.2" dy="-3.2"/><feComposite in2="SourceAlpha" operator="in" result="b"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>
+    <filter id="callgraph-emup" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="a"/><feOffset in="a" dx="-5" dy="-5" result="h"/><feFlood flood-color="#fffaf0" flood-opacity=".95"/><feComposite in2="h" operator="in" result="hh"/><feOffset in="a" dx="5" dy="5" result="l"/><feFlood flood-color="#8f7f63" flood-opacity="0.48"/><feComposite in2="l" operator="in" result="ll"/><feMerge><feMergeNode in="hh"/><feMergeNode in="ll"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <marker id="callgraph-arrink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#27231d"/></marker>
+    <filter id="callgraph-emthin" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="a"/><feOffset in="a" dx="-2" dy="-2" result="h"/><feFlood flood-color="#fffaf0" flood-opacity=".95"/><feComposite in2="h" operator="in" result="hh"/><feOffset in="a" dx="2" dy="2" result="l"/><feFlood flood-color="#8f7f63" flood-opacity="0.48"/><feComposite in2="l" operator="in" result="ll"/><feMerge><feMergeNode in="hh"/><feMergeNode in="ll"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1120" height="648" fill="#ebe5da"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#27231d">Search for the name and two calls lead nowhere: they are plugged in at run time</text>
+  <text x="24" y="64" font-size="14" fill="#5c5548">one frame on its way to the panel, through three kernel modules; qz_ is an example driver</text>
+  <rect x="24" y="306" width="284" height="210" rx="18" fill="#e6dfd2" filter="url(#callgraph-emdown)"/>
+  <text x="38" y="334" font-size="16" font-weight="600" fill="#27231d">Panel and backlight</text>
+  <text x="292" y="334" font-size="13" fill="#5c5548" text-anchor="end">two modules</text>
+  <rect x="412" y="88" width="296" height="536" rx="18" fill="#e6dfd2" filter="url(#callgraph-emdown)"/>
+  <text x="428" y="116" font-size="16" font-weight="600" fill="#27231d">DRM core</text>
+  <text x="692" y="116" font-size="13" fill="#5c5548" text-anchor="end">in the kernel tree</text>
+  <rect x="812" y="306" width="284" height="318" rx="18" fill="#e6dfd2" filter="url(#callgraph-emdown)"/>
+  <text x="828" y="334" font-size="16" font-weight="600" fill="#27231d">Display driver</text>
+  <text x="1082" y="334" font-size="13" fill="#5c5548" text-anchor="end">one module</text>
+  <rect x="424" y="134" width="272" height="52" rx="9" fill="#c4d4cb" filter="url(#callgraph-emup)"/>
+  <rect x="424" y="134" width="7" height="52" rx="3.5" fill="#8fb0a8"/>
+  <text x="444" y="156" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_mode_atomic_ioctl()</text>
+  <text x="444" y="175" font-size="13" fill="#335f58">an app asks for a new frame</text>
+  <rect x="424" y="212" width="272" height="52" rx="9" fill="#c4d4cb" filter="url(#callgraph-emup)"/>
+  <rect x="424" y="212" width="7" height="52" rx="3.5" fill="#8fb0a8"/>
+  <text x="444" y="234" font-size="12.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_atomic_nonblocking_commit()</text>
+  <text x="444" y="253" font-size="13" fill="#335f58">checks it, hands it over</text>
+  <rect x="424" y="342" width="272" height="158" rx="9" fill="#e3d2b0" filter="url(#callgraph-emup)"/>
+  <rect x="424" y="342" width="7" height="158" rx="3.5" fill="#d3b57d"/>
+  <text x="444" y="364" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">commit_tail()</text>
+  <text x="444" y="383" font-size="13" fill="#745219">runs a moment later</text>
+  <rect x="424" y="556" width="272" height="52" rx="9" fill="#d1c8d4" filter="url(#callgraph-emup)"/>
+  <rect x="424" y="556" width="7" height="52" rx="3.5" fill="#ab9dba"/>
+  <text x="444" y="578" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_crtc_handle_vblank()</text>
+  <text x="444" y="597" font-size="13" fill="#5b4a70">counts it, tells who is waiting</text>
+  <rect x="36" y="356" width="260" height="52" rx="9" fill="#e3d2b0" filter="url(#callgraph-emup)"/>
+  <rect x="36" y="356" width="7" height="52" rx="3.5" fill="#d3b57d"/>
+  <text x="56" y="378" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_panel_prepare()</text>
+  <text x="56" y="397" font-size="13" fill="#745219">power, reset, first commands</text>
+  <rect x="36" y="448" width="260" height="52" rx="9" fill="#e3d2b0" filter="url(#callgraph-emup)"/>
+  <rect x="36" y="448" width="7" height="52" rx="3.5" fill="#d3b57d"/>
+  <text x="56" y="470" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">backlight_enable()</text>
+  <text x="56" y="489" font-size="13" fill="#745219">turns the light on</text>
+  <rect x="824" y="356" width="260" height="52" rx="9" fill="#e3d2b0" filter="url(#callgraph-emup)"/>
+  <rect x="824" y="356" width="7" height="52" rx="3.5" fill="#d3b57d"/>
+  <text x="844" y="378" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_crtc_atomic_flush()</text>
+  <text x="844" y="397" font-size="13" fill="#745219">latches the new address</text>
+  <rect x="824" y="432" width="260" height="52" rx="9" fill="#e3d2b0" filter="url(#callgraph-emup)"/>
+  <rect x="824" y="432" width="7" height="52" rx="3.5" fill="#d3b57d"/>
+  <text x="844" y="454" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_dsi_send_frame()</text>
+  <text x="844" y="473" font-size="13" fill="#745219">starts the transfer</text>
+  <rect x="824" y="556" width="260" height="52" rx="9" fill="#d1c8d4" filter="url(#callgraph-emup)"/>
+  <rect x="824" y="556" width="7" height="52" rx="3.5" fill="#ab9dba"/>
+  <text x="844" y="578" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_dsi_irq()</text>
+  <text x="844" y="597" font-size="13" fill="#5b4a70">frame is out</text>
+  <path d="M560,186 L560,210" fill="none" stroke="#27231d" stroke-width="2.2" marker-end="url(#callgraph-arrink)"/>
+  <path d="M160,408 L160,446" fill="none" stroke="#27231d" stroke-width="2.2" marker-end="url(#callgraph-arrink)"/>
+  <path d="M960,408 L960,430" fill="none" stroke="#27231d" stroke-width="2.2" marker-end="url(#callgraph-arrink)"/>
+  <path d="M824,582 L698,582" fill="none" stroke="#27231d" stroke-width="2.2" marker-end="url(#callgraph-arrink)"/>
+  <path d="M560,264 V282" fill="none" stroke="#27231d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="529" y="286" width="56" height="14" rx="2" fill="#ebe5da" stroke="#745219" stroke-width="1.2"/>
+  <rect x="532" y="281" width="56" height="14" rx="2" fill="#ebe5da" stroke="#745219" stroke-width="1.2"/>
+  <rect x="535" y="276" width="56" height="14" rx="2" fill="#ebe5da" stroke="#745219" stroke-width="1.2"/>
+  <path d="M520,290 V308 q0,6 6,6 H594 q6,0 6,-6 V290" fill="none" stroke="#745219" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M560,315 L560,340" fill="none" stroke="#27231d" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#callgraph-arrink)"/>
+  <text x="607" y="302" font-size="12.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">queue_work()</text>
+  <path d="M398,412 C364,412 373,456 347,456 S332,382 296,382" fill="none" stroke="#cf784c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="296" cy="382" r="6" fill="#cf784c"/>
+  <rect x="424" y="397" width="16" height="30" rx="4" fill="#34302a" filter="url(#callgraph-emthin)"/>
+  <rect x="416" y="404" width="10" height="4" fill="#d2b36d"/>
+  <rect x="416" y="416" width="10" height="4" fill="#d2b36d"/>
+  <rect x="396" y="400" width="20" height="24" rx="5" fill="#cf784c" filter="url(#callgraph-emthin)"/>
+  <text x="448" y="417" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">.prepare</text>
+  <path d="M722,444 C756,444 747,488 773,488 S788,382 824,382" fill="none" stroke="#cf784c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="824" cy="382" r="6" fill="#cf784c"/>
+  <rect x="680" y="429" width="16" height="30" rx="4" fill="#34302a" filter="url(#callgraph-emthin)"/>
+  <rect x="694" y="436" width="10" height="4" fill="#d2b36d"/>
+  <rect x="694" y="448" width="10" height="4" fill="#d2b36d"/>
+  <rect x="704" y="432" width="20" height="24" rx="5" fill="#cf784c" filter="url(#callgraph-emthin)"/>
+  <text x="672" y="449" font-size="13.5" font-weight="600" fill="#27231d" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">.atomic_flush</text>
+  <path d="M968,490 l-20,33 h16 l-8,31 l26,-39 h-16 l11,-25 Z" fill="#d2b36d" stroke="#745219" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="990" y="526" font-size="13.5" font-weight="600" fill="#27231d">transfer done</text>
+  <path d="M464,556 L464,503" fill="none" stroke="#27231d" stroke-width="2.2" stroke-dasharray="1 5" marker-end="url(#callgraph-arrink)"/>
+  <path d="M486,535 q5,-3 5,-11 q0,-11 9,-11 q9,0 9,11 q0,8 5,11 Z M497,538 q3,5 6,0" fill="#d2b36d" stroke="#745219" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="524" y="533" font-size="13.5" font-weight="600" fill="#27231d" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">complete()</text>
+  <text x="444" y="487" font-size="13" fill="#745219">sleeps until the bell rings</text>
+  <text x="24" y="128" font-size="18" font-weight="600" fill="#8d431f">A plug, not a name</text>
+  <text x="24" y="154" font-size="14.5" fill="#5c5548">The core calls ops-&gt;prepare. The driver filled</text>
+  <text x="24" y="175" font-size="14.5" fill="#5c5548">that slot in when it loaded, so the name of the</text>
+  <text x="24" y="196" font-size="14.5" fill="#5c5548">function is not written here.</text>
+  <text x="812" y="128" font-size="15" font-weight="600" fill="#27231d">A colour is whose time it runs on</text>
+  <rect x="812" y="146" width="20" height="16" rx="4" fill="#8fb0a8" filter="url(#callgraph-emthin)"/>
+  <text x="842" y="159" font-size="14.5" font-weight="600" fill="#27231d">process</text>
+  <text x="908" y="159" font-size="14" fill="#5c5548">the app that asked</text>
+  <rect x="812" y="173" width="20" height="16" rx="4" fill="#d3b57d" filter="url(#callgraph-emthin)"/>
+  <text x="842" y="186" font-size="14.5" font-weight="600" fill="#27231d">kworker</text>
+  <text x="908" y="186" font-size="14" fill="#5c5548">a kernel thread, a bit later</text>
+  <rect x="812" y="200" width="20" height="16" rx="4" fill="#ab9dba" filter="url(#callgraph-emthin)"/>
+  <text x="842" y="213" font-size="14.5" font-weight="600" fill="#27231d">hardirq</text>
+  <text x="908" y="213" font-size="14" fill="#5c5548">whoever was interrupted</text>
+</svg>

@@ -143,7 +143,7 @@ export default [
     // 提请求的那条线程
     const G = ['queue_work', 'drm_atomic_helper_commit', 'drm_atomic_nonblocking_commit', 'drm_mode_atomic_ioctl'], sx = 800, sw = 296, sy = by + 14, sh = 32;
     f.text(sx, sy + G.length * 36 + 21, 'Another thread, earlier', { size: 15, weight: 600, fill: C.blue }); f.text(sx, sy + G.length * 36 + 41, 'the caller you were looking for', { size: 13, fill: C.mut });
-    G.forEach((n, i) => { f.rect(sx, sy + i * 36 + 3, sw, sh, { r: 6, fill: f.shade('blue', -.45) }); f.rect(sx, sy + i * 36, sw, sh, { r: 6, fill: C.badge }); code(f, sx + 14, sy + i * 36 + 21, n + '()', { size: 13, weight: 500, fill: C.white }); });
+    G.forEach((n, i) => { f.rect(sx, sy + i * 36 + 3, sw, sh, { r: 6, fill: f.shade('blue', -.54) }); f.rect(sx, sy + i * 36, sw, sh, { r: 6, fill: C.badge }); code(f, sx + 14, sy + i * 36 + 21, n + '()', { size: 13, weight: 500, fill: C.white }); });
     wire(f, [[sx + 60, sy], [sx + 60, tm], [x0 + W - 150, tm]], { tone: 'blue', w: 2.6, r: 14 });
     const tx = x0 + W - 60; f.rect(tx, tm - 15, 112, 30, { r: 6, fill: C.tint, stroke: C.blue, sw: 1.6 }); f.circle(tx + 13, tm, 3.4, { fill: C.page, stroke: C.blue, sw: 1.4 }); f.text(tx + 62, tm + 4.8, 'work item', { size: 13.5, weight: 600, anchor: 'middle', fill: C.blue });
     f.foot('The same cut has other names: call_timer_fn means a timer fired, rcu_do_batch means an RCU callback ran.');

@@ -3,7 +3,7 @@
 //
 //   node check_figures.mjs a.svg b.svg …      # 查这几张
 //   node check_figures.mjs --lib              # 查 templates/diagrams/ 里由 figures/ 生成的那些
-//   node check_figures.mjs --theme anthropic …   # 按 anthropic 配色查
+//   node check_figures.mjs --theme anthropic …   # 按 anthropic 配色查(还有 relief)
 //   node check_figures.mjs --self-test        # 每条规则各造一张坏图,必须报出来;改好后必须不报
 //
 // F1 出界        文字或图形画到 viewBox 外面(浏览器不报错,直接裁掉)
@@ -31,7 +31,7 @@ const ti = process.argv.indexOf('--theme'), THEME = ti >= 0 ? process.argv.splic
 useTheme(THEME);
 
 const HERE = dirname(fileURLToPath(import.meta.url)), LIB = join(HERE, '..', '..', `${THEME}-design`, 'templates', 'diagrams');
-const PALETTE = [...new Set([...Object.values(C), '#000000', '#636366'])].map(c => c.toLowerCase());
+const PALETTE = [...new Set([...Object.values(C), '#000000', '#636366', ...(THEME === 'relief' ? ['#fffaf0', '#8f7f63', '#ffffff'] : [])])].map(c => c.toLowerCase());
 
 function staticChecks(name, svg) {
   const out = [], root = svg.match(/<svg[^>]*>/)?.[0] || '';
@@ -184,6 +184,6 @@ async function selfTest() {
 const args = process.argv.slice(2);
 if (args.includes('--self-test')) process.exit(await selfTest() ? 1 : 0);
 let files = args.filter(a => !a.startsWith('--'));
-if (args.includes('--lib')) { const hand = THEME === 'apple' ? [] : JSON.parse(readFileSync(join(HERE, '..', '..', `${THEME}-design`, 'scripts', 'hand-drawn.json'), 'utf8')); files = (await loadFigures()).filter(f => !hand.includes(f.name)).map(f => join(LIB, f.name + '.svg')); }
+if (args.includes('--lib')) { const own = THEME === 'apple' ? null : await import(`../../${THEME}-design/scripts/build_figures.mjs`); files = (await (own || { loadFigures }).loadFigures()).map(f => join(LIB, f.name + '.svg')); }   // 每套收哪些图,由它自己的 build_figures 说了算
 if (!files.length) { console.error('用法:check_figures.mjs <a.svg …> | --lib | --self-test'); process.exit(2); }
 process.exit(report(await run(files.map(f => ({ name: basename(f, '.svg'), svg: readFileSync(resolve(f), 'utf8') })))) ? 1 : 0);

@@ -5,25 +5,25 @@
    两道都 inset，就从凸起变成凹陷。
    ══════════════════════════════════════════════════════════════ */
 :root{
-  --surf:#efe3cd;                    /* 面料。所有控件都用它，不许各自填色 */
+  --surf:#ebe5da;                    /* 面料。所有控件都用它，不许各自填色 */
   --lite:#fffaf0;                    /* 左上高光 */
-  --dark:#c9b58f;                    /* 右下暗影 */
+  --dark:#c8bda7;                    /* 右下暗影 */
   --off:9px; --blur:18px;            /* 位移 / 模糊，成对调 */
-  --navy:#2e456f; --navy-d:#1e3153;
-  --orange:#ef7a1e; --orange-d:#c25c0c;
-  --ink:#4a4036;
+  --navy:#454a52; --navy-d:#27231d;
+  --orange:#c96f43; --orange-d:#8d431f;
+  --ink:#3a342c;
   /* 下面这层是「角色」不是「颜色」。加皮肤时只改这一层，页面里不许再写死色值。 */
-  --muted:#6a5c4b;                   /* 说明文字 */
-  --warn:#9d3f0d;                    /* 警示 / 易错处 */
-  --hot-a:#f9922f; --hot-b:#dd731a;  /* 强调块渐变。收窄过：两端跨度太大，深字在暗端会挂 */
-  --on-hot:#3a1e06;                  /* 强调块上的字 */
+  --muted:#5c5548;                   /* 说明文字 */
+  --warn:#93402f;                    /* 警示 / 易错处 */
+  --hot-a:#dc8f66; --hot-b:#c97347;  /* 强调块渐变。收窄过：两端跨度太大，深字在暗端会挂 */
+  --on-hot:#2a1207;                  /* 强调块上的字 */
   --on-deep:#ffffff;                 /* 深色块上的字 */
-  --deep-a:#4b6497; --deep-b:#25395f;/* 深色块渐变 */
+  --deep-a:#5f6c80; --deep-b:#3c4656;/* 深色块渐变 */
   --line:var(--dark);                /* 框图连线。暗色皮肤下要比底色亮 */
-  --kw:#8f4108;                      /* 代码里的关键字。必须单列一个角色 —— 借用 --orange-d
+  --kw:#8d431f;                      /* 代码里的关键字。必须单列一个角色 —— 借用 --orange-d
                                         曾经漏检：它是「强调块的暗端」，不是「面料上的前景色」 */
   --hi:rgba(255,255,255,.85);        /* SVG 浮雕的上沿亮边 */
-  --lo:rgba(120,96,58,.45);          /* SVG 浮雕的下投暗影 */
+  --lo:rgba(120,104,76,.45);          /* SVG 浮雕的下投暗影 */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--surf);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;
@@ -61,27 +61,22 @@ code{font-family:var(--relief-mono);font-size:.92em;padding:1px 6px;border-radiu
 .relief-emboss{filter:drop-shadow(0 -1.2px 0 var(--hi)) drop-shadow(0 2px 1.6px var(--lo))}
 
 /* ── 框图通用件 ── */
-.relief-board{padding:34px 32px;border-radius:30px;margin-bottom:26px}
+/* 图直接长在页面上,外面不再套一块凸起的板:凸起只留给「有这个东西」,板子一凸,这层意思就没了。
+   要把一张图单独框出来(导出成卡片),给它加 relief-card。 */
+.relief-board{padding:22px 0 18px;margin-bottom:18px}
+.relief-board.relief-raised:not(.relief-card){background:none;box-shadow:none}
+.relief-board.relief-card{padding:34px 32px;border-radius:30px}
 /* 从图集页点进来时，要能一眼认出落到的是哪一张 —— 一页十张图，
    光滚过去不够。滚动留一段余量，再让边沿亮一下就退回常态。
    注意这里不给 html 加 scroll-behavior:smooth：截图脚本是 scrollTo 分步
    滚完立刻截，平滑滚动会让它截在没停稳的位置上。 */
 .relief-board{scroll-margin-top:28px}
 .relief-board:target{animation:relief-land 2.6s ease-out 1}
-@keyframes relief-land{
-  0%,55%{box-shadow:0 0 0 3px var(--hot-b),
-    calc(var(--off)*-1) calc(var(--off)*-1) var(--blur) var(--lite),
-    var(--off) var(--off) var(--blur) var(--dark)}
-  100%{box-shadow:0 0 0 3px transparent,
-    calc(var(--off)*-1) calc(var(--off)*-1) var(--blur) var(--lite),
-    var(--off) var(--off) var(--blur) var(--dark)}
-}
+@keyframes relief-land{0%,55%{outline-color:var(--hot-b)}100%{outline-color:transparent}}
+.relief-board:target{outline:3px solid transparent;outline-offset:14px;border-radius:14px}
 /* 关掉动效的人看不到那道闪，给他留一条不动的标记 */
 @media (prefers-reduced-motion:reduce){
-  .relief-board:target{animation:none;
-    box-shadow:0 0 0 3px var(--hot-b),
-      calc(var(--off)*-1) calc(var(--off)*-1) var(--blur) var(--lite),
-      var(--off) var(--off) var(--blur) var(--dark)}
+  .relief-board:target{animation:none;outline-color:var(--hot-b)}
 }
 .relief-bt{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:22px}
 .relief-bt em{font-style:normal;font-weight:500;color:var(--muted);margin-left:10px;letter-spacing:0}
@@ -357,7 +352,7 @@ code{font-family:var(--relief-mono);font-size:.92em;padding:1px 6px;border-radiu
 .relief-size{font:500 12px var(--relief-mono);color:var(--muted);align-self:center;padding-bottom:7px}
 
 /* ══════ F 数据通路 ══════ */
-.relief-path{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 0}
+.relief-path{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:16px;margin:-12px -16px}   /* 能左右拖的容器会裁掉影子,留出一圈 */
 .relief-stagebox{min-width:104px;flex:1;display:flex;flex-direction:column;align-items:center}
 .relief-stage{width:100%;border-radius:15px;padding:13px 7px;text-align:center;--off:5px;--blur:10px;min-height:76px;
   display:flex;flex-direction:column;justify-content:center}
@@ -500,7 +495,7 @@ html[data-lang="zh"] .lang-en{display:none!important}
     var(--surf)}
 }
 @media (max-width:640px){
-  .relief-board{padding:22px 16px;border-radius:22px}
+  .relief-board{padding:16px 14px;margin-left:-14px;margin-right:-14px}
 }
 
 /* ═══════════════ 质感对照（教学部件）═══════════════ */
@@ -807,7 +802,7 @@ html[data-lang="zh"] .lang-en{display:none!important}
 /* DMA 描述符链。每块描述符是凸的，next 指针是凹槽 ——
    最后一块的 next 是空的，所以那一格画成凹陷的死区，
    「链在这里结束」和「这里有个东西」用形状就分开了。 */
-.relief-dchain{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 0}
+.relief-dchain{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:16px;margin:-12px -16px}   /* 能左右拖的容器会裁掉影子,留出一圈 */
 .relief-desc{min-width:186px;flex:none;border-radius:16px;padding:14px 16px;--off:5px;--blur:10px}
 .relief-desc h4{margin:0 0 10px;font:700 12px var(--relief-mono);color:var(--muted);letter-spacing:.05em}
 .relief-desc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;align-items:baseline}
@@ -1029,7 +1024,7 @@ html[data-lang="zh"] .lang-en{display:none!important}
 
 /* slab 对象越界：对象凸起，红区凹陷并描警示色，下一个对象再凸起。
    越界落在红区 = 检测得到；越过红区落进下一个对象 = 静悄悄把别人的数据改了。 */
-.relief-slab{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 0}
+.relief-slab{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:16px;margin:-12px -16px}   /* 能左右拖的容器会裁掉影子,留出一圈 */
 .relief-slot{border-radius:14px;padding:13px 15px;--off:5px;--blur:10px;min-width:150px;flex:none;text-align:center}
 .relief-slot b{display:block;font:700 12.5px var(--relief-mono);color:var(--navy-d)}
 .relief-slot i{display:block;font-style:normal;font:400 11px var(--relief-sans);color:var(--muted);margin-top:5px;line-height:1.5}

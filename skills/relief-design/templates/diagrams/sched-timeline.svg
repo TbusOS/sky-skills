@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 648" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Three CPU lanes and a waiting lane over twelve milliseconds. The render task runs on CPU 0, loses it to a network interrupt thread, waits one millisecond in orange while CPU 1 and CPU 2 are idle, then continues on CPU 2. Below, the chip at three moments with the tasks sitting in its cores" data-extra-colors="#38342d">
+  <defs>
+    <filter id="schedtimeline-emdown" x="-5%" y="-10%" width="110%" height="120%"><feFlood flood-color="#8f7f63" flood-opacity="0.6"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="3.6"/><feOffset dx="3.2" dy="3.2"/><feComposite in2="SourceAlpha" operator="in" result="a"/><feFlood flood-color="#fffaf0" flood-opacity=".9"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="3.6"/><feOffset dx="-3.2" dy="-3.2"/><feComposite in2="SourceAlpha" operator="in" result="b"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>
+    <filter id="schedtimeline-emthin" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="a"/><feOffset in="a" dx="-2" dy="-2" result="h"/><feFlood flood-color="#fffaf0" flood-opacity=".95"/><feComposite in2="h" operator="in" result="hh"/><feOffset in="a" dx="2" dy="2" result="l"/><feFlood flood-color="#8f7f63" flood-opacity="0.48"/><feComposite in2="l" operator="in" result="ll"/><feMerge><feMergeNode in="hh"/><feMergeNode in="ll"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="schedtimeline-emup" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="6" result="a"/><feOffset in="a" dx="-5" dy="-5" result="h"/><feFlood flood-color="#fffaf0" flood-opacity=".95"/><feComposite in2="h" operator="in" result="hh"/><feOffset in="a" dx="5" dy="5" result="l"/><feFlood flood-color="#8f7f63" flood-opacity="0.48"/><feComposite in2="l" operator="in" result="ll"/><feMerge><feMergeNode in="hh"/><feMergeNode in="ll"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1120" height="648" fill="#ebe5da"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#27231d">The render task waited 1 ms with two CPUs idle</text>
+  <text x="24" y="64" font-size="14" fill="#5c5548">trace-cmd record -e sched_switch -e sched_migrate_task, 12 ms on three CPUs</text>
+  <text x="24" y="139" font-size="15.5" font-weight="600" fill="#27231d">CPU 0</text>
+  <rect x="132" y="112" width="964" height="44" rx="7" fill="#e6dfd2" filter="url(#schedtimeline-emdown)"/>
+  <text x="24" y="191" font-size="15.5" font-weight="600" fill="#27231d">CPU 1</text>
+  <rect x="132" y="164" width="964" height="44" rx="7" fill="#e6dfd2" filter="url(#schedtimeline-emdown)"/>
+  <text x="24" y="243" font-size="15.5" font-weight="600" fill="#27231d">CPU 2</text>
+  <rect x="132" y="216" width="964" height="44" rx="7" fill="#e6dfd2" filter="url(#schedtimeline-emdown)"/>
+  <text x="24" y="305" font-size="15.5" font-weight="600" fill="#27231d">Waiting</text>
+  <rect x="132" y="278" width="964" height="44" rx="7" fill="#ebe5da" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="132" y="112" width="321.33" height="44" rx="7" fill="#8fb0a8" filter="url(#schedtimeline-emthin)"/>
+  <text x="145" y="139" font-size="14" font-weight="600" fill="#27231d">render</text>
+  <rect x="453.33" y="112" width="80.33" height="44" rx="7" fill="#ab9dba" filter="url(#schedtimeline-emthin)"/>
+  <text x="466.33" y="139" font-size="14" font-weight="600" fill="#27231d">irq/eth0</text>
+  <rect x="212.33" y="164" width="120.5" height="44" rx="7" fill="#d3b57d" filter="url(#schedtimeline-emthin)"/>
+  <text x="225.33" y="191" font-size="14" font-weight="600" fill="#27231d">kworker/u8</text>
+  <rect x="533.67" y="164" width="120.5" height="44" rx="7" fill="#d3b57d" filter="url(#schedtimeline-emthin)"/>
+  <text x="546.67" y="191" font-size="14" font-weight="600" fill="#27231d">kworker/u8</text>
+  <rect x="855" y="164" width="120.5" height="44" rx="7" fill="#d3b57d" filter="url(#schedtimeline-emthin)"/>
+  <text x="868" y="191" font-size="14" font-weight="600" fill="#27231d">kworker/u8</text>
+  <rect x="533.67" y="216" width="321.33" height="44" rx="7" fill="#8fb0a8" filter="url(#schedtimeline-emthin)"/>
+  <text x="546.67" y="243" font-size="14" font-weight="600" fill="#27231d">render</text>
+  <text x="393.08" y="191" font-size="14" fill="#5c5548" text-anchor="middle">idle</text>
+  <text x="292.67" y="243" font-size="14" fill="#5c5548" text-anchor="middle">idle</text>
+  <text x="814.83" y="139" font-size="14" fill="#5c5548" text-anchor="middle">idle</text>
+  <rect x="453.33" y="278" width="80.33" height="44" rx="7" fill="#cf784c" filter="url(#schedtimeline-emthin)"/>
+  <text x="466.33" y="305" font-size="14" font-weight="600" fill="#27231d">render</text>
+  <path d="M437.33,156 L437.33,296.17 Q437.33,300 441.16,300 L444.99,300" fill="none" stroke="#cf784c" stroke-width="2.2"/>
+  <path d="M452.3,300 L443.2,304.6 L443.2,295.4 Z" fill="#cf784c"/>
+  <circle cx="437.33" cy="156" r="4" fill="#cf784c"/>
+  <path d="M519.67,278 L519.67,240.83 Q519.67,238 522.49,238 L525.32,238" fill="none" stroke="#cf784c" stroke-width="2.2"/>
+  <path d="M532.7,238 L523.5,242.6 L523.5,233.4 Z" fill="#cf784c"/>
+  <g transform="translate(444.33,88) scale(0.83)" fill="none" stroke="#27231d" color="#27231d" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.8L5 13.5h6l-1 7.7 8-10.7h-6z"/></g>
+  <text x="469.33" y="102" font-size="13" fill="#27231d">the network card interrupts</text>
+  <text x="547.67" y="305" font-size="14" fill="#5c5548">moved to CPU 2 by the load balancer</text>
+  <line x1="132" y1="332" x2="132" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="132" y="356" font-size="13" fill="#5c5548" text-anchor="start">0 ms</text>
+  <line x1="292.67" y1="332" x2="292.67" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="292.67" y="356" font-size="13" fill="#5c5548" text-anchor="middle">2</text>
+  <line x1="453.33" y1="332" x2="453.33" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="453.33" y="356" font-size="13" fill="#5c5548" text-anchor="middle">4</text>
+  <line x1="614" y1="332" x2="614" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="614" y="356" font-size="13" fill="#5c5548" text-anchor="middle">6</text>
+  <line x1="774.67" y1="332" x2="774.67" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="774.67" y="356" font-size="13" fill="#5c5548" text-anchor="middle">8</text>
+  <line x1="935.33" y1="332" x2="935.33" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="935.33" y="356" font-size="13" fill="#5c5548" text-anchor="middle">10</text>
+  <line x1="1096" y1="332" x2="1096" y2="338" stroke="#27231d" stroke-width="1.2"/>
+  <text x="1096" y="356" font-size="13" fill="#5c5548" text-anchor="end">12</text>
+  <line x1="132" y1="332" x2="1096" y2="332" stroke="#a99f8c" stroke-width="1.2"/>
+  <text x="24" y="408" font-size="16" font-weight="600" fill="#27231d">at 3.5 ms</text>
+  <rect x="41" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="41" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="62.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="62.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="83.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="83.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="104.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="104.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="125.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="125.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="147" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="147" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="168.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="168.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="189.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="189.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="210.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="210.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="231.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="231.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="253" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="253" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="274.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="274.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="295.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="295.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="316.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="316.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="24" y="470" width="320" height="116" rx="9" fill="#57534a" filter="url(#schedtimeline-emup)"/>
+  <rect x="36" y="482" width="94" height="92" rx="7" fill="#8fb0a8" filter="url(#schedtimeline-emthin)"/>
+  <text x="83" y="528" font-size="15" font-weight="600" fill="#27231d" text-anchor="middle">render</text>
+  <text x="83" y="547" font-size="12.5" fill="#27231d" text-anchor="middle">CPU 0</text>
+  <rect x="137" y="482" width="94" height="92" rx="7" fill="#38342d" filter="url(#schedtimeline-emthin)"/>
+  <text x="184" y="528" font-size="15" fill="#cfc6b4" text-anchor="middle">idle</text>
+  <text x="184" y="547" font-size="12.5" fill="#aaa08d" text-anchor="middle">CPU 1</text>
+  <rect x="238" y="482" width="94" height="92" rx="7" fill="#38342d" filter="url(#schedtimeline-emthin)"/>
+  <text x="285" y="528" font-size="15" fill="#cfc6b4" text-anchor="middle">idle</text>
+  <text x="285" y="547" font-size="12.5" fill="#aaa08d" text-anchor="middle">CPU 2</text>
+  <text x="400" y="408" font-size="16" font-weight="600" fill="#8d431f">at 4.5 ms</text>
+  <rect x="417" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="417" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="438.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="438.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="459.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="459.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="480.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="480.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="501.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="501.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="523" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="523" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="544.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="544.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="565.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="565.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="586.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="586.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="607.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="607.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="629" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="629" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="650.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="650.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="671.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="671.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="692.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="692.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="400" y="470" width="320" height="116" rx="9" fill="#57534a" filter="url(#schedtimeline-emup)"/>
+  <rect x="412" y="482" width="94" height="92" rx="7" fill="#ab9dba" filter="url(#schedtimeline-emthin)"/>
+  <text x="459" y="528" font-size="15" font-weight="600" fill="#27231d" text-anchor="middle">irq</text>
+  <text x="459" y="547" font-size="12.5" fill="#27231d" text-anchor="middle">CPU 0</text>
+  <rect x="513" y="482" width="94" height="92" rx="7" fill="#38342d" filter="url(#schedtimeline-emthin)"/>
+  <text x="560" y="528" font-size="15" fill="#cfc6b4" text-anchor="middle">idle</text>
+  <text x="560" y="547" font-size="12.5" fill="#aaa08d" text-anchor="middle">CPU 1</text>
+  <rect x="614" y="482" width="94" height="92" rx="7" fill="#38342d" filter="url(#schedtimeline-emthin)"/>
+  <text x="661" y="528" font-size="15" fill="#cfc6b4" text-anchor="middle">idle</text>
+  <text x="661" y="547" font-size="12.5" fill="#aaa08d" text-anchor="middle">CPU 2</text>
+  <rect x="486" y="416" width="94" height="40" rx="7" fill="#cf784c" filter="url(#schedtimeline-emthin)"/>
+  <text x="533" y="441" font-size="15" font-weight="600" fill="#27231d" text-anchor="middle">render</text>
+  <text x="594" y="434" font-size="13.5" font-weight="500" fill="#8d431f">can run, nobody</text>
+  <text x="594" y="451" font-size="13.5" font-weight="500" fill="#8d431f">runs it</text>
+  <text x="776" y="408" font-size="16" font-weight="600" fill="#27231d">at 5.5 ms</text>
+  <rect x="793" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="793" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="814.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="814.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="835.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="835.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="856.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="856.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="877.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="877.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="899" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="899" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="920.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="920.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="941.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="941.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="962.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="962.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="983.8" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="983.8" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1005" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1005" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1026.2" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1026.2" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1047.4" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1047.4" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1068.6" y="464" width="9" height="7" fill="#a99f8c"/>
+  <rect x="1068.6" y="585" width="9" height="7" fill="#a99f8c"/>
+  <rect x="776" y="470" width="320" height="116" rx="9" fill="#57534a" filter="url(#schedtimeline-emup)"/>
+  <rect x="788" y="482" width="94" height="92" rx="7" fill="#38342d" filter="url(#schedtimeline-emthin)"/>
+  <text x="835" y="528" font-size="15" fill="#cfc6b4" text-anchor="middle">idle</text>
+  <text x="835" y="547" font-size="12.5" fill="#aaa08d" text-anchor="middle">CPU 0</text>
+  <rect x="889" y="482" width="94" height="92" rx="7" fill="#d3b57d" filter="url(#schedtimeline-emthin)"/>
+  <text x="936" y="528" font-size="15" font-weight="600" fill="#27231d" text-anchor="middle">kworker</text>
+  <text x="936" y="547" font-size="12.5" fill="#27231d" text-anchor="middle">CPU 1</text>
+  <rect x="990" y="482" width="94" height="92" rx="7" fill="#8fb0a8" filter="url(#schedtimeline-emthin)"/>
+  <text x="1037" y="528" font-size="15" font-weight="600" fill="#27231d" text-anchor="middle">render</text>
+  <text x="1037" y="547" font-size="12.5" fill="#27231d" text-anchor="middle">CPU 2</text>
+  <text x="24" y="624" font-size="13" fill="#5c5548">CPU 0 was idle again from 5 ms on, so the task paid for a move as well as for the wait.</text>
+</svg>

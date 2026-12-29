@@ -138,7 +138,7 @@ h3 { font-size: 20px; line-height: 1.3; }
 .vt[data-v="lectern"]   { --vbg: #f5f6f8; --vink: #16203a; --vacc: #1d3a6e; --vfont: Georgia, "Times New Roman", serif; --vr: 3px; }
 .vt[data-v="atelier"]   { --vbg: radial-gradient(70% 60% at 0% 0%, #e8ae86, transparent 70%), radial-gradient(70% 60% at 100% 100%, #e39ba8, transparent 70%), #e9c3a8; --vink: #2c2723; --vacc: linear-gradient(90deg, #f5854f, #dd4f92); --vfont: "Plus Jakarta Sans", sans-serif; }
 .vt[data-v="primer"]    { --vbg: #fdfaf3; --vink: #243244; --vacc: #7a5cd6; --vfont: "Fredoka", "Nunito", sans-serif; border: 2.5px solid #243244; }
-.vt[data-v="relief"]    { --vbg: #efe3cd; --vink: #4a4036; --vacc: #ef7a1e; --vfont: "Inter", sans-serif; box-shadow: inset 3px 3px 6px #c9b58f, inset -3px -3px 6px #fffaf0, 0 10px 30px -18px rgba(0,0,0,.8); }
+.vt[data-v="relief"]    { --vbg: #ebe5da; --vink: #3a342c; --vacc: #c96f43; --vfont: "Inter", sans-serif; box-shadow: inset 3px 3px 6px #c8bda7, inset -3px -3px 6px #fffaf0, 0 10px 30px -18px rgba(0,0,0,.8); }
 .vt[data-v="graphite"]  { --vbg: #f6efe2; --vink: #39332c; --vacc: #e2772c; --vfont: "LXGW WenKai GB Screen", "Kaiti SC", cursive; border: 1.6px solid #39332c; border-radius: 12px 16px 11px 15px / 15px 11px 16px 12px; }
 .vt[data-v="riso-brief"] { --vbg: #f5f1e8; --vink: #22201c; --vacc: linear-gradient(90deg, #3e5c76 0 46%, #a8573a 46% 74%, #ead58f 74%); --vfont: "Noto Sans SC", "PingFang SC", sans-serif; --vr: 4px; }
 .vt[data-v="atelier"] .vt-btn, .vt[data-v="glass"] .vt-btn { box-shadow: 0 0 10px rgba(255,255,255,.35); }
@@ -204,11 +204,11 @@ h3 { font-size: 20px; line-height: 1.3; }
 .spec[data-voice="primer"] .slots, .spec[data-voice="primer"] .spec-foot div { border: 2.5px solid var(--s-ink); box-shadow: 4px 4px 0 var(--s-ink); }
 .spec[data-voice="primer"] h4 span { background: linear-gradient(transparent 62%, #ffd23f 62%, #ffd23f 92%, transparent 92%); }
 .spec[data-voice="primer"] .spec-btn { border: 2.5px solid var(--s-ink); box-shadow: 3px 3px 0 var(--s-ink); }
-.spec[data-voice="relief"] .slots, .spec[data-voice="relief"] .spec-foot div { border-color: transparent; box-shadow: 6px 6px 14px #c9b58f, -6px -6px 14px #fffaf0; }
-.spec[data-voice="relief"] .slot .k { box-shadow: inset 3px 3px 6px #c9b58f, inset -3px -3px 6px #fffaf0; border-color: transparent; }
-.spec[data-voice="relief"] .slot.live .k { box-shadow: 4px 4px 8px #c9b58f, -4px -4px 8px #fffaf0; background: linear-gradient(145deg, #f9922f, #dd731a); color: #3a1e06; }
-.spec[data-voice="relief"] .spec-btn { background: linear-gradient(145deg, #f9922f, #dd731a); color: #3a1e06; box-shadow: 4px 4px 10px #c9b58f, -4px -4px 10px #fffaf0; }
-.spec[data-voice="relief"] .prog { box-shadow: inset 2px 2px 4px #c9b58f, inset -2px -2px 4px #fffaf0; }
+.spec[data-voice="relief"] .slots, .spec[data-voice="relief"] .spec-foot div { border-color: transparent; box-shadow: 6px 6px 14px #c8bda7, -6px -6px 14px #fffaf0; }
+.spec[data-voice="relief"] .slot .k { box-shadow: inset 3px 3px 6px #c8bda7, inset -3px -3px 6px #fffaf0; border-color: transparent; }
+.spec[data-voice="relief"] .slot.live .k { box-shadow: 4px 4px 8px #c8bda7, -4px -4px 8px #fffaf0; background: linear-gradient(145deg, #dc8f66, #c97347); color: #2a1207; }
+.spec[data-voice="relief"] .spec-btn { background: linear-gradient(145deg, #dc8f66, #c97347); color: #2a1207; box-shadow: 4px 4px 10px #c8bda7, -4px -4px 10px #fffaf0; }
+.spec[data-voice="relief"] .prog { box-shadow: inset 2px 2px 4px #c8bda7, inset -2px -2px 4px #fffaf0; }
 .vinfo { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
 .vinfo h3 { font-size: 22px; }
 .vinfo .id { margin-top: 10px; font-size: 14.5px; color: var(--mute); }
@@ -366,10 +366,10 @@ h3 { font-size: 20px; line-height: 1.3; }
 .js .in .art-ladder i:nth-child(2) { transition-delay: .12s; } .js .in .art-ladder i:nth-child(3) { transition-delay: .24s; } .js .in .art-ladder i:nth-child(4) { transition-delay: .36s; }
 .art-rework { display: grid; grid-template-columns: repeat(3, 1fr); }
 .art-rework div { display: grid; place-items: center; font: 600 24px/1 var(--display); }
-.art-relief { background: #efe3cd; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px; }
-.art-relief i { border-radius: 10px; box-shadow: 5px 5px 10px #c9b58f, -5px -5px 10px #fffaf0; background: #efe3cd; }
-.art-relief i:nth-child(2), .art-relief i:nth-child(7) { box-shadow: inset 4px 4px 8px #c9b58f, inset -4px -4px 8px #fffaf0; }
-.art-relief i:nth-child(4) { background: linear-gradient(145deg, #f9922f, #dd731a); }
+.art-relief { background: #ebe5da; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px; }
+.art-relief i { border-radius: 10px; box-shadow: 5px 5px 10px #c8bda7, -5px -5px 10px #fffaf0; background: #ebe5da; }
+.art-relief i:nth-child(2), .art-relief i:nth-child(7) { box-shadow: inset 4px 4px 8px #c8bda7, inset -4px -4px 8px #fffaf0; }
+.art-relief i:nth-child(4) { background: linear-gradient(145deg, #dc8f66, #c97347); }
 .art-3d { background: #15171b url(demos/hardware-3d/cover.jpg) center / cover no-repeat; }
 
 /* ── install ── */
@@ -673,7 +673,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       <a href="demos/primer-design/diagrams.html"><span class="lang-en">primer pictures · 25 drawings</span><span class="lang-zh">primer 插画集 · 25 幅</span></a>
       <a href="demos/primer-design/tech/index.html"><span class="lang-en">primer technical set</span><span class="lang-zh">primer 技术图解</span></a>
       <a href="demos/lectern-design/diagrams.html"><span class="lang-en">lectern board pack</span><span class="lang-zh">lectern board pack</span></a>
-      <a href="demos/relief-design/diagrams.html"><span class="lang-en">relief figure index</span><span class="lang-zh">relief 框图索引</span></a>
+      <a href="demos/relief-design/diagrams.html"><span class="lang-en">relief gallery · 124 figures</span><span class="lang-zh">relief 图集 · 124 张</span></a>
       <a href="demos/graphite-design/diagrams.html"><span class="lang-en">graphite gallery · 37 figures</span><span class="lang-zh">graphite 图例库 · 37 张</span></a>
       <a href="demos/riso-brief-design/diagrams.html"><span class="lang-en">riso-brief figure gallery</span><span class="lang-zh">riso-brief 图例库</span></a>
       <a href="demos/anthropic-design/hardware.html"><span class="lang-en">hardware data path</span><span class="lang-zh">硬件数据通路</span></a>
@@ -855,7 +855,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       s: { bg: '#e9c3a8', surf: 'rgba(255,255,255,.58)', ink: '#2c2723', mut: '#5a4c44', acc: '#dd4f92', accInk: '#9c2f62', btn: '#211c1a', btnInk: '#f7efe9', fd: '"Plus Jakarta Sans", sans-serif', fb: '"Plus Jakarta Sans", sans-serif', r: '22px', line: 'rgba(255,255,255,.6)' } },
     { k: 'primer', en: 'A picture book for beginners: thick outlines, violet, a marker-yellow highlight.', zh: '给外行的图画书:厚描边、紫色,外加马克笔黄的高亮。', font: 'Fredoka + Nunito', pal: ['#fdfaf3', '#243244', '#7a5cd6', '#ffd23f'],
       s: { bg: '#fdfaf3', surf: '#ffffff', ink: '#243244', mut: '#55617a', acc: '#7a5cd6', accInk: '#5b3fbf', btn: '#5b3fbf', btnInk: '#ffffff', fd: '"Fredoka", "Nunito", sans-serif', fb: '"Nunito", sans-serif', r: '16px', line: '#e8e2d4' } },
-    { k: 'relief', en: 'Neumorphism for technical diagrams: raised exists, sunken is out of reach.', zh: '画技术框图的新拟态:凸起是存在的,凹陷是够不到的。', font: 'Inter + JetBrains Mono', pal: ['#efe3cd', '#4a4036', '#ef7a1e', '#2e456f'],
+    { k: 'relief', en: 'Neumorphism for technical diagrams: raised exists, sunken is out of reach.', zh: '画技术框图的新拟态:凸起是存在的,凹陷是够不到的。', font: 'Inter + JetBrains Mono', pal: ['#ebe5da', '#3a342c', '#c96f43', '#454a52'],
       s: { bg: '#efe3cd', surf: '#efe3cd', ink: '#4a4036', mut: '#5f5243', acc: '#ef7a1e', accInk: '#9d3f0d', btn: '#ef7a1e', btnInk: '#3a1e06', fd: '"Inter", sans-serif', fb: '"Inter", sans-serif', r: '18px', line: 'rgba(74,64,54,.12)' } },
     { k: 'graphite', en: 'Graphite pencil on warm paper, a few coloured pencils, hand lettering, drawn stroke by stroke.', zh: '暖纸上的石墨线、几支彩铅、手写批注,一笔一笔画出来。', font: 'LXGW WenKai + Lora', pal: ['#f6efe2', '#39332c', '#e2772c', '#3d6db5', '#4c9a5b'],
       s: { bg: '#f6efe2', surf: '#fbf7ee', ink: '#1e1a15', mut: '#574e43', acc: '#e2772c', accInk: '#933d12', btn: '#e2772c', btnInk: '#1e1a15', fd: '"LXGW WenKai GB Screen", "Kaiti SC", cursive', fb: '"Lora", "Noto Serif SC", Georgia, serif', r: '14px', line: 'rgba(57,51,44,.35)' } },
@@ -884,7 +884,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
       { en: 'A dark showcase page for a GPU demo.', zh: '给 GPU 演示做一张深色展示页。', pick: 'glass' }
     ];
     var NS = 'http://www.w3.org/2000/svg', paths = {}, inPath = null;
-    var BEAM = { apple: '#4d94e8', anthropic: '#d97757', ember: '#c49464', sage: '#97b077', glass: '#22d3ee', eclat: '#ff5b34', lectern: '#7d9bd0', atelier: '#dd4f92', primer: '#a58bf0', relief: '#ef7a1e' };
+    var BEAM = { apple: '#4d94e8', anthropic: '#d97757', ember: '#c49464', sage: '#97b077', glass: '#22d3ee', eclat: '#ff5b34', lectern: '#7d9bd0', atelier: '#dd4f92', primer: '#a58bf0', relief: '#c96f43' };
     function box(el, side) {
       var a = el.getBoundingClientRect(), b = stage.getBoundingClientRect();
       var x = a.left - b.left, y = a.top - b.top;
@@ -1050,7 +1050,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
     var pt = document.getElementById('ptable'), det = document.getElementById('pdetail');
     var FAMC = { sys: 'var(--fam-sys)', des: 'var(--fam-des)', har: 'var(--fam-har)' };
     var FAMN = { sys: ['Systems & content', '系统与内容'], des: ['Design voice', '设计风格'], har: ['Harness & workflow', '评审与工作流'] };
-    var SW = {}; V.forEach(function (v) { SW[v.k + '-design'] = { anthropic: '#d97757', apple: '#0066cc', ember: '#c49464', sage: '#97b077', glass: '#22d3ee', eclat: '#ff5b34', lectern: '#1d3a6e', atelier: '#dd4f92', primer: '#7a5cd6', relief: '#ef7a1e' }[v.k]; });
+    var SW = {}; V.forEach(function (v) { SW[v.k + '-design'] = { anthropic: '#d97757', apple: '#0066cc', ember: '#c49464', sage: '#97b077', glass: '#22d3ee', eclat: '#ff5b34', lectern: '#1d3a6e', atelier: '#dd4f92', primer: '#7a5cd6', relief: '#c96f43' }[v.k]; });
     var els = {};
     SK.forEach(function (s) {
       var b = document.createElement('button');

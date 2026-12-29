@@ -1,54 +1,67 @@
 ---
 name: relief-design
 description: 用新拟态（neumorphism / soft UI）画**技术框图和控件**的 HTML 页面 —— 凸起 = 一个存在的东西，凹陷 = 够不到的地方 / 一个条件 / 刻进面料的一道槽，深度本身就是图例。七套皮肤(暖米白 / 中性灰 / 磨砂黑 / 墨黑 / 雾青 / 陶土 / 鼠尾草)，含状态机 · 时序图 · 寄存器位域 · IP 内部框图 · 内存布局 · 数据通路 · 时钟树七种硬件图，流程链 · 树状 · 左右对比 · 分层调用 · 结构体字段五种通用框图，启动链 · 分区表 · 编号翻译 · 引脚复用 · 缓存一致性 · DMA 描述符链 · 电源域七种平台框图，函数堆栈（含两栈对比 · 栈溢出 · 中断栈）· 调用关系 · 代码架构 · 运行调度 · 函数时序图 · 总线时序 · 结构体指针 · 缩进调用树 · 调用链定位（file:line + 关键行原文）十三种代码框图，probe 绑定 · 锁持有 · 引用计数 · 竞态窗口 · oops 解读 · 等待队列六种排查框图，分支合并 · 仓库拓扑 · 补丁流向 · 领先落后四种 git 关系图，以及结构体内存布局 · 嵌入指针链表三种关系 · 私有指针链 · 设备树到字段 · 越界落点 · dmesg 空档 · 位域与 __packed · 联合体八种数据结构关系图。TRIGGER 当用户提到 新拟态 / neumorphism / neomorphism / soft UI / 凹凸感 / 浮雕风格 / relief 风格 / 拟物按钮，或要画 框图 / 状态机 / 时序图 / 寄存器位域 / 芯片内部框图 / 内存布局 / 数据通路 / 时钟树 / 架构框图 时使用。DO NOT TRIGGER：玻璃拟态 aurora 展示页(用 glass)、应用界面 / 仪表盘(用 atelier)、科普图解读本(用 primer)、营销落地页(用 apple / ember / anthropic)、商务汇报 deck(用 lectern)、发布会(用 eclat)、照片级 3D 硬件动画(用 hardware-3d)。
-last-verified: 2026-09-15
+last-verified: 2026-12-30
 ---
 
-# Relief Design — 新拟态技术框图风格
+# Relief Design — 浮雕技术图
 
-## §0 一句话
+**深浅就是图例。** 凸起 = 有这个东西；凹下 = 空着、够不到、一个条件，或者一道槽。读者不用看图例。
 
-**深度就是图例。** 凸起 = 一个存在的东西；凹陷 = 够不到的地方、一个条件、或刻进面料的一道槽。
-定死这两样，多数技术框图就只剩「怎么摆」的问题，读者永远不用看图例。
+别的都可以按内容自由发挥，只有这一条不变：控件和方块的底色跟页面底色一样，单独填了色，凹凸就没了（强调色块除外，它靠颜色跳出来）。
 
-## §1 配方（全部秘密就这三条）
+## 两条路，先选一条
 
-```css
-/* 凸起：控件底色 = 页面底色，靠一对方向相反的外阴影顶出来 */
-.relief-raised{background:var(--surf);
-  box-shadow:calc(var(--off)*-1) calc(var(--off)*-1) var(--blur) var(--lite),
-             var(--off) var(--off) var(--blur) var(--dark)}
-/* 凹陷：同样两道，各加一个 inset */
-.relief-sunken{background:var(--surf);
-  box-shadow:inset calc(var(--off)*-1) calc(var(--off)*-1) var(--blur) var(--lite),
-             inset var(--off) var(--off) var(--blur) var(--dark)}
-/* 浮雕 + 厚度：凸起再加一道外落影，把块抬离底面 */
-.relief-solid{...}
+| | SVG 图例 | 网页元素 |
+|---|---|---|
+| 是什么 | 124 张现成的图，单个文件，能拷进任何地方 | 用 `relief.css` 的部件搭，里面是真的文字和代码 |
+| 适合 | 架构、状态机、芯片里面、板子、波形、剖开看、agent | 代码栈、锁和竞态、引用计数、结构体布局、git 历史；要能选中、搜索、换皮肤的 |
+| 怎么开始 | 看图集 `demos/relief-design/diagrams.html`，找一张画法接近的，改源码重画 | `references/snippets.md` 里拷部件 |
+
+### SVG：改数据，重画
+
+图源码和 apple-design、anthropic-design 是同一份（`skills/apple-design/figures/*.mjs`），这边只换主题：
+
+```bash
+node skills/relief-design/scripts/build_figures.mjs --list                        # 有哪些
+node skills/relief-design/scripts/build_figures.mjs --out /tmp/out state-machine  # 试画
+node skills/relief-design/scripts/build_figures.mjs --out /tmp/out --taste soc-block   # 按这个人的口味画
+node skills/apple-design/scripts/check_figures.mjs --theme relief /tmp/out/*.svg  # 压字、出界、看不清
 ```
 
-**唯一的硬约束：控件和方块的底色必须和页面底色一模一样。** 一旦单独填色，凹凸当场消失。
-唯一例外是强调色块 —— 它靠颜色跳出来，不要求凹凸干这个活。
+写新图时方块照常 `f.rect(...)`：主题自己决定凸还是凹（底板色 `zone` 凹下去，别的凸起来），太小的不动。
 
-## §2 使用方式
+**一句话怎么变成一张好图**，三个 skill 共用一份：`skills/apple-design/references/draw-with-ai.md`。
+标题写结论，能画成东西就不画方框，强调色只给一处，数在代码里算。
+
+### 网页元素：从部件搭
 
 ```html
 <link rel="stylesheet" href="<skill>/assets/fonts.css">
 <link rel="stylesheet" href="<skill>/assets/relief.css">
 <div class="relief-wrap">
-  <header class="relief-hero"><div class="relief-container">
-    <span class="relief-badge">…</span><h1 class="relief-h1">…</h1>
-  </div></header>
+  <h1 class="relief-h1">…</h1>
   <div class="relief-board relief-raised">
-    <div class="relief-bt">图名<em>一句注解</em></div>
+    <div class="relief-bt">这张图的结论<em>一句注解</em></div>
     …部件…
   </div>
 </div>
 ```
 
-尺寸档：`.relief-thin`（薄件，位移 5/10）· 默认（9/18）· `.relief-thick`（26px 以上的大块，13/26）。
-**位移要跟着件的大小缩**，否则小件上的阴影糊成一坨。
+- 图直接长在页面上，`relief-board` 不再是一块凸起的板。凸起只留给「有这个东西」。要单独导出成卡片才加 `relief-card`。
+- 影子的大小跟着件走：`relief-thin`（按钮、小方块）· 默认 · `relief-thick`（大块）。
+- 七套皮肤，暖米白是默认，暗的两套要单独看一遍。
 
-## §3 触发关键词
+## 越用越懂你
+
+动笔前看这个人的口味，他一有反应就记下来。`depth` 管影子深浅，`colour` 管颜色浓淡：
+
+```bash
+node skills/design-taste/scripts/taste.mjs --style=relief suggest
+node skills/design-taste/scripts/taste.mjs --style=relief say "影子太重了"
+```
+
+## 触发关键词
 
 新拟态 · neumorphism · neomorphism · soft UI · 凹凸感 · 浮雕风格 · relief 风格 · 拟物按钮 ·
 框图 · 状态机 · 时序图 · 寄存器位域 · 位域图 · 芯片内部框图 · IP 框图 · SoC 框图 ·
@@ -62,7 +75,7 @@ oops · panic · 空指针 · 丢失唤醒 · 总线时序 · i2c 时序 · git 
 container_of · list_head · 私有数据 · drvdata · 设备树属性 · 越界 · KASAN · dmesg 空档 ·
 调用链定位 · 为什么卡在这一行 · file:line · 改这里会影响哪里 · 影响面 · 隐式耦合
 
-## §4 不要用于
+## 不要用于
 
 | 需求 | 用这个 |
 |---|---|
@@ -74,16 +87,17 @@ container_of · list_head · 私有数据 · drvdata · 设备树属性 · 越�
 | 产品发布会 | `eclat-design` |
 | 照片级 3D 硬件动画 | `hardware-3d` |
 
-## §5 阅读顺序
+## 参考
 
-1. `references/design-tokens.md` — 变量层、七套皮肤、尺寸档
-2. `references/diagram-craft.md` — 五十种框图各自的画法与判断依据 · **开头第一条是「图为了让代码更直观」**
-3. **`references/snippets.md` — 每个部件可直接复制的标记。画新图从这里开始，
-   不用再去 canonical 里扒**。四十三段，每段都被 `check_snippets.mjs` 渲染核对过
-4. `references/dos-and-donts.md` — 已经踩过的坑，含每条的实测数字
-5. `references/canonical/` — 八张参考页（controls / diagram / hardware / platform / code / struct / debug / git）
+- `references/snippets.md` — 网页部件，直接拷。每段都渲染核对过
+- `references/diagram-craft.md` — 每种图要交代清楚什么
+- `references/design-tokens.md` — 变量和七套皮肤
+- `references/dos-and-donts.md` — 踩过的坑，带实测数字
+- `references/canonical/` — 八张网页版参考页
 
-## §6 发布前检查（MUST）
+## 改了什么跑什么
+
+只画一张 SVG，跑上面那条 `check_figures` 就够。改了公用部件或参考页才跑下面这些
 
 ```bash
 R=skills/relief-design
@@ -93,6 +107,8 @@ python3 $R/scripts/check_skin_contrast.py $R/assets/relief.css                  
 for t in gray ink matte mist clay sage; do
   node skills/design-review/scripts/axe-audit.mjs --theme=$t $R/references/canonical/<页>.html
 done
+node    $R/scripts/build_figures.mjs --check       # 图和源码对得上
+node    site/relief-design/diagrams/build.mjs --check   # 图集页是最新的
 node    $R/scripts/check_gallery_links.mjs        # 改过图集页或任何 canonical 页就跑
 node    $R/scripts/check_snippets.mjs             # 改过 relief.css 或 snippets.md 就跑
 python3 $R/scripts/gen_struct_figure.py --check    # 结构体布局图和 pahole 对不对得上
@@ -134,7 +150,7 @@ python3 skills/design-review/scripts/gen_call_site_figure.py --check  # 定位�
 **`--theme` 不传就等于没测。** 七个皮肤不传参数会报出一模一样的数字，看着像「都过了」，
 其实是把默认皮肤测了七遍（本仓 glass 的浅色主题因此漏测 11 天、带着 84 个阻塞元素）。
 
-## §7 relief 专属要点（机械检查 + critic 会抓）
+## 做网页版时容易错的
 
 1. **SVG 描边吃不到 `box-shadow`。** 框图里占比最大的元素是连线，只能用成对
    `filter: drop-shadow()` 起浮雕，否则整页方块是凸的、线是平的，而且没有任何报错。

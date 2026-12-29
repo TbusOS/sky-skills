@@ -41,6 +41,23 @@ const PAL = {
     shell: '#eceae6', glass: '#d6e4ea', lcd: '#303947', metal: '#c8cbd0', pcb: '#64907a', copper: '#c98f63', gold: '#d9bb70',
     silicon: '#454b57', rubber: '#55555a', wood: '#dcc6a8', skin: '#e6c4a8', leaf: '#93ab84',
   },
+  relief: {
+    page: '#ebe5da', white: '#ebe5da', zone: '#e6dfd2', zone2: '#dcd4c4',
+    line: '#cfc6b4', rail: '#a99f8c', edge: '#ebe5da',
+    mut: '#5c5548', ink: '#27231d',
+    blue: '#cf784c', tint: '#efd9cb', blueD: '#8d431f', badge: '#a2502a',
+    dark: '#34302a', darkbar: '#4e483f', darktext: '#f1ebdf', darkmut: '#aaa08d',
+    ok: '#4f6340', warn: '#7d551a', bad: '#93402f',
+    teal: '#8fb0a8', tealT: '#dbe3da', tealD: '#335f58',
+    sage: '#a3b18c', sageT: '#dfe3d0', sageD: '#4d5e36',
+    sand: '#d3b57d', sandT: '#eadfc6', sandD: '#745219',
+    clay: '#c49a80', clayT: '#e8d8c9', clayD: '#77472d',
+    rose: '#c9a19b', roseT: '#ead9d3', roseD: '#7f434a',
+    plum: '#ab9dba', plumT: '#e1dadf', plumD: '#5b4a70',
+    mist: '#93aec6', mistT: '#dadfe0', mistD: '#3a5c7c',
+    shell: '#e4dccd', glass: '#d3dcda', lcd: '#3b403e', metal: '#c5bfb2', pcb: '#7f9a75', copper: '#c39066', gold: '#d2b36d',
+    silicon: '#57534a', rubber: '#5a554b', wood: '#d6c09d', skin: '#dfbd9f', leaf: '#a3b18c',
+  },
   anthropic: {
     page: '#faf9f5', white: '#ffffff', zone: '#f0ede3', zone2: '#e5e1d3',
     line: '#d9d5c7', rail: '#b0aea5', edge: '#e0dccf',
@@ -60,7 +77,7 @@ const PAL = {
   },
 };
 /** 分类色按这个顺序发:相邻两个色相拉得开。cat(i) 返回颜色名,配 C[name]、C[name + 'T']、C[name + 'D'] 用。 */
-const ORDER = { apple: ['teal', 'sand', 'plum', 'sage', 'clay', 'mist', 'rose'], anthropic: ['mist', 'sage', 'sand', 'plum', 'teal', 'rose', 'clay'] };
+const ORDER = { apple: ['teal', 'sand', 'plum', 'sage', 'clay', 'mist', 'rose'], anthropic: ['mist', 'sage', 'sand', 'plum', 'teal', 'rose', 'clay'], relief: ['teal', 'sand', 'plum', 'sage', 'mist', 'rose', 'clay'] };
 const RAMP = {
   heat: ['#5f7fa8', '#8fb0bf', '#dfe0cc', '#e6c48a', '#d99464', '#b5553f'],   // 冷 → 热
   sky: ['#262d47', '#4a4f78', '#c99a94', '#f0cfae', '#cfe1ec', '#b4d2e6', '#cfe1ec', '#f0cfae', '#c08a8c', '#4a4f78', '#262d47'], // 0 点 → 24 点
@@ -71,12 +88,14 @@ export const TH = { name: 'apple' };
 const LOOK = {
   apple: { rk: 1, card: null, titleFont: '', titleSize: 21, shadow: [4, 8, 0.08], shadowS: [2, 4, 0.1] },
   anthropic: { rk: 0.72, card: '#e0dccf', titleFont: `Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif`, titleSize: 22.5, shadow: [1, 3, 0.05], shadowS: [1, 2, 0.06] },
+  // 浮雕:底色和页面同色,深浅全靠一对方向相反的影子。凸起 = 有这个东西,凹下去 = 空着、够不到、一道槽
+  relief: { rk: 1, card: null, titleFont: '', titleSize: 21, shadow: [4, 8, 0.08], shadowS: [2, 4, 0.1], relief: true },
 };
 Object.assign(TH, LOOK.apple);
 /** 换主题。要在读图源码之前调:有的源码在加载时就把 C.xxx 取走了。 */
 export function useTheme(name) {
   if (!PAL[name]) throw new Error(`没有这个主题:${name}(有:${Object.keys(PAL).join(' ')})`);
-  Object.assign(C, PAL[name]); Object.assign(TH, { name }, LOOK[name]); if (TASTE.colour !== 1) tint(); return C;
+  Object.assign(C, PAL[name]); TH.relief = false; Object.assign(TH, { name }, LOOK[name]); if (TASTE.colour !== 1) tint(); return C;
 }
 /** 按人的口味调的五个量,默认值就是图例库的样子。来自 design-taste:
  *    node skills/design-taste/scripts/taste.mjs --style=apple suggest
@@ -322,16 +341,30 @@ export class Fig {
   }
 
   // ── 形 ──
+  /** 浮雕(只在 relief 主题里用):up 凸起 · thin 薄件 · down 凹下去。左上受光,右下落影。 */
+  emboss(kind) {
+    const k = TASTE.depth, [d, b] = { up: [5, 6], thin: [2, 2.4], down: [3.2, 3.6] }[kind].map(v => n(v * (.6 + .4 * k))), hi = '#fffaf0', lo = '#8f7f63';
+    return this.def('em' + kind, id => kind === 'down'
+      ? `<filter id="${id}" x="-5%" y="-10%" width="110%" height="120%"><feFlood flood-color="${lo}" flood-opacity="${n(Math.min(.95, .6 * k))}"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="${b}"/><feOffset dx="${d}" dy="${d}"/><feComposite in2="SourceAlpha" operator="in" result="a"/><feFlood flood-color="${hi}" flood-opacity=".9"/><feComposite in2="SourceAlpha" operator="out"/><feGaussianBlur stdDeviation="${b}"/><feOffset dx="-${d}" dy="-${d}"/><feComposite in2="SourceAlpha" operator="in" result="b"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="a"/><feMergeNode in="b"/></feMerge></filter>`
+      : `<filter id="${id}" x="-25%" y="-40%" width="150%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="${b}" result="a"/><feOffset in="a" dx="-${d}" dy="-${d}" result="h"/><feFlood flood-color="${hi}" flood-opacity=".95"/><feComposite in2="h" operator="in" result="hh"/><feOffset in="a" dx="${d}" dy="${d}" result="l"/><feFlood flood-color="${lo}" flood-opacity="${n(Math.min(.9, .48 * k))}"/><feComposite in2="l" operator="in" result="ll"/><feMerge><feMergeNode in="hh"/><feMergeNode in="ll"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+  }
   soft() {
+    if (TH.relief) return this.emboss('up');
     return this.def('soft', id => `<filter id="${id}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="${TH.shadow[0]}" stdDeviation="${TH.shadow[1]}" flood-color="#000000" flood-opacity="${n(TH.shadow[2] * TASTE.depth)}"/></filter>`);
   }
   softS() {
+    if (TH.relief) return this.emboss('thin');
     return this.def('softS', id => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="${TH.shadowS[0]}" stdDeviation="${TH.shadowS[1]}" flood-color="#000000" flood-opacity="${n(TH.shadowS[2] * TASTE.depth)}"/></filter>`);
   }
   rect(x, y, w, h, o = {}) {
     const { fill: f0 = C.zone, sw = 1, dash, op, shadow, cls, box } = o, fill = TONE[f0] || f0, stroke = o.stroke ? TONE[o.stroke] || o.stroke : shadow && TH.card ? TH.card : undefined;
-    const r = (o.r || 0) >= 9 && h > 34 && o.r < Math.min(w, h) / 2 - 1 ? Math.round(o.r * TH.rk * TASTE.round) : o.r || 0; if (!(op < 0.6)) this._g(x, y, w, h, fill);
-    return this.raw(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${r ? ` rx="${n(r)}"` : ''} fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${shadow ? ` filter="url(#${this.soft()})"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}${box ? ' data-box="1"' : ''}/>`);
+    const r = (o.r || 0) >= 9 && h > 34 && o.r < Math.min(w, h) / 2 - 1 ? Math.round(o.r * TH.rk * TASTE.round) : o.r || 0, em = TH.relief && !shadow ? this._em(x, y, w, h, fill, op) : ''; if (!(op < 0.6)) this._g(x, y, w, h, fill);
+    return this.raw(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${r ? ` rx="${n(r)}"` : ''} fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${shadow ? ` filter="url(#${this.soft()})"` : em}${cls ? ` class="${this.p}-${cls}"` : ''}${box ? ' data-box="1"' : ''}/>`);
+  }
+  /** 浮雕主题里没写影子的方块:底板凹下去,别的薄薄凸起;太小的、半透明的、铺满整张图的不动。 */
+  _em(x, y, w, h, fill, op) {
+    if (op < 1 || w < 14 || h < 14 || w > this.w - 4 || !/^#/.test(fill)) return ''; const flat = fill === C.zone || fill === C.zone2 || fill === C.line, g = hex(this._under(x + w / 2, y + h / 2)); if (Math.max(...hex(fill).map((v, i) => Math.abs(v - g[i]))) < (flat ? 1 : 16)) return '';   // 和底下几乎同色的是垫在字后面的,不鼓
+    return ` filter="url(#${this.emboss(flat ? 'down' : w * h > 9000 && h > 50 ? 'up' : 'thin')})"`;
   }
   circle(cx, cy, r, o = {}) {
     const { fill: f0 = C.white, sw = 1.5, op, dash, cls } = o, fill = TONE[f0] || f0, stroke = o.stroke ? TONE[o.stroke] || o.stroke : undefined; if (!(op < 0.6)) this._g(cx - r * .8, cy - r * .8, r * 1.6, r * 1.6, fill);

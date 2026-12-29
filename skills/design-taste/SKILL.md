@@ -9,7 +9,7 @@ description: "所有设计风格 skill 共用的口味学习(越用越懂你):�
 留下了这张删掉了那张、审查器说手机上字太小、拿来一张自己喜欢的画。
 这个 skill 把这些反应记进一份本机日志,下次画图前算出该用的参数;每个参数都能查到是被哪几条记录推过去的。
 
-它只管「学到什么、怎么解释」,不管怎么画:画法在各风格 skill 里(目前是 `graphite-design`、`riso-brief-design`、`apple-design`、`anthropic-design`)。
+它只管「学到什么、怎么解释」,不管怎么画:画法在各风格 skill 里(目前是 `graphite-design`、`riso-brief-design`、`apple-design`、`anthropic-design`、`relief-design`)。
 
 ## 1. 怎么用
 
@@ -27,7 +27,7 @@ node $T --self-test                                     # 模拟读者 + 故意�
 ```
 
 - `--scene=<组>`:风格在参数表里写了 `SCENES` 才能用(`node $T styles` 列出来),不带就是「整体口味」。
-  apple、anthropic 分四组:`product` 产品和结构、`system` 代码和架构、`data` 数据和汇报、`promo` 宣传。graphite 没分场景组;riso-brief 分三组:`minutes` 会议纪要、`compare` 多家对比、`report` 阶段汇报和调研总结。
+  apple、anthropic、relief 分四组:`product` 产品和结构、`system` 代码和架构、`data` 数据和汇报、`promo` 宣传。graphite 没分场景组;riso-brief 分三组:`minutes` 会议纪要、`compare` 多家对比、`report` 阶段汇报和调研总结。
   引擎的场景算法由自测里的假风格 `testink` 验证。
 - 一个风格的参数表写了某个量,不等于页面真的用了它。riso-brief 用 `skills/riso-brief-design/scripts/check_taste.mjs --self-test`
   逐个验:把每个量改到两头,浏览器里量得出变化;再把实现逐个删掉,对应的量必须报「没变」。新接入的风格照这个写一份。
