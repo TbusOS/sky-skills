@@ -60,7 +60,7 @@ export default [
   tag: { en: 'Cheat sheet · which figure answers this?', zh: '速查卡 · 这个问题该画哪张图' },
   cap: { en: 'Start from what the reader is asking, then pick the picture. The {accent} in each thumbnail shows where that figure spends its one {accent}. The card carries its own source and limits, so it still works after somebody screenshots it.', zh: '先想读者在问什么，再选图。小图里{强调}的那一处，就是那张图把{强调}用在哪里。来源和边界都写在卡上，截图发出去也能单独用。' },
   draw(f) {
-    f.title('Start from the question, not from the picture', 'twelve questions, twelve figures; the blue in each sketch is what that figure is about');
+    f.title('Start from the question, not from the picture', 'twelve questions, twelve figures; the {accent} in each sketch is what that figure is about');
     const W = 256, H = 176, G = 16;
     const B = (x, y, w, h, fill = C.line, r = 3) => f.rect(x, y, w, h, { r, fill });
     const TH = {
@@ -86,7 +86,7 @@ export default [
       TH[n](x + 20, y + 24);
       f.text(x + 20, y + 130, q, { size: 15, weight: 600 }); f.text(x + 20, y + 153, n, { size: 13, mono: true, fill: C.mut });
     });
-    f.foot('It tells you which figure to draw, not how. Each name is a file in templates/diagrams. From the apple-design figure library, December 2026.', { y: 686 });
+    f.foot('It tells you which figure to draw, not how. Each name is a file in templates/diagrams. From the ${TH.name}-design figure library, December 2026.', { y: 686 });
   },
 },
 {

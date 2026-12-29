@@ -1,111 +1,161 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="One frame's journey through the display pipeline, six hardware lanes over one 60 hertz frame period, with the vertical sync and tearing-effect signals underneath on the same time axis. The compositor commits at the start. The GPU renders the next frame into the back buffer from 0.6 to 9.8 milliseconds. The DDR lane is split into two bars because it serves both at once: the GPU writing the back buffer and the display DMA reading the front buffer, and that contention is why scanout underruns when the GPU is busy. The display DMA scans the front buffer out from zero to sixteen milliseconds, the DSI serialises it line by line across four lanes, and the panel holds frame N for the whole period. Five numbered triggers run as dashed verticals through every lane: one, the vsync interrupt latches the framebuffer address; two, the GPU signals its fence; three, the page flip is queued; four, scanout finishes and raises the frame-done interrupt; five, the next vsync makes the back buffer live. The bracket between two and five is the slack, 6.9 milliseconds, and the figure's point is that if the GPU crosses trigger five the panel simply repeats frame N and the user sees a dropped frame" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="One sixty hertz period on a millisecond axis. The GPU fills buffer B from 0.6 to 9.8 milliseconds while the display controller reads buffer A line by line until 16; the blue stretch from 9.8 to 16.7 is the time to spare before the vertical sync that decides whether the panel shows the new frame or the old one again" data-extra-colors="#547c7d">
   <defs>
-    <marker id="fpArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/>
-    </marker>
+    <clipPath id="framepipeline-clp210-127"><path d="M209.8,127 h14.2 v12.2 h-14.2 Z M223.8,127 h14.2 v12.2 h-14.2 Z M237.8,127 h14.2 v12.2 h-14.2 Z M251.8,127 h14.2 v12.2 h-14.2 Z M265.8,127 h14.2 v12.2 h-14.2 Z "/></clipPath>
+    <clipPath id="framepipeline-clp302-127"><path d="M302.3,127 h14.2 v12.2 h-14.2 Z M316.3,127 h14.2 v12.2 h-14.2 Z M330.3,127 h14.2 v12.2 h-14.2 Z M344.3,127 h14.2 v12.2 h-14.2 Z M358.3,127 h14.2 v12.2 h-14.2 Z M372.3,127 h14.2 v12.2 h-14.2 Z M302.3,139 h14.2 v12.2 h-14.2 Z M316.3,139 h14.2 v12.2 h-14.2 Z M330.3,139 h14.2 v12.2 h-14.2 Z M344.3,139 h14.2 v12.2 h-14.2 Z "/></clipPath>
+    <clipPath id="framepipeline-clp395-127"><path d="M394.7,127 h14.2 v12.2 h-14.2 Z M408.7,127 h14.2 v12.2 h-14.2 Z M422.7,127 h14.2 v12.2 h-14.2 Z M436.7,127 h14.2 v12.2 h-14.2 Z M450.7,127 h14.2 v12.2 h-14.2 Z M464.7,127 h14.2 v12.2 h-14.2 Z M394.7,139 h14.2 v12.2 h-14.2 Z M408.7,139 h14.2 v12.2 h-14.2 Z M422.7,139 h14.2 v12.2 h-14.2 Z M436.7,139 h14.2 v12.2 h-14.2 Z M450.7,139 h14.2 v12.2 h-14.2 Z M464.7,139 h14.2 v12.2 h-14.2 Z M394.7,151 h14.2 v12.2 h-14.2 Z M408.7,151 h14.2 v12.2 h-14.2 Z "/></clipPath>
+    <clipPath id="framepipeline-clp487-127"><path d="M487.2,127 h14.2 v12.2 h-14.2 Z M501.2,127 h14.2 v12.2 h-14.2 Z M515.2,127 h14.2 v12.2 h-14.2 Z M529.2,127 h14.2 v12.2 h-14.2 Z M543.2,127 h14.2 v12.2 h-14.2 Z M557.2,127 h14.2 v12.2 h-14.2 Z M487.2,139 h14.2 v12.2 h-14.2 Z M501.2,139 h14.2 v12.2 h-14.2 Z M515.2,139 h14.2 v12.2 h-14.2 Z M529.2,139 h14.2 v12.2 h-14.2 Z M543.2,139 h14.2 v12.2 h-14.2 Z M557.2,139 h14.2 v12.2 h-14.2 Z M487.2,151 h14.2 v12.2 h-14.2 Z M501.2,151 h14.2 v12.2 h-14.2 Z M515.2,151 h14.2 v12.2 h-14.2 Z M529.2,151 h14.2 v12.2 h-14.2 Z M543.2,151 h14.2 v12.2 h-14.2 Z M557.2,151 h14.2 v12.2 h-14.2 Z M487.2,163 h14.2 v12.2 h-14.2 Z "/></clipPath>
+    <clipPath id="framepipeline-clp580-127"><path d="M579.6,127 h14.2 v12.2 h-14.2 Z M593.6,127 h14.2 v12.2 h-14.2 Z M607.6,127 h14.2 v12.2 h-14.2 Z M621.6,127 h14.2 v12.2 h-14.2 Z M635.6,127 h14.2 v12.2 h-14.2 Z M649.6,127 h14.2 v12.2 h-14.2 Z M579.6,139 h14.2 v12.2 h-14.2 Z M593.6,139 h14.2 v12.2 h-14.2 Z M607.6,139 h14.2 v12.2 h-14.2 Z M621.6,139 h14.2 v12.2 h-14.2 Z M635.6,139 h14.2 v12.2 h-14.2 Z M649.6,139 h14.2 v12.2 h-14.2 Z M579.6,151 h14.2 v12.2 h-14.2 Z M593.6,151 h14.2 v12.2 h-14.2 Z M607.6,151 h14.2 v12.2 h-14.2 Z M621.6,151 h14.2 v12.2 h-14.2 Z M635.6,151 h14.2 v12.2 h-14.2 Z M649.6,151 h14.2 v12.2 h-14.2 Z M579.6,163 h14.2 v12.2 h-14.2 Z M593.6,163 h14.2 v12.2 h-14.2 Z M607.6,163 h14.2 v12.2 h-14.2 Z M621.6,163 h14.2 v12.2 h-14.2 Z M635.6,163 h14.2 v12.2 h-14.2 Z M649.6,163 h14.2 v12.2 h-14.2 Z "/></clipPath>
+    <clipPath id="framepipeline-clp188-491"><path d="M188,491 h26.9 v22.7 h-26.9 Z M214.7,491 h26.9 v22.7 h-26.9 Z M241.3,491 h26.9 v22.7 h-26.9 Z M268,491 h26.9 v22.7 h-26.9 Z M294.7,491 h26.9 v22.7 h-26.9 Z M321.3,491 h26.9 v22.7 h-26.9 Z M188,513.5 h26.9 v22.7 h-26.9 Z M214.7,513.5 h26.9 v22.7 h-26.9 Z M241.3,513.5 h26.9 v22.7 h-26.9 Z M268,513.5 h26.9 v22.7 h-26.9 Z M294.7,513.5 h26.9 v22.7 h-26.9 Z M321.3,513.5 h26.9 v22.7 h-26.9 Z M188,536 h26.9 v22.7 h-26.9 Z M214.7,536 h26.9 v22.7 h-26.9 Z M241.3,536 h26.9 v22.7 h-26.9 Z M268,536 h26.9 v22.7 h-26.9 Z M294.7,536 h26.9 v22.7 h-26.9 Z M321.3,536 h26.9 v22.7 h-26.9 Z M188,558.5 h26.9 v22.7 h-26.9 Z M214.7,558.5 h26.9 v22.7 h-26.9 Z M241.3,558.5 h26.9 v22.7 h-26.9 Z M268,558.5 h26.9 v22.7 h-26.9 Z M294.7,558.5 h26.9 v22.7 h-26.9 Z M321.3,558.5 h26.9 v22.7 h-26.9 Z "/></clipPath>
+    <clipPath id="framepipeline-clp372-491"><path d="M372,491 h26.9 v22.7 h-26.9 Z M398.7,491 h26.9 v22.7 h-26.9 Z M425.3,491 h26.9 v22.7 h-26.9 Z M452,491 h26.9 v22.7 h-26.9 Z M478.7,491 h26.9 v22.7 h-26.9 Z M505.3,491 h26.9 v22.7 h-26.9 Z M372,513.5 h26.9 v22.7 h-26.9 Z M398.7,513.5 h26.9 v22.7 h-26.9 Z M425.3,513.5 h26.9 v22.7 h-26.9 Z M452,513.5 h26.9 v22.7 h-26.9 Z M478.7,513.5 h26.9 v22.7 h-26.9 Z M505.3,513.5 h26.9 v22.7 h-26.9 Z M372,536 h26.9 v22.7 h-26.9 Z M398.7,536 h26.9 v22.7 h-26.9 Z M425.3,536 h26.9 v22.7 h-26.9 Z M452,536 h26.9 v22.7 h-26.9 Z M478.7,536 h26.9 v22.7 h-26.9 Z M505.3,536 h26.9 v22.7 h-26.9 Z M372,558.5 h26.9 v22.7 h-26.9 Z M398.7,558.5 h26.9 v22.7 h-26.9 Z M425.3,558.5 h26.9 v22.7 h-26.9 Z M452,558.5 h26.9 v22.7 h-26.9 Z M478.7,558.5 h26.9 v22.7 h-26.9 Z M505.3,558.5 h26.9 v22.7 h-26.9 Z "/></clipPath>
+    <clipPath id="framepipeline-clp556-491"><path d="M556,491 h26.9 v22.7 h-26.9 Z M582.7,491 h26.9 v22.7 h-26.9 Z M609.3,491 h26.9 v22.7 h-26.9 Z M636,491 h26.9 v22.7 h-26.9 Z M662.7,491 h26.9 v22.7 h-26.9 Z M689.3,491 h26.9 v22.7 h-26.9 Z M556,513.5 h26.9 v22.7 h-26.9 Z M582.7,513.5 h26.9 v22.7 h-26.9 Z M609.3,513.5 h26.9 v22.7 h-26.9 Z M636,513.5 h26.9 v22.7 h-26.9 Z M662.7,513.5 h26.9 v22.7 h-26.9 Z M689.3,513.5 h26.9 v22.7 h-26.9 Z M556,536 h26.9 v22.7 h-26.9 Z M582.7,536 h26.9 v22.7 h-26.9 Z M609.3,536 h26.9 v22.7 h-26.9 Z M636,536 h26.9 v22.7 h-26.9 Z M662.7,536 h26.9 v22.7 h-26.9 Z M689.3,536 h26.9 v22.7 h-26.9 Z M556,558.5 h26.9 v22.7 h-26.9 Z M582.7,558.5 h26.9 v22.7 h-26.9 Z M609.3,558.5 h26.9 v22.7 h-26.9 Z M636,558.5 h26.9 v22.7 h-26.9 Z M662.7,558.5 h26.9 v22.7 h-26.9 Z M689.3,558.5 h26.9 v22.7 h-26.9 Z "/></clipPath>
+    <clipPath id="framepipeline-clp1038-490"><path d="M1037.6,490 h9.3 v8.7 h-9.3 Z M1046.6,490 h9.3 v8.7 h-9.3 Z M1055.7,490 h9.3 v8.7 h-9.3 Z M1064.8,490 h9.3 v8.7 h-9.3 Z M1073.9,490 h9.3 v8.7 h-9.3 Z M1082.9,490 h9.3 v8.7 h-9.3 Z M1037.6,498.5 h9.3 v8.7 h-9.3 Z M1046.6,498.5 h9.3 v8.7 h-9.3 Z M1055.7,498.5 h9.3 v8.7 h-9.3 Z M1064.8,498.5 h9.3 v8.7 h-9.3 Z M1073.9,498.5 h9.3 v8.7 h-9.3 Z M1082.9,498.5 h9.3 v8.7 h-9.3 Z M1037.6,507 h9.3 v8.7 h-9.3 Z M1046.6,507 h9.3 v8.7 h-9.3 Z M1055.7,507 h9.3 v8.7 h-9.3 Z M1064.8,507 h9.3 v8.7 h-9.3 Z M1073.9,507 h9.3 v8.7 h-9.3 Z M1082.9,507 h9.3 v8.7 h-9.3 Z M1037.6,515.5 h9.3 v8.7 h-9.3 Z M1046.6,515.5 h9.3 v8.7 h-9.3 Z M1055.7,515.5 h9.3 v8.7 h-9.3 Z M1064.8,515.5 h9.3 v8.7 h-9.3 Z M1073.9,515.5 h9.3 v8.7 h-9.3 Z M1082.9,515.5 h9.3 v8.7 h-9.3 Z "/></clipPath>
+    <clipPath id="framepipeline-clp1038-548"><path d="M1037.6,548 h9.3 v8.7 h-9.3 Z M1046.6,548 h9.3 v8.7 h-9.3 Z M1055.7,548 h9.3 v8.7 h-9.3 Z M1064.8,548 h9.3 v8.7 h-9.3 Z M1073.9,548 h9.3 v8.7 h-9.3 Z M1082.9,548 h9.3 v8.7 h-9.3 Z M1037.6,556.5 h9.3 v8.7 h-9.3 Z M1046.6,556.5 h9.3 v8.7 h-9.3 Z M1055.7,556.5 h9.3 v8.7 h-9.3 Z M1064.8,556.5 h9.3 v8.7 h-9.3 Z M1073.9,556.5 h9.3 v8.7 h-9.3 Z M1082.9,556.5 h9.3 v8.7 h-9.3 Z M1037.6,565 h9.3 v8.7 h-9.3 Z M1046.6,565 h9.3 v8.7 h-9.3 Z M1055.7,565 h9.3 v8.7 h-9.3 Z M1064.8,565 h9.3 v8.7 h-9.3 Z M1073.9,565 h9.3 v8.7 h-9.3 Z M1082.9,565 h9.3 v8.7 h-9.3 Z M1037.6,573.5 h9.3 v8.7 h-9.3 Z M1046.6,573.5 h9.3 v8.7 h-9.3 Z M1055.7,573.5 h9.3 v8.7 h-9.3 Z M1064.8,573.5 h9.3 v8.7 h-9.3 Z M1073.9,573.5 h9.3 v8.7 h-9.3 Z M1082.9,573.5 h9.3 v8.7 h-9.3 Z "/></clipPath>
   </defs>
-
-  <rect width="1120" height="560" fill="#ffffff"/>
-
-  <text x="32" y="34" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#6e6e73">FRAME PIPELINE &#183; GPU &#8594; DDR &#8594; DMA &#8594; DSI &#8594; PANEL, ONE 60 Hz PERIOD</text>
-  <g font-size="12.5" fill="#6e6e73">
-    <rect x="712" y="24" width="16" height="12" rx="3" fill="#f5f5f7" stroke="#d2d2d7"/><text x="736" y="34">front buffer &#183; fb A</text>
-    <rect x="866" y="24" width="16" height="12" rx="3" fill="#eaf3fe" stroke="#0066cc"/><text x="890" y="34">back buffer &#183; fb B</text>
+  <rect width="1120" height="690" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">6.9 ms to spare; run over it and the panel shows the same picture twice</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">one 60 Hz period, two buffers, 1080 lines; example timings</text>
+  <line x1="172" y1="98" x2="172" y2="606" stroke="#1d1d1f" stroke-width="1.6"/>
+  <line x1="1027.56" y1="98" x2="1027.56" y2="606" stroke="#1d1d1f" stroke-width="1.6"/>
+  <rect x="172" y="80" width="58.64" height="24" rx="12" fill="#1d1d1f" data-box="1"/>
+  <text x="201.32" y="96.38" font-size="12.5" font-weight="500" fill="#ffffff" text-anchor="middle">vsync</text>
+  <rect x="998.24" y="80" width="58.64" height="24" rx="12" fill="#1d1d1f" data-box="1"/>
+  <text x="1027.56" y="96.38" font-size="12.5" font-weight="500" fill="#ffffff" text-anchor="middle">vsync</text>
+  <text x="244" y="97" font-size="13.5" font-weight="500" fill="#5d4f8c">the CPU commits the frame</text>
+  <text x="24" y="150" font-size="15.5" font-weight="600" fill="#1d1d1f">GPU</text>
+  <text x="24" y="169" font-size="13" fill="#6e6e73">draws into B</text>
+  <rect x="177.13" y="112" width="23.67" height="78" rx="3" fill="#a196c2"/>
+  <rect x="202.8" y="112" width="472.27" height="78" rx="7" fill="#6fa8a6"/>
+  <rect x="209.8" y="127" width="84" height="48" rx="2" fill="#547c7d"/>
+  <g clip-path="url(#framepipeline-clp210-127)">
+  <rect x="209.8" y="127" width="84" height="48" fill="#eaf0f6"/>
+  <circle cx="270.28" cy="142.36" r="7.2" fill="#d6b77c"/>
+  <path d="M209.8,162.51999999999998 L233.32000000000002,149.08 L251.8,160.6 L271.96000000000004,151 L293.8,163.48000000000002 V175 H209.8 Z" fill="#93ab84"/>
+  <path d="M209.8,169.24 Q243.4,160.6 293.8,170.2 V175 H209.8 Z" fill="#4f6b41"/>
   </g>
-
-  <!-- lanes -->
-  <g>
-    <rect x="200" y="96" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="114" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">CPU &#183; compositor</text>
-    <text x="188" y="130" text-anchor="end" font-size="12.5" fill="#6e6e73">builds the atomic commit</text>
-    <rect x="200" y="142" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="160" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">GPU</text>
-    <text x="188" y="176" text-anchor="end" font-size="12.5" fill="#6e6e73">renders into the back buffer</text>
-    <rect x="200" y="188" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="206" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">DDR</text>
-    <text x="188" y="222" text-anchor="end" font-size="12.5" fill="#6e6e73">serves both at once</text>
-    <rect x="200" y="234" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="252" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">display DMA &#183; CRTC</text>
-    <text x="188" y="268" text-anchor="end" font-size="12.5" fill="#6e6e73">scans out, line by line</text>
-    <rect x="200" y="280" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="298" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">DSI &#183; D-PHY</text>
-    <text x="188" y="314" text-anchor="end" font-size="12.5" fill="#6e6e73">4 lanes &#183; 1 Gbps each</text>
-    <rect x="200" y="326" width="864" height="40" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="188" y="344" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">LCD driver IC</text>
-    <text x="188" y="360" text-anchor="end" font-size="12.5" fill="#6e6e73">holds the pixels on the glass</text>
+  <rect x="302.25" y="127" width="84" height="48" rx="2" fill="#547c7d"/>
+  <g clip-path="url(#framepipeline-clp302-127)">
+  <rect x="302.25" y="127" width="84" height="48" fill="#eaf0f6"/>
+  <circle cx="362.73" cy="142.36" r="7.2" fill="#d6b77c"/>
+  <path d="M302.25333333333333,162.51999999999998 L325.7733333333333,149.08 L344.25333333333333,160.6 L364.4133333333333,151 L386.25333333333333,163.48000000000002 V175 H302.25333333333333 Z" fill="#93ab84"/>
+  <path d="M302.25333333333333,169.24 Q335.85333333333335,160.6 386.25333333333333,170.2 V175 H302.25333333333333 Z" fill="#4f6b41"/>
   </g>
-
-  <!-- trigger verticals (under the bars) -->
-  <g>
-    <line x1="200.0" y1="86" x2="200.0" y2="452" stroke="#aeaeb2" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="200.0" cy="76" r="10" fill="#0066cc"/>
-    <text x="200.0" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">1</text>
-    <line x1="670.4" y1="86" x2="670.4" y2="452" stroke="#aeaeb2" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="670.4" cy="76" r="10" fill="#0066cc"/>
-    <text x="670.4" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">2</text>
-    <line x1="723.2" y1="86" x2="723.2" y2="452" stroke="#aeaeb2" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="723.2" cy="76" r="10" fill="#0066cc"/>
-    <text x="723.2" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">3</text>
-    <line x1="968.0" y1="86" x2="968.0" y2="452" stroke="#aeaeb2" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="968.0" cy="76" r="10" fill="#0066cc"/>
-    <text x="968.0" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">4</text>
-    <line x1="1000.2" y1="86" x2="1000.2" y2="452" stroke="#aeaeb2" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="1000.2" cy="76" r="10" fill="#0066cc"/>
-    <text x="1000.2" y="80" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ffffff">5</text>
+  <rect x="394.71" y="127" width="84" height="48" rx="2" fill="#547c7d"/>
+  <g clip-path="url(#framepipeline-clp395-127)">
+  <rect x="394.71" y="127" width="84" height="48" fill="#eaf0f6"/>
+  <circle cx="455.19" cy="142.36" r="7.2" fill="#d6b77c"/>
+  <path d="M394.7066666666667,162.51999999999998 L418.2266666666667,149.08 L436.7066666666667,160.6 L456.8666666666667,151 L478.7066666666667,163.48000000000002 V175 H394.7066666666667 Z" fill="#93ab84"/>
+  <path d="M394.7066666666667,169.24 Q428.30666666666673,160.6 478.7066666666667,170.2 V175 H394.7066666666667 Z" fill="#4f6b41"/>
   </g>
-
-  <!-- work bars -->
-    <rect x="204.8" y="104" width="24.0" height="24" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-  <text x="233.6" y="120" font-size="12.5" fill="#1d1d1f">atomic commit</text>
-    <rect x="228.8" y="150" width="441.6" height="24" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="449.6" y="166" text-anchor="middle" font-size="12.5" fill="#1d1d1f">render frame N+1 &#8594; fb B</text>
-    <rect x="228.8" y="194" width="441.6" height="15" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="449.6" y="205" text-anchor="middle" font-size="12.5" fill="#1d1d1f">write fb B</text>
-    <rect x="200.0" y="211" width="768.0" height="15" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-    <text x="584.0" y="222" text-anchor="middle" font-size="12.5" fill="#6e6e73">read fb A &#183; every line, all frame long</text>
-    <rect x="200.0" y="242" width="768.0" height="24" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-    <text x="584.0" y="258" text-anchor="middle" font-size="12.5" fill="#6e6e73">scanout fb A &#183; 1080 lines</text>
-    <rect x="209.6" y="288" width="758.4" height="24" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-  <g stroke="#aeaeb2" stroke-width="1"><line x1="209.6" y1="290" x2="209.6" y2="310"/><line x1="239.4" y1="290" x2="239.4" y2="310"/><line x1="269.1" y1="290" x2="269.1" y2="310"/><line x1="298.9" y1="290" x2="298.9" y2="310"/><line x1="328.6" y1="290" x2="328.6" y2="310"/><line x1="358.4" y1="290" x2="358.4" y2="310"/><line x1="388.2" y1="290" x2="388.2" y2="310"/><line x1="417.9" y1="290" x2="417.9" y2="310"/><line x1="447.7" y1="290" x2="447.7" y2="310"/><line x1="477.4" y1="290" x2="477.4" y2="310"/><line x1="507.2" y1="290" x2="507.2" y2="310"/><line x1="537.0" y1="290" x2="537.0" y2="310"/><line x1="566.7" y1="290" x2="566.7" y2="310"/><line x1="596.5" y1="290" x2="596.5" y2="310"/><line x1="626.2" y1="290" x2="626.2" y2="310"/><line x1="656.0" y1="290" x2="656.0" y2="310"/><line x1="685.8" y1="290" x2="685.8" y2="310"/><line x1="715.5" y1="290" x2="715.5" y2="310"/><line x1="745.3" y1="290" x2="745.3" y2="310"/><line x1="775.0" y1="290" x2="775.0" y2="310"/><line x1="804.8" y1="290" x2="804.8" y2="310"/><line x1="834.6" y1="290" x2="834.6" y2="310"/><line x1="864.3" y1="290" x2="864.3" y2="310"/><line x1="894.1" y1="290" x2="894.1" y2="310"/><line x1="923.8" y1="290" x2="923.8" y2="310"/><line x1="953.6" y1="290" x2="953.6" y2="310"/></g>
-  <text x="584.0" y="305" text-anchor="middle" font-size="12.5" fill="#6e6e73">one burst per line &#183; HS entry, payload, HS exit</text>
-    <rect x="200.0" y="334" width="800.2" height="24" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-    <text x="600.1" y="350" text-anchor="middle" font-size="12.5" fill="#6e6e73">showing frame N</text>
-    <rect x="1000.2" y="334" width="63.8" height="24" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="1032.1" y="350" text-anchor="middle" font-size="12.5" fill="#1d1d1f">N+1</text>
-
-  <!-- signals -->
-  <text x="188" y="400" text-anchor="end" font-size="12.5" font-weight="600" fill="#1d1d1f">VSYNC</text>
-  <path d="M200,396 V414 H997.2 M988.2,414 V396 H1012.2 V414 H1064" fill="none" stroke="#0066cc" stroke-width="1.8"/>
-  <text x="188" y="440" text-anchor="end" font-size="12.5" font-weight="600" fill="#1d1d1f">TE</text>
-  <path d="M200,442 H974.6 M965.6,442 V424 H989.6 V442 H1064" fill="none" stroke="#aeaeb2" stroke-width="1.8"/>
-
-  <!-- axis -->
-  <line x1="200" y1="456" x2="1064" y2="456" stroke="#1d1d1f" stroke-width="1.4"/>
-  <g stroke="#1d1d1f" stroke-width="1.2"><line x1="200.0" y1="452" x2="200.0" y2="460"/><line x1="296.0" y1="452" x2="296.0" y2="460"/><line x1="392.0" y1="452" x2="392.0" y2="460"/><line x1="488.0" y1="452" x2="488.0" y2="460"/><line x1="584.0" y1="452" x2="584.0" y2="460"/><line x1="680.0" y1="452" x2="680.0" y2="460"/><line x1="776.0" y1="452" x2="776.0" y2="460"/><line x1="872.0" y1="452" x2="872.0" y2="460"/><line x1="968.0" y1="452" x2="968.0" y2="460"/><line x1="1064.0" y1="452" x2="1064.0" y2="460"/></g>
-  <g>
-    <text x="200.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">0</text>
-    <text x="296.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">2</text>
-    <text x="392.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">4</text>
-    <text x="488.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">6</text>
-    <text x="584.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">8</text>
-    <text x="680.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">10</text>
-    <text x="776.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">12</text>
-    <text x="872.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">14</text>
-    <text x="968.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">16</text>
-    <text x="1064.0" y="478" text-anchor="middle" font-size="12.5" fill="#6e6e73">18</text>
+  <rect x="487.16" y="127" width="84" height="48" rx="2" fill="#547c7d"/>
+  <g clip-path="url(#framepipeline-clp487-127)">
+  <rect x="487.16" y="127" width="84" height="48" fill="#eaf0f6"/>
+  <circle cx="547.64" cy="142.36" r="7.2" fill="#d6b77c"/>
+  <path d="M487.16,162.51999999999998 L510.68,149.08 L529.1600000000001,160.6 L549.32,151 L571.1600000000001,163.48000000000002 V175 H487.16 Z" fill="#93ab84"/>
+  <path d="M487.16,169.24 Q520.76,160.6 571.1600000000001,170.2 V175 H487.16 Z" fill="#4f6b41"/>
   </g>
-  <text x="188" y="478" text-anchor="end" font-size="12.5" fill="#6e6e73">ms</text>
-
-  <!-- the slack that decides whether the frame lands -->
-  <g stroke="#0066cc" stroke-width="2">
-    <line x1="670.4" y1="500" x2="1000.2" y2="500"/>
-    <line x1="670.4" y1="495" x2="670.4" y2="505"/>
-    <line x1="1000.2" y1="495" x2="1000.2" y2="505"/>
+  <rect x="579.61" y="127" width="84" height="48" rx="2" fill="#547c7d"/>
+  <g clip-path="url(#framepipeline-clp580-127)">
+  <rect x="579.61" y="127" width="84" height="48" fill="#eaf0f6"/>
+  <circle cx="640.09" cy="142.36" r="7.2" fill="#d6b77c"/>
+  <path d="M579.6133333333335,162.51999999999998 L603.1333333333334,149.08 L621.6133333333335,160.6 L641.7733333333334,151 L663.6133333333335,163.48000000000002 V175 H579.6133333333335 Z" fill="#93ab84"/>
+  <path d="M579.6133333333335,169.24 Q613.2133333333335,160.6 663.6133333333335,170.2 V175 H579.6133333333335 Z" fill="#4f6b41"/>
   </g>
-  <text x="835.3" y="518" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">slack 6.9 ms &#183; cross &#9315; and the panel repeats frame N</text>
-
-  <text x="32" y="518" font-size="12.5" fill="#6e6e73">&#9312; vsync IRQ latches the framebuffer address &#183; &#9313; GPU signals its fence &#183; &#9314; page flip queued</text>
-  <text x="32" y="536" font-size="12.5" fill="#6e6e73">&#9315; scanout done, frame-done IRQ &#183; &#9316; next vsync, fb B goes live</text>
-  <text x="1064" y="536" text-anchor="end" font-size="12.5" font-style="italic" fill="#6e6e73">the deadline is a vsync edge, not a config value</text>
+  <rect x="675.07" y="112" width="352.49" height="78" rx="7" fill="#0066cc"/>
+  <text x="695.07" y="158" font-size="34" font-weight="600" fill="#ffffff">6.9 ms</text>
+  <text x="831.07" y="146" font-size="14.5" font-weight="600" fill="#ffffff">to spare, B is complete</text>
+  <text x="831.07" y="166" font-size="13.5" fill="#ffffff">flip queued at 10.9 ms</text>
+  <text x="24" y="237" font-size="15.5" font-weight="600" fill="#1d1d1f">Memory</text>
+  <text x="24" y="256" font-size="13" fill="#6e6e73">serves both</text>
+  <rect x="202.8" y="212" width="472.27" height="24" rx="4" fill="#6fa8a6"/>
+  <text x="214.8" y="229" font-size="13.5" font-weight="600" fill="#1d1d1f">write B</text>
+  <rect x="173" y="240" width="821.33" height="24" rx="4" fill="#9bb1ca"/>
+  <text x="214.8" y="257" font-size="13.5" font-weight="600" fill="#1d1d1f">read A, all frame long</text>
+  <text x="24" y="348" font-size="15.5" font-weight="600" fill="#1d1d1f">Display controller</text>
+  <text x="24" y="367" font-size="13" fill="#6e6e73">reads A, one line</text>
+  <text x="24" y="384" font-size="13" fill="#6e6e73">every 14.8 µs</text>
+  <rect x="173" y="288" width="821.33" height="122" fill="#eaf0f6"/>
+  <path d="M173,288 H993.3333333333333 V410 Z" fill="#9bb1ca"/>
+  <path d="M173,288 L993.3333333333333,410" fill="none" stroke="#46607f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="438.93" y="314" font-size="14.5" font-weight="600" fill="#1d1d1f">already sent</text>
+  <text x="243.87" y="396" font-size="14.5" font-weight="600" fill="#46607f">still in memory</text>
+  <circle cx="326" cy="310.88" r="5" fill="#ffffff" stroke="#46607f" stroke-width="2"/>
+  <text x="338" y="304.88" font-size="13.5" fill="#1d1d1f">line 203</text>
+  <circle cx="582.67" cy="349" r="5" fill="#ffffff" stroke="#46607f" stroke-width="2"/>
+  <text x="594.67" y="343" font-size="13.5" fill="#1d1d1f">line 540</text>
+  <circle cx="839.33" cy="387.13" r="5" fill="#ffffff" stroke="#46607f" stroke-width="2"/>
+  <text x="851.33" y="381.13" font-size="13.5" fill="#1d1d1f">line 878</text>
+  <text x="24" y="443" font-size="15.5" font-weight="600" fill="#1d1d1f">DSI link</text>
+  <text x="24" y="461" font-size="13" fill="#6e6e73">4 lanes, 1 Gbps each</text>
+  <path d="M177.1,430 v28 h5.4 v-28 Z M186.1,430 v28 h5.4 v-28 Z M195.1,430 v28 h5.4 v-28 Z M204.1,430 v28 h5.4 v-28 Z M213.1,430 v28 h5.4 v-28 Z M222.1,430 v28 h5.4 v-28 Z M231.1,430 v28 h5.4 v-28 Z M240.1,430 v28 h5.4 v-28 Z M249.2,430 v28 h5.4 v-28 Z M258.2,430 v28 h5.4 v-28 Z M267.2,430 v28 h5.4 v-28 Z M276.2,430 v28 h5.4 v-28 Z M285.2,430 v28 h5.4 v-28 Z M294.2,430 v28 h5.4 v-28 Z M303.2,430 v28 h5.4 v-28 Z M312.2,430 v28 h5.4 v-28 Z M321.2,430 v28 h5.4 v-28 Z M330.2,430 v28 h5.4 v-28 Z M339.2,430 v28 h5.4 v-28 Z M348.2,430 v28 h5.4 v-28 Z M357.2,430 v28 h5.4 v-28 Z M366.2,430 v28 h5.4 v-28 Z M375.2,430 v28 h5.4 v-28 Z M384.2,430 v28 h5.4 v-28 Z M393.2,430 v28 h5.4 v-28 Z M402.2,430 v28 h5.4 v-28 Z M411.2,430 v28 h5.4 v-28 Z M420.2,430 v28 h5.4 v-28 Z M429.2,430 v28 h5.4 v-28 Z M438.2,430 v28 h5.4 v-28 Z M447.2,430 v28 h5.4 v-28 Z M456.2,430 v28 h5.4 v-28 Z M465.2,430 v28 h5.4 v-28 Z M474.2,430 v28 h5.4 v-28 Z M483.2,430 v28 h5.4 v-28 Z M492.2,430 v28 h5.4 v-28 Z M501.2,430 v28 h5.4 v-28 Z M510.2,430 v28 h5.4 v-28 Z M519.2,430 v28 h5.4 v-28 Z M528.2,430 v28 h5.4 v-28 Z M537.2,430 v28 h5.4 v-28 Z M546.2,430 v28 h5.4 v-28 Z M555.2,430 v28 h5.4 v-28 Z M564.2,430 v28 h5.4 v-28 Z M573.2,430 v28 h5.4 v-28 Z M582.2,430 v28 h5.4 v-28 Z M591.2,430 v28 h5.4 v-28 Z M600.2,430 v28 h5.4 v-28 Z M609.2,430 v28 h5.4 v-28 Z M618.2,430 v28 h5.4 v-28 Z M627.2,430 v28 h5.4 v-28 Z M636.2,430 v28 h5.4 v-28 Z M645.2,430 v28 h5.4 v-28 Z M654.3,430 v28 h5.4 v-28 Z M663.3,430 v28 h5.4 v-28 Z M672.3,430 v28 h5.4 v-28 Z M681.3,430 v28 h5.4 v-28 Z M690.3,430 v28 h5.4 v-28 Z M699.3,430 v28 h5.4 v-28 Z M708.3,430 v28 h5.4 v-28 Z M717.3,430 v28 h5.4 v-28 Z M726.3,430 v28 h5.4 v-28 Z M735.3,430 v28 h5.4 v-28 Z M744.3,430 v28 h5.4 v-28 Z M753.3,430 v28 h5.4 v-28 Z M762.3,430 v28 h5.4 v-28 Z M771.3,430 v28 h5.4 v-28 Z M780.3,430 v28 h5.4 v-28 Z M789.3,430 v28 h5.4 v-28 Z M798.3,430 v28 h5.4 v-28 Z M807.3,430 v28 h5.4 v-28 Z M816.3,430 v28 h5.4 v-28 Z M825.3,430 v28 h5.4 v-28 Z M834.3,430 v28 h5.4 v-28 Z M843.3,430 v28 h5.4 v-28 Z M852.3,430 v28 h5.4 v-28 Z M861.3,430 v28 h5.4 v-28 Z M870.3,430 v28 h5.4 v-28 Z M879.3,430 v28 h5.4 v-28 Z M888.3,430 v28 h5.4 v-28 Z M897.3,430 v28 h5.4 v-28 Z M906.3,430 v28 h5.4 v-28 Z M915.3,430 v28 h5.4 v-28 Z M924.3,430 v28 h5.4 v-28 Z M933.3,430 v28 h5.4 v-28 Z M942.3,430 v28 h5.4 v-28 Z M951.3,430 v28 h5.4 v-28 Z M960.3,430 v28 h5.4 v-28 Z M969.3,430 v28 h5.4 v-28 Z M978.3,430 v28 h5.4 v-28 Z " fill="#9bb1ca"/>
+  <text x="24" y="535" font-size="15.5" font-weight="600" fill="#1d1d1f">Panel</text>
+  <text x="24" y="554" font-size="13" fill="#6e6e73">holds a picture until</text>
+  <text x="24" y="571" font-size="13" fill="#6e6e73">the next one arrives</text>
+  <rect x="173" y="480" width="853.56" height="112" rx="7" fill="#1d1d1f"/>
+  <rect x="188" y="491" width="160" height="90" rx="2" fill="#1d1d1f"/>
+  <g clip-path="url(#framepipeline-clp188-491)">
+  <rect x="188" y="491" width="160" height="90" fill="#eaf0f6"/>
+  <circle cx="236" cy="519.8" r="13.5" fill="#d6b77c"/>
+  <path d="M188,557.6 L232.8,532.4 L268,554 L306.4,536 L348,559.4 V581 H188 Z" fill="#93ab84"/>
+  <path d="M188,570.2 Q252,554 348,572 V581 H188 Z" fill="#4f6b41"/>
+  </g>
+  <rect x="372" y="491" width="160" height="90" rx="2" fill="#1d1d1f"/>
+  <g clip-path="url(#framepipeline-clp372-491)">
+  <rect x="372" y="491" width="160" height="90" fill="#eaf0f6"/>
+  <circle cx="420" cy="519.8" r="13.5" fill="#d6b77c"/>
+  <path d="M372,557.6 L416.8,532.4 L452,554 L490.4,536 L532,559.4 V581 H372 Z" fill="#93ab84"/>
+  <path d="M372,570.2 Q436,554 532,572 V581 H372 Z" fill="#4f6b41"/>
+  </g>
+  <rect x="556" y="491" width="160" height="90" rx="2" fill="#1d1d1f"/>
+  <g clip-path="url(#framepipeline-clp556-491)">
+  <rect x="556" y="491" width="160" height="90" fill="#eaf0f6"/>
+  <circle cx="604" cy="519.8" r="13.5" fill="#d6b77c"/>
+  <path d="M556,557.6 L600.8,532.4 L636,554 L674.4,536 L716,559.4 V581 H556 Z" fill="#93ab84"/>
+  <path d="M556,570.2 Q620,554 716,572 V581 H556 Z" fill="#4f6b41"/>
+  </g>
+  <text x="752" y="516" font-size="14.5" font-weight="600" fill="#ffffff">on time</text>
+  <text x="752" y="533" font-size="13.5" fill="#98989d">the new frame</text>
+  <text x="752" y="563" font-size="14.5" font-weight="600" fill="#ffffff">too late</text>
+  <text x="752" y="580" font-size="13.5" fill="#98989d">the same one again</text>
+  <rect x="1033.56" y="480" width="62.44" height="54" rx="4" fill="#1d1d1f"/>
+  <rect x="1037.56" y="490" width="54.44" height="34" rx="2" fill="#1d1d1f"/>
+  <g clip-path="url(#framepipeline-clp1038-490)">
+  <rect x="1037.56" y="490" width="54.44" height="34" fill="#eaf0f6"/>
+  <circle cx="1076.76" cy="500.88" r="5.1" fill="#d6b77c"/>
+  <path d="M1037.5555555555557,515.16 L1052.8000000000002,505.64 L1064.7777777777778,513.8 L1077.8444444444444,507 L1092,515.84 V524 H1037.5555555555557 Z" fill="#93ab84"/>
+  <path d="M1037.5555555555557,519.92 Q1059.3333333333335,513.8 1092,520.6 V524 H1037.5555555555557 Z" fill="#4f6b41"/>
+  </g>
+  <path d="M987.56,506 L1014.82,506" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <path d="M1021.6,506 L1013.1,510.2 L1013.1,501.8 Z" fill="#ffffff"/>
+  <rect x="1033.56" y="538" width="62.44" height="54" rx="4" fill="#1d1d1f"/>
+  <rect x="1037.56" y="548" width="54.44" height="34" rx="2" fill="#1d1d1f"/>
+  <g clip-path="url(#framepipeline-clp1038-548)">
+  <rect x="1037.56" y="548" width="54.44" height="34" fill="#eaf0f6"/>
+  <circle cx="1053.89" cy="558.88" r="5.1" fill="#d6b77c"/>
+  <path d="M1037.5555555555557,573.16 L1052.8000000000002,563.64 L1064.7777777777778,571.8 L1077.8444444444444,565 L1092,573.84 V582 H1037.5555555555557 Z" fill="#93ab84"/>
+  <path d="M1037.5555555555557,577.92 Q1059.3333333333335,571.8 1092,578.6 V582 H1037.5555555555557 Z" fill="#4f6b41"/>
+  </g>
+  <path d="M987.56,564 L1014.82,564" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <path d="M1021.6,564 L1013.1,568.2 L1013.1,559.8 Z" fill="#ffffff"/>
+  <line x1="172" y1="614" x2="1096" y2="614" stroke="#aeaeb2" stroke-width="1.2"/>
+  <line x1="172" y1="614" x2="172" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="172" y="637" font-size="13" fill="#6e6e73" text-anchor="start">0 ms</text>
+  <line x1="274.67" y1="614" x2="274.67" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="274.67" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">2</text>
+  <line x1="377.33" y1="614" x2="377.33" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="377.33" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">4</text>
+  <line x1="480" y1="614" x2="480" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="480" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">6</text>
+  <line x1="582.67" y1="614" x2="582.67" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="582.67" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">8</text>
+  <line x1="685.33" y1="614" x2="685.33" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="685.33" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">10</text>
+  <line x1="788" y1="614" x2="788" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="788" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">12</text>
+  <line x1="890.67" y1="614" x2="890.67" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="890.67" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">14</text>
+  <line x1="993.33" y1="614" x2="993.33" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="993.33" y="637" font-size="13" fill="#6e6e73" text-anchor="middle">16</text>
+  <line x1="1096" y1="614" x2="1096" y2="620" stroke="#1d1d1f" stroke-width="1.2"/>
+  <text x="1096" y="637" font-size="13" fill="#6e6e73" text-anchor="end">18</text>
+  <text x="24" y="666" font-size="13" fill="#6e6e73">At 0 the controller latches buffer A. At 9.8 the GPU signals its fence. At 16 the last line is out and the panel raises TE. At 16.7 buffer B goes live.</text>
 </svg>

@@ -1,104 +1,70 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="Four CPU lanes on one microsecond axis, showing what a cross-core call actually costs. CPU zero takes a spinlock and calls flush_tlb_mm, which sends an inter-processor interrupt to the other cores and then waits for every one of them to acknowledge. CPU one wants the same lock four microseconds in and spins, drawn hatched because spinning burns cycles rather than sleeping, right through until CPU zero unlocks at thirty-four. CPU two is idle and answers its IPI immediately. CPU three had interrupts disabled for a long section of its own, so it cannot take the IPI until twenty-four, and CPU zero's wait is bounded by that slowest responder, not by the average. A bracket measures the whole thing. Below, a note contrasts this with per-CPU data, which needs none of it because no other core can name the variable, provided the thread does not migrate mid-sequence" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 668" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Four cores as columns with time running down. Core 0 holds a lock and asks two cores to flush; core 2 answers in nine microseconds, core 3 has interrupts off and answers last. Blue marks waiting: twenty-four microseconds on core 0 and thirty on core 1">
   <defs>
-    <pattern id="mcHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="6" stroke="#0066cc" stroke-width="1.6" opacity="0.55"/>
-    </pattern>
-    <marker id="mcArrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/>
-    </marker>
-    <marker id="mcArrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/>
-    </marker>
+    <pattern id="multicorecalls-spinffffff945" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#0066cc"/><line x1="0" y1="0" x2="0" y2="9" stroke="#ffffff" stroke-width="1.6"/></pattern>
   </defs>
-
-  <rect width="1120" height="560" fill="#ffffff"/>
-
-  <text x="32" y="34" font-size="12.5" font-weight="600" letter-spacing="1.2" fill="#6e6e73">CROSS-CORE CALLS &#183; WHO WAITS FOR WHOM</text>
-  <g font-size="12.5" fill="#6e6e73">
-    <line x1="628" y1="30" x2="656" y2="30" stroke="#0066cc" stroke-width="1.6" marker-end="url(#mcArrO)"/>
-    <text x="664" y="34">IPI &#183; wakes another core's hardirq</text>
-    <line x1="882" y1="30" x2="910" y2="30" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="1.5 3.5" marker-end="url(#mcArrG)"/>
-    <text x="918" y="34">acknowledgement</text>
-  </g>
-
-  <g>
-    <rect x="208" y="106" width="852" height="46" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="196" y="127" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">CPU 0</text>
-    <text x="196" y="144" text-anchor="end" font-size="12.5" fill="#6e6e73">holds the lock, sends the IPI</text>
-    <rect x="208" y="166" width="852" height="46" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="196" y="187" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">CPU 1</text>
-    <text x="196" y="204" text-anchor="end" font-size="12.5" fill="#6e6e73">wants the same lock</text>
-    <rect x="208" y="226" width="852" height="46" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="196" y="247" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">CPU 2</text>
-    <text x="196" y="264" text-anchor="end" font-size="12.5" fill="#6e6e73">idle, answers at once</text>
-    <rect x="208" y="286" width="852" height="46" rx="8" fill="#ffffff" stroke="#d2d2d7"/>
-    <text x="196" y="307" text-anchor="end" font-size="13.5" font-weight="600" fill="#1d1d1f">CPU 3</text>
-    <text x="196" y="324" text-anchor="end" font-size="12.5" fill="#6e6e73">irqs off in a long section</text>
-  </g>
-  <g>
-    <rect x="208.0" y="115" width="127.8" height="28" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="271.9" y="134" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">spin_lock()</text>
-    <rect x="335.8" y="115" width="596.4" height="28" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-    <text x="634.0" y="134" text-anchor="middle" font-size="12.5" fill="#6e6e73" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">flush_tlb_mm() &#183; waits for every ack</text>
-    <rect x="932.2" y="115" width="85.2" height="28" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="974.8" y="134" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">unlock</text>
-    <rect x="293.2" y="175" width="639.0" height="28" rx="5" fill="#ffffff" stroke="#d2d2d7"/>
-    <rect x="293.2" y="175" width="639.0" height="28" rx="5" fill="url(#mcHatch)"/>
-    <text x="612.7" y="194" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">spinning &#183; burning cycles, not sleeping</text>
-    <rect x="932.2" y="175" width="127.8" height="28" rx="5" fill="#eaf3fe" stroke="#0066cc"/>
-    <text x="996.1" y="194" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">acquires</text>
-    <rect x="399.7" y="235" width="127.8" height="28" rx="5" fill="#f5f5f7" stroke="#aeaeb2"/>
-    <text x="463.6" y="254" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">flush_tlb_func()</text>
-    <rect x="208.0" y="295" width="511.2" height="28" rx="5" fill="#f5f5f7" stroke="#d2d2d7"/>
-    <text x="463.6" y="314" text-anchor="middle" font-size="12.5" fill="#6e6e73" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">irqs off &#183; a long critical section of its own</text>
-    <rect x="719.2" y="295" width="127.8" height="28" rx="5" fill="#f5f5f7" stroke="#aeaeb2"/>
-    <text x="783.1" y="314" text-anchor="middle" font-size="12.5" fill="#1d1d1f" font-family="'SF Mono', SFMono-Regular, Menlo, monospace">flush_tlb_func()</text>
-  </g>
-
-  <!-- IPI fan-out and acks -->
-  <g fill="none" stroke="#0066cc" stroke-width="1.6">
-    <path d="M357.1,152 V160 Q357.1,166 365.1,166 H391.7 Q399.7,166 399.7,172 V226" marker-end="url(#mcArrO)"/>
-    <path d="M365.6,152 V160 Q365.6,166 373.6,166 H378.9 Q386.9,166 386.9,172 V286" marker-end="url(#mcArrO)"/>
-  </g>
-  <g fill="none" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="1.5 3.5">
-    <path d="M484.9,226 V206 Q484.9,198 476.9,198 H450.3 Q442.3,198 442.3,190 V152" marker-end="url(#mcArrG)"/>
-    <path d="M847.0,286 V206 Q847.0,198 839.0,198 H812.4 Q804.4,198 804.4,190 V152" marker-end="url(#mcArrG)"/>
-  </g>
-  <text x="367.8" y="99" font-size="12.5" font-weight="600" fill="#1d1d1f">smp_call_function_many()</text>
-  <text x="1052" y="250" text-anchor="end" font-size="12.5" fill="#6e6e73">the last ack &#8212; the one CPU 0 was waiting for</text>
-
-  <!-- axis -->
-  <line x1="208" y1="356" x2="1060" y2="356" stroke="#1d1d1f" stroke-width="1.4"/>
-  <g stroke="#1d1d1f" stroke-width="1.2"><line x1="208.0" y1="352" x2="208.0" y2="360"/><line x1="314.5" y1="352" x2="314.5" y2="360"/><line x1="421.0" y1="352" x2="421.0" y2="360"/><line x1="527.5" y1="352" x2="527.5" y2="360"/><line x1="634.0" y1="352" x2="634.0" y2="360"/><line x1="740.5" y1="352" x2="740.5" y2="360"/><line x1="847.0" y1="352" x2="847.0" y2="360"/><line x1="953.5" y1="352" x2="953.5" y2="360"/><line x1="1060.0" y1="352" x2="1060.0" y2="360"/></g>
-  <g>
-    <text x="208.0" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">0</text>
-    <text x="314.5" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">5</text>
-    <text x="421.0" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">10</text>
-    <text x="527.5" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">15</text>
-    <text x="634.0" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">20</text>
-    <text x="740.5" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">25</text>
-    <text x="847.0" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">30</text>
-    <text x="953.5" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">35</text>
-    <text x="1060.0" y="378" text-anchor="middle" font-size="12.5" fill="#6e6e73">40</text>
-  </g>
-  <text x="196" y="360" text-anchor="end" font-size="12.5" fill="#6e6e73">&#181;s</text>
-
-  <!-- the bracket that is the point -->
-  <g stroke="#0066cc" stroke-width="2">
-    <line x1="335.8" y1="404" x2="847.0" y2="404"/>
-    <line x1="335.8" y1="399" x2="335.8" y2="409"/>
-    <line x1="847.0" y1="399" x2="847.0" y2="409"/>
-  </g>
-  <text x="591.4" y="422" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">CPU 0 blocked 24 &#181;s &#8212; set by the slowest responder, not the average</text>
-  <g stroke="#aeaeb2" stroke-width="1.2">
-    <line x1="293.2" y1="440" x2="932.2" y2="440"/>
-    <line x1="293.2" y1="435" x2="293.2" y2="445"/>
-    <line x1="932.2" y1="435" x2="932.2" y2="445"/>
-  </g>
-  <text x="612.7" y="458" text-anchor="middle" font-size="12.5" fill="#6e6e73">CPU 1 spun 30 &#181;s for a lock it could not have influenced</text>
-
-  <text x="32" y="492" font-size="12.5" fill="#6e6e73">One core with interrupts disabled sets the pace for every core that needs an ack from it. That is the whole reason long irqs-off sections are a system property, not a local one.</text>
-  <text x="32" y="514" font-size="12.5" fill="#6e6e73">Per-CPU data needs none of this: no other core can name the variable, so there is no lock, no IPI and no ack &#8212; provided the thread cannot migrate between get_cpu() and put_cpu().</text>
-  <text x="32" y="538" font-size="12.5" font-style="italic" fill="#6e6e73">Draw the ack arrows, not just the IPI arrows. A fan-out alone reads as fire-and-forget; the acks are what turn it into a wait.</text>
+  <rect width="1120" height="668" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">Core 3 had interrupts off, so core 0 waited 24 µs and core 1 spun for 30</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">one TLB flush sent to two other cores, time runs down, example timings</text>
+  <text x="100" y="118" font-size="18" font-weight="600" fill="#1d1d1f">Core 1</text>
+  <text x="100" y="139" font-size="13.5" fill="#6e6e73">wants the same lock</text>
+  <rect x="100" y="164" width="214" height="468" rx="7" fill="#f5f5f7"/>
+  <text x="354" y="118" font-size="18" font-weight="600" fill="#1d1d1f">Core 0</text>
+  <text x="354" y="139" font-size="13.5" fill="#6e6e73">holds the lock, flushes the TLB</text>
+  <rect x="354" y="164" width="214" height="468" rx="7" fill="#f5f5f7"/>
+  <text x="608" y="118" font-size="18" font-weight="600" fill="#1d1d1f">Core 2</text>
+  <text x="608" y="139" font-size="13.5" fill="#6e6e73">idle, answers at once</text>
+  <rect x="608" y="164" width="214" height="468" rx="7" fill="#f5f5f7"/>
+  <text x="862" y="118" font-size="18" font-weight="600" fill="#1d1d1f">Core 3</text>
+  <text x="862" y="139" font-size="13.5" fill="#6e6e73">busy, interrupts off</text>
+  <rect x="862" y="164" width="214" height="468" rx="7" fill="#f5f5f7"/>
+  <text x="78" y="174" font-size="13" fill="#6e6e73" text-anchor="end">0 µs</text>
+  <line x1="86" y1="164" x2="94" y2="164" stroke="#aeaeb2" stroke-width="1.2"/>
+  <text x="78" y="286" font-size="13" fill="#6e6e73" text-anchor="end">10</text>
+  <line x1="86" y1="281" x2="94" y2="281" stroke="#aeaeb2" stroke-width="1.2"/>
+  <text x="78" y="403" font-size="13" fill="#6e6e73" text-anchor="end">20</text>
+  <line x1="86" y1="398" x2="94" y2="398" stroke="#aeaeb2" stroke-width="1.2"/>
+  <text x="78" y="520" font-size="13" fill="#6e6e73" text-anchor="end">30</text>
+  <line x1="86" y1="515" x2="94" y2="515" stroke="#aeaeb2" stroke-width="1.2"/>
+  <text x="78" y="637" font-size="13" fill="#6e6e73" text-anchor="end">40</text>
+  <line x1="86" y1="632" x2="94" y2="632" stroke="#aeaeb2" stroke-width="1.2"/>
+  <rect x="100" y="211.8" width="214" height="349" rx="7" fill="url(#multicorecalls-spinffffff945)"/>
+  <rect x="114" y="330.9" width="132" height="74" rx="9" fill="#0066cc"/>
+  <text x="126" y="362.9" font-size="30" font-weight="600" fill="#ffffff">30 µs</text>
+  <text x="126" y="387.9" font-size="14" fill="#ffffff">burning cycles</text>
+  <rect x="100" y="562.8" width="214" height="68.2" rx="7" fill="#6fa8a6"/>
+  <text x="116" y="601.9" font-size="14.5" font-weight="600" fill="#1d1d1f">gets the lock</text>
+  <rect x="354" y="165" width="214" height="68.2" rx="7" fill="#6fa8a6"/>
+  <text x="370" y="204.1" font-size="14" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">spin_lock()</text>
+  <rect x="354" y="235.2" width="214" height="278.8" rx="7" fill="#0066cc"/>
+  <text x="370" y="260.2" font-size="14" fill="#ffffff" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">flush_tlb_mm()</text>
+  <text x="370" y="439.1" font-size="30" font-weight="600" fill="#ffffff">24 µs</text>
+  <text x="370" y="464.1" font-size="14" fill="#ffffff">waiting for every answer</text>
+  <path d="M366,339.5 H562" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+  <text x="370" y="358.5" font-size="13.5" fill="#ffffff">with core 2 alone: 9 µs</text>
+  <rect x="354" y="516" width="214" height="44.8" rx="7" fill="#6fa8a6"/>
+  <text x="370" y="543.4" font-size="14" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">spin_unlock()</text>
+  <rect x="608" y="270.3" width="214" height="68.2" rx="7" fill="#d6b77c"/>
+  <text x="624" y="309.4" font-size="14" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">flush_tlb_func()</text>
+  <rect x="862" y="445.8" width="214" height="68.2" rx="7" fill="#d6b77c"/>
+  <text x="878" y="484.9" font-size="14" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">flush_tlb_func()</text>
+  <rect x="862" y="165" width="214" height="278.8" rx="7" fill="#1d1d1f"/>
+  <text x="878" y="316.1" font-size="18" font-weight="600" fill="#ffffff">Interrupts off</text>
+  <text x="878" y="339.1" font-size="14" fill="#98989d">the request waits until 24 µs</text>
+  <path d="M568,234.2 L601.99,264.79" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+  <path d="M607,269.3 L597.9,266.8 L603.6,260.5 Z" fill="#1d1d1f"/>
+  <path d="M568,234.2 L854.28,256.77" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+  <path d="M861,257.3 L852.3,260.8 L852.9,252.4 Z" fill="#1d1d1f"/>
+  <circle cx="568" cy="234.2" r="4.5" fill="#1d1d1f"/>
+  <path d="M608,339.5 L575.74,339.5" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+  <path d="M569,339.5 L577.4,335.3 L577.4,343.7 Z" fill="#1d1d1f"/>
+  <circle cx="608" cy="339.5" r="4.5" fill="#1d1d1f"/>
+  <path d="M862,515 L575.74,515" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+  <path d="M569,515 L577.4,510.8 L577.4,519.2 Z" fill="#1d1d1f"/>
+  <circle cx="862" cy="515" r="4.5" fill="#1d1d1f"/>
+  <path d="M354,561.8 L321.74,561.8" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+  <path d="M315,561.8 L323.4,557.6 L323.4,566 Z" fill="#1d1d1f"/>
+  <circle cx="354" cy="561.8" r="4.5" fill="#1d1d1f"/>
+  <text x="624" y="216.2" font-size="13.5" font-weight="500" fill="#1d1d1f">interrupt sent to both</text>
+  <text x="624" y="360.5" font-size="13.5" font-weight="500" fill="#1d1d1f">first answer</text>
+  <text x="624" y="505" font-size="13.5" font-weight="600" fill="#1d1d1f">the last answer ends both waits</text>
 </svg>

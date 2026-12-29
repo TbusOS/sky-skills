@@ -1,124 +1,175 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" role="img" aria-label="Scheduler timeline: CFS run view across CPU 0 to CPU 2 where app: render runs on CPU 0, is preempted by the eth0 IRQ thread at 4 ms, then migrates to CPU 2 under load balancing while kworker runs periodically on CPU 1" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
-  <defs>
-    <pattern id="schDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/>
-    </pattern>
-    <marker id="schArrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#a8a496"/>
-    </marker>
-  </defs>
-
-  <!-- panel -->
-  <rect width="1120" height="360" rx="16" fill="#faf9f5" stroke="#eceadf"/>
-  <rect width="1120" height="360" rx="16" fill="url(#schDots)"/>
-
-  <!-- tick gridlines (under everything) -->
-  <g stroke="#eceadf" stroke-width="1">
-    <line x1="104" y1="96" x2="104" y2="288"/>
-    <line x1="264" y1="96" x2="264" y2="288"/>
-    <line x1="424" y1="96" x2="424" y2="288"/>
-    <line x1="584" y1="96" x2="584" y2="288"/>
-    <line x1="744" y1="96" x2="744" y2="288"/>
-    <line x1="904" y1="96" x2="904" y2="288"/>
-    <line x1="1064" y1="96" x2="1064" y2="288"/>
-  </g>
-
-  <!-- time axis -->
-  <g stroke="#a8a496" stroke-width="1">
-    <line x1="104" y1="288" x2="1064" y2="288"/>
-    <line x1="104" y1="288" x2="104" y2="296"/>
-    <line x1="264" y1="288" x2="264" y2="296"/>
-    <line x1="424" y1="288" x2="424" y2="296"/>
-    <line x1="584" y1="288" x2="584" y2="296"/>
-    <line x1="744" y1="288" x2="744" y2="296"/>
-    <line x1="904" y1="288" x2="904" y2="296"/>
-    <line x1="1064" y1="288" x2="1064" y2="296"/>
-  </g>
-
-  <!-- CPU 0 lane: app 0-4 ms, irq/eth0 4-5 ms, idle 5-12 ms -->
-  <rect x="104" y="104" width="320" height="36" rx="6" fill="#e2ecf5"/>
-  <rect x="104" y="104" width="4" height="36" rx="2" fill="#6a9bcc"/>
-  <rect x="424" y="104" width="80" height="36" rx="6" fill="#f7e4dc"/>
-  <rect x="424" y="104" width="4" height="36" rx="2" fill="#d97757"/>
-  <rect x="504" y="104" width="560" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-
-  <!-- CPU 1 lane: kworker bursts every 4 ms -->
-  <rect x="104" y="168" width="80" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-  <rect x="184" y="168" width="120" height="36" rx="6" fill="#e5e9dd"/>
-  <rect x="184" y="168" width="4" height="36" rx="2" fill="#788c5d"/>
-  <rect x="304" y="168" width="200" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-  <rect x="504" y="168" width="120" height="36" rx="6" fill="#e5e9dd"/>
-  <rect x="504" y="168" width="4" height="36" rx="2" fill="#788c5d"/>
-  <rect x="624" y="168" width="200" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-  <rect x="824" y="168" width="120" height="36" rx="6" fill="#e5e9dd"/>
-  <rect x="824" y="168" width="4" height="36" rx="2" fill="#788c5d"/>
-  <rect x="944" y="168" width="120" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-
-  <!-- CPU 2 lane: idle 0-5 ms, app continuation 5-9 ms, idle 9-12 ms -->
-  <rect x="104" y="232" width="400" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-  <rect x="504" y="232" width="320" height="36" rx="6" fill="#e2ecf5"/>
-  <rect x="504" y="232" width="4" height="36" rx="2" fill="#6a9bcc"/>
-  <rect x="824" y="232" width="240" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-
-  <!-- IRQ event marker at 4 ms -->
-  <line x1="424" y1="88" x2="424" y2="104" stroke="#d97757" stroke-width="1.8"/>
-  <rect x="400" y="64" width="48" height="24" rx="12" fill="#d97757"/>
-
-  <!-- migration arrow: CPU 0 app block to CPU 2 continuation -->
-  <path d="M408,140 V208 Q408,216 416,216 H512 Q520,216 520,224 V232" fill="none" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#schArrG)"/>
-
-  <!-- legend swatches -->
-  <circle cx="108" cy="336" r="4" fill="#d97757"/>
-  <circle cx="276" cy="336" r="4" fill="#788c5d"/>
-  <circle cx="436" cy="336" r="4" fill="#6a9bcc"/>
-  <rect x="596" y="328" width="20" height="16" rx="4" fill="#ffffff" stroke="#d8d4c8" stroke-dasharray="4 3"/>
-
-  <!-- text layer (always last) -->
-  <text x="32" y="36" font-size="11" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">SCHED · CFS RUN VIEW · 12 MS WINDOW</text>
-  <text x="1088" y="36" font-size="11" font-style="italic" fill="#8c8a7d" text-anchor="end">trace-cmd record -e sched_switch -e sched_migrate_task</text>
-
-  <text x="32" y="128" font-size="12" font-weight="600" fill="#141413">CPU 0</text>
-  <text x="32" y="192" font-size="12" font-weight="600" fill="#141413">CPU 1</text>
-  <text x="32" y="256" font-size="12" font-weight="600" fill="#141413">CPU 2</text>
-
-  <text x="424" y="80" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">IRQ</text>
-  <text x="456" y="80" font-size="11" font-weight="600" fill="#c2613f">eth0 rx</text>
-
-  <text x="116" y="128" font-size="11.5" font-weight="600" fill="#141413">app: render</text>
-  <text x="436" y="128" font-size="11.5" font-weight="600" fill="#141413">irq/eth0</text>
-  <text x="516" y="128" font-size="11.5" fill="#6b6a5f">idle</text>
-  <text x="432" y="160" font-size="11" fill="#6b6a5f">preempted by irq/eth0</text>
-
-  <text x="116" y="192" font-size="11.5" fill="#6b6a5f">idle</text>
-  <text x="196" y="192" font-size="11.5" font-weight="600" fill="#141413">kworker/u8</text>
-  <text x="316" y="192" font-size="11.5" fill="#6b6a5f">idle</text>
-  <text x="516" y="192" font-size="11.5" font-weight="600" fill="#141413">kworker/u8</text>
-  <text x="636" y="192" font-size="11.5" fill="#6b6a5f">idle</text>
-  <text x="836" y="192" font-size="11.5" font-weight="600" fill="#141413">kworker/u8</text>
-  <text x="956" y="192" font-size="11.5" fill="#6b6a5f">idle</text>
-
-  <text x="532" y="220" font-size="11" fill="#6b6a5f">migrate (load balance)</text>
-
-  <text x="116" y="256" font-size="11.5" fill="#6b6a5f">idle</text>
-  <text x="516" y="256" font-size="11.5" font-weight="600" fill="#141413">app: render</text>
-  <text x="836" y="256" font-size="11.5" fill="#6b6a5f">idle</text>
-
-  <g font-size="11" fill="#6b6a5f" text-anchor="middle">
-    <text x="104" y="312">0</text>
-    <text x="264" y="312">2</text>
-    <text x="424" y="312">4</text>
-    <text x="584" y="312">6</text>
-    <text x="744" y="312">8</text>
-    <text x="904" y="312">10</text>
-    <text x="1064" y="312">12</text>
-  </g>
-  <text x="1080" y="312" font-size="11" fill="#6b6a5f">ms</text>
-
-  <g font-size="11" fill="#6b6a5f">
-    <text x="120" y="340">irq/eth0 · threaded IRQ</text>
-    <text x="288" y="340">kworker/u8 · workqueue</text>
-    <text x="448" y="340">app: render · CFS task</text>
-    <text x="624" y="340">idle</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 648" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Three CPU lanes and a waiting lane over twelve milliseconds. The render task runs on CPU 0, loses it to a network interrupt thread, waits one millisecond in orange while CPU 1 and CPU 2 are idle, then continues on CPU 2. Below, the chip at three moments with the tasks sitting in its cores" data-extra-colors="#3a3835 #a7a499">
+  <rect width="1120" height="648" fill="#faf9f5"/>
+  <text x="24" y="40" font-size="22.5" font-weight="600" fill="#141413" font-family="Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif">The render task waited 1 ms with two CPUs idle</text>
+  <text x="24" y="64" font-size="14" fill="#5e5d55">trace-cmd record -e sched_switch -e sched_migrate_task, 12 ms on three CPUs</text>
+  <text x="24" y="139" font-size="15.5" font-weight="600" fill="#141413">CPU 0</text>
+  <rect x="132" y="112" width="964" height="44" rx="7" fill="#f0ede3"/>
+  <text x="24" y="191" font-size="15.5" font-weight="600" fill="#141413">CPU 1</text>
+  <rect x="132" y="164" width="964" height="44" rx="7" fill="#f0ede3"/>
+  <text x="24" y="243" font-size="15.5" font-weight="600" fill="#141413">CPU 2</text>
+  <rect x="132" y="216" width="964" height="44" rx="7" fill="#f0ede3"/>
+  <text x="24" y="305" font-size="15.5" font-weight="600" fill="#141413">Waiting</text>
+  <rect x="132" y="278" width="964" height="44" rx="7" fill="#faf9f5" stroke="#d9d5c7" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="132" y="112" width="321.33" height="44" rx="7" fill="#7aa7a0"/>
+  <text x="145" y="139" font-size="14" font-weight="600" fill="#141413">render</text>
+  <rect x="453.33" y="112" width="80.33" height="44" rx="7" fill="#a292b3"/>
+  <text x="466.33" y="139" font-size="14" font-weight="600" fill="#141413">irq/eth0</text>
+  <rect x="212.33" y="164" width="120.5" height="44" rx="7" fill="#cfa055"/>
+  <text x="225.33" y="191" font-size="14" font-weight="600" fill="#141413">kworker/u8</text>
+  <rect x="533.67" y="164" width="120.5" height="44" rx="7" fill="#cfa055"/>
+  <text x="546.67" y="191" font-size="14" font-weight="600" fill="#141413">kworker/u8</text>
+  <rect x="855" y="164" width="120.5" height="44" rx="7" fill="#cfa055"/>
+  <text x="868" y="191" font-size="14" font-weight="600" fill="#141413">kworker/u8</text>
+  <rect x="533.67" y="216" width="321.33" height="44" rx="7" fill="#7aa7a0"/>
+  <text x="546.67" y="243" font-size="14" font-weight="600" fill="#141413">render</text>
+  <text x="393.08" y="191" font-size="14" fill="#5e5d55" text-anchor="middle">idle</text>
+  <text x="292.67" y="243" font-size="14" fill="#5e5d55" text-anchor="middle">idle</text>
+  <text x="814.83" y="139" font-size="14" fill="#5e5d55" text-anchor="middle">idle</text>
+  <rect x="453.33" y="278" width="80.33" height="44" rx="7" fill="#d97757"/>
+  <text x="466.33" y="305" font-size="14" font-weight="600" fill="#141413">render</text>
+  <path d="M437.33,156 L437.33,296.17 Q437.33,300 441.16,300 L444.99,300" fill="none" stroke="#d97757" stroke-width="2.2"/>
+  <path d="M452.3,300 L443.2,304.6 L443.2,295.4 Z" fill="#d97757"/>
+  <circle cx="437.33" cy="156" r="4" fill="#d97757"/>
+  <path d="M519.67,278 L519.67,240.83 Q519.67,238 522.49,238 L525.32,238" fill="none" stroke="#d97757" stroke-width="2.2"/>
+  <path d="M532.7,238 L523.5,242.6 L523.5,233.4 Z" fill="#d97757"/>
+  <g transform="translate(444.33,88) scale(0.83)" fill="none" stroke="#141413" color="#141413" stroke-width="1.92" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.8L5 13.5h6l-1 7.7 8-10.7h-6z"/></g>
+  <text x="469.33" y="102" font-size="13" fill="#141413">the network card interrupts</text>
+  <text x="547.67" y="305" font-size="14" fill="#5e5d55">moved to CPU 2 by the load balancer</text>
+  <line x1="132" y1="332" x2="132" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="132" y="356" font-size="13" fill="#5e5d55" text-anchor="start">0 ms</text>
+  <line x1="292.67" y1="332" x2="292.67" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="292.67" y="356" font-size="13" fill="#5e5d55" text-anchor="middle">2</text>
+  <line x1="453.33" y1="332" x2="453.33" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="453.33" y="356" font-size="13" fill="#5e5d55" text-anchor="middle">4</text>
+  <line x1="614" y1="332" x2="614" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="614" y="356" font-size="13" fill="#5e5d55" text-anchor="middle">6</text>
+  <line x1="774.67" y1="332" x2="774.67" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="774.67" y="356" font-size="13" fill="#5e5d55" text-anchor="middle">8</text>
+  <line x1="935.33" y1="332" x2="935.33" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="935.33" y="356" font-size="13" fill="#5e5d55" text-anchor="middle">10</text>
+  <line x1="1096" y1="332" x2="1096" y2="338" stroke="#141413" stroke-width="1.2"/>
+  <text x="1096" y="356" font-size="13" fill="#5e5d55" text-anchor="end">12</text>
+  <line x1="132" y1="332" x2="1096" y2="332" stroke="#b0aea5" stroke-width="1.2"/>
+  <text x="24" y="408" font-size="16" font-weight="600" fill="#141413">at 3.5 ms</text>
+  <rect x="41" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="41" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="62.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="62.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="83.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="83.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="104.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="104.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="125.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="125.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="147" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="147" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="168.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="168.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="189.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="189.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="210.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="210.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="231.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="231.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="253" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="253" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="274.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="274.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="295.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="295.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="316.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="316.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="24" y="470" width="320" height="116" rx="6" fill="#4a4a48"/>
+  <rect x="36" y="482" width="94" height="92" rx="7" fill="#7aa7a0"/>
+  <text x="83" y="528" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">render</text>
+  <text x="83" y="547" font-size="12.5" fill="#141413" text-anchor="middle">CPU 0</text>
+  <rect x="137" y="482" width="94" height="92" rx="7" fill="#3a3835"/>
+  <text x="184" y="528" font-size="15" fill="#d9d5c7" text-anchor="middle">idle</text>
+  <text x="184" y="547" font-size="12.5" fill="#a7a499" text-anchor="middle">CPU 1</text>
+  <rect x="238" y="482" width="94" height="92" rx="7" fill="#3a3835"/>
+  <text x="285" y="528" font-size="15" fill="#d9d5c7" text-anchor="middle">idle</text>
+  <text x="285" y="547" font-size="12.5" fill="#a7a499" text-anchor="middle">CPU 2</text>
+  <text x="400" y="408" font-size="16" font-weight="600" fill="#a8502f">at 4.5 ms</text>
+  <rect x="417" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="417" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="438.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="438.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="459.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="459.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="480.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="480.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="501.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="501.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="523" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="523" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="544.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="544.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="565.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="565.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="586.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="586.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="607.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="607.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="629" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="629" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="650.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="650.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="671.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="671.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="692.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="692.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="400" y="470" width="320" height="116" rx="6" fill="#4a4a48"/>
+  <rect x="412" y="482" width="94" height="92" rx="7" fill="#a292b3"/>
+  <text x="459" y="528" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">irq</text>
+  <text x="459" y="547" font-size="12.5" fill="#141413" text-anchor="middle">CPU 0</text>
+  <rect x="513" y="482" width="94" height="92" rx="7" fill="#3a3835"/>
+  <text x="560" y="528" font-size="15" fill="#d9d5c7" text-anchor="middle">idle</text>
+  <text x="560" y="547" font-size="12.5" fill="#a7a499" text-anchor="middle">CPU 1</text>
+  <rect x="614" y="482" width="94" height="92" rx="7" fill="#3a3835"/>
+  <text x="661" y="528" font-size="15" fill="#d9d5c7" text-anchor="middle">idle</text>
+  <text x="661" y="547" font-size="12.5" fill="#a7a499" text-anchor="middle">CPU 2</text>
+  <rect x="486" y="416" width="94" height="40" rx="7" fill="#d97757"/>
+  <text x="533" y="441" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">render</text>
+  <text x="594" y="434" font-size="13.5" font-weight="500" fill="#a8502f">can run, nobody</text>
+  <text x="594" y="451" font-size="13.5" font-weight="500" fill="#a8502f">runs it</text>
+  <text x="776" y="408" font-size="16" font-weight="600" fill="#141413">at 5.5 ms</text>
+  <rect x="793" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="793" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="814.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="814.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="835.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="835.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="856.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="856.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="877.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="877.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="899" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="899" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="920.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="920.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="941.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="941.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="962.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="962.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="983.8" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="983.8" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1005" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1005" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1026.2" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1026.2" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1047.4" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1047.4" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1068.6" y="464" width="9" height="7" fill="#b0aea5"/>
+  <rect x="1068.6" y="585" width="9" height="7" fill="#b0aea5"/>
+  <rect x="776" y="470" width="320" height="116" rx="6" fill="#4a4a48"/>
+  <rect x="788" y="482" width="94" height="92" rx="7" fill="#3a3835"/>
+  <text x="835" y="528" font-size="15" fill="#d9d5c7" text-anchor="middle">idle</text>
+  <text x="835" y="547" font-size="12.5" fill="#a7a499" text-anchor="middle">CPU 0</text>
+  <rect x="889" y="482" width="94" height="92" rx="7" fill="#cfa055"/>
+  <text x="936" y="528" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">kworker</text>
+  <text x="936" y="547" font-size="12.5" fill="#141413" text-anchor="middle">CPU 1</text>
+  <rect x="990" y="482" width="94" height="92" rx="7" fill="#7aa7a0"/>
+  <text x="1037" y="528" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">render</text>
+  <text x="1037" y="547" font-size="12.5" fill="#141413" text-anchor="middle">CPU 2</text>
+  <text x="24" y="624" font-size="13" fill="#5e5d55">CPU 0 was idle again from 5 ms on, so the task paid for a move as well as for the wait.</text>
 </svg>

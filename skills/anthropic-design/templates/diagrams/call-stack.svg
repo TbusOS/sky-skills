@@ -1,109 +1,104 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="A kernel oops backtrace drawn as a stack rather than a list. Nine frames, newest on top: the faulting frame qz_dsi_write_reg in the out-of-tree drm_quartz module, then the panel prepare path, then DRM core, then commit_tail. A horizontal fault line separates frame four from frame five. Everything below that line is the kworker skeleton — process_one_work, worker_thread, kthread and ret_from_fork — which is not the caller chain in any useful sense: process_one_work did not call commit_tail because it wanted to, it called whatever was queued. The caller you actually want, the code that ran queue_work, is not on this stack at all; a ghost card off to the side names it. A left-hand gutter brackets the two context runs, and three notes on the right explain the frames worth stopping at, including that a plus offset slash size pair tells you how far into the function the program counter was and how big the function is" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
-  <defs>
-    <pattern id="csDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/>
-    </pattern>
-    <marker id="csArrN" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#a8a496"/>
-    </marker>
-    <marker id="csArrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/>
-    </marker>
-  </defs>
-
-  <rect width="1120" height="560" rx="16" fill="#faf9f5" stroke="#eceadf"/>
-  <rect width="1120" height="560" rx="16" fill="url(#csDots)"/>
-
-  <text x="32" y="34" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">CALL STACK &#183; AND WHERE IT STOPS BEING A CALL CHAIN</text>
-  <text x="1088" y="34" text-anchor="end" font-size="12" font-style="italic" fill="#8c8a7d">newest frame on top &#183; the way the kernel prints it</text>
-
-  <!-- the oops line -->
-  <rect x="148" y="76" width="596" height="40" rx="8" fill="#1f1e1b"/>
-  <text x="164" y="101" font-size="12" fill="#e8a87c" font-family="SFMono-Regular, Menlo, Consolas, monospace">Unable to handle kernel NULL pointer dereference at 0x18</text>
-
-  <!-- context gutter -->
-  <g fill="none" stroke="#a8a496" stroke-width="1.4">
-    <path d="M120,128 H108 V332 H120"/>
-    <path d="M120,352 H108 V512 H120"/>
-  </g>
-  <text x="100" y="235" text-anchor="middle" font-size="12" font-weight="600" fill="#6b6a5f" transform="rotate(-90 100 235)">this work item</text>
-  <text x="100" y="427" text-anchor="middle" font-size="12" font-weight="600" fill="#8a6a2f" transform="rotate(-90 100 427)">kworker skeleton</text>
-
-  <!-- frames -->
-  <g>
-    <rect x="148" y="128" width="596" height="36" rx="6" fill="#f4d9cd" stroke="#d97757" stroke-width="1.5"/>
-    <text x="188" y="151" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">qz_dsi_write_reg</text>
-    <text x="730" y="151" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x2c/0x80</text>
-    <text x="164" y="151" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#0</text>
-    <rect x="488" y="136" width="78" height="20" rx="6" fill="#e5e9dd" stroke="#b9c4a4"/>
-    <text x="527" y="150" text-anchor="middle" font-size="12" fill="#5d7045" font-family="SFMono-Regular, Menlo, Consolas, monospace">[drm_quartz]</text>
-    <rect x="148" y="168" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="191" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">qz_panel_prepare</text>
-    <text x="730" y="191" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x64/0x120</text>
-    <text x="164" y="191" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#1</text>
-    <rect x="488" y="176" width="91" height="20" rx="6" fill="#e5e9dd" stroke="#b9c4a4"/>
-    <text x="534" y="190" text-anchor="middle" font-size="12" fill="#5d7045" font-family="SFMono-Regular, Menlo, Consolas, monospace">[panel_quartz]</text>
-    <rect x="148" y="208" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="231" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">drm_panel_prepare</text>
-    <text x="730" y="231" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x28/0x50</text>
-    <text x="164" y="231" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#2</text>
-    <rect x="148" y="248" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="271" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">drm_atomic_helper_commit_modeset_enables</text>
-    <text x="730" y="271" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x2a8/0x430</text>
-    <text x="164" y="271" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#3</text>
-    <rect x="148" y="288" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="311" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">commit_tail</text>
-    <text x="730" y="311" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0xa4/0x180</text>
-    <text x="164" y="311" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#4</text>
-    <rect x="148" y="356" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="379" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">process_one_work</text>
-    <text x="730" y="379" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x1d8/0x430</text>
-    <text x="164" y="379" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#5</text>
-    <rect x="148" y="396" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="419" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">worker_thread</text>
-    <text x="730" y="419" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x150/0x460</text>
-    <text x="164" y="419" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#6</text>
-    <rect x="148" y="436" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="459" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">kthread</text>
-    <text x="730" y="459" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x110/0x11c</text>
-    <text x="164" y="459" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#7</text>
-    <rect x="148" y="476" width="596" height="36" rx="6" fill="#ffffff" stroke="#d8d4c8"/>
-    <text x="188" y="499" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">ret_from_fork</text>
-    <text x="730" y="499" text-anchor="end" font-size="12" fill="#6b6a5f" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0x10/0x20</text>
-    <text x="164" y="499" font-size="12" fill="#8c8a7d" font-family="SFMono-Regular, Menlo, Consolas, monospace">#8</text>
-  </g>
-
-  <!-- the fault line -->
-  <line x1="132" y1="342" x2="760" y2="342" stroke="#c9913f" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <text x="132" y="334" font-size="12" font-weight="600" fill="#8a6a2f">the chain of &#8220;who called me&#8221; ends here</text>
-
-  <!-- the caller that is NOT on the stack -->
-  <path d="M760,342 H820" fill="none" stroke="#c9913f" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#csArrN)"/>
-  <rect x="828" y="308" width="252" height="68" rx="10" fill="#f0e4d8" stroke="#d9bf94" stroke-dasharray="4 3"/>
-  <text x="844" y="330" font-size="13" font-weight="600" fill="#141413" font-family="SFMono-Regular, Menlo, Consolas, monospace">drm_atomic_commit()</text>
-  <text x="844" y="348" font-size="12" fill="#8a6a2f">ran queue_work() earlier,</text>
-  <text x="844" y="366" font-size="12" fill="#8a6a2f">in another context. Not on this stack.</text>
-
-  <!-- right-hand notes -->
-  <g>
-    <path d="M744,147 H812" fill="none" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#csArrN)"/>
-    <text x="820" y="136" font-size="13" font-weight="600" fill="#141413">Where it died</text>
-    <text x="820" y="154" font-size="12" fill="#6b6a5f">0x2c into an 0x80-byte function.</text>
-    <text x="820" y="171" font-size="12" fill="#6b6a5f">Feed that offset to addr2line, not</text>
-    <text x="820" y="188" font-size="12" fill="#6b6a5f">the raw PC &#8212; modules relocate.</text>
-    <path d="M744,227 H812" fill="none" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#csArrN)"/>
-    <text x="820" y="222" font-size="13" font-weight="600" fill="#141413">The boundary worth noticing</text>
-    <text x="820" y="240" font-size="12" fill="#6b6a5f">Frames 0-1 are out-of-tree, 2-4 are</text>
-    <text x="820" y="257" font-size="12" fill="#6b6a5f">core. The bug is almost always on</text>
-    <text x="820" y="274" font-size="12" fill="#6b6a5f">the side with the module tag.</text>
-    <path d="M744,414 H812 V420" fill="none" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#csArrN)"/>
-    <text x="820" y="424" font-size="13" font-weight="600" fill="#141413">Learn the skeletons by sight</text>
-    <text x="820" y="442" font-size="12" fill="#6b6a5f">process_one_work / worker_thread &#8212; workqueue.</text>
-    <text x="820" y="459" font-size="12" fill="#6b6a5f">call_timer_fn &#8212; timer. rcu_do_batch &#8212; RCU.</text>
-    <text x="820" y="476" font-size="12" fill="#6b6a5f">el0_svc_common &#8212; a syscall from userspace.</text>
-    <text x="820" y="493" font-size="12" fill="#6b6a5f">Each one marks a cut like this one.</text>
-  </g>
-
-  <text x="32" y="534" font-size="12" fill="#6b6a5f">A stack answers &#8220;how did I get here&#8221; only inside one context. Every async boundary &#8212; work, timer, IRQ, RCU callback &#8212; cuts it, and the cut is invisible unless you know the skeleton frames by sight.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 664" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A kernel crash backtrace drawn as a stack of nine slabs, newest on top, each with a small bar showing how far into the function it was. The stack is torn between frame four and frame five; a second, smaller stack in orange on the right shows the thread that queued the work, joined to the tear by the work item" data-extra-colors="#658781 #a88246 #a9c6c1 #aa5f46 #e0c191">
+  <rect width="1120" height="664" fill="#faf9f5"/>
+  <text x="24" y="40" font-size="22.5" font-weight="600" fill="#141413" font-family="Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif">Whoever asked for this commit is not on the stack</text>
+  <text x="24" y="64" font-size="14" fill="#5e5d55">one kernel crash, nine frames, newest on top; example driver, function names from the DRM core and the workqueue code</text>
+  <rect x="24" y="92" width="716" height="40" rx="6" fill="#1c1b18"/>
+  <text x="42" y="117" font-size="14" fill="#ece9df" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">Unable to handle kernel NULL pointer dereference at 0x18</text>
+  <rect x="24" y="150" width="716" height="38" rx="7" fill="#a88246"/>
+  <rect x="24" y="146" width="716" height="38" rx="7" fill="#cfa055"/>
+  <text x="40" y="170" font-size="14" font-weight="600" fill="#141413">0</text>
+  <text x="64" y="170" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_dsi_write_reg</text>
+  <rect x="208.03" y="154" width="93.25" height="22" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="254.66" y="169.38" font-size="12.5" font-weight="500" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_quartz</text>
+  <text x="542" y="170" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x2c/0x80</text>
+  <rect x="556" y="159" width="18.97" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="159" width="6.52" height="12" rx="2" fill="#7f571b"/>
+  <rect x="24" y="193" width="716" height="38" rx="7" fill="#a88246"/>
+  <rect x="24" y="189" width="716" height="38" rx="7" fill="#e0c191"/>
+  <text x="40" y="213" font-size="14" font-weight="600" fill="#141413">1</text>
+  <text x="64" y="213" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">qz_panel_prepare</text>
+  <rect x="208.03" y="197" width="108.3" height="22" rx="11" fill="#ffffff" data-box="1"/>
+  <text x="262.18" y="212.38" font-size="12.5" font-weight="500" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">panel_quartz</text>
+  <text x="542" y="213" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x64/0x120</text>
+  <rect x="556" y="202" width="42.69" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="202" width="14.82" height="12" rx="2" fill="#7f571b"/>
+  <rect x="24" y="236" width="716" height="38" rx="7" fill="#658781"/>
+  <rect x="24" y="232" width="716" height="38" rx="7" fill="#a9c6c1"/>
+  <text x="40" y="256" font-size="14" font-weight="600" fill="#141413">2</text>
+  <text x="64" y="256" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_panel_prepare</text>
+  <text x="542" y="256" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x28/0x50</text>
+  <rect x="556" y="245" width="11.86" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="245" width="5.93" height="12" rx="2" fill="#37655e"/>
+  <rect x="24" y="279" width="716" height="38" rx="7" fill="#658781"/>
+  <rect x="24" y="275" width="716" height="38" rx="7" fill="#a9c6c1"/>
+  <text x="40" y="299" font-size="14" font-weight="600" fill="#141413">3</text>
+  <text x="64" y="299" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_atomic_helper_commit_modeset_enables</text>
+  <text x="542" y="299" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x2a8/0x430</text>
+  <rect x="556" y="288" width="158.89" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="288" width="100.79" height="12" rx="2" fill="#37655e"/>
+  <rect x="24" y="322" width="716" height="38" rx="7" fill="#658781"/>
+  <rect x="24" y="318" width="716" height="38" rx="7" fill="#a9c6c1"/>
+  <text x="40" y="342" font-size="14" font-weight="600" fill="#141413">4</text>
+  <text x="64" y="342" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">commit_tail</text>
+  <text x="542" y="342" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0xa4/0x180</text>
+  <rect x="556" y="331" width="56.91" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="331" width="24.31" height="12" rx="2" fill="#37655e"/>
+  <rect x="24" y="425" width="716" height="38" rx="7" fill="#d9d5c7"/>
+  <rect x="24" y="421" width="716" height="38" rx="7" fill="#e5e1d3"/>
+  <text x="40" y="445" font-size="14" font-weight="600" fill="#141413">5</text>
+  <text x="64" y="445" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">process_one_work</text>
+  <text x="542" y="445" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x1d8/0x430</text>
+  <rect x="556" y="434" width="158.89" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="434" width="69.96" height="12" rx="2" fill="#5e5d55"/>
+  <rect x="24" y="468" width="716" height="38" rx="7" fill="#d9d5c7"/>
+  <rect x="24" y="464" width="716" height="38" rx="7" fill="#e5e1d3"/>
+  <text x="40" y="488" font-size="14" font-weight="600" fill="#141413">6</text>
+  <text x="64" y="488" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">worker_thread</text>
+  <text x="542" y="488" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x150/0x460</text>
+  <rect x="556" y="477" width="166" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="477" width="49.8" height="12" rx="2" fill="#5e5d55"/>
+  <rect x="24" y="511" width="716" height="38" rx="7" fill="#d9d5c7"/>
+  <rect x="24" y="507" width="716" height="38" rx="7" fill="#e5e1d3"/>
+  <text x="40" y="531" font-size="14" font-weight="600" fill="#141413">7</text>
+  <text x="64" y="531" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">kthread</text>
+  <text x="542" y="531" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x110/0x11c</text>
+  <rect x="556" y="520" width="42.09" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="520" width="40.31" height="12" rx="2" fill="#5e5d55"/>
+  <rect x="24" y="554" width="716" height="38" rx="7" fill="#d9d5c7"/>
+  <rect x="24" y="550" width="716" height="38" rx="7" fill="#e5e1d3"/>
+  <text x="40" y="574" font-size="14" font-weight="600" fill="#141413">8</text>
+  <text x="64" y="574" font-size="13.5" font-weight="600" fill="#141413" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">ret_from_fork</text>
+  <text x="542" y="574" font-size="12.5" fill="#141413" text-anchor="end" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">+0x10/0x20</text>
+  <rect x="556" y="563" width="8" height="12" rx="2" fill="#ffffff"/>
+  <rect x="556" y="563" width="3" height="12" rx="2" fill="#5e5d55"/>
+  <path d="M24,368 L47.9,375 L71.7,368 L95.6,373 L119.5,368 L143.3,377 L167.2,368 L191.1,375 L214.9,368 L238.8,373 L262.7,368 L286.5,377 L310.4,368 L334.3,375 L358.1,368 L382,373 L405.9,368 L429.7,377 L453.6,368 L477.5,375 L501.3,368 L525.2,373 L549.1,368 L572.9,377 L596.8,368 L620.7,375 L644.5,368 L668.4,373 L692.3,368 L716.1,377 L740,368" fill="none" stroke="#b0aea5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24,409 L47.9,416 L71.7,409 L95.6,414 L119.5,409 L143.3,418 L167.2,409 L191.1,416 L214.9,409 L238.8,414 L262.7,409 L286.5,418 L310.4,409 L334.3,416 L358.1,409 L382,414 L405.9,409 L429.7,418 L453.6,409 L477.5,416 L501.3,409 L525.2,414 L549.1,409 L572.9,418 L596.8,409 L620.7,416 L644.5,409 L668.4,414 L692.3,409 L716.1,418 L740,409" fill="none" stroke="#b0aea5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="40" y="394.5" font-size="14" font-weight="600" fill="#141413">a worker takes the next item off a queue</text>
+  <rect x="756" y="146" width="4" height="85" rx="2" fill="#cfa055"/>
+  <text x="774" y="163" font-size="15" font-weight="600" fill="#141413">Two out-of-tree modules</text>
+  <text x="774" y="183" font-size="13" fill="#5e5d55">It died 44 bytes into a 128-byte function; the</text>
+  <text x="774" y="202" font-size="13" fill="#5e5d55">dark part of each bar is how far it got.</text>
+  <rect x="756" y="232" width="4" height="128" rx="2" fill="#7aa7a0"/>
+  <text x="774" y="249" font-size="15" font-weight="600" fill="#141413">DRM core</text>
+  <text x="774" y="269" font-size="13" fill="#5e5d55">Carries the commit out, one step after another.</text>
+  <text x="800" y="600" font-size="15" font-weight="600" fill="#a8502f">Another thread, earlier</text>
+  <text x="800" y="620" font-size="13" fill="#5e5d55">the caller you were looking for</text>
+  <rect x="800" y="438" width="296" height="32" rx="6" fill="#aa5f46"/>
+  <rect x="800" y="435" width="296" height="32" rx="6" fill="#b85c3d"/>
+  <text x="814" y="456" font-size="13" font-weight="500" fill="#ffffff" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">queue_work()</text>
+  <rect x="800" y="474" width="296" height="32" rx="6" fill="#aa5f46"/>
+  <rect x="800" y="471" width="296" height="32" rx="6" fill="#b85c3d"/>
+  <text x="814" y="492" font-size="13" font-weight="500" fill="#ffffff" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_atomic_helper_commit()</text>
+  <rect x="800" y="510" width="296" height="32" rx="6" fill="#aa5f46"/>
+  <rect x="800" y="507" width="296" height="32" rx="6" fill="#b85c3d"/>
+  <text x="814" y="528" font-size="13" font-weight="500" fill="#ffffff" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_atomic_nonblocking_commit()</text>
+  <rect x="800" y="546" width="296" height="32" rx="6" fill="#aa5f46"/>
+  <rect x="800" y="543" width="296" height="32" rx="6" fill="#b85c3d"/>
+  <text x="814" y="564" font-size="13" font-weight="500" fill="#ffffff" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">drm_mode_atomic_ioctl()</text>
+  <path d="M860,435 L860,404.5 Q860,390.5 846,390.5 L597.95,390.5" fill="none" stroke="#d97757" stroke-width="2.6"/>
+  <path d="M590,390.5 L599.9,385.5 L599.9,395.5 Z" fill="#d97757"/>
+  <rect x="680" y="375.5" width="112" height="30" rx="6" fill="#f9e8e0" stroke="#d97757" stroke-width="1.6"/>
+  <circle cx="693" cy="390.5" r="3.4" fill="#faf9f5" stroke="#d97757" stroke-width="1.4"/>
+  <text x="742" y="395.3" font-size="13.5" font-weight="600" fill="#a8502f" text-anchor="middle">work item</text>
+  <text x="24" y="640" font-size="13" fill="#5e5d55">The same cut has other names: call_timer_fn means a timer fired, rcu_do_batch means an RCU callback ran.</text>
 </svg>

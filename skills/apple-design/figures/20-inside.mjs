@@ -1,6 +1,6 @@
 // 看里面:剖开、拆开、透视、放大,以及同一张底图上只动一处的几种画法。
 // 立体的几张都走同一个等距投影(iso),三根轴同一比例,每个实体只用三档平涂的灰。
-import { C, tw, linear, log10 } from '../scripts/figkit.mjs';
+import { C, TH, tw, linear, log10, inkOn } from '../scripts/figkit.mjs';
 import { CO, rd, T, M, rr, circ, ccw, iso } from '../scripts/isokit.mjs';
 
 // ── 共用产品:桌面空气监测仪,172 × 108 × 22 mm ────────────────────────────────
@@ -156,6 +156,50 @@ export default [
 },
 
 {
+  name: 'panel-stack', w: 1120, h: 640,
+  aria: 'A display module pulled apart into twelve layers floating above one another; one layer near the middle is {accent} and is enlarged on the right, where the same strips of conductor serve the display and then the touch sensor in turn',
+  tag: { en: 'Panel stack · one layer with two jobs', zh: '屏的叠层 · 有一层干两份活' },
+  cap: { en: 'Twelve layers, each in the colour of what it is made of, in the order light and fingers meet them. The two lines carry one layer into the enlargement: the same strips hold the display’s common voltage, then send the touch signal, over and over inside every frame. Stall the display and the touch turn never comes.', zh: '十二层，各用材料本来的颜色，按光和手指碰到的先后排。两条线把其中一层带到右边放大：同一排导体，一会儿给显示当公共电极，一会儿给触摸发信号，每一帧里来回换。显示一卡住，就轮不到触摸了。' },
+  draw(f) {
+    const L = [['Metal frame', '', M.metal], ['Reflector', '', M.glass], ['Light guide', '0.40 mm', M.sand], ['Diffuser', '', M.shell], ['Air gap', 'left open on purpose', null], ['Lower polariser', '', M.plum], ['TFT glass', 'transistors and the shared strips', T.blue], ['Liquid crystal', '3.5 µm', M.mist], ['Colour filter glass', '0.20 mm', M.resin], ['Upper polariser', '', M.plum], ['Optical adhesive', '150 µm', M.teal], ['Cover glass', '0.55 mm', M.glass]];
+    f.title('One layer does two jobs, so when the display stalls, touch goes with it', 'layers of a small in-cell touch panel, pulled apart; spacing and thickness are not to scale');
+    const W = 176, D = 104, k = 1.12, dz = 32, ox = 452, oy = 478, I = iso(f, ox, oy, k), P = L.length;
+    // 拆开的轴
+    [[0, D], [W, 0]].forEach(([x, y]) => { const a = I.P(x, y, 0), b = I.P(x, y, dz * (P - 1)); f.line(...a, ...b, { tone: 'rail', w: 1, dash: '2 5' }); });
+    let tft;
+    L.forEach(([n, note, tone], i) => {
+      const z = i * dz, hot = n === 'TFT glass';
+      if (tone) {
+        I.box(0, 0, z, W, D, n === 'Metal frame' ? 7 : 3.2, tone, 5);
+        const zt = z + (n === 'Metal frame' ? 7 : 3.2);
+        if (n === 'Colour filter glass') { const c = [C.rose, C.sage, C.mist]; for (let j = 0; j < 27; j++) I.face('z', rr(8 + j * 5.95, 8, 5, D - 16), zt, c[j % 3]); }
+        if (n === 'Light guide') for (let j = 0; j < 9; j++) for (let q = 0; q < 5; q++) I.face('z', circ(16 + j * 18, 14 + q * 19, 1.4 + j * .28, 14), zt, C.white);
+        if (n === 'Lower polariser' || n === 'Upper polariser') for (let j = 1; j < 22; j++) I.stroke('z', n[0] === 'L' ? [[j * 8, 6], [j * 8, D - 6]] : [[6, j * 4.7], [W - 6, j * 4.7]], zt, f.shade('plum', -.18), .8);
+        if (hot) for (let j = 0; j < 10; j++) I.face('z', rr(9 + j * 16.1, 8, 13, D - 16, 1), zt, C.white, { op: .34 });
+        if (n === 'Cover glass') I.face('z', [[34, 8], [66, 8], [40, D - 8], [8, D - 8]], zt, C.white, { op: .55 });
+      } else { const a = I.P(0, D, z + 3), b = I.P(W, D, z + 3); f.path(`M${a.join(',')} L${b.join(',')}`, { tone: 'rail', w: 1.2, dash: '4 4' }); }
+      // 名字在左边,引线接到左前角
+      const [px, py] = I.P(0, D, z + 1.6), ly = 604 - i * 41.5; f.path(`M${px - 4},${py} L${px - 40},${ly} H214`, { tone: hot ? 'blue' : 'gray', w: hot ? 1.8 : 1 });
+      f.text(204, ly + (note ? -1 : 5), n, { size: 14.5, weight: 600, anchor: 'end', fill: hot ? C.blue : C.ink }); if (note) f.text(204, ly + 16, note, { size: 12.5, fill: C.mut, anchor: 'end' });
+      if (hot) tft = [I.P(W, 0, z + 3), I.P(W, D, z + 1)];
+    });
+    // 放大:同一排导体
+    const x = 742, y = 118, w = 354, h = 228; f.path(`M${tft[0][0] + 3},${tft[0][1]} L${x},${y + 14} M${tft[1][0] + 3},${tft[1][1]} L${x},${y + h - 14}`, { tone: 'blue', w: 1.3 });
+    f.rect(x, y, w, h, { r: 16, fill: C.zone, stroke: C.blue, sw: 1.8 }); f.text(x + 20, y + 32, 'That layer, enlarged', { size: 15, weight: 600 });
+    for (let j = 0; j < 6; j++) { const sx = x + 22 + j * 53; f.rect(sx, y + 56, 45, 40, { r: 4, fill: C.blue }); for (let q = 0; q < 3; q++) { const tx = sx + 3 + q * 14.5; f.rect(tx, y + 128, 11, 20, { r: 2, fill: [C.rose, C.sage, C.mist][q] }); f.path(`M${tx + 5.5},${y + 128} v-10`, { tone: 'mut', w: 1.2 }); } }
+    f.rect(x + 20, y + 102, w - 40, 12, { r: 2, fill: C.white, stroke: C.line }); f.rect(x + 20, y + 154, w - 40, 16, { r: 3, fill: f.shade('glass', -.06) });
+    f.text(x + 20, y + 192, 'one row of conductor strips', { size: 13.5, weight: 600, fill: C.blue }); f.text(x + 20, y + 211, 'over the pixel transistors, on the same glass', { size: 13, fill: C.mut });
+    // 一帧里怎么轮流
+    const fy = 412, N = 6, frame = 16.7, tw1 = w / N, share = .72; f.text(x, fy - 14, 'Inside one frame, 16.7 ms', { size: 15, weight: 600 });
+    for (let j = 0; j < N; j++) { const a = x + j * tw1; f.rect(a, fy, tw1 * share - 1.5, 40, { r: 4, fill: C.sand }); f.rect(a + tw1 * share, fy, tw1 * (1 - share) - 1.5, 40, { r: 4, fill: C.teal }); }
+    f.legend(x, fy + 64, [['box:sand', 'holds the display’s voltage'], ['box:teal', 'sends for touch']]);
+    // 显示卡住
+    const gy = 528; f.text(x, gy - 14, 'If the display side stalls', { size: 15, weight: 600 }); f.rect(x, gy, tw1 * share - 1.5, 40, { r: 4, fill: C.sand }); f.rect(x + tw1 * share, gy, tw1 * (1 - share) - 1.5, 40, { r: 4, fill: C.teal }); f.rect(x + tw1, gy, w - tw1 - 1.5, 40, { r: 4, fill: f.hatch({ gap: 8, tone: 'sand', bg: C.sandT }), stroke: C.sand });
+    f.pill(x + tw1 + (w - tw1) / 2, gy + 20, 'no turn for touch', { tone: 'blue', weight: 600, size: 13.5, h: 27 });
+    f.para(x, gy + 66, w, 'The touch chip itself is healthy, so its registers read back as normal. The number of turns shown is an example.', { size: 13, fill: C.mut, lh: 19 });
+  },
+},
+{
   name: 'see-inside', w: 1120, h: 484,
   aria: 'The same 40 millimetre power adapter shown three ways at one scale: cut open, see-through and pulled apart; the transformer is {accent} in all three so the drawings can be compared',
   tag: { en: 'See inside · three drawings, three questions', zh: '看里面 · 三种画法，各答一个问题' },
@@ -225,7 +269,7 @@ export default [
     PASSIVES.forEach(([u, v]) => { if (u !== 66 && u !== 38) I.box(u, y(v + 1.5), tb, 2.4, 1.5, 0.8, M.sand); });
     [...BOARD].sort((a, b) => (a[1] - a[2]) - (b[1] - b[2])).forEach(([n, u, v, w, h, t, tone]) => {
       const mem = n === 'Memory'; I.box(u, y(v + h), tb, w, h, t, mem ? T.blue : M[tone] || T[tone], 0.8);
-      const [cx, cy] = I.P(u + w / 2, y(v + h / 2), tb + t), on = { Processor: C.white, Memory: C.white, Storage: C.white, 'Wi-Fi': C.ink, Power: C.ink }[n];
+      const [cx, cy] = I.P(u + w / 2, y(v + h / 2), tb + t), on = { Processor: C.white, Memory: inkOn(C.blue), Storage: C.white, 'Wi-Fi': C.ink, Power: C.ink }[n];
       if (on) f.text(cx, cy + 4.8, n, { size: 13.5, weight: 600, fill: on, anchor: 'middle' });
     });
     // 尺寸:沿轴画,字正着放在药丸里
@@ -476,7 +520,7 @@ export default [
   tag: { en: 'State triptych · recolour, never redraw', zh: '状态三联图 · 只换颜色，不重画' },
   cap: { en: 'All three circuits share every coordinate, so the eye only has to follow the colour, and {accent} means the same thing in all of them: this wire is high. The traces underneath are the two bit lines at one voltage scale. Fifty millivolts is a typical size, not a measurement.', zh: '三张电路的坐标完全一样，眼睛只用跟着颜色走；{强调}色在三格里只有一个意思：这根线是高电平。下面是两根位线的电压，同一个刻度。50 毫伏是常见的量级，不是实测值。' },
   draw(f) {
-    f.title('A write shouts, a read whispers', 'the same memory cell in three states; a blue wire is high, a black one is low');
+    f.title('A write shouts, a read whispers', 'the same memory cell in three states; {accent} wires are high, black ones are low');
     const PW = 340, GAP = 26;
     const S = [['Holding a 0', { wl: 0, l: null, r: null, q: 0 }, 'The word line is low and both doors are shut. The loop keeps itself.'], ['Writing a 1', { wl: 1, l: 0, r: 1, q: 1 }, 'The bit lines are driven all the way, one up, one down, and the loop gives in.'], ['Reading the 1', { wl: 1, l: 1, r: 1, q: 1 }, 'Both lines start high. The side that holds 0 pulls its line down a little. That is the whole signal.']];
     S.forEach(([t, st, d], i) => {

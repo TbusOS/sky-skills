@@ -1,81 +1,133 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-label="A triage table turning the eight figures into a debugging order. Four rows, each with the same shape: a symptom, the mechanism that symptom is actually reporting, the stop on the path to look at first, and the place not to start. Tearing is the page flip landing mid-scan, so look at when the base address register takes effect, and do not start by suspecting the panel. A band or a flash across the screen is underflow, so look at who else is using memory bandwidth, and do not start at the DSI registers because DSI sits further down the path than the problem does. A frozen image with no crash means the framebuffer base address stopped being updated, so look at the flip path in the display controller driver, not at the GPU. Wrong layer order or wrong transparency is the overlay's layer selection, so look at the display controller's window and layer configuration rather than at what the application drew. The closing line is that the last column is worth more than the first three: the most common waste in display debugging is starting at the last stop on the path when the fault is almost always earlier" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Four display faults, each with a small picture of what the screen looks like, laid over the five stops of the display path; the orange dot marks where to start and always sits in the middle, the cross marks where people usually start, near one of the ends">
   <defs>
-  <style>
-    .trg-f { stroke-dasharray: 12 8; animation: trgM 1.15s linear infinite; }
-    .trg-f.trg-r { animation-name: trgMR; }
-    .trg-f.trg-s { animation-duration: 2.1s; }
-    @keyframes trgM  { to { stroke-dashoffset: -40; } }
-    @keyframes trgMR { to { stroke-dashoffset:  40; } }
-    /* 三条关闭动效的口子,跟 glass 同一套约定 */
-    @media (prefers-reduced-motion: reduce) {
-      .trg-f { animation: none; stroke-dashoffset: 0; }
-    }
-    :root[data-motion-freeze] .trg-f,
-    html[data-motion-freeze] .trg-f { animation: none; stroke-dashoffset: 0; }
-  </style>
-    <pattern id="trgD" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
-    <pattern id="trgH" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#2f5c8a" stroke-width="1.6" opacity="0.35"/></pattern>
-    <marker id="trgAO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
-    <marker id="trgAB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#2f5c8a"/></marker>
-    <marker id="trgAG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#4d5a3c"/></marker>
-    <marker id="trgAK" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#141413"/></marker>
-    <marker id="trgAD" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#8a6a2f"/></marker>
+    <clipPath id="displaytriage-sct1"><rect x="29" y="179" width="102" height="66" rx="5"/></clipPath>
+    <linearGradient id="displaytriage-grscsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a9bcc"/><stop offset="1" stop-color="#f3e7d0"/></linearGradient>
+    <clipPath id="displaytriage-tear"><rect x="29" y="214" width="102" height="31"/></clipPath>
+    <clipPath id="displaytriage-sct2"><rect x="53" y="179" width="102" height="66" rx="0"/></clipPath>
+    <clipPath id="displaytriage-sct3"><rect x="-49" y="179" width="102" height="66" rx="0"/></clipPath>
+    <clipPath id="displaytriage-scb"><rect x="29" y="287" width="102" height="66" rx="5"/></clipPath>
+    <clipPath id="displaytriage-scz"><rect x="29" y="395" width="102" height="66" rx="5"/></clipPath>
+    <clipPath id="displaytriage-scw"><rect x="29" y="503" width="102" height="66" rx="5"/></clipPath>
   </defs>
-  <rect width="1120" height="500" rx="16" fill="#faf9f5" stroke="#eceadf"/>
-  <rect width="1120" height="500" rx="16" fill="url(#trgD)"/>
-  <text x="32" y="34" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">WHEN IT BREAKS &#183; WHICH STOP TO START AT</text>
-  <text x="40" y="76" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">the same eight figures, read backwards: a symptom, and where on the path it comes from.</text>
-  <text x="40" y="112" text-anchor="start" font-size="11" font-weight="600" fill="#6b6a5f">THE SYMPTOM</text>
-  <text x="292" y="112" text-anchor="start" font-size="11" font-weight="600" fill="#6b6a5f">WHAT IT ACTUALLY IS</text>
-  <text x="576" y="112" text-anchor="start" font-size="11" font-weight="600" fill="#6b6a5f">START HERE</text>
-  <text x="836" y="112" text-anchor="start" font-size="11" font-weight="600" fill="#6b6a5f">DO NOT START HERE</text>
-  <rect x="40" y="128" width="236" height="64" rx="8" fill="#f4d9cd" stroke="#d97757" stroke-width="1.4"/>
-  <text x="158" y="165" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">tearing</text>
-  <rect x="292" y="128" width="268" height="64" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
-  <text x="426" y="157" text-anchor="middle" font-size="12" fill="#6b6a5f">the flip landed mid-scan</text>
-  <text x="426" y="174" text-anchor="middle" font-size="11.5" fill="#6b6a5f">figure 05</text>
-  <rect x="576" y="128" width="244" height="64" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
-  <text x="698" y="165" text-anchor="middle" font-size="12" fill="#2f5c8a">when the base register takes effect</text>
-  <rect x="836" y="128" width="244" height="64" rx="8" fill="none" stroke="#d5d2c6" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="958" y="155" text-anchor="middle" font-size="11.5" fill="#6b6a5f">the panel</text>
-  <text x="958" y="173" text-anchor="middle" font-size="10.5" fill="#8c8a7d">it received exactly what it was sent</text>
-  <path d="M276 160 L292 160" fill="none" stroke="#d97757" stroke-width="2.4" class="trg-f" marker-end="url(#trgAO)"/>
-  <path d="M560 160 L576 160" fill="none" stroke="#2f5c8a" stroke-width="2.4" class="trg-f" marker-end="url(#trgAB)"/>
-  <rect x="40" y="206" width="236" height="64" rx="8" fill="#f4d9cd" stroke="#d97757" stroke-width="1.4"/>
-  <text x="158" y="243" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">a band, or a flash</text>
-  <rect x="292" y="206" width="268" height="64" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
-  <text x="426" y="235" text-anchor="middle" font-size="12" fill="#6b6a5f">underflow &#8212; the line buffer ran dry</text>
-  <text x="426" y="252" text-anchor="middle" font-size="11.5" fill="#6b6a5f">figure 07</text>
-  <rect x="576" y="206" width="244" height="64" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
-  <text x="698" y="243" text-anchor="middle" font-size="12" fill="#2f5c8a">who else is using bandwidth</text>
-  <rect x="836" y="206" width="244" height="64" rx="8" fill="none" stroke="#d5d2c6" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="958" y="233" text-anchor="middle" font-size="11.5" fill="#6b6a5f">the DSI registers</text>
-  <text x="958" y="251" text-anchor="middle" font-size="10.5" fill="#8c8a7d">DSI is further down than the fault</text>
-  <path d="M276 238 L292 238" fill="none" stroke="#d97757" stroke-width="2.4" class="trg-f" marker-end="url(#trgAO)"/>
-  <path d="M560 238 L576 238" fill="none" stroke="#2f5c8a" stroke-width="2.4" class="trg-f" marker-end="url(#trgAB)"/>
-  <rect x="40" y="284" width="236" height="64" rx="8" fill="#f4d9cd" stroke="#d97757" stroke-width="1.4"/>
-  <text x="158" y="321" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">frozen image, no crash</text>
-  <rect x="292" y="284" width="268" height="64" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
-  <text x="426" y="313" text-anchor="middle" font-size="12" fill="#6b6a5f">the base address stopped being updated</text>
-  <text x="426" y="330" text-anchor="middle" font-size="11.5" fill="#6b6a5f">figure 01</text>
-  <rect x="576" y="284" width="244" height="64" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
-  <text x="698" y="321" text-anchor="middle" font-size="12" fill="#2f5c8a">the flip path in the display driver</text>
-  <rect x="836" y="284" width="244" height="64" rx="8" fill="none" stroke="#d5d2c6" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="958" y="311" text-anchor="middle" font-size="11.5" fill="#6b6a5f">the GPU</text>
-  <text x="958" y="329" text-anchor="middle" font-size="10.5" fill="#8c8a7d">it may be drawing perfectly</text>
-  <path d="M276 316 L292 316" fill="none" stroke="#d97757" stroke-width="2.4" class="trg-f" marker-end="url(#trgAO)"/>
-  <path d="M560 316 L576 316" fill="none" stroke="#2f5c8a" stroke-width="2.4" class="trg-f" marker-end="url(#trgAB)"/>
-  <rect x="40" y="362" width="236" height="64" rx="8" fill="#f4d9cd" stroke="#d97757" stroke-width="1.4"/>
-  <text x="158" y="399" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">wrong layer order</text>
-  <rect x="292" y="362" width="268" height="64" rx="8" fill="#f1efe8" stroke="#d5d2c6" stroke-width="1.4"/>
-  <text x="426" y="391" text-anchor="middle" font-size="12" fill="#6b6a5f">the overlay's layer selection</text>
-  <text x="426" y="408" text-anchor="middle" font-size="11.5" fill="#6b6a5f">figure 04</text>
-  <rect x="576" y="362" width="244" height="64" rx="8" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.4"/>
-  <text x="698" y="399" text-anchor="middle" font-size="12" fill="#2f5c8a">window and layer config</text>
-  <rect x="836" y="362" width="244" height="64" rx="8" fill="none" stroke="#d5d2c6" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text x="958" y="389" text-anchor="middle" font-size="11.5" fill="#6b6a5f">what the application drew</text>
-  <path d="M276 394 L292 394" fill="none" stroke="#d97757" stroke-width="2.4" class="trg-f" marker-end="url(#trgAO)"/>
-  <path d="M560 394 L576 394" fill="none" stroke="#2f5c8a" stroke-width="2.4" class="trg-f" marker-end="url(#trgAB)"/>
-  <text x="40" y="462" text-anchor="start" font-size="12.5" font-weight="600" fill="#141413">the last column is worth more than the first three. the usual waste is starting at the end of the path, and the fault is almost never there.</text>
+  <rect width="1120" height="640" fill="#faf9f5"/>
+  <text x="24" y="40" font-size="22.5" font-weight="600" fill="#141413" font-family="Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif">The fault sits in the middle of the path; people start near the ends</text>
+  <text x="24" y="64" font-size="14" fill="#5e5d55">four symptoms of a phone display, and the stop each one comes from</text>
+  <rect x="489" y="84" width="304" height="514" rx="13" fill="#f0ede3"/>
+  <path d="M340,96 L476,96 L488,116 L476,136 L340,136 L340,116 Z" fill="#141413"/>
+  <text x="413" y="121" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">GPU, app</text>
+  <path d="M492,96 L628,96 L640,116 L628,136 L492,136 L503,116 Z" fill="#141413"/>
+  <text x="565" y="121" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">DRAM</text>
+  <path d="M644,96 L780,96 L792,116 L780,136 L644,136 L655,116 Z" fill="#141413"/>
+  <text x="717" y="121" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Display controller</text>
+  <path d="M796,96 L932,96 L944,116 L932,136 L796,136 L807,116 Z" fill="#141413"/>
+  <text x="869" y="121" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">DSI link</text>
+  <path d="M948,96 L1084,96 L1084,116 L1084,136 L948,136 L959,116 Z" fill="#141413"/>
+  <text x="1021" y="121" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Panel</text>
+  <rect x="24" y="174" width="112" height="76" rx="6" fill="#141413"/>
+  <rect x="29" y="179" width="102" height="66" rx="5" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-sct1)">
+  <rect x="29" y="179" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="65.31" cy="194.68" r="7.92" fill="#ffffff"/>
+  <path d="M29,227.84 L57.56,212 L80,226.51999999999998 L102.44,215.96 L131,230.48000000000002 V245 H29 Z" fill="#8a9d70"/>
+  <path d="M29,245 V235.76 L69.80000000000001,227.84 L131,238.4 V245 Z" fill="#54653c"/>
+  </g>
+  <g clip-path="url(#displaytriage-tear)">
+  <rect x="53" y="179" width="102" height="66" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-sct2)">
+  <rect x="53" y="179" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="89.31" cy="194.68" r="7.92" fill="#ffffff"/>
+  <path d="M53,227.84 L81.56,212 L104,226.51999999999998 L126.44,215.96 L155,230.48000000000002 V245 H53 Z" fill="#8a9d70"/>
+  <path d="M53,245 V235.76 L93.80000000000001,227.84 L155,238.4 V245 Z" fill="#54653c"/>
+  </g>
+  <rect x="-49" y="179" width="102" height="66" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-sct3)">
+  <rect x="-49" y="179" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="-12.69" cy="194.68" r="7.92" fill="#ffffff"/>
+  <path d="M-49,227.84 L-20.439999999999998,212 L2,226.51999999999998 L24.439999999999998,215.96 L53,230.48000000000002 V245 H-49 Z" fill="#8a9d70"/>
+  <path d="M-49,245 V235.76 L-8.199999999999996,227.84 L53,238.4 V245 Z" fill="#54653c"/>
+  </g>
+  </g>
+  <rect x="29" y="213" width="102" height="1.6" fill="#ffffff"/>
+  <text x="154" y="196" font-size="16" font-weight="600" fill="#141413">Tearing</text>
+  <text x="154" y="218" font-size="13" fill="#5e5d55">the flip landed in the middle</text>
+  <text x="154" y="236" font-size="13" fill="#5e5d55">of a scan</text>
+  <line x1="715" y1="190" x2="1019" y2="190" stroke="#d9d5c7" stroke-width="1.2"/>
+  <circle cx="715" cy="190" r="11" fill="#d97757"/>
+  <text x="715" y="222" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">when the base</text>
+  <text x="715" y="239" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">address takes effect</text>
+  <circle cx="1019" cy="190" r="11" fill="#ffffff" stroke="#b0aea5" stroke-width="1.5"/>
+  <path d="M1015,186 l8,8 M1023,186 l-8,8" fill="none" stroke="#5e5d55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="1019" y="222" font-size="13" fill="#5e5d55" text-anchor="middle">shows exactly what</text>
+  <text x="1019" y="239" font-size="13" fill="#5e5d55" text-anchor="middle">it was sent</text>
+  <line x1="24" y1="266" x2="1096" y2="266" stroke="#d9d5c7" stroke-width="0.8"/>
+  <rect x="24" y="282" width="112" height="76" rx="6" fill="#141413"/>
+  <rect x="29" y="287" width="102" height="66" rx="5" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-scb)">
+  <rect x="29" y="287" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="76.33" cy="299.43" r="7.92" fill="#ffffff"/>
+  <path d="M29,335.84 L57.56,320 L80,334.52 L102.44,323.96 L131,338.48 V353 H29 Z" fill="#8a9d70"/>
+  <path d="M29,353 V343.76 L69.80000000000001,335.84 L131,346.4 V353 Z" fill="#54653c"/>
+  </g>
+  <rect x="29" y="319" width="102" height="11" fill="#141413"/>
+  <text x="154" y="304" font-size="16" font-weight="600" fill="#141413">A band, or a flash</text>
+  <text x="154" y="326" font-size="13" fill="#5e5d55">the line buffer ran dry</text>
+  <line x1="563" y1="298" x2="867" y2="298" stroke="#d9d5c7" stroke-width="1.2"/>
+  <circle cx="563" cy="298" r="11" fill="#d97757"/>
+  <text x="563" y="330" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">who else is using the</text>
+  <text x="563" y="347" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">bandwidth</text>
+  <circle cx="867" cy="298" r="11" fill="#ffffff" stroke="#b0aea5" stroke-width="1.5"/>
+  <path d="M863,294 l8,8 M871,294 l-8,8" fill="none" stroke="#5e5d55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="867" y="330" font-size="13" fill="#5e5d55" text-anchor="middle">further down than</text>
+  <text x="867" y="347" font-size="13" fill="#5e5d55" text-anchor="middle">the fault</text>
+  <line x1="24" y1="374" x2="1096" y2="374" stroke="#d9d5c7" stroke-width="0.8"/>
+  <rect x="24" y="390" width="112" height="76" rx="6" fill="#141413"/>
+  <rect x="29" y="395" width="102" height="66" rx="5" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-scz)">
+  <rect x="29" y="395" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="80" cy="407.21" r="7.92" fill="#ffffff"/>
+  <path d="M29,443.84 L57.56,428 L80,442.52 L102.44,431.96 L131,446.48 V461 H29 Z" fill="#8a9d70"/>
+  <path d="M29,461 V451.76 L69.80000000000001,443.84 L131,454.4 V461 Z" fill="#54653c"/>
+  </g>
+  <circle cx="113" cy="444" r="11.5" fill="#ffffff"/>
+  <path d="M110,439 v10 M116,439 v10" fill="none" stroke="#141413" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text x="154" y="412" font-size="16" font-weight="600" fill="#141413">Frozen, no crash</text>
+  <text x="154" y="434" font-size="13" fill="#5e5d55">the base address stopped</text>
+  <text x="154" y="452" font-size="13" fill="#5e5d55">changing</text>
+  <line x1="411" y1="406" x2="715" y2="406" stroke="#d9d5c7" stroke-width="1.2"/>
+  <circle cx="715" cy="406" r="11" fill="#d97757"/>
+  <text x="715" y="438" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">the flip path in the</text>
+  <text x="715" y="455" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">display driver</text>
+  <circle cx="411" cy="406" r="11" fill="#ffffff" stroke="#b0aea5" stroke-width="1.5"/>
+  <path d="M407,402 l8,8 M415,402 l-8,8" fill="none" stroke="#5e5d55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="411" y="438" font-size="13" fill="#5e5d55" text-anchor="middle">may be drawing</text>
+  <text x="411" y="455" font-size="13" fill="#5e5d55" text-anchor="middle">perfectly</text>
+  <line x1="24" y1="482" x2="1096" y2="482" stroke="#d9d5c7" stroke-width="0.8"/>
+  <rect x="24" y="498" width="112" height="76" rx="6" fill="#141413"/>
+  <rect x="29" y="503" width="102" height="66" rx="5" fill="#ffffff"/>
+  <g clip-path="url(#displaytriage-scw)">
+  <rect x="29" y="503" width="102" height="66" fill="url(#displaytriage-grscsky)"/>
+  <circle cx="60.91" cy="520.94" r="7.92" fill="#ffffff"/>
+  <path d="M29,551.84 L57.56,536 L80,550.52 L102.44,539.96 L131,554.48 V569 H29 Z" fill="#8a9d70"/>
+  <path d="M29,569 V559.76 L69.80000000000001,551.84 L131,562.4 V569 Z" fill="#54653c"/>
+  </g>
+  <rect x="67" y="517" width="54" height="42" rx="4" fill="#ffffff"/>
+  <line x1="74" y1="528" x2="111" y2="528" stroke="#d9d5c7" stroke-width="5" stroke-linecap="round"/>
+  <line x1="74" y1="539" x2="101" y2="539" stroke="#d9d5c7" stroke-width="5" stroke-linecap="round"/>
+  <rect x="79" y="533" width="50" height="34" rx="4" fill="#b0aea5"/>
+  <text x="154" y="520" font-size="16" font-weight="600" fill="#141413">Wrong layer on top</text>
+  <text x="154" y="542" font-size="13" fill="#5e5d55">the overlay was told the</text>
+  <text x="154" y="560" font-size="13" fill="#5e5d55">wrong order</text>
+  <line x1="411" y1="514" x2="715" y2="514" stroke="#d9d5c7" stroke-width="1.2"/>
+  <circle cx="715" cy="514" r="11" fill="#d97757"/>
+  <text x="715" y="546" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">window and layer</text>
+  <text x="715" y="563" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">settings</text>
+  <circle cx="411" cy="514" r="11" fill="#ffffff" stroke="#b0aea5" stroke-width="1.5"/>
+  <path d="M407,510 l8,8 M415,510 l-8,8" fill="none" stroke="#5e5d55" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="411" y="546" font-size="13" fill="#5e5d55" text-anchor="middle">the drawing</text>
+  <text x="411" y="563" font-size="13" fill="#5e5d55" text-anchor="middle">itself is right</text>
+  <circle cx="32" cy="618" r="6" fill="#d97757"/>
+  <text x="46" y="622.5" font-size="13" fill="#141413">start here</text>
+  <circle cx="148" cy="618" r="7" fill="#ffffff" stroke="#b0aea5" stroke-width="1.5"/>
+  <path d="M145,615 l6,6 M151,615 l-6,6" fill="none" stroke="#5e5d55" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="164" y="622.5" font-size="13" fill="#141413">where people usually start, and lose the morning</text>
 </svg>

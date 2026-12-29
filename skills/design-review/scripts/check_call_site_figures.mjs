@@ -261,7 +261,10 @@ async function walk(rel, depth = 3) {
   }
   return out;
 }
-const candidates = [...await walk('skills', 4), ...await walk('demos', 2), ...await walk('docs', 1)];
+// apple / anthropic 的图集页一页两百张图,深色屏幕、半透明反光到处都是,会被当成高亮块误报;
+// 那两页里的调用链图由 figures/12-kernel.mjs 自己核对引文,这里不查
+const GALLERY = /demos\/(apple|anthropic)-design\/diagrams\.html$/;
+const candidates = [...await walk('skills', 4), ...await walk('demos', 2), ...await walk('docs', 1)].filter((f) => !GALLERY.test(f));
 const files = [];
 for (const f of candidates) {
   const src = await readFile(resolve(ROOT, f), 'utf8');

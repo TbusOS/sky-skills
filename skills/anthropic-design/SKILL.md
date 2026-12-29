@@ -1,6 +1,6 @@
 ---
 name: anthropic-design
-description: "anthropic 配色的讲解页 / 技术介绍页 / 编辑式长文 HTML。只有配色定死:暖米白底 #faf9f5、橙色主色 #d97757、低饱和蓝 #6a9bcc / 橄榄绿 #788c5d / 金 #c9913f 当语义色、墨色字 #141413;版式、字体、动画、组件写法由模型按内容自由发挥。配图例库(templates/diagrams/ 193 张现成 SVG:产品经营 · 结构工业设计 · 电路光声无线 · agent · 数据界面,多数带源码改数据就能重画,另有手画的架构 / 内核 / 芯片 / 调用链 / 判断覆盖)、「一句话怎么变成一张图」的指引、按人学口味和「让人看懂」的三种做法案例(首屏动画演示机制 · 证据模块 · 读者能点选的解释器,范例 demos/anthropic-design/explainer.html)。检查只查客观缺陷:design-review/scripts/check_objective.mjs(JS 报错 / 对比度 / 真实横向滚动 / 手机上图里的字 / 关掉动画也完整 / 图里的字对比度)。TRIGGER: 'anthropic 风格' / 'anthropic style' / 'claude 官网风格' / 'Anthropic 品牌' / 暖米白加橙 / 技术介绍页 / 原理讲解页 / 编辑式长文 / 报告页 / 架构图 / 流程图 / 方案对比图 / 温度图 / agent 泳道图 / 地铁图式系统图 / 把代码或架构画成图 / 别画成 PPT / editorial long-form page. DO NOT TRIGGER: apple 风格(apple-design)、零基础图解(primer-design)、深色玻璃展示(glass-design)、只给自己看一次的数据页(explain-ladder 第 3 级)、高饱和霓虹。"
+description: "anthropic 配色的讲解页 / 技术介绍页 / 编辑式长文 HTML。只有配色定死:暖米白底 #faf9f5、橙色主色 #d97757、低饱和蓝 #6a9bcc / 橄榄绿 #788c5d / 金 #c9913f 当语义色、墨色字 #141413;版式、字体、动画、组件写法由模型按内容自由发挥。配图例库(templates/diagrams/ 201 张现成 SVG:产品经营 · 结构工业设计 · 电路光声无线 · agent · 数据界面 · 架构流程 · 芯片内核 · 场景交互,全部带源码,改数据就能重画)、「一句话怎么变成一张图」的指引、按人学口味和「让人看懂」的三种做法案例(首屏动画演示机制 · 证据模块 · 读者能点选的解释器,范例 demos/anthropic-design/explainer.html)。检查只查客观缺陷:design-review/scripts/check_objective.mjs(JS 报错 / 对比度 / 真实横向滚动 / 手机上图里的字 / 关掉动画也完整 / 图里的字对比度)。TRIGGER: 'anthropic 风格' / 'anthropic style' / 'claude 官网风格' / 'Anthropic 品牌' / 暖米白加橙 / 技术介绍页 / 原理讲解页 / 编辑式长文 / 报告页 / 架构图 / 流程图 / 方案对比图 / 温度图 / agent 泳道图 / 地铁图式系统图 / 把代码或架构画成图 / 别画成 PPT / editorial long-form page. DO NOT TRIGGER: apple 风格(apple-design)、零基础图解(primer-design)、深色玻璃展示(glass-design)、只给自己看一次的数据页(explain-ladder 第 3 级)、高饱和霓虹。"
 last-verified: 2026-12-30
 ---
 
@@ -66,6 +66,8 @@ last-verified: 2026-12-30
 
 | 内容 | 可以用 | 内容 | 可以用 |
 |---|---|---|---|
+| 分镜、手势、谁在等谁、画面怎么走 | `storyboard` `gesture-sheet` `service-blueprint` `screen-map` | 看多远字要多大、设计稿漏了哪些状态 | `reading-distance` `state-coverage` |
+| 架构、部署、流程、时序、状态 | `architecture` `deployment` `flow` `sequence` `state-machine` `timeline` | 芯片里面、总线、协议、波形、位域 | `soc-block` `bus-fabric` `die-floorplan` `protocol-stack` `hw-timing-waveform` `register-bitfield` |
 | 一天怎么用、声音传到哪 | `day-ribbon` `sound-map` | 温度、装箱、选工艺、圆角 | `thermal-map` `pack-out` `process-crossover` `edge-highlight` |
 | 接口、线缆、频谱 | `usb-c-pins` `cable-section` `spectrum-sharing` | 屏、光、仪器 | `colour-gamut` `light-budget` `scope-shot` |
 | 一群 agent 在忙什么、卡在谁 | `agent-lanes` `attention-budget` `permission-map` `handoff-blur` `knowledge-strata` | 升级回滚、快照、断网、语音、服务之间 | `ab-slots` `snapshot-tree` `line-map` `voice-turn` `who-talks` |
@@ -84,14 +86,14 @@ last-verified: 2026-12-30
 | 一串文本被一步步加工 | 文本工序序列(§15.58) | 流程每一步能在哪拦下 | 处理流程 + 拦截出口列(§15.59) |
 | 几页讲同一个流程的不同一块 | 跨页共用底图 + 调暗点亮(§15.60) | | |
 
-- `templates/diagrams/`:193 张现成 SVG,直接抄。图集 `demos/anthropic-design/diagrams.html` 分节,能搜,硬件类另见 `hardware.html`。
+- `templates/diagrams/`:201 张现成 SVG,直接抄。图集 `demos/anthropic-design/diagrams.html` 分节,能搜,硬件类另见 `hardware.html`。
 - `references/diagram-craft.md`:画图手法(语义色、节点卡、连线、编号、先算尺寸再选容器);时序图看 `references/sequence-diagrams.md`。
-- 调用链定位图不手画:`python3 ~/.claude/skills/design-review/scripts/gen_call_site_figure.py <源文本> --style=anthropic`,原文按行号从文件里读。
-- **带源码的图不用改坐标**:产品、场景、结构、电路、光声无线、agent、经营、数据这些图的源码和 apple-design 共用一份
+- 你自己代码的调用链定位图不手画:`python3 ~/.claude/skills/design-review/scripts/gen_call_site_figure.py <源文本> --style=anthropic`,原文按行号从文件里读。
+- **改图不用改坐标**:全部图的源码和 apple-design 共用一份
   (`../apple-design/figures/*.mjs`),复制那一段 `draw`,改字、改数,再画成 anthropic 的颜色:
   `node scripts/build_figures.mjs --out <目录> <图名>`;`--list` 看有哪些。源码里只写颜色名,`C.blue` 在这套主题里就是橙。
   画完查一遍:`node ../apple-design/scripts/check_figures.mjs --theme anthropic <图.svg>`(压字、出界、线穿字、配色之外的颜色)。
-- 早先手写的 78 张名字列在 `scripts/hand-drawn.json`,生成脚本不会碰它们。
+- 2026-12-30 起库里的图全部有源码;早先手写的那批已按同样的事实重画。`scripts/hand-drawn.json` 留给以后手写的图:名字写进去,生成脚本就不会盖掉它。
 - 手机上的宽图包进 `<div class="anth-scroll" style="--pan-w:NNNpx">`,在图框里左右拖。`--pan-w` 是最小字刚好 9px 时图的宽度;不需要读字的图片类标 `data-allow-shrink`。不用 `anthropic.css` 时,范例页里有同样作用的三行 `.pan` CSS。
 
 ## 4. 检查:只查客观缺陷

@@ -1,78 +1,127 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" role="img" aria-label="Sequence diagram: a chat request flows from client through gateway and worker to the database, responses stream back" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A sequence diagram drawn to a time scale: a request passes from a browser through a gateway and a worker to a database, then words stream back one at a time and appear down the left edge; the first word, at 0.42 seconds, is the accent" data-extra-colors="#727270 #a27e44 #a6c3e0 #b5cde6 #beb3ca">
   <defs>
-    <pattern id="seq-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/></pattern>
-    <filter id="seq-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#141413" flood-opacity="0.06"/></filter>
-    <marker id="seq-arrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
-    <marker id="seq-arrGr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#788c5d"/></marker>
-    <marker id="seq-arrN" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#a8a496"/></marker>
+    <marker id="sequence-arrplum" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#a292b3"/></marker>
+    <marker id="sequence-arrink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#141413"/></marker>
+    <marker id="sequence-arrmut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#5e5d55"/></marker>
+    <marker id="sequence-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
   </defs>
-  <rect width="1080" height="560" rx="16" fill="#faf9f5" stroke="#eceadf"/>
-  <rect width="1080" height="560" rx="16" fill="url(#seq-dots)"/>
-
-  <!-- lifelines -->
-  <g stroke="#d8d4c8" stroke-width="1">
-    <line x1="150" y1="92" x2="150" y2="508"/>
-    <line x1="420" y1="92" x2="420" y2="508"/>
-    <line x1="690" y1="92" x2="690" y2="508"/>
-    <line x1="960" y1="92" x2="960" y2="508"/>
-  </g>
-
-  <!-- activation bars -->
-  <rect x="416" y="152" width="8" height="328" rx="3" fill="#ffffff" stroke="#d97757" stroke-width="0.8"/>
-  <rect x="686" y="216" width="8" height="232" rx="3" fill="#ffffff" stroke="#788c5d" stroke-width="0.8"/>
-  <rect x="956" y="280" width="8" height="72" rx="3" fill="#ffffff" stroke="#c9913f" stroke-width="0.8"/>
-
-  <!-- actor cards -->
-  <g filter="url(#seq-sh)">
-    <rect x="60" y="24" width="180" height="64" rx="10" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="330" y="24" width="180" height="64" rx="10" fill="#fbeee7" stroke="#d97757" stroke-width="1.5"/>
-    <rect x="600" y="24" width="180" height="64" rx="10" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="870" y="24" width="180" height="64" rx="10" fill="#ffffff" stroke="#d8d4c8"/>
-  </g>
-  <circle cx="84" cy="48" r="3.5" fill="#6a9bcc"/>
-  <text x="96" y="53" font-size="13.5" font-weight="600" fill="#141413">Client</text>
-  <text x="84" y="74" font-size="10.5" fill="#6b6a5f">browser app</text>
-  <circle cx="354" cy="48" r="3.5" fill="#d97757"/>
-  <text x="366" y="53" font-size="13.5" font-weight="600" fill="#141413">Gateway</text>
-  <text x="354" y="74" font-size="10.5" fill="#6b6a5f">auth · rate limit</text>
-  <circle cx="624" cy="48" r="3.5" fill="#788c5d"/>
-  <text x="636" y="53" font-size="13.5" font-weight="600" fill="#141413">Worker</text>
-  <text x="624" y="74" font-size="10.5" fill="#6b6a5f">runs the job</text>
-  <circle cx="894" cy="48" r="3.5" fill="#c9913f"/>
-  <text x="906" y="53" font-size="13.5" font-weight="600" fill="#141413">Postgres</text>
-  <text x="894" y="74" font-size="10.5" fill="#6b6a5f">primary db</text>
-
-  <!-- messages -->
-  <line x1="154" y1="152" x2="412" y2="152" stroke="#d97757" stroke-width="1.8" marker-end="url(#seq-arrO)"/>
-  <text x="285" y="140" font-size="12" fill="#141413" text-anchor="middle">POST /v1/messages</text>
-  <circle cx="170" cy="152" r="9" fill="#d97757"/><text x="170" y="156" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
-
-  <line x1="428" y1="216" x2="682" y2="216" stroke="#d97757" stroke-width="1.8" marker-end="url(#seq-arrO)"/>
-  <text x="555" y="204" font-size="12" fill="#141413" text-anchor="middle">schedule(run)</text>
-  <circle cx="444" cy="216" r="9" fill="#d97757"/><text x="444" y="220" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">2</text>
-
-  <line x1="698" y1="280" x2="952" y2="280" stroke="#788c5d" stroke-width="1.8" marker-end="url(#seq-arrGr)"/>
-  <text x="825" y="268" font-size="12" fill="#141413" text-anchor="middle">INSERT run · queued</text>
-  <circle cx="714" cy="280" r="9" fill="#d97757"/><text x="714" y="284" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">3</text>
-
-  <line x1="952" y1="352" x2="698" y2="352" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#seq-arrN)"/>
-  <text x="825" y="340" font-size="11" fill="#6b6a5f" text-anchor="middle">ack · 12 ms</text>
-  <circle cx="936" cy="352" r="9" fill="#d97757"/><text x="936" y="356" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">4</text>
-
-  <line x1="682" y1="416" x2="428" y2="416" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#seq-arrN)"/>
-  <text x="555" y="404" font-size="11" fill="#6b6a5f" text-anchor="middle">stream tokens</text>
-  <circle cx="666" cy="416" r="9" fill="#d97757"/><text x="666" y="420" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">5</text>
-
-  <line x1="412" y1="480" x2="158" y2="480" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#seq-arrN)"/>
-  <text x="285" y="468" font-size="11" fill="#6b6a5f" text-anchor="middle">200 OK · server-sent events</text>
-  <circle cx="396" cy="480" r="9" fill="#d97757"/><text x="396" y="484" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">6</text>
-
-  <!-- legend -->
-  <line x1="60" y1="536" x2="92" y2="536" stroke="#d97757" stroke-width="1.8"/>
-  <text x="100" y="540" font-size="11" fill="#6b6a5f">request</text>
-  <line x1="180" y1="536" x2="212" y2="536" stroke="#a8a496" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="220" y="540" font-size="11" fill="#6b6a5f">response</text>
-  <line x1="312" y1="536" x2="344" y2="536" stroke="#788c5d" stroke-width="1.8"/>
-  <text x="352" y="540" font-size="11" fill="#6b6a5f">data write</text>
+  <rect width="1120" height="700" fill="#faf9f5"/>
+  <text x="24" y="40" font-size="22.5" font-weight="600" fill="#141413" font-family="Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif">Streaming shows the first word at 0.42 s; without it you would wait 1.18</text>
+  <text x="24" y="64" font-size="14" fill="#5e5d55">one question to an assistant, drawn to scale from top to bottom; example timings</text>
+  <rect x="151" y="99.56" width="62" height="38.44" rx="8" fill="#1c1b18"/>
+  <rect x="157" y="105.56" width="50" height="24.44" rx="3" fill="#ffffff" stroke="#d9d5c7" stroke-width="1"/>
+  <rect x="162" y="110.56" width="40" height="4" rx="2" fill="#7aa7a0"/>
+  <rect x="162" y="118.56" width="30" height="4" rx="2" fill="#e5e1d3"/>
+  <path d="M146.04,137 H217.96 L216.1,146 H147.9 Z" fill="#c9c6bc"/>
+  <path d="M428,146 V122 a24,24 0 0 1 48,0 V146 h-12 V123 a12,12 0 0 0 -24,0 V146 Z" fill="#cfa055"/>
+  <rect x="440" y="129" width="24" height="5" rx="2" fill="#a27e44"/>
+  <rect x="690" y="102" width="48" height="44" rx="5" fill="#4a4a48"/>
+  <rect x="695" y="108" width="38" height="8" rx="2" fill="#727270"/>
+  <circle cx="700" cy="112" r="1.8" fill="#8a9d70"/>
+  <rect x="695" y="120" width="38" height="8" rx="2" fill="#727270"/>
+  <circle cx="700" cy="124" r="1.8" fill="#8a9d70"/>
+  <rect x="695" y="132" width="38" height="8" rx="2" fill="#727270"/>
+  <circle cx="700" cy="136" r="1.8" fill="#8a9d70"/>
+  <path d="M925,109.4 V140.6 A23,7.4 0 0 0 971,140.6 V109.4 Z" fill="#6a9bcc"/>
+  <path d="M925,119.8 A23,7.4 0 0 0 971,119.8" fill="none" stroke="#b5cde6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M925,130.2 A23,7.4 0 0 0 971,130.2" fill="none" stroke="#b5cde6" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M925,109.4 A23,7.4 0 1 1 971,109.4 A23,7.4 0 1 1 925,109.4 Z" fill="#a6c3e0"/>
+  <text x="228" y="124" font-size="17" font-weight="600" fill="#141413">Browser</text>
+  <text x="228" y="143" font-size="13" fill="#5e5d55">the reader</text>
+  <text x="490" y="124" font-size="17" font-weight="600" fill="#141413">Gateway</text>
+  <text x="490" y="143" font-size="13" fill="#5e5d55">checks, passes on</text>
+  <text x="752" y="124" font-size="17" font-weight="600" fill="#141413">Worker</text>
+  <text x="752" y="143" font-size="13" fill="#5e5d55">runs the model</text>
+  <text x="986" y="124" font-size="17" font-weight="600" fill="#141413">Database</text>
+  <text x="986" y="143" font-size="13" fill="#5e5d55">keeps the record</text>
+  <line x1="24" y1="186" x2="60" y2="186" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="186" x2="1096" y2="186" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="181" font-size="12.5" fill="#5e5d55">0</text>
+  <line x1="24" y1="267.29" x2="60" y2="267.29" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="267.29" x2="1096" y2="267.29" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="262.29" font-size="12.5" fill="#5e5d55">0.2 s</text>
+  <line x1="24" y1="348.59" x2="60" y2="348.59" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="348.59" x2="1096" y2="348.59" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="343.59" font-size="12.5" fill="#5e5d55">0.4 s</text>
+  <line x1="24" y1="429.88" x2="60" y2="429.88" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="429.88" x2="1096" y2="429.88" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="424.88" font-size="12.5" fill="#5e5d55">0.6 s</text>
+  <line x1="24" y1="511.17" x2="60" y2="511.17" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="511.17" x2="1096" y2="511.17" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="506.17" font-size="12.5" fill="#5e5d55">0.8 s</text>
+  <line x1="24" y1="592.46" x2="60" y2="592.46" stroke="#b0aea5" stroke-width="1"/>
+  <line x1="226" y1="592.46" x2="1096" y2="592.46" stroke="#d9d5c7" stroke-width="0.8"/>
+  <text x="24" y="587.46" font-size="12.5" fill="#5e5d55">1.0 s</text>
+  <line x1="226" y1="170" x2="226" y2="678" stroke="#b0aea5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="488" y1="170" x2="488" y2="678" stroke="#b0aea5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="750" y1="170" x2="750" y2="678" stroke="#b0aea5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <line x1="984" y1="170" x2="984" y2="678" stroke="#b0aea5" stroke-width="1.2" stroke-dasharray="3 5"/>
+  <rect x="215" y="186" width="22" height="170.71" rx="5" fill="#f9e8e0" stroke="#d97757" stroke-width="1"/>
+  <rect x="215" y="356.71" width="22" height="307.29" rx="5" fill="#7aa7a0"/>
+  <rect x="477" y="202.26" width="22" height="445.48" rx="5" fill="#f3e7d0"/>
+  <rect x="477" y="202.26" width="22" height="8.13" rx="4.06" fill="#cfa055"/>
+  <rect x="739" y="212.42" width="22" height="126" rx="5" fill="#a292b3"/>
+  <rect x="739" y="338.42" width="22" height="307.29" rx="5" fill="#beb3ca"/>
+  <rect x="973" y="216.89" width="22" height="4.88" rx="2.44" fill="#6a9bcc"/>
+  <path d="M739,360.37 L501,362.4" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,362.4 L239,378.66" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,382.32 L501,384.35" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,384.35 L239,400.61" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,404.27 L501,406.3" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,406.3 L239,422.56" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,426.22 L501,428.25" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,428.25 L239,444.51" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,448.17 L501,450.2" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,450.2 L239,466.46" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,470.12 L501,472.15" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,472.15 L239,488.41" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,492.07 L501,494.1" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,494.1 L239,510.36" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,514.02 L501,516.05" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,516.05 L239,532.31" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,535.96 L501,538" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,538 L239,554.26" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,557.91 L501,559.95" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,559.95 L239,576.2" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,579.86 L501,581.89" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,581.89 L239,598.15" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,601.81 L501,603.84" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,603.84 L239,620.1" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,623.76 L501,625.79" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,625.79 L239,642.05" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M739,645.71 L501,647.74" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M477,647.74 L239,664" fill="none" stroke="#a292b3" stroke-width="1.3" marker-end="url(#sequence-arrplum)"/>
+  <path d="M237,186 L475,202.26" fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#sequence-arrink)"/>
+  <path d="M499,210.39 L737,212.42" fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#sequence-arrink)"/>
+  <path d="M761,215.67 L971,216.89" fill="none" stroke="#141413" stroke-width="1.5" marker-end="url(#sequence-arrink)"/>
+  <path d="M973,221.77 L763,222.99" fill="none" stroke="#5e5d55" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#sequence-arrmut)"/>
+  <text x="357" y="180" font-size="14.5" font-weight="600" fill="#141413" text-anchor="middle">POST /messages</text>
+  <text x="619" y="202.39" font-size="14.5" font-weight="600" fill="#141413" text-anchor="middle">schedule(run)</text>
+  <text x="867" y="207.67" font-size="14.5" font-weight="600" fill="#141413" text-anchor="middle">INSERT run</text>
+  <text x="867" y="240.99" font-size="13.5" fill="#5e5d55" text-anchor="middle">saved, 12 ms</text>
+  <path d="M739,338.42 L501,340.46" fill="none" stroke="#d97757" stroke-width="3" marker-end="url(#sequence-arrblue)"/>
+  <path d="M477,340.46 L239,356.71" fill="none" stroke="#d97757" stroke-width="3" marker-end="url(#sequence-arrblue)"/>
+  <text x="357" y="336.42" font-size="14.5" font-weight="600" fill="#a8502f" text-anchor="middle">200 OK, event stream</text>
+  <text x="619" y="328.42" font-size="14.5" font-weight="600" fill="#a8502f" text-anchor="middle">first word</text>
+  <text x="774" y="292.71" font-size="15" font-weight="600" fill="#614e75">reading the question</text>
+  <text x="774" y="311.71" font-size="13.5" fill="#5e5d55">284 ms before a single word</text>
+  <text x="774" y="474.12" font-size="15" font-weight="600" fill="#614e75">writing the answer</text>
+  <text x="774" y="493.12" font-size="13.5" fill="#5e5d55">one word every 54 ms</text>
+  <text x="204" y="361.71" font-size="20" font-weight="600" fill="#a8502f" text-anchor="end">Your</text>
+  <text x="204" y="383.66" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">order</text>
+  <text x="204" y="405.61" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">left</text>
+  <text x="204" y="427.56" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">the</text>
+  <text x="204" y="449.51" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">warehouse</text>
+  <text x="204" y="471.46" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">this</text>
+  <text x="204" y="493.41" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">morning.</text>
+  <text x="204" y="515.36" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">It</text>
+  <text x="204" y="537.31" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">should</text>
+  <text x="204" y="559.26" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">reach</text>
+  <text x="204" y="581.2" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">you</text>
+  <text x="204" y="603.15" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">on</text>
+  <text x="204" y="625.1" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">Thursday,</text>
+  <text x="204" y="647.05" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">before</text>
+  <text x="204" y="669" font-size="15.5" font-weight="600" fill="#141413" text-anchor="end">noon.</text>
+  <text x="204" y="267.36" font-size="26" font-weight="600" fill="#a8502f" text-anchor="end">0.42 s</text>
+  <text x="204" y="286.36" font-size="13" fill="#5e5d55" text-anchor="end">nothing on screen</text>
 </svg>

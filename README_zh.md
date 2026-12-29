@@ -21,15 +21,15 @@
 - [**eclat-design demo**](./demos/eclat-design/index.html) —— 产品发布会 keynote，哑光电影舞台（近黑 #040406 + 骨白 #f6f3ec + 单一冷蓝高光）
 - [**lectern-design demo**](./demos/lectern-design/index.html) —— 会议室汇报 deck（纸白 #f5f6f8 + 深蓝墨 #16203a，KPI 卡 + 决议表）
 - [**primer-design demo**](./demos/primer-design/index.html) —— 小白图解读本（纸白 + 紫 #7a5cd6 + 马克笔黄）；厚描边插画 + 比喻卡 + 术语翻译气泡，把「Agent Skill 是什么」讲给完全没听过的人
-- [**anthropic 图表画廊**](./demos/anthropic-design/diagrams.html) —— 202 幅画法示范：切开的线缆、温度图、画成地铁图的系统、agent、现金、发货、数据图，加上早先手画的内核和芯片那批（寄存器、SoC 框图、时序波形、调度时间线、互连与地址空间映射、物理数据通路、多地址空间对照、剖面、爆炸视图、引脚图、对数刻度尺、四张带方向的流动线动图……）
+- [**anthropic 图表画廊**](./demos/anthropic-design/diagrams.html) —— 202 幅画法示范：架构画成一栋楼、状态机画成铁轨、切开的线缆和芯片、内核时间线、agent、现金、发货、数据图（寄存器、SoC 框图、时序波形、调度时间线、互连与地址空间映射、物理数据通路、多地址空间对照、剖面、爆炸视图、引脚图、对数刻度尺、四张带方向的流动线动图……）
 - [**硬件数据通路专题页**](./demos/anthropic-design/hardware.html) —— 三张图讲清「像素在物理上怎么走到屏幕」：没有 GPU 的连接、加了 GPU 之后数据去了哪、以及有独立显存时字节到底怎么跨过 PCIe
 - [**一块屏，从接上去到亮起来**](./demos/anthropic-design/bringup.html) —— 四张图：模组里面有十二层、FPC 三十根线怎么接、供电必须按什么顺序上来，以及屏一直不亮时在哪一块敲哪条命令
-- [**一颗芯片是怎么装出来的**](./demos/anthropic-design/packaging.html) —— 跨三个数量级的放大链、把工序画成同一个零件的六次、以及一张回答「什么还拆得下来」的爆炸视图
-- [**一个比特是怎么存住的**](./demos/anthropic-design/one-bit.html) —— 用符号之前先把它打开的阶梯、只让颜色动的三联图、把十个数量级放进一根轴的对数尺
+- [**一件产品是怎么装起来的**](./demos/anthropic-design/packaging.html) —— 跨三个数量级的放大链、把工序画成同一个零件的六次、以及一张回答「什么还拆得下来」的爆炸视图
+- [**一个比特是怎么存住的**](./demos/anthropic-design/one-bit.html) —— 用符号之前先把它打开的阶梯、只让颜色动的三联图、把九个数量级放进一根轴的对数尺
 - [**一张图怎么被读**](./demos/anthropic-design/reading.html) —— 五张图讲读者而不是题材：三种「把里面画出来」的画法、底图不动只动高亮、可拨的步进图、语法铁路图、以及一张被截屏发走仍然成立的卡
 - [**时间去哪儿了**](./demos/anthropic-design/pressure.html) —— 两张会讲道理而不是汇报的图：给采样图的横轴加上单位，以及把等待画在利用率上、标出那个膝点
 - [**anthropic 配色的讲解页**](./demos/anthropic-design/explainer.html) —— 2026-10-07 改版示范:只定死配色,版式和动画放开;首屏动画演示机制、证据模块(真实命令输出、计数的检查)、读者能点选的解释器
-- [**apple 图表画廊**](./demos/apple-design/diagrams.html) —— 产品、软件、硬件电路、结构设计的画法示范，低饱和的颜色分东西、一处蓝标重点，能搜，共 195 幅。[一句话怎么变成一张好图](./skills/apple-design/references/draw-with-ai.md)
+- [**apple 图表画廊**](./demos/apple-design/diagrams.html) —— 产品、软件、硬件电路、结构设计的画法示范，低饱和的颜色分东西、一处蓝标重点，能搜，共 202 幅。[一句话怎么变成一张好图](./skills/apple-design/references/draw-with-ai.md)
 - [**apple 风格的讲解页**](./demos/apple-design/explainer.html) —— 同一页内容换成 apple.com 的配色:一个蓝色强调、灰阶分层、系统无衬线标题
 - [**ember 图表画廊**](./demos/ember-design/diagrams.html) —— 同类图型的暖棕 + 金单焦点版本，共 8 幅
 - [**sage 图表画廊**](./demos/sage-design/diagrams.html) —— 同类图型的抹茶绿 + 靛蓝墨版本，共 8 幅
@@ -207,7 +207,7 @@ claude install github:TbusOS/sky-skills/skills/design-review
 - **版式** —— 白/浅灰/黑交替段落、居中 hero、5 列产品 lineup、3 栏文档、newsroom 卡片网格、事件页
 - **组件** —— 27 个 `.apple-*` 开箱即用：毛玻璃 sticky nav、5 栏页脚、仅 Buy 用的填色按钮、表单控件、颜色/容量选项卡、分段控件、标签页、轮播、视频（带 ASL badge）、徽章、pull quote、details 折叠、info/warning/success/danger 四种 admonition、面包屑、全屏搜索
 - **模板** —— 9 个可直接打开的 HTML（landing / article / docs / slide-deck / stat-callout / nav-footer / form / product-configurator / specs-page）
-- **图表** —— 194 个 SVG 模板：方案对比、拆报价、成本瀑布、三视图、公差链、转轴扭矩、电源树、眼图、热阻、请求耗时瀑布、agent 循环、爆炸图等 —— 全部可在[图表画廊](demos/apple-design/diagrams.html)预览
+- **图表** —— 201 个 SVG 模板：方案对比、拆报价、成本瀑布、三视图、公差链、转轴扭矩、电源树、眼图、热阻、请求耗时瀑布、agent 循环、爆炸图等 —— 全部可在[图表画廊](demos/apple-design/diagrams.html)预览
 - **交付** —— 纯 `apple.css`（零构建），配套 Tailwind preset
 
 **自动触发条件：** 用户说"apple 风格"/"apple style"/"苹果官网风格"/"like apple.com"，或要求做落地页 / 幻灯片 / 文档 / 图表 / 选配器贴合苹果官网。

@@ -18,13 +18,7 @@ import { SECTIONS, GLYPH, panW, T as T0, plain } from '../../figure-sections.mjs
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '../../..');
 const LIB = join(ROOT, 'skills/apple-design/templates/diagrams'), OUT = join(ROOT, 'demos/apple-design/diagrams.html');
 
-// 早先手写的图归到哪组(没有源码的那些)
-const ALSO = {
-  product: ['timeline'], screens: ['device-mock'],
-  hardware: ['power-sequence', 'soc-block', 'bus-fabric', 'register-bitfield', 'hw-timing-waveform', 'system-topology', 'die-floorplan', 'datapath', 'interconnect-map'],
-  software: ['architecture', 'deployment', 'sequence', 'state-machine', 'flow', 'hierarchy', 'function-flowchart', 'build-pipeline', 'call-graph', 'call-site-locator', 'terminal-annotated', 'algorithm-ringbuffer'],
-  kernel: ['address-map', 'protocol-stack', 'packet-encap', 'struct-graph', 'call-stack', 'runtime-timeline', 'sched-timeline', 'multicore-calls', 'frame-pipeline', 'glyphs'],
-};
+const ALSO = {};   // 没有源码的图归到哪组;现在全部有源码
 
 const figs = await loadFigures(), legacy = JSON.parse(readFileSync(join(HERE, 'legacy.json'), 'utf8'));
 const byName = new Map([...legacy.map(l => [l.name, { ...l, legacy: true }]), ...figs.map(f => [f.name, f])]);
@@ -117,7 +111,7 @@ const page = `<!doctype html>
   .hero h1 em { font-style: normal; color: var(--apple-link); }
   .hero .lede { font-size: 21px; line-height: 1.5; color: var(--apple-text-secondary); max-width: 40em; margin: 0; }
   .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 64px 0 0; padding: 26px 0 0; list-style: none; border-top: 1px solid var(--apple-divider); } .how b { display: block; font: 600 21px/1.3 var(--font-display); letter-spacing: -0.01em; margin-bottom: 8px; } html[data-lang="zh"] .how b { font-family: inherit; } .how span { font-size: 16px; line-height: 1.6; color: var(--apple-text-secondary); } .how b span { font: inherit; letter-spacing: inherit; color: inherit; } .how-more { margin: 20px 0 0; font-size: 17px; } .how-more a { color: var(--apple-link); text-decoration: none; } .how-more a:hover { text-decoration: underline; }
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 52px 0 0; padding: 0; list-style: none; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 52px 0 0; padding: 0; list-style: none; }
   .tiles a { display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; box-sizing: border-box; padding: 22px 24px; border-radius: 24px; background: var(--hT); color: var(--apple-text); text-decoration: none; transition: box-shadow .24s; }
   .tiles a:hover { box-shadow: 0 0 0 2px var(--h); }
   .tiles a:focus-visible, .gal-copy:focus-visible, .find input:focus-visible, .idx a:focus-visible { outline: 3px solid var(--apple-link); outline-offset: 2px; }

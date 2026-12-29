@@ -1,92 +1,106 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 320" role="img" aria-label="kfifo ring buffer: 16-cell array with free-running in and out counters; the blue in pointer marks where new data lands; indices wrap with idx &amp; (size minus 1)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A sixteen-slot ring buffer drawn as a real ring; the write counter spirals around the outside for more than two laps to 37 and points at slot 5, the read counter spirals inside to 30 and points at slot 14; the last four bits of 37 are the slot number and are the accent" data-extra-colors="#616166">
   <defs>
-    <marker id="arbf-arrB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/>
-    </marker>
-    <marker id="arbf-arrK" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#1d1d1f"/>
-    </marker>
-    <marker id="arbf-arrN" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/>
-    </marker>
-    <clipPath id="arbf-cells">
-      <rect x="24" y="136" width="896" height="56" rx="10"/>
-    </clipPath>
+    <pattern id="algorithmringbuffer-lidsilicon745" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#ffffff"/><line x1="0" y1="0" x2="0" y2="7" stroke="#454b57" stroke-width="1.4"/></pattern>
   </defs>
-  <rect width="944" height="320" fill="#ffffff"/>
-
-  <!-- pointer drop lines: in (blue, the one focus) and out (ink) -->
-  <line x1="332" y1="108" x2="332" y2="132" fill="none" stroke="#0066cc" stroke-width="1.8" marker-end="url(#arbf-arrB)"/>
-  <line x1="836" y1="108" x2="836" y2="132" fill="none" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#arbf-arrK)"/>
-
-  <!-- wrap-around path, split for the inline modulo label -->
-  <path d="M892,224 L892,228 Q892,236 884,236 L532,236" fill="none" stroke="#aeaeb2" stroke-width="1.2"/>
-  <path d="M412,236 L60,236 Q52,236 52,228 L52,224" fill="none" stroke="#aeaeb2" stroke-width="1.2" marker-end="url(#arbf-arrN)"/>
-
-  <!-- 16-cell array: white lattice, tinted occupied span (wraps 14,15 then 0..4) -->
-  <rect x="24" y="136" width="896" height="56" rx="10" fill="#ffffff"/>
-  <g clip-path="url(#arbf-cells)">
-    <rect x="24" y="136" width="280" height="56" fill="#eaf3fe"/>
-    <rect x="808" y="136" width="112" height="56" fill="#eaf3fe"/>
-  </g>
-  <g stroke="#d2d2d7" stroke-width="1">
-    <line x1="80" y1="136" x2="80" y2="192"/>
-    <line x1="136" y1="136" x2="136" y2="192"/>
-    <line x1="192" y1="136" x2="192" y2="192"/>
-    <line x1="248" y1="136" x2="248" y2="192"/>
-    <line x1="304" y1="136" x2="304" y2="192"/>
-    <line x1="360" y1="136" x2="360" y2="192"/>
-    <line x1="416" y1="136" x2="416" y2="192"/>
-    <line x1="472" y1="136" x2="472" y2="192"/>
-    <line x1="528" y1="136" x2="528" y2="192"/>
-    <line x1="584" y1="136" x2="584" y2="192"/>
-    <line x1="640" y1="136" x2="640" y2="192"/>
-    <line x1="696" y1="136" x2="696" y2="192"/>
-    <line x1="752" y1="136" x2="752" y2="192"/>
-    <line x1="808" y1="136" x2="808" y2="192"/>
-    <line x1="864" y1="136" x2="864" y2="192"/>
-  </g>
-  <rect x="24" y="136" width="896" height="56" rx="10" fill="none" stroke="#d2d2d7" stroke-width="1"/>
-
-  <!-- title row + legend -->
-  <text x="24" y="28" font-size="15" font-weight="600" fill="#1d1d1f">kfifo — lockless ring buffer, size = 16</text>
-  <text x="24" y="48" font-size="12" fill="#6e6e73">single producer / single consumer · len = in − out = 7</text>
-  <rect x="772" y="20" width="16" height="16" rx="4" fill="#eaf3fe"/>
-  <text x="796" y="32" font-size="11" fill="#6e6e73">data</text>
-  <rect x="856" y="20" width="16" height="16" rx="4" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
-  <text x="880" y="32" font-size="11" fill="#6e6e73">free</text>
-
-  <!-- pointer labels -->
-  <text x="332" y="84" font-size="13.5" font-weight="600" fill="#0066cc" text-anchor="middle">in = 37</text>
-  <text x="332" y="100" font-size="11" fill="#6e6e73" text-anchor="middle">new data lands here</text>
-  <text x="836" y="84" font-size="13.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">out = 30</text>
-  <text x="836" y="100" font-size="11" fill="#6e6e73" text-anchor="middle">next read</text>
-
-  <!-- index labels 0..15 -->
-  <g font-size="11" fill="#6e6e73" text-anchor="middle">
-    <text x="52" y="212">0</text>
-    <text x="108" y="212">1</text>
-    <text x="164" y="212">2</text>
-    <text x="220" y="212">3</text>
-    <text x="276" y="212">4</text>
-    <text x="332" y="212">5</text>
-    <text x="388" y="212">6</text>
-    <text x="444" y="212">7</text>
-    <text x="500" y="212">8</text>
-    <text x="556" y="212">9</text>
-    <text x="612" y="212">10</text>
-    <text x="668" y="212">11</text>
-    <text x="724" y="212">12</text>
-    <text x="780" y="212">13</text>
-    <text x="836" y="212">14</text>
-    <text x="892" y="212">15</text>
-  </g>
-
-  <!-- wrap rule, inline on the wrap path -->
-  <text x="472" y="240" font-size="12" fill="#6e6e73" text-anchor="middle">idx &amp; (size − 1)</text>
-
-  <!-- memory-ordering annotations -->
-  <text x="24" y="296" font-size="12" fill="#6e6e73">kfifo_in(): copy, smp_wmb(), in += len</text>
-  <text x="920" y="296" font-size="12" fill="#6e6e73" text-anchor="end">kfifo_out(): smp_rmb(), out += len</text>
+  <rect width="1120" height="640" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">Counter 37 lands in slot 5: keep four bits, forget the laps</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">kfifo with 16 slots, one writer and one reader; in and out only ever count up</text>
+  <path d="M305.4,240 L305.4,172 A184,184 0 0 1 373.1,185.5 L347.1,248.3 A116,116 0 0 0 305.4,240 Z" fill="#6fa8a6"/>
+  <text x="329.95" y="230.06" font-size="13" fill="#1d1d1f" text-anchor="middle">0</text>
+  <text x="335.6" y="202.11" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0D</text>
+  <path d="M349.7,249.4 L375.7,186.6 A184,184 0 0 1 433.1,224.9 L385.1,273 A116,116 0 0 0 349.7,249.4 Z" fill="#6fa8a6"/>
+  <text x="377.89" y="249.91" font-size="13" fill="#1d1d1f" text-anchor="middle">1</text>
+  <text x="394" y="226.3" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">31</text>
+  <path d="M387,274.9 L435.1,226.9 A184,184 0 0 1 473.4,284.3 L410.6,310.3 A116,116 0 0 0 387,274.9 Z" fill="#6fa8a6"/>
+  <text x="414.59" y="286.61" font-size="13" fill="#1d1d1f" text-anchor="middle">2</text>
+  <text x="438.7" y="271" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">9C</text>
+  <path d="M411.7,312.9 L474.5,286.9 A184,184 0 0 1 488,354.6 L420,354.6 A116,116 0 0 0 411.7,312.9 Z" fill="#6fa8a6"/>
+  <text x="434.44" y="334.55" font-size="13" fill="#1d1d1f" text-anchor="middle">3</text>
+  <text x="462.89" y="329.4" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">E2</text>
+  <path d="M420,357.4 L488,357.4 A184,184 0 0 1 474.5,425.1 L411.7,399.1 A116,116 0 0 0 420,357.4 Z" fill="#6fa8a6"/>
+  <text x="434.44" y="386.45" font-size="13" fill="#1d1d1f" text-anchor="middle">4</text>
+  <text x="462.89" y="392.6" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">47</text>
+  <path d="M410.6,401.7 L473.4,427.7 A184,184 0 0 1 435.1,485.1 L387,437.1 A116,116 0 0 0 410.6,401.7 Z" fill="#e8e8ed"/>
+  <text x="414.59" y="434.39" font-size="13" fill="#616166" text-anchor="middle">5</text>
+  <path d="M385.1,439 L433.1,487.1 A184,184 0 0 1 375.7,525.4 L349.7,462.6 A116,116 0 0 0 385.1,439 Z" fill="#e8e8ed"/>
+  <text x="377.89" y="471.09" font-size="13" fill="#616166" text-anchor="middle">6</text>
+  <path d="M347.1,463.7 L373.1,526.5 A184,184 0 0 1 305.4,540 L305.4,472 A116,116 0 0 0 347.1,463.7 Z" fill="#e8e8ed"/>
+  <text x="329.95" y="490.94" font-size="13" fill="#616166" text-anchor="middle">7</text>
+  <path d="M302.6,472 L302.6,540 A184,184 0 0 1 234.9,526.5 L260.9,463.7 A116,116 0 0 0 302.6,472 Z" fill="#e8e8ed"/>
+  <text x="278.05" y="490.94" font-size="13" fill="#616166" text-anchor="middle">8</text>
+  <path d="M258.3,462.6 L232.3,525.4 A184,184 0 0 1 174.9,487.1 L222.9,439 A116,116 0 0 0 258.3,462.6 Z" fill="#e8e8ed"/>
+  <text x="230.11" y="471.09" font-size="13" fill="#616166" text-anchor="middle">9</text>
+  <path d="M221,437.1 L172.9,485.1 A184,184 0 0 1 134.6,427.7 L197.4,401.7 A116,116 0 0 0 221,437.1 Z" fill="#e8e8ed"/>
+  <text x="193.41" y="434.39" font-size="13" fill="#616166" text-anchor="middle">10</text>
+  <path d="M196.3,399.1 L133.5,425.1 A184,184 0 0 1 120,357.4 L188,357.4 A116,116 0 0 0 196.3,399.1 Z" fill="#e8e8ed"/>
+  <text x="173.56" y="386.45" font-size="13" fill="#616166" text-anchor="middle">11</text>
+  <path d="M188,354.6 L120,354.6 A184,184 0 0 1 133.5,286.9 L196.3,312.9 A116,116 0 0 0 188,354.6 Z" fill="#e8e8ed"/>
+  <text x="173.56" y="334.55" font-size="13" fill="#616166" text-anchor="middle">12</text>
+  <path d="M197.4,310.3 L134.6,284.3 A184,184 0 0 1 172.9,226.9 L221,274.9 A116,116 0 0 0 197.4,310.3 Z" fill="#e8e8ed"/>
+  <text x="193.41" y="286.61" font-size="13" fill="#616166" text-anchor="middle">13</text>
+  <path d="M222.9,273 L174.9,224.9 A184,184 0 0 1 232.3,186.6 L258.3,249.4 A116,116 0 0 0 222.9,273 Z" fill="#6fa8a6"/>
+  <text x="230.11" y="249.91" font-size="13" fill="#1d1d1f" text-anchor="middle">14</text>
+  <text x="214" y="226.3" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">5A</text>
+  <path d="M260.9,248.3 L234.9,185.5 A184,184 0 0 1 302.6,172 L302.6,240 A116,116 0 0 0 260.9,248.3 Z" fill="#6fa8a6"/>
+  <text x="278.05" y="230.06" font-size="13" fill="#1d1d1f" text-anchor="middle">15</text>
+  <text x="272.4" y="202.11" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">6B</text>
+  <path d="M343.02,159.84 L362.15,164.3 L380.79,170.62 L398.74,178.75 L415.84,188.61 L431.92,200.13 L446.81,213.19 L460.38,227.66 L472.48,243.43 L482.99,260.33 L491.81,278.21 L498.84,296.9 L504.02,316.21 L507.28,335.98 L508.59,356 L507.94,376.09 L505.31,396.04 L500.73,415.68 L494.23,434.8 L485.88,453.22 L475.75,470.76 L463.93,487.25 L450.53,502.53 L435.67,516.44 L419.49,528.84 L402.15,539.62 L383.8,548.66 L364.63,555.87 L344.81,561.17 L324.54,564.51 L304,565.84 L283.4,565.16 L262.93,562.46 L242.8,557.75 L223.19,551.08 L204.31,542.51 L186.32,532.12 L169.42,519.99 L153.76,506.24 L139.51,491 L126.79,474.41 L115.75,456.62 L106.49,437.81 L99.11,418.15 L93.68,397.83 L90.27,377.05 L88.91,356 L89.62,334.88 L92.4,313.91 L97.23,293.28 L104.07,273.18 L112.86,253.83 L123.52,235.41 L135.95,218.09 L150.05,202.05 L165.67,187.45 L182.68,174.43 L200.9,163.12 L220.18,153.64 L240.32,146.09 L261.14,140.53 L282.43,137.04 L304,135.66 L325.63,136.39 L347.11,139.25 L368.25,144.2 L388.82,151.22 L408.64,160.23 L427.51,171.15 L445.24,183.9 L461.66,198.34 L476.61,214.34 L489.94,231.76 L501.51,250.43 L511.21,270.17 L518.94,290.8 L524.62,312.12 L528.18,333.92 L529.59,356 L528.83,378.14 L525.9,400.14 L520.82,421.77 L513.63,442.83 L504.4,463.12 L493.21,482.43 L480.16,500.57 L465.38,517.38 L448.99,532.67 L431.16,546.3 L412.05,558.14 L391.84,568.06 L370.72,575.96 L348.91,581.76 L326.59,585.41 L304,586.84 L281.34,586.06 L258.84,583.05 L236.7,577.85 L215.16,570.48 L194.41,561.03 L174.66,549.58 L156.1,536.22 L138.91,521.09 L123.27,504.32 L109.33,486.07 L97.23,466.52 L87.09,445.85 L79.01,424.25 L73.09,401.93 L69.37,379.11 L67.91,356 L68.72,332.83 L71.8,309.81 L77.13,287.18 L84.67,265.15 L94.34,243.93 L106.06,223.74 L119.72,204.77 L135.2,187.2 L152.35,171.21 L171.01,156.97 L191,144.6 L212.14,134.24 L234.23,125.99 L257.04,119.94 L280.38,116.14 L304,114.66 L327.69,115.49 L351.21,118.65 L374.34,124.11 L396.86,131.81 L418.54,141.71 L439.18,153.69 L458.56,167.66 L476.51,183.49 L492.84,201.02 L507.4,220.09 L520.03,240.53 L530.61,262.13 L539.03,284.7 L545.21,308.02 L549.08,331.86 L550.59,356 L549.73,380.2 L546.5,404.24 L540.92,427.87 L533.04,450.87 L522.92,473.02 L510.67,494.09" fill="none" stroke="#0066cc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M323.9,255.96 L333.51,258.72 L342.77,262.4 L351.6,266.95 L359.9,272.33 L367.62,278.48 L374.67,285.33 L380.99,292.82 L386.52,300.86 L391.23,309.38 L395.06,318.28 L397.99,327.49 L399.99,336.91 L401.06,346.44 L401.19,356 L400.38,365.49 L398.65,374.83 L396.02,383.91 L392.52,392.67 L388.2,401 L383.09,408.85 L377.27,416.13 L370.78,422.78 L363.69,428.74 L356.08,433.95 L348.03,438.38 L339.61,441.98 L330.91,444.73 L322.02,446.6 L313.02,447.59 L304,447.69 L295.05,446.9 L286.25,445.25 L277.68,442.75 L269.44,439.44 L261.59,435.35 L254.21,430.52 L247.36,425.02 L241.11,418.89 L235.52,412.2 L230.62,405.03 L226.47,397.44 L223.1,389.51 L220.54,381.32 L218.79,372.95 L217.89,364.48 L217.81,356 L218.57,347.59 L220.14,339.32 L222.51,331.28 L225.64,323.54 L229.51,316.18 L234.05,309.26 L239.24,302.85 L245,297 L251.29,291.77 L258.03,287.2 L265.15,283.32 L272.6,280.18 L280.28,277.8 L288.12,276.19 L296.06,275.36 L304,275.31 L311.88,276.04 L319.61,277.54 L327.12,279.77 L334.35,282.72 L341.23,286.36 L347.68,290.63 L353.66,295.49 L359.11,300.89 L363.98,306.78 L368.23,313.08 L371.83,319.75 L374.73,326.7 L376.94,333.87 L378.42,341.2 L379.17,348.6 L379.19,356 L378.48,363.34 L377.07,370.53 L374.96,377.53 L372.19,384.25 L368.79,390.63 L364.8,396.63 L360.26,402.17 L355.22,407.22 L349.74,411.73 L343.86,415.66 L337.66,418.97 L331.19,421.65 L324.53,423.67 L317.73,425.02 L310.86,425.69 L304,425.69 L297.2,425.01 L290.54,423.67 L284.07,421.7 L277.86,419.11 L271.96,415.94 L266.43,412.23 L261.32,408.01 L256.67,403.33 L252.52,398.25 L248.92,392.81 L245.88,387.07 L243.43,381.09 L241.59,374.93 L240.37,368.66 L239.78,362.33 L239.81,356 L240.46,349.74 L241.72,343.61 L243.56,337.67 L245.97,331.96 L248.91,326.55 L252.34,321.49 L256.24,316.81 L260.56,312.56 L265.24,308.77 L270.25,305.49" fill="none" stroke="#a196c2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="343.02" cy="159.84" r="5.5" fill="#ffffff" stroke="#0066cc" stroke-width="3"/>
+  <circle cx="323.9" cy="255.96" r="5.5" fill="#ffffff" stroke="#a196c2" stroke-width="3"/>
+  <path d="M510.7,494.1 L470.3,467.1" fill="none" stroke="#0066cc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M457.8,458.8 L475.3,459.6 L465.3,474.6 Z" fill="#0066cc"/>
+  <path d="M270.2,305.5 L248.4,272.9" fill="none" stroke="#a196c2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240.1,260.4 L255.9,267.9 L241,277.9 Z" fill="#a196c2"/>
+  <text x="304" y="354" font-size="40" font-weight="600" fill="#1d1d1f" text-anchor="middle">7</text>
+  <text x="304" y="374" font-size="14" fill="#6e6e73" text-anchor="middle">waiting</text>
+  <text x="524.67" y="508.09" font-size="20" font-weight="600" fill="#0066cc">in = 37</text>
+  <text x="524.67" y="528.09" font-size="14" fill="#6e6e73">next byte goes here</text>
+  <text x="662" y="120" font-size="18" font-weight="600" fill="#0066cc">in = 37</text>
+  <text x="733.11" y="120" font-size="14" fill="#6e6e73">the writer moves it</text>
+  <rect x="664" y="138" width="54" height="62" rx="7" fill="#e8e8ed"/>
+  <text x="691" y="179" font-size="28" font-weight="600" fill="#aeaeb2" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="722" y="138" width="54" height="62" rx="7" fill="#e8e8ed"/>
+  <text x="749" y="179" font-size="28" font-weight="600" fill="#aeaeb2" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <rect x="780" y="138" width="54" height="62" rx="7" fill="#0066cc"/>
+  <text x="807" y="179" font-size="28" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <rect x="838" y="138" width="54" height="62" rx="7" fill="#0066cc"/>
+  <text x="865" y="179" font-size="28" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="896" y="138" width="54" height="62" rx="7" fill="#0066cc"/>
+  <text x="923" y="179" font-size="28" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <rect x="954" y="138" width="54" height="62" rx="7" fill="#0066cc"/>
+  <text x="981" y="179" font-size="28" font-weight="600" fill="#ffffff" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <text x="720" y="222" font-size="14" fill="#6e6e73" text-anchor="middle">2 laps</text>
+  <text x="894" y="222" font-size="16" font-weight="600" fill="#0066cc" text-anchor="middle">slot 5</text>
+  <text x="662" y="282" font-size="18" font-weight="600" fill="#5d4f8c">out = 30</text>
+  <text x="747.17" y="282" font-size="14" fill="#6e6e73">the reader moves it</text>
+  <rect x="664" y="300" width="54" height="62" rx="7" fill="#e8e8ed"/>
+  <text x="691" y="341" font-size="28" font-weight="600" fill="#aeaeb2" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <rect x="722" y="300" width="54" height="62" rx="7" fill="#e8e8ed"/>
+  <text x="749" y="341" font-size="28" font-weight="600" fill="#aeaeb2" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="780" y="300" width="54" height="62" rx="7" fill="#a196c2"/>
+  <text x="807" y="341" font-size="28" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="838" y="300" width="54" height="62" rx="7" fill="#a196c2"/>
+  <text x="865" y="341" font-size="28" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="896" y="300" width="54" height="62" rx="7" fill="#a196c2"/>
+  <text x="923" y="341" font-size="28" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <rect x="954" y="300" width="54" height="62" rx="7" fill="#a196c2"/>
+  <text x="981" y="341" font-size="28" font-weight="600" fill="#1d1d1f" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="720" y="384" font-size="14" fill="#6e6e73" text-anchor="middle">1 lap</text>
+  <text x="894" y="384" font-size="16" font-weight="600" fill="#5d4f8c" text-anchor="middle">slot 14</text>
+  <path d="M656,132 H777 V206 H656 Z" fill="url(#algorithmringbuffer-lidsilicon745)" opacity="0.45"/>
+  <path d="M656,294 H777 V368 H656 Z" fill="url(#algorithmringbuffer-lidsilicon745)" opacity="0.45"/>
+  <text x="1026" y="165" font-size="14.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">in &amp; 15</text>
+  <text x="1026" y="186" font-size="14.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">= 5</text>
+  <text x="1026" y="327" font-size="14.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">out &amp; 15</text>
+  <text x="1026" y="348" font-size="14.5" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">= 14</text>
+  <line x1="662" y1="418" x2="1096" y2="418" stroke="#d2d2d7" stroke-width="1"/>
+  <text x="662" y="454" font-size="24" font-weight="600" fill="#1d1d1f">37 − 30 = 7</text>
+  <text x="816" y="453" font-size="14.5" fill="#6e6e73">bytes waiting, no lap to work out</text>
+  <circle cx="668" cy="501" r="5" fill="#0066cc"/>
+  <text x="684" y="506" font-size="15" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">kfifo_in()</text>
+  <text x="684" y="526" font-size="14" fill="#6e6e73">copy in, smp_wmb(), then in += n</text>
+  <circle cx="668" cy="549" r="5" fill="#a196c2"/>
+  <text x="684" y="554" font-size="15" font-weight="600" fill="#1d1d1f" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">kfifo_out()</text>
+  <text x="684" y="574" font-size="14" fill="#6e6e73">copy out, smp_wmb(), then out += n</text>
 </svg>

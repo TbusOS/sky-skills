@@ -1,73 +1,89 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 960 380" role="img" aria-label="State machine: blue happy path runs from entry through Idle and the Running focus card to Done; pause, resume and error transitions stay gray, and the dashed gray reset loop returns Failed to Idle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
-  <defs>
-    <filter id="astm-soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/>
-    </filter>
-    <marker id="astm-arrB" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#0066cc"/>
-    </marker>
-    <marker id="astm-arrN" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#aeaeb2"/>
-    </marker>
-  </defs>
-
-  <rect x="0" y="40" width="960" height="380" fill="#ffffff"/>
-
-  <!-- happy path: the single blue story, entry -> Idle -> Running -> Done -->
-  <g fill="none" stroke="#0066cc" stroke-width="1.8">
-    <line x1="40" y1="108" x2="92" y2="108" marker-end="url(#astm-arrB)"/>
-    <line x1="272" y1="108" x2="416" y2="108" marker-end="url(#astm-arrB)"/>
-    <line x1="620" y1="108" x2="756" y2="108" marker-end="url(#astm-arrB)"/>
-  </g>
-  <circle cx="31" cy="108" r="7" fill="#0066cc"/>
-
-  <!-- secondary transitions: gray solid; reset is the only dashed return loop -->
-  <g fill="none" stroke="#aeaeb2" stroke-width="1.2">
-    <line x1="470" y1="152" x2="470" y2="260" marker-end="url(#astm-arrN)"/>
-    <line x1="570" y1="264" x2="570" y2="156" marker-end="url(#astm-arrN)"/>
-    <path d="M600,152 V200 Q600,208 608,208 H840 Q848,208 848,216 V260" marker-end="url(#astm-arrN)"/>
-    <path d="M848,352 V388 Q848,396 840,396 H192 Q184,396 184,388 V156" stroke-dasharray="4 3" marker-end="url(#astm-arrN)"/>
-  </g>
-
-  <!-- transition labels -->
-  <text x="344" y="92" font-size="11" font-weight="600" fill="#0066cc" text-anchor="middle">start</text>
-  <text x="688" y="92" font-size="11" font-weight="600" fill="#0066cc" text-anchor="middle">success</text>
-  <text x="460" y="212" font-size="12" fill="#6e6e73" text-anchor="end">pause</text>
-  <text x="580" y="212" font-size="12" fill="#6e6e73">resume</text>
-  <text x="724" y="198" font-size="12" fill="#6e6e73" text-anchor="middle">error · retry ≤ 2</text>
-  <text x="516" y="386" font-size="12" fill="#6e6e73" text-anchor="middle">reset</text>
-
-  <!-- state cards: white, rx 14, no stroke, soft shadow; Running is the single blue focus card -->
-  <g filter="url(#astm-soft)">
-    <rect x="96" y="64" width="176" height="88" rx="14" fill="#ffffff"/>
-    <rect x="420" y="64" width="200" height="88" rx="14" fill="#ffffff" stroke="#0066cc" stroke-width="1.5"/>
-    <rect x="760" y="64" width="176" height="88" rx="14" fill="#ffffff"/>
-    <rect x="420" y="264" width="200" height="88" rx="14" fill="#ffffff"/>
-    <rect x="760" y="264" width="176" height="88" rx="14" fill="#ffffff"/>
-  </g>
-
-  <!-- numbered badges on the happy path -->
-  <g font-size="11" font-weight="600" text-anchor="middle">
-    <circle cx="344" cy="108" r="10" fill="#0066cc"/><text x="344" y="112" fill="#ffffff">1</text>
-    <circle cx="688" cy="108" r="10" fill="#0066cc"/><text x="688" y="112" fill="#ffffff">2</text>
-  </g>
-
-  <!-- state names -->
-  <g font-size="14" font-weight="600" fill="#1d1d1f">
-    <text x="120" y="102">Idle</text>
-    <text x="444" y="102">Running</text>
-    <text x="784" y="102">Done</text>
-    <text x="444" y="302">Paused</text>
-    <text x="784" y="302">Failed</text>
-  </g>
-
-  <!-- state sub-lines -->
-  <g font-size="12" fill="#6e6e73">
-    <text x="120" y="126">awaiting job</text>
-    <text x="444" y="126">executing steps</text>
-    <text x="784" y="126">all gates green</text>
-    <text x="444" y="326">operator hold</text>
-    <text x="784" y="326">retries exhausted</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 612" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="The states of a job drawn as a small railway: Idle, Running and Done on the main line, a loop above Running for Paused, a switch below it for errors that leads to Failed and a long way back to Idle; the pause loop is the accent and there is no track from Paused to Done" data-extra-colors="#6a6f79 #9ac2c1 #9ec5ec #b0cfce #c4d1bb #c8d4e2 #e1cfb5 #e4c5cb #e8d7b7">
+  <rect width="1120" height="612" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">No track runs from Paused to Done: a paused job has to run again</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">the life of one job; five states, every event a stretch of one-way track</text>
+  <path d="M628,306 L648,306 L650.76,306.1 L653.31,306.41 L655.65,306.92 L657.8,307.63 L659.73,308.55 L661.47,309.67 L663,311 L664.33,312.53 L665.45,314.27 L666.37,316.2 L667.08,318.35 L667.59,320.69 L667.9,323.24 L668,326 L668,406 L668.23,412.34 L668.94,418.2 L670.11,423.6 L671.76,428.53 L673.87,432.99 L676.45,436.98 L679.5,440.5 L683.02,443.55 L687.01,446.13 L691.47,448.24 L696.4,449.89 L701.8,451.06 L707.66,451.77 L714,452 L1000,452 L1006.34,452.23 L1012.2,452.94 L1017.6,454.11 L1022.53,455.76 L1026.99,457.87 L1030.98,460.45 L1034.5,463.5 L1037.55,467.02 L1040.13,471.01 L1042.24,475.47 L1043.89,480.4 L1045.06,485.8 L1045.77,491.66 L1046,498 L1046,518 L1045.77,524.34 L1045.06,530.2 L1043.89,535.6 L1042.24,540.53 L1040.13,544.99 L1037.55,548.98 L1034.5,552.5 L1030.98,555.55 L1026.99,558.13 L1022.53,560.24 L1017.6,561.89 L1012.2,563.06 L1006.34,563.77 L1000,564 L116,564 L109.66,563.77 L103.8,563.06 L98.4,561.89 L93.47,560.24 L89.01,558.13 L85.02,555.55 L81.5,552.5 L78.45,548.98 L75.87,544.99 L73.76,540.53 L72.11,535.6 L70.94,530.2 L70.23,524.34 L70,518 L70,326 L70.1,323.24 L70.41,320.69 L70.92,318.35 L71.63,316.2 L72.55,314.27 L73.67,312.53 L75,311 L76.53,309.67 L78.27,308.55 L80.2,307.63 L82.35,306.92 L84.69,306.41 L87.24,306.1 L90,306 L110,306" fill="none" stroke="#e1cfb5" stroke-width="20" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 9"/>
+  <path d="M628,300.5 L648.02,300.5 L651.18,300.62 L654.21,300.98 L657.1,301.61 L659.84,302.53 L662.41,303.74 L664.77,305.27 L666.89,307.11 L668.73,309.23 L670.26,311.59 L671.47,314.16 L672.39,316.9 L673.02,319.79 L673.38,322.82 L673.5,325.99 L673.5,405.99 L673.72,411.91 L674.36,417.3 L675.42,422.15 L676.86,426.49 L678.68,430.32 L680.85,433.68 L683.39,436.61 L686.32,439.15 L689.68,441.32 L693.51,443.14 L697.85,444.58 L702.7,445.64 L708.09,446.28 L714,446.5 L1000,446.5 L1006.76,446.75 L1013.11,447.51 L1019.05,448.81 L1024.57,450.65 L1029.66,453.06 L1034.28,456.05 L1038.39,459.61 L1041.95,463.72 L1044.94,468.34 L1047.35,473.43 L1049.19,478.95 L1050.49,484.89 L1051.25,491.24 L1051.5,497.95 L1051.5,518.05 L1051.25,524.76 L1050.49,531.11 L1049.19,537.05 L1047.35,542.57 L1044.94,547.66 L1041.95,552.28 L1038.39,556.39 L1034.28,559.95 L1029.66,562.94 L1024.57,565.35 L1019.05,567.19 L1013.11,568.49 L1006.76,569.25 L1000,569.5 L116,569.5 L109.24,569.25 L102.89,568.49 L96.95,567.19 L91.43,565.35 L86.34,562.94 L81.72,559.95 L77.61,556.39 L74.05,552.28 L71.06,547.66 L68.65,542.57 L66.81,537.05 L65.51,531.11 L64.75,524.76 L64.5,518.01 L64.5,326 L64.62,322.82 L64.98,319.79 L65.61,316.9 L66.53,314.16 L67.74,311.59 L69.27,309.23 L71.11,307.11 L73.23,305.27 L75.59,303.74 L78.16,302.53 L80.9,301.61 L83.79,300.98 L86.82,300.62 L89.98,300.5 L110,300.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M628,311.5 L647.98,311.5 L650.33,311.59 L652.4,311.83 L654.21,312.22 L655.75,312.74 L657.06,313.36 L658.17,314.07 L659.11,314.89 L659.93,315.83 L660.64,316.94 L661.26,318.25 L661.78,319.79 L662.17,321.6 L662.41,323.67 L662.5,326.01 L662.5,406.01 L662.75,412.76 L663.51,419.11 L664.81,425.05 L666.65,430.57 L669.06,435.66 L672.05,440.28 L675.61,444.39 L679.72,447.95 L684.34,450.94 L689.43,453.35 L694.95,455.19 L700.89,456.49 L707.24,457.25 L714,457.5 L1000,457.5 L1005.91,457.72 L1011.3,458.36 L1016.15,459.42 L1020.49,460.86 L1024.32,462.68 L1027.68,464.85 L1030.61,467.39 L1033.15,470.32 L1035.32,473.68 L1037.14,477.51 L1038.58,481.85 L1039.64,486.7 L1040.28,492.09 L1040.5,498.05 L1040.5,517.95 L1040.28,523.91 L1039.64,529.3 L1038.58,534.15 L1037.14,538.49 L1035.32,542.32 L1033.15,545.68 L1030.61,548.61 L1027.68,551.15 L1024.32,553.32 L1020.49,555.14 L1016.15,556.58 L1011.3,557.64 L1005.91,558.28 L1000,558.5 L116,558.5 L110.09,558.28 L104.7,557.64 L99.85,556.58 L95.51,555.14 L91.68,553.32 L88.32,551.15 L85.39,548.61 L82.85,545.68 L80.68,542.32 L78.86,538.49 L77.42,534.15 L76.36,529.3 L75.72,523.91 L75.5,517.99 L75.5,326 L75.59,323.67 L75.83,321.6 L76.22,319.79 L76.74,318.25 L77.36,316.94 L78.07,315.83 L78.89,314.89 L79.83,314.07 L80.94,313.36 L82.25,312.74 L83.79,312.22 L85.6,311.83 L87.67,311.59 L90.02,311.5 L110,311.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M668,346 L668,406 L667.77,412.34 L667.06,418.2 L665.89,423.6 L664.24,428.53 L662.13,432.99 L659.55,436.98 L656.5,440.5 L652.98,443.55 L648.99,446.13 L644.53,448.24 L639.6,449.89 L634.2,451.06 L628.34,451.77 L622,452 L438,452 L431.66,451.77 L425.8,451.06 L420.4,449.89 L415.47,448.24 L411.01,446.13 L407.02,443.55 L403.5,440.5 L400.45,436.98 L397.87,432.99 L395.76,428.53 L394.11,423.6 L392.94,418.2 L392.23,412.34 L392,406 L392,326 L392.1,323.24 L392.41,320.69 L392.92,318.35 L393.63,316.2 L394.55,314.27 L395.67,312.53 L397,311 L398.53,309.67 L400.27,308.55 L402.2,307.63 L404.35,306.92 L406.69,306.41 L409.24,306.1 L412,306 L432,306" fill="none" stroke="#e1cfb5" stroke-width="20" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 9"/>
+  <path d="M673.5,346 L673.5,406.02 L673.25,412.76 L672.49,419.11 L671.19,425.05 L669.35,430.57 L666.94,435.66 L663.95,440.28 L660.39,444.39 L656.28,447.95 L651.66,450.94 L646.57,453.35 L641.05,455.19 L635.11,456.49 L628.76,457.25 L622.01,457.5 L437.99,457.5 L431.24,457.25 L424.89,456.49 L418.95,455.19 L413.43,453.35 L408.34,450.94 L403.72,447.95 L399.61,444.39 L396.05,440.28 L393.06,435.66 L390.65,430.57 L388.81,425.05 L387.51,419.11 L386.75,412.76 L386.5,406.01 L386.5,325.99 L386.62,322.82 L386.98,319.79 L387.61,316.9 L388.53,314.16 L389.74,311.59 L391.27,309.23 L393.11,307.11 L395.23,305.27 L397.59,303.74 L400.16,302.53 L402.9,301.61 L405.79,300.98 L408.82,300.62 L411.98,300.5 L432,300.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M662.5,346 L662.5,405.98 L662.28,411.91 L661.64,417.3 L660.58,422.15 L659.14,426.49 L657.32,430.32 L655.15,433.68 L652.61,436.61 L649.68,439.15 L646.32,441.32 L642.49,443.14 L638.15,444.58 L633.3,445.64 L627.91,446.28 L621.99,446.5 L438.01,446.5 L432.09,446.28 L426.7,445.64 L421.85,444.58 L417.51,443.14 L413.68,441.32 L410.32,439.15 L407.39,436.61 L404.85,433.68 L402.68,430.32 L400.86,426.49 L399.42,422.15 L398.36,417.3 L397.72,411.91 L397.5,405.99 L397.5,326.01 L397.59,323.67 L397.83,321.6 L398.22,319.79 L398.74,318.25 L399.36,316.94 L400.07,315.83 L400.89,314.89 L401.83,314.07 L402.94,313.36 L404.25,312.74 L405.79,312.22 L407.6,311.83 L409.67,311.59 L412.02,311.5 L432,311.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M668,124 H902 Q952,124 952,174 V212" fill="none" stroke="#aeaeb2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 8"/>
+  <path d="M24,306 L1072,306" fill="none" stroke="#e1cfb5" stroke-width="20" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 9"/>
+  <path d="M24,300.5 L1072,300.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M24,311.5 L1072,311.5" fill="none" stroke="#6a6f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M608,306 L638,306 L642.13,305.85 L645.96,305.39 L649.48,304.62 L652.69,303.55 L655.6,302.17 L658.2,300.49 L660.5,298.5 L662.49,296.2 L664.17,293.6 L665.55,290.69 L666.62,287.48 L667.39,283.96 L667.85,280.13 L668,276 L668,170 L667.77,163.66 L667.06,157.8 L665.89,152.4 L664.24,147.47 L662.13,143.01 L659.55,139.02 L656.5,135.5 L652.98,132.45 L648.99,129.87 L644.53,127.76 L639.6,126.11 L634.2,124.94 L628.34,124.23 L622,124 L438,124 L431.66,124.23 L425.8,124.94 L420.4,126.11 L415.47,127.76 L411.01,129.87 L407.02,132.45 L403.5,135.5 L400.45,139.02 L397.87,143.01 L395.76,147.47 L394.11,152.4 L392.94,157.8 L392.23,163.66 L392,170 L392,276 L392.15,280.13 L392.61,283.96 L393.38,287.48 L394.45,290.69 L395.83,293.6 L397.51,296.2 L399.5,298.5 L401.8,300.49 L404.4,302.17 L407.31,303.55 L410.52,304.62 L414.04,305.39 L417.87,305.85 L422,306 L452,306" fill="none" stroke="#9ec5ec" stroke-width="20" stroke-linejoin="round" stroke-linecap="butt" stroke-dasharray="4 9"/>
+  <path d="M608,300.5 L637.98,300.5 L641.71,300.36 L645.05,299.96 L648.03,299.32 L650.65,298.44 L652.93,297.37 L654.9,296.09 L656.61,294.61 L658.09,292.9 L659.37,290.93 L660.44,288.65 L661.32,286.03 L661.96,283.05 L662.36,279.71 L662.5,275.99 L662.5,170.01 L662.28,164.09 L661.64,158.7 L660.58,153.85 L659.14,149.51 L657.32,145.68 L655.15,142.32 L652.61,139.39 L649.68,136.85 L646.32,134.68 L642.49,132.86 L638.15,131.42 L633.3,130.36 L627.91,129.72 L621.99,129.5 L438.01,129.5 L432.09,129.72 L426.7,130.36 L421.85,131.42 L417.51,132.86 L413.68,134.68 L410.32,136.85 L407.39,139.39 L404.85,142.32 L402.68,145.68 L400.86,149.51 L399.42,153.85 L398.36,158.7 L397.72,164.09 L397.5,170.01 L397.5,275.99 L397.64,279.71 L398.04,283.05 L398.68,286.03 L399.56,288.65 L400.63,290.93 L401.91,292.9 L403.39,294.61 L405.1,296.09 L407.07,297.37 L409.35,298.44 L411.97,299.32 L414.95,299.96 L418.29,300.36 L422.02,300.5 L452,300.5" fill="none" stroke="#0066cc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M608,311.5 L638.02,311.5 L642.55,311.33 L646.86,310.81 L650.93,309.93 L654.74,308.66 L658.27,306.98 L661.5,304.89 L664.39,302.39 L666.89,299.5 L668.98,296.27 L670.66,292.74 L671.93,288.93 L672.81,284.86 L673.33,280.55 L673.5,276.01 L673.5,169.99 L673.25,163.24 L672.49,156.89 L671.19,150.95 L669.35,145.43 L666.94,140.34 L663.95,135.72 L660.39,131.61 L656.28,128.05 L651.66,125.06 L646.57,122.65 L641.05,120.81 L635.11,119.51 L628.76,118.75 L622.01,118.5 L437.99,118.5 L431.24,118.75 L424.89,119.51 L418.95,120.81 L413.43,122.65 L408.34,125.06 L403.72,128.05 L399.61,131.61 L396.05,135.72 L393.06,140.34 L390.65,145.43 L388.81,150.95 L387.51,156.89 L386.75,163.24 L386.5,169.99 L386.5,276.01 L386.67,280.55 L387.19,284.86 L388.07,288.93 L389.34,292.74 L391.02,296.27 L393.11,299.5 L395.61,302.39 L398.5,304.89 L401.73,306.98 L405.26,308.66 L409.07,309.93 L413.14,310.81 L417.45,311.33 L421.98,311.5 L452,311.5" fill="none" stroke="#0066cc" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1072" y="289" width="10" height="34" rx="2" fill="#1d1d1f"/>
+  <rect x="1082" y="294" width="8" height="24" rx="2" fill="#aeaeb2"/>
+  <rect x="138" y="266" width="148" height="22" rx="5" fill="#9bb1ca"/>
+  <rect x="152" y="273" width="16" height="8" rx="2" fill="#c8d4e2"/>
+  <rect x="178" y="273" width="16" height="8" rx="2" fill="#c8d4e2"/>
+  <rect x="204" y="273" width="16" height="8" rx="2" fill="#c8d4e2"/>
+  <rect x="230" y="273" width="16" height="8" rx="2" fill="#c8d4e2"/>
+  <rect x="256" y="273" width="16" height="8" rx="2" fill="#c8d4e2"/>
+  <text x="212" y="235" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="middle">Idle</text>
+  <text x="212" y="255" font-size="13.5" fill="#6e6e73" text-anchor="middle">waiting for a job</text>
+  <rect x="456" y="324" width="148" height="22" rx="5" fill="#6fa8a6"/>
+  <rect x="470" y="331" width="16" height="8" rx="2" fill="#b0cfce"/>
+  <rect x="496" y="331" width="16" height="8" rx="2" fill="#b0cfce"/>
+  <rect x="522" y="331" width="16" height="8" rx="2" fill="#b0cfce"/>
+  <rect x="548" y="331" width="16" height="8" rx="2" fill="#b0cfce"/>
+  <rect x="574" y="331" width="16" height="8" rx="2" fill="#b0cfce"/>
+  <text x="530" y="370" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="middle">Running</text>
+  <text x="530" y="389" font-size="13.5" fill="#6e6e73" text-anchor="middle">working through the steps</text>
+  <rect x="878" y="266" width="148" height="22" rx="5" fill="#93ab84"/>
+  <rect x="892" y="273" width="16" height="8" rx="2" fill="#c4d1bb"/>
+  <rect x="918" y="273" width="16" height="8" rx="2" fill="#c4d1bb"/>
+  <rect x="944" y="273" width="16" height="8" rx="2" fill="#c4d1bb"/>
+  <rect x="970" y="273" width="16" height="8" rx="2" fill="#c4d1bb"/>
+  <rect x="996" y="273" width="16" height="8" rx="2" fill="#c4d1bb"/>
+  <text x="952" y="235" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="middle">Done</text>
+  <text x="952" y="255" font-size="13.5" fill="#6e6e73" text-anchor="middle">end of the line</text>
+  <rect x="456" y="142" width="148" height="22" rx="5" fill="#d6b77c"/>
+  <rect x="470" y="149" width="16" height="8" rx="2" fill="#e8d7b7"/>
+  <rect x="496" y="149" width="16" height="8" rx="2" fill="#e8d7b7"/>
+  <rect x="522" y="149" width="16" height="8" rx="2" fill="#e8d7b7"/>
+  <rect x="548" y="149" width="16" height="8" rx="2" fill="#e8d7b7"/>
+  <rect x="574" y="149" width="16" height="8" rx="2" fill="#e8d7b7"/>
+  <text x="530" y="188" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="middle">Paused</text>
+  <text x="530" y="207" font-size="13.5" fill="#6e6e73" text-anchor="middle">someone pressed hold</text>
+  <rect x="792" y="470" width="148" height="22" rx="5" fill="#cd95a0"/>
+  <rect x="806" y="477" width="16" height="8" rx="2" fill="#e4c5cb"/>
+  <rect x="832" y="477" width="16" height="8" rx="2" fill="#e4c5cb"/>
+  <rect x="858" y="477" width="16" height="8" rx="2" fill="#e4c5cb"/>
+  <rect x="884" y="477" width="16" height="8" rx="2" fill="#e4c5cb"/>
+  <rect x="910" y="477" width="16" height="8" rx="2" fill="#e4c5cb"/>
+  <text x="866" y="516" font-size="19" font-weight="600" fill="#1d1d1f" text-anchor="middle">Failed</text>
+  <text x="866" y="535" font-size="13.5" fill="#6e6e73" text-anchor="middle">out of tries</text>
+  <path d="M474,297 h32 q3,0 3,3 v12 q0,3 -3,3 h-32 q-3,0 -3,-3 v-12 q0,-3 3,-3 Z" fill="#1d1d1f"/>
+  <rect x="478" y="302.5" width="24" height="7" rx="2" fill="#9ac2c1"/>
+  <path d="M512,297 h32 q3,0 3,3 v12 q0,3 -3,3 h-32 q-3,0 -3,-3 v-12 q0,-3 3,-3 Z" fill="#1d1d1f"/>
+  <rect x="516" y="302.5" width="24" height="7" rx="2" fill="#9ac2c1"/>
+  <path d="M550,297 h20 q15,1 15,9 q0,8 -15,9 h-20 q-3,0 -3,-3 v-12 q0,-3 3,-3 Z" fill="#1d1d1f"/>
+  <rect x="554" y="302.5" width="14" height="7" rx="2" fill="#9ac2c1"/>
+  <path transform="translate(320,306) rotate(0)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(800,306) rotate(0)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(668,214) rotate(-90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#0066cc" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(392,214) rotate(90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#0066cc" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(668,372) rotate(90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(392,372) rotate(-90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(748,452) rotate(0)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(530,452) rotate(180)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(1046,508) rotate(90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(560,564) rotate(180)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(70,436) rotate(-90)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path transform="translate(98,306) rotate(0)" d="M-7,-8.5 L8,0 L-7,8.5 Z" fill="#1d1d1f" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="320" y="282" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">start</text>
+  <text x="800" y="282" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">success</text>
+  <text x="692" y="219" font-size="15.5" font-weight="600" fill="#0066cc" text-anchor="start">pause</text>
+  <text x="368" y="219" font-size="15.5" font-weight="600" fill="#0066cc" text-anchor="end">resume</text>
+  <text x="692" y="377" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="start">error</text>
+  <text x="368" y="372" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="end">try again</text>
+  <text x="368" y="390" font-size="13.5" fill="#6e6e73" text-anchor="end">first 2 errors</text>
+  <text x="560" y="540" font-size="15.5" font-weight="600" fill="#1d1d1f" text-anchor="middle">reset</text>
+  <text x="24" y="282" font-size="14" fill="#6e6e73">new job</text>
+  <path d="M806,116 l16,16 M822,116 l-16,16" fill="none" stroke="#1d1d1f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="814" y="158" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">no track here</text>
 </svg>

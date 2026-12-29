@@ -44,9 +44,6 @@ SPECS = ROOT / 'skills/design-review/references/callsites'
 # block = 写在页面里 <!-- gen:callsite 源 风格 --> … <!-- /gen:callsite --> 之间。
 TARGETS = [
     ('touch-gesture', 'relief', 'skills/relief-design/references/canonical/code.html', 'block'),
-    ('build-manifest', 'anthropic', 'skills/anthropic-design/templates/diagrams/call-site-locator.svg', 'file'),
-    ('build-manifest', 'anthropic', 'demos/anthropic-design/diagrams.html', 'block'),
-    ('build-manifest', 'apple', 'skills/apple-design/templates/diagrams/call-site-locator.svg', 'file'),
     # apple 的图集页由 site/apple-design/diagrams/build.mjs 从上面那个模板文件读进去，不在这里写
 ]
 

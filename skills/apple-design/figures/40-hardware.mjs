@@ -206,7 +206,7 @@ export default [
     const tr = (a, t, w, unit = '') => { f.rect(a, t - T * kk, w * kk, T * kk, { r: 1, fill: C.copper }); f.dim(a, t - T * kk, a + w * kk, t - T * kk, w.toFixed(2) + unit, { off: -18 }); };
     inset(88, '50 Ω', 'one trace: the antenna feed', (x, t) => { tr(x + 136, t, w50, ' mm'); f.dim(x + 62, t, x + 62, t + hp * kk, '0.10 mm', { off: 0.01 }); });
     inset(292, '90 Ω', 'a pair: USB 2.0 data', (x, t) => { const a = x + (IW - (2 * w90 + s2) * kk) / 2; tr(a, t, w90); tr(a + (w90 + s2) * kk, t, w90); f.dim(a + w90 * kk, t - T * kk, a + (w90 + s2) * kk, t - T * kk, s2.toFixed(2), { off: -18 }); });
-    f.foot([`First-order formulas for εr ${er}: ${Z0(w50, hp).toFixed(1)} Ω and ${Zd(w90, s2, hp).toFixed(1)} Ω at the widths shown. The board maker will nudge the widths; give them the ohms, not only the millimetres.`, 'A slot in the blue layer under either trace forces the return current around it, and both numbers stop being true.'], { y: 558 });
+    f.foot([`First-order formulas for εr ${er}: ${Z0(w50, hp).toFixed(1)} Ω and ${Zd(w90, s2, hp).toFixed(1)} Ω at the widths shown. The board maker will nudge the widths; give them the ohms, not only the millimetres.`, 'A slot in the {accent} layer under either trace forces the return current around it, and both numbers stop being true.'], { y: 558 });
   },
 },
 {

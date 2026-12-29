@@ -1,154 +1,264 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" role="img" aria-label="Read path of a four-way set-associative level-one data cache, drawn as a datapath rather than a block diagram. Badge A: the address splits into a thirty-six bit tag, a six bit set index and a six bit block offset. Badge B: the set index enters a six-to-sixty-four decoder whose wordline runs down the left edge and selects set forty-one, one entry in each of the four ways. Badge C: each way's stored tag meets the address tag at its own comparator; way one is invalid so its comparator can never assert, and way two matches. Badge D: the four match lines leave as one four-bit bundle, drive the select input of a four-to-one multiplexer that picks way two's sixty-four byte line, and the chosen word leaves to the load unit. Badge E: the same bundle enters an OR gate, whose output is the hit signal. Miss is simply that output staying low" font-family="Poppins, 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 690" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="A 48-bit address drawn bit by bit over four cache ways; one word line opens row 41 in all of them at once, two stored tags equal the wanted one, but only the way whose valid bit is set closes its switch and lets its line through, in orange" data-extra-colors="#a9c6c0 #ba904d #ddbd88">
   <defs>
-    <pattern id="dpDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="#141413" opacity="0.05"/>
-    </pattern>
-    <marker id="dpArrI" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#141413"/>
-    </marker>
-    <marker id="dpArrO" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/>
-    </marker>
+    <pattern id="datapath-rows" width="6" height="3.8" patternUnits="userSpaceOnUse" y="232"><rect width="6" height="3.8" fill="#cfa055"/><rect width="5" height="1.9" fill="#ddbd88"/></pattern>
+    <marker id="datapath-arrink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#141413"/></marker>
+    <marker id="datapath-arrmut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#5e5d55"/></marker>
+    <marker id="datapath-arr37655e" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#37655e"/></marker>
+    <marker id="datapath-arrrail" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#b0aea5"/></marker>
+    <marker id="datapath-arrblue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#d97757"/></marker>
   </defs>
-
-  <rect width="1120" height="560" rx="16" fill="#faf9f5" stroke="#eceadf"/>
-  <rect width="1120" height="560" rx="16" fill="url(#dpDots)"/>
-
-  <text x="32" y="34" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">DATAPATH &#183; 4-WAY SET-ASSOCIATIVE LOOKUP</text>
-  <g font-size="12" fill="#6b6a5f">
-    <path d="M560,24 L576,28 L576,36 L560,40 Z" fill="#e2ecf5" stroke="#c4d5e6"/><text x="584" y="34">comparator</text>
-    <path d="M690,24 L706,28 L706,36 L690,40 Z" fill="#f5f2ea" stroke="#d8d4c8" transform="rotate(180 698 32)"/><text x="714" y="34">multiplexer</text>
-    <path d="M800,24 Q814,24 828,32 Q814,40 800,40 Q807,32 800,24 Z" fill="#f5f2ea" stroke="#d8d4c8"/><text x="836" y="34">OR gate</text>
-  </g>
-
-  <!-- ===== address split ===== -->
-  <g font-size="12" fill="#6b6a5f">
-    <text x="140" y="66">47</text><text x="556" y="66" text-anchor="end">12</text>
-    <text x="564" y="66">11</text><text x="796" y="66" text-anchor="end">6</text>
-    <text x="804" y="66">5</text><text x="1000" y="66" text-anchor="end">0</text>
-  </g>
-  <rect x="140" y="72" width="420" height="36" fill="#e2ecf5" stroke="#c4d5e6"/>
-  <rect x="560" y="72" width="240" height="36" fill="#f4d9cd" stroke="#d97757" stroke-width="1.5"/>
-  <rect x="800" y="72" width="200" height="36" fill="#f5f2ea" stroke="#d8d4c8"/>
-  <g font-size="12" text-anchor="middle">
-    <text x="350" y="95" fill="#2f5c8a">TAG &#183; 36 bits</text>
-    <text x="680" y="95" fill="#8f4a2f">SET INDEX &#183; 6</text>
-    <text x="900" y="95" fill="#6b6a5f">BLOCK OFFSET &#183; 6</text>
-  </g>
-
-  <!-- ===== decoder ===== -->
-  <path d="M620,140 L740,140 L716,176 L644,176 Z" fill="#f4d9cd" stroke="#d97757" stroke-width="1.5"/>
-  <text x="680" y="163" text-anchor="middle" font-size="12" font-weight="600" fill="#8f4a2f">6 &#8594; 64</text>
-  <text x="752" y="163" font-size="12" fill="#6b6a5f">decoder &#183; one wordline per set</text>
-
-  <!-- ===== wires ===== -->
-  <g fill="none" stroke="#141413" stroke-width="1.4">
-    <line x1="680" y1="108" x2="680" y2="140" marker-end="url(#dpArrI)"/>
-    <path d="M680,176 V188 Q680,196 672,196 H96 Q88,196 88,204 V320 Q88,328 96,328 H104" marker-end="url(#dpArrI)"/>
-    <path d="M300,108 V124 Q300,132 308,132 H402 Q410,132 410,140 V378"/>
-    <line x1="400" y1="212" x2="424" y2="212"/>
-    <line x1="410" y1="228" x2="424" y2="228"/>
-    <line x1="400" y1="262" x2="424" y2="262"/>
-    <line x1="410" y1="278" x2="424" y2="278"/>
-    <line x1="400" y1="312" x2="424" y2="312"/>
-    <line x1="410" y1="328" x2="424" y2="328"/>
-    <line x1="400" y1="362" x2="424" y2="362"/>
-    <line x1="410" y1="378" x2="424" y2="378"/>
-    <path d="M472,220 H488 V412"/>
-    <path d="M472,270 H500 V412"/>
-    <path d="M472,320 H512 V412"/>
-    <path d="M472,370 H524 V412"/>
-    <line x1="524" y1="412" x2="836" y2="412"/>
-    <path d="M836,412 V392" marker-end="url(#dpArrI)"/>
-    <path d="M836,412 H920" marker-end="url(#dpArrI)"/>
-    <line x1="800" y1="290" x2="830" y2="290"/>
-  </g>
-  <g fill="none" stroke="#141413" stroke-width="1.4">
-    <line x1="800" y1="220" x2="830" y2="220"/>
-    <line x1="800" y1="270" x2="830" y2="270"/>
-    <line x1="800" y1="320" x2="830" y2="320"/>
-    <line x1="800" y1="370" x2="830" y2="370"/>
-  </g>
-  <!-- bus-width slashes -->
-  <g stroke="#141413" stroke-width="1.2">
-    <line x1="404" y1="264" x2="416" y2="252"/>
-    <line x1="600" y1="418" x2="612" y2="406"/>
-  </g>
-  <g font-size="12" fill="#6b6a5f">
-    <text x="420" y="252">36</text>
-    <text x="616" y="406">4</text>
-  </g>
-
-  <!-- ===== arrays ===== -->
-  <text x="104" y="190" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">V &#183; TAG ARRAY</text>
-  <text x="520" y="190" font-size="12" font-weight="600" letter-spacing="1.2" fill="#6b6a5f">DATA ARRAY &#183; SET 41</text>
-  <g>
-    <rect x="104" y="200" width="28" height="40" rx="4" fill="#eef1e7" stroke="#b9c4a4"/>
-    <rect x="140" y="200" width="260" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="104" y="250" width="28" height="40" rx="4" fill="#ffffff" stroke="#b9c4a4"/>
-    <rect x="140" y="250" width="260" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="104" y="300" width="28" height="40" rx="4" fill="#eef1e7" stroke="#b9c4a4"/>
-    <rect x="140" y="300" width="260" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="104" y="350" width="28" height="40" rx="4" fill="#eef1e7" stroke="#b9c4a4"/>
-    <rect x="140" y="350" width="260" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-  </g>
-  <g>
-    <rect x="520" y="200" width="280" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="520" y="250" width="280" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="520" y="300" width="280" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-    <rect x="520" y="350" width="280" height="40" rx="4" fill="#ffffff" stroke="#d8d4c8"/>
-  </g>
-  <g>
-    <path d="M424,204 L472,212 L472,228 L424,236 Z" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.5"/>
-    <path d="M424,254 L472,262 L472,278 L424,286 Z" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.5"/>
-    <path d="M424,304 L472,312 L472,328 L424,336 Z" fill="#f4d9cd" stroke="#d97757" stroke-width="1.5"/>
-    <path d="M424,354 L472,362 L472,378 L424,386 Z" fill="#e2ecf5" stroke="#c4d5e6" stroke-width="1.5"/>
-  </g>
-  <g>
-    <text x="32" y="224" font-size="12" fill="#6b6a5f">way 0</text>
-    <text x="118" y="224" font-size="12" text-anchor="middle" fill="#4d5a3c">1</text>
-    <text x="270" y="224" font-size="12" text-anchor="middle" fill="#141413">0x0004_A1C</text>
-    <text x="660" y="224" font-size="12" text-anchor="middle" fill="#6b6a5f">64 B line &#183; way 0</text>
-    <text x="448" y="225" font-size="12" font-weight="600" text-anchor="middle" fill="#2f5c8a">=</text>
-    <text x="32" y="274" font-size="12" fill="#6b6a5f">way 1</text>
-    <text x="118" y="274" font-size="12" text-anchor="middle" fill="#4d5a3c">0</text>
-    <text x="270" y="274" font-size="12" text-anchor="middle" fill="#141413">0x00F1_2B8</text>
-    <text x="660" y="274" font-size="12" text-anchor="middle" fill="#6b6a5f">64 B line &#183; way 1</text>
-    <text x="448" y="275" font-size="12" font-weight="600" text-anchor="middle" fill="#2f5c8a">=</text>
-    <text x="32" y="324" font-size="12" fill="#6b6a5f">way 2</text>
-    <text x="118" y="324" font-size="12" text-anchor="middle" fill="#4d5a3c">1</text>
-    <text x="270" y="324" font-size="12" text-anchor="middle" fill="#141413">0x0004_A1C</text>
-    <text x="660" y="324" font-size="12" text-anchor="middle" fill="#6b6a5f">64 B line &#183; way 2</text>
-    <text x="448" y="325" font-size="12" font-weight="600" text-anchor="middle" fill="#8f4a2f">=</text>
-    <text x="32" y="374" font-size="12" fill="#6b6a5f">way 3</text>
-    <text x="118" y="374" font-size="12" text-anchor="middle" fill="#4d5a3c">1</text>
-    <text x="270" y="374" font-size="12" text-anchor="middle" fill="#141413">0x0091_7D0</text>
-    <text x="660" y="374" font-size="12" text-anchor="middle" fill="#6b6a5f">64 B line &#183; way 3</text>
-    <text x="448" y="375" font-size="12" font-weight="600" text-anchor="middle" fill="#2f5c8a">=</text>
-  </g>
-
-  <!-- ===== mux + or ===== -->
-  <path d="M830,196 L878,216 L878,364 L830,384 Z" fill="#f5f2ea" stroke="#d8d4c8" stroke-width="1.5"/>
-  <text x="854" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">4:1</text>
-  <path d="M920,428 Q944,428 968,450 Q944,472 920,472 Q932,450 920,428 Z" fill="#f5f2ea" stroke="#d8d4c8" stroke-width="1.5"/>
-  <text x="938" y="455" text-anchor="middle" font-size="12" font-weight="600" fill="#141413">&#8805;1</text>
-
-  <g fill="none" stroke="#d97757" stroke-width="2">
-    <line x1="878" y1="290" x2="948" y2="290" marker-end="url(#dpArrO)"/>
-    <line x1="968" y1="450" x2="1024" y2="450" marker-end="url(#dpArrO)"/>
-  </g>
-  <text x="956" y="278" font-size="13" font-weight="600" fill="#141413">word &#8594; load unit</text>
-  <text x="956" y="440" font-size="13" font-weight="600" fill="#141413">HIT</text>
-  <text x="1088" y="500" text-anchor="end" font-size="12" font-style="italic" fill="#8c8a7d">a miss is this line staying low</text>
-
-  <!-- ===== badges ===== -->
-  <g font-size="12" font-weight="600" text-anchor="middle">
-    <circle cx="600" cy="126" r="9" fill="#d97757"/><text x="600" y="130" fill="#ffffff">A</text>
-    <circle cx="88" cy="240" r="9" fill="#d97757"/><text x="88" y="244" fill="#ffffff">B</text>
-    <circle cx="448" cy="176" r="9" fill="#d97757"/><text x="448" y="180" fill="#ffffff">C</text>
-    <circle cx="854" cy="176" r="9" fill="#d97757"/><text x="854" y="180" fill="#ffffff">D</text>
-    <circle cx="938" cy="404" r="9" fill="#d97757"/><text x="938" y="408" fill="#ffffff">E</text>
-  </g>
-  <text x="32" y="524" font-size="12" fill="#6b6a5f">way 1 is invalid, so its comparator can never assert &#8212; the valid bit is an input to the match, not a decoration</text>
+  <rect width="1120" height="690" fill="#faf9f5"/>
+  <text x="24" y="40" font-size="22.5" font-weight="600" fill="#141413" font-family="Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif">Two tags match, and only the valid one counts</text>
+  <text x="24" y="64" font-size="14" fill="#5e5d55">a 4-way cache looking up 0x0000_04A1_CA50; all four ways are tried at the same moment, example contents</text>
+  <rect x="24" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="33.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="44" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="53.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="64" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="73.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="84" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="93.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="104" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="113.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="124" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="133.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="144" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="153.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="164" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="173.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="184" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="193.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="204" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="213.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="224" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="233.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="244" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="253.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="264" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="273.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="284" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="293.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="304" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="313.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="324" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="333.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="344" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="353.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="364" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="373.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="384" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="393.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="404" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="413.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="424" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="433.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="444" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="453.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="464" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="473.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="484" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="493.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="504" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="513.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="524" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="533.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="544" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="553.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="564" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="573.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="584" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="593.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="604" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="613.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="624" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="633.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="644" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="653.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="664" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="673.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="684" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="693.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="704" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="713.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="724" y="112" width="18.6" height="26" rx="3" fill="#7aa7a0"/>
+  <text x="733.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="754" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="763.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="774" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="783.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="794" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="803.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="814" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="823.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="834" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="843.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="854" y="112" width="18.6" height="26" rx="3" fill="#a9c6c0"/>
+  <text x="863.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="884" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="893.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="904" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="913.3" y="129.6" font-size="12.5" font-weight="600" fill="#141413" text-anchor="middle">1</text>
+  <rect x="924" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="933.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="944" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="953.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="964" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="973.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <rect x="984" y="112" width="18.6" height="26" rx="3" fill="#e5e1d3"/>
+  <text x="993.3" y="129.6" font-size="12.5" fill="#141413" text-anchor="middle">0</text>
+  <text x="24" y="103" font-size="13.5" font-weight="600" fill="#141413">tag, 36 bits</text>
+  <text x="754" y="103" font-size="13.5" font-weight="600" fill="#141413">which set</text>
+  <text x="884" y="103" font-size="13.5" font-weight="600" fill="#141413">which byte</text>
+  <text x="63" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="143" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="223" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="303" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="383" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0</text>
+  <text x="463" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">4</text>
+  <text x="543" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">A</text>
+  <text x="623" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">1</text>
+  <text x="703" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">C</text>
+  <text x="813.3" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">41</text>
+  <text x="943.3" y="159" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">16</text>
+  <path d="M813.3,166 L813.3,182 Q813.3,192 823.3,192 L1046,192 Q1056,192 1056,202 L1056,212" fill="none" stroke="#141413" stroke-width="2" marker-end="url(#datapath-arrink)"/>
+  <path d="M1020,214 H1092 L1078,254 H1034 Z" fill="#7aa7a0"/>
+  <text x="1056" y="239" font-size="13" font-weight="600" fill="#141413" text-anchor="middle">6 → 64</text>
+  <path d="M383,166 V192 H266 V440" fill="none" stroke="#37655e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="228" width="236" height="129.6" rx="5" fill="#ba904d"/>
+  <rect x="32" y="232" width="22" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="60" y="232" width="96" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="162" y="232" width="90" height="121.6" fill="url(#datapath-rows)"/>
+  <text x="24" y="218" font-size="14" font-weight="600" fill="#141413">way 0</text>
+  <path d="M32,310.85 H252 L256,384 H28 Z" fill="#e5e1d3" opacity="0.75"/>
+  <rect x="29" y="358.6" width="226" height="25.4" fill="#e5e1d3"/>
+  <text x="43" y="375" font-size="12.5" fill="#141413" text-anchor="middle">valid</text>
+  <text x="109" y="375" font-size="12.5" fill="#141413" text-anchor="middle">stored tag</text>
+  <text x="208" y="375" font-size="12.5" fill="#141413" text-anchor="middle">data</text>
+  <rect x="272" y="228" width="236" height="129.6" rx="5" fill="#ba904d"/>
+  <rect x="280" y="232" width="22" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="308" y="232" width="96" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="410" y="232" width="90" height="121.6" fill="url(#datapath-rows)"/>
+  <text x="272" y="218" font-size="14" font-weight="600" fill="#141413">way 1</text>
+  <path d="M280,310.85 H500 L504,384 H276 Z" fill="#e5e1d3" opacity="0.75"/>
+  <rect x="277" y="358.6" width="226" height="25.4" fill="#e5e1d3"/>
+  <text x="291" y="375" font-size="12.5" fill="#141413" text-anchor="middle">valid</text>
+  <text x="357" y="375" font-size="12.5" fill="#141413" text-anchor="middle">stored tag</text>
+  <text x="456" y="375" font-size="12.5" fill="#141413" text-anchor="middle">data</text>
+  <rect x="520" y="228" width="236" height="129.6" rx="5" fill="#ba904d"/>
+  <rect x="528" y="232" width="22" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="556" y="232" width="96" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="658" y="232" width="90" height="121.6" fill="url(#datapath-rows)"/>
+  <text x="520" y="218" font-size="14" font-weight="600" fill="#141413">way 2</text>
+  <path d="M528,310.85 H748 L752,384 H524 Z" fill="#e5e1d3" opacity="0.75"/>
+  <rect x="525" y="358.6" width="226" height="25.4" fill="#e5e1d3"/>
+  <text x="539" y="375" font-size="12.5" fill="#141413" text-anchor="middle">valid</text>
+  <text x="605" y="375" font-size="12.5" fill="#141413" text-anchor="middle">stored tag</text>
+  <text x="704" y="375" font-size="12.5" fill="#141413" text-anchor="middle">data</text>
+  <rect x="768" y="228" width="236" height="129.6" rx="5" fill="#ba904d"/>
+  <rect x="776" y="232" width="22" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="804" y="232" width="96" height="121.6" fill="url(#datapath-rows)"/>
+  <rect x="906" y="232" width="90" height="121.6" fill="url(#datapath-rows)"/>
+  <text x="768" y="218" font-size="14" font-weight="600" fill="#141413">way 3</text>
+  <path d="M776,310.85 H996 L1000,384 H772 Z" fill="#e5e1d3" opacity="0.75"/>
+  <rect x="773" y="358.6" width="226" height="25.4" fill="#e5e1d3"/>
+  <text x="787" y="375" font-size="12.5" fill="#141413" text-anchor="middle">valid</text>
+  <text x="853" y="375" font-size="12.5" fill="#141413" text-anchor="middle">stored tag</text>
+  <text x="952" y="375" font-size="12.5" fill="#141413" text-anchor="middle">data</text>
+  <path d="M1056,254 V310.85 H28" fill="none" stroke="#141413" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <text x="1062" y="330.85" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">row 41</text>
+  <text x="1062" y="347.85" font-size="12.5" fill="#5e5d55" text-anchor="middle">of 0–63</text>
+  <path d="M128,440 H872" fill="none" stroke="#37655e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="28" y="384" width="30" height="32" rx="4" fill="#141413" stroke="#141413" stroke-width="1.4"/>
+  <text x="43" y="405.5" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="62" y="384" width="94" height="32" rx="4" fill="#cfa055"/>
+  <text x="109" y="405" font-size="13" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0000F12B8</text>
+  <rect x="160" y="384" width="96" height="32" rx="4" fill="#cfa055"/>
+  <text x="208" y="405" font-size="13.5" fill="#141413" text-anchor="middle">64 bytes</text>
+  <path d="M90,416 V466" fill="none" stroke="#faf9f5" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M90,416 L90,465" fill="none" stroke="#5e5d55" stroke-width="1.6" marker-end="url(#datapath-arrmut)"/>
+  <path d="M128,440 L128,465" fill="none" stroke="#37655e" stroke-width="2" marker-end="url(#datapath-arr37655e)"/>
+  <path d="M72,466 H146 L132,494 H86 Z" fill="#e2ebe6"/>
+  <text x="109" y="486" font-size="17" font-weight="600" fill="#141413" text-anchor="middle">≠</text>
+  <path d="M43,416 V500 Q43,506 49,506 H58 Q64,506 64,512 V518" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M109,494 V500 Q109,506 103,506 H94 Q88,506 88,512 V518" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <path d="M54,518 H98 V532 A22,20 0 0 1 54,532 Z" fill="#ffffff" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="76" y="536.5" font-size="14" font-weight="600" fill="#5e5d55" text-anchor="middle">&amp;</text>
+  <path d="M76,552 L76,559 Q76,566 83,566 L188,566" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#datapath-arrrail)"/>
+  <path d="M208,416 V550" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M208,582 V616" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M208,582 L228,554" fill="none" stroke="#5e5d55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="208" cy="550" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <circle cx="208" cy="582" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <text x="28" y="594" font-size="14" fill="#5e5d55">another tag</text>
+  <rect x="276" y="384" width="30" height="32" rx="4" fill="#ffffff" stroke="#141413" stroke-width="1.4"/>
+  <text x="291" y="405.5" font-size="15" font-weight="600" fill="#141413" text-anchor="middle">0</text>
+  <rect x="310" y="384" width="94" height="32" rx="4" fill="#cfa055"/>
+  <text x="357" y="405" font-size="13" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">000004A1C</text>
+  <rect x="408" y="384" width="96" height="32" rx="4" fill="#cfa055"/>
+  <text x="456" y="405" font-size="13.5" fill="#141413" text-anchor="middle">64 bytes</text>
+  <path d="M338,416 V466" fill="none" stroke="#faf9f5" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M338,416 L338,465" fill="none" stroke="#5e5d55" stroke-width="1.6" marker-end="url(#datapath-arrmut)"/>
+  <path d="M376,440 L376,465" fill="none" stroke="#37655e" stroke-width="2" marker-end="url(#datapath-arr37655e)"/>
+  <path d="M320,466 H394 L380,494 H334 Z" fill="#7aa7a0"/>
+  <text x="357" y="486" font-size="17" font-weight="600" fill="#141413" text-anchor="middle">=</text>
+  <path d="M291,416 V500 Q291,506 297,506 H306 Q312,506 312,512 V518" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <path d="M357,494 V500 Q357,506 351,506 H342 Q336,506 336,512 V518" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M302,518 H346 V532 A22,20 0 0 1 302,532 Z" fill="#ffffff" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="324" y="536.5" font-size="14" font-weight="600" fill="#5e5d55" text-anchor="middle">&amp;</text>
+  <path d="M324,552 L324,559 Q324,566 331,566 L436,566" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#datapath-arrrail)"/>
+  <path d="M456,416 V550" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M456,582 V616" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M456,582 L476,554" fill="none" stroke="#5e5d55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="456" cy="550" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <circle cx="456" cy="582" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <text x="276" y="594" font-size="14" font-weight="600" fill="#141413">same tag, not valid</text>
+  <rect x="524" y="384" width="30" height="32" rx="4" fill="#141413" stroke="#141413" stroke-width="1.4"/>
+  <text x="539" y="405.5" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="558" y="384" width="94" height="32" rx="4" fill="#cfa055"/>
+  <text x="605" y="405" font-size="13" font-weight="600" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">000004A1C</text>
+  <rect x="656" y="384" width="96" height="32" rx="4" fill="#d97757"/>
+  <text x="704" y="405" font-size="13.5" font-weight="600" fill="#141413" text-anchor="middle">64 bytes</text>
+  <path d="M586,416 V466" fill="none" stroke="#faf9f5" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M586,416 L586,465" fill="none" stroke="#5e5d55" stroke-width="1.6" marker-end="url(#datapath-arrmut)"/>
+  <path d="M624,440 L624,465" fill="none" stroke="#37655e" stroke-width="2" marker-end="url(#datapath-arr37655e)"/>
+  <path d="M568,466 H642 L628,494 H582 Z" fill="#7aa7a0"/>
+  <text x="605" y="486" font-size="17" font-weight="600" fill="#141413" text-anchor="middle">=</text>
+  <path d="M539,416 V500 Q539,506 545,506 H554 Q560,506 560,512 V518" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M605,494 V500 Q605,506 599,506 H590 Q584,506 584,512 V518" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M550,518 H594 V532 A22,20 0 0 1 550,532 Z" fill="#d97757" stroke="#d97757" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="572" y="536.5" font-size="14" font-weight="600" fill="#141413" text-anchor="middle">&amp;</text>
+  <path d="M572,552 L572,559 Q572,566 579,566 L684,566" fill="none" stroke="#d97757" stroke-width="2.4" marker-end="url(#datapath-arrblue)"/>
+  <path d="M704,416 V550" fill="none" stroke="#d97757" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M704,582 V616" fill="none" stroke="#d97757" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M704,548 V584" fill="none" stroke="#d97757" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <circle cx="704" cy="550" r="6" fill="#ffffff" stroke="#d97757" stroke-width="2"/>
+  <circle cx="704" cy="582" r="6" fill="#ffffff" stroke="#d97757" stroke-width="2"/>
+  <text x="524" y="594" font-size="14" font-weight="600" fill="#a8502f">same tag, and valid</text>
+  <rect x="772" y="384" width="30" height="32" rx="4" fill="#141413" stroke="#141413" stroke-width="1.4"/>
+  <text x="787" y="405.5" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="806" y="384" width="94" height="32" rx="4" fill="#cfa055"/>
+  <text x="853" y="405" font-size="13" fill="#141413" text-anchor="middle" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace">0000917D0</text>
+  <rect x="904" y="384" width="96" height="32" rx="4" fill="#cfa055"/>
+  <text x="952" y="405" font-size="13.5" fill="#141413" text-anchor="middle">64 bytes</text>
+  <path d="M834,416 V466" fill="none" stroke="#faf9f5" stroke-width="7" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M834,416 L834,465" fill="none" stroke="#5e5d55" stroke-width="1.6" marker-end="url(#datapath-arrmut)"/>
+  <path d="M872,440 L872,465" fill="none" stroke="#37655e" stroke-width="2" marker-end="url(#datapath-arr37655e)"/>
+  <path d="M816,466 H890 L876,494 H830 Z" fill="#e2ebe6"/>
+  <text x="853" y="486" font-size="17" font-weight="600" fill="#141413" text-anchor="middle">≠</text>
+  <path d="M787,416 V500 Q787,506 793,506 H802 Q808,506 808,512 V518" fill="none" stroke="#141413" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M853,494 V500 Q853,506 847,506 H838 Q832,506 832,512 V518" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+  <path d="M798,518 H842 V532 A22,20 0 0 1 798,532 Z" fill="#ffffff" stroke="#b0aea5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="820" y="536.5" font-size="14" font-weight="600" fill="#5e5d55" text-anchor="middle">&amp;</text>
+  <path d="M820,552 L820,559 Q820,566 827,566 L932,566" fill="none" stroke="#b0aea5" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#datapath-arrrail)"/>
+  <path d="M952,416 V550" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M952,582 V616" fill="none" stroke="#b0aea5" stroke-width="3" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M952,582 L972,554" fill="none" stroke="#5e5d55" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="952" cy="550" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <circle cx="952" cy="582" r="4" fill="#ffffff" stroke="#5e5d55" stroke-width="2"/>
+  <text x="772" y="594" font-size="14" fill="#5e5d55">another tag</text>
+  <path d="M140,616 H1004 L900,650 H300 Z" fill="#e5e1d3"/>
+  <path d="M704,612 V660" fill="none" stroke="#d97757" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M692,660 H716 L704,676 Z" fill="#d97757"/>
+  <text x="380" y="638" font-size="14" font-weight="600" fill="#141413">4 to 1</text>
+  <text x="728" y="676" font-size="14" font-weight="600" fill="#a8502f">hit: the line goes to the core, which reads from byte 16</text>
 </svg>

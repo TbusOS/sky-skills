@@ -132,8 +132,8 @@ printf '%s' "<草稿>" | python3 $K/check_ste.py --stdin
 
 | 想要的 | 去哪找 |
 |---|---|
-| 暖色编辑风的流程 / 架构 / 时序 / 调用链定位图 | `anthropic-design`:193 张现成 SVG(产品、硬件、agent、经营也有) + `references/diagram-craft.md`;调用链定位图用 `design-review/scripts/gen_call_site_figure.py` 生成,不手画 |
-| 白底极简;产品、结构、硬件电路、软件、周报类的图 | `apple-design`(194 张,多数带源码,改数据重画;怎么想到一张图见它的 `references/draw-with-ai.md`) |
+| 暖色编辑风的流程 / 架构 / 时序 / 调用链定位图 | `anthropic-design`:201 张现成 SVG(产品、硬件、agent、经营也有) + `references/diagram-craft.md`;调用链定位图用 `design-review/scripts/gen_call_site_figure.py` 生成,不手画 |
+| 白底极简;产品、结构、硬件电路、软件、周报类的图 | `apple-design`(201 张,全部带源码,改数据重画;怎么想到一张图见它的 `references/draw-with-ai.md`) |
 | 深色玻璃 | `glass-design`(25 张) |
 | 内核 / 硬件 / 调试类(结构体布局、引用计数、竞争窗口…) | `relief-design`(49 张) |
 | 给零基础的人 | `primer-design` |

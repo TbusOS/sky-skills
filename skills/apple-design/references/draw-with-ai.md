@@ -21,8 +21,10 @@
 | 你要回答的问题 | 先试这种 | 看哪张学画法 |
 |---|---|---|
 | 里面有什么、什么挨着什么 | 切开、拆散、放大 | `cross-section` `exploded-view` `cable-section` `scale-ladder` |
-| 一步一步怎么发生 | 沿着时间走,每一步画出当时的样子 | `ab-slots` `voice-turn` `process-steps` |
-| 谁在等谁、时间花在哪 | 泳道,等待的那段用强调色 | `agent-lanes` `trace-waterfall` `attention-budget` |
+| 一步一步怎么发生 | 沿着时间走,每一步画出当时的样子 | `storyboard` `ab-slots` `voice-turn` `process-steps` |
+| 谁在等谁、时间花在哪 | 泳道,等待的那段用强调色 | `service-blueprint` `runtime-timeline` `agent-lanes` `trace-waterfall` `attention-budget` |
+| 一个请求穿过哪几层、哪层最慢 | 画成一栋楼,层高就是耗时 | `architecture` |
+| 哪些状态之间根本过不去 | 铁轨和站台,没铺轨就是过不去 | `state-machine` |
 | 坏了一处,什么跟着坏 | 地铁图:一条线一件事,一站一个共用部件 | `line-map` |
 | 哪个更划算、什么时候翻转 | 两三条曲线,标出交点 | `process-crossover` `break-even` |
 | 数一路少下去,少在哪 | 带子越走越窄,漏掉的画出来 | `yield-chain` `light-budget` `stage-funnel` |

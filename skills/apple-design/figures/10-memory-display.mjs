@@ -705,7 +705,7 @@ export default [
   tag: { en: 'Parts sheet · memory and display', zh: '零件表 · 画内存和显示用' },
   cap: { en: 'Each part is one <g> with its own id, so it can be copied out alone. A part means exactly one thing: if there is no copy in the system, there is no copy block in the drawing. {Accent} is for the one piece that is live or moving.', zh: '每个零件是一个单独的 <g>，带自己的 id，可以只拷这一个走。一个零件只有一个意思：系统里没有拷贝，图上就不许出现拷贝块。{强调}色只给正在动、正在用的那一处。' },
   draw(f) {
-    f.title('Twelve parts, and each one means exactly one thing', 'every part is a separate group with its own id; blue marks what is live or moving');
+    f.title('Twelve parts, and each one means exactly one thing', 'every part is a separate group with its own id; {accent} marks what is live or moving');
     const cell = (i, id, name, note, draw) => {
       const x = 24 + (i % 4) * 274, y = 90 + Math.floor(i / 4) * 206; f.rect(x, y, 250, 122, { r: 16, fill: C.zone });
       f.g({ id: f.id(id) }, () => draw(x + 125, y + 61)); f.text(x + 4, y + 146, name, { size: 15, weight: 600 }); f.text(x + 4, y + 166, note, { size: 13, fill: C.mut });

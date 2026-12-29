@@ -1,122 +1,139 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" role="img" aria-label="SPI mode 0 read transaction timing waveform: SCLK, CS_N, MOSI and MISO lanes; the CS_N low transfer window is highlighted in blue tint; data-valid bus cells, sampling edges at each SCLK rising edge, and tCSS / tSU timing annotations" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="Twenty-four clocks of an SPI read with every bit drawn; blue lines drop from each rising clock edge to the middle of a bit, and one bit is enlarged below to show twenty nanoseconds between the change and the reading" data-extra-colors="#3a3f4a #585d68 #7d8189 #a4c9ef #a8aab0 #dee0e3">
   <defs>
-    <marker id="awavArr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#6e6e73"/>
-    </marker>
+    <filter id="hwtimingwaveform-soft" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>
+    <linearGradient id="hwtimingwaveform-grresin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#585d68"/><stop offset="1" stop-color="#3a3f4a"/></linearGradient>
+    <linearGradient id="hwtimingwaveform-grpin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dee0e3"/><stop offset="1" stop-color="#a8aab0"/></linearGradient>
+    <marker id="hwtimingwaveform-arrmut" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L7.5,4 L0,7.5 Z" fill="#6e6e73"/></marker>
   </defs>
-
-  <!-- panel -->
-  <rect x="0" y="0" width="1120" height="380" fill="#ffffff"/>
-
-  <!-- transfer window tint: CS_N low, the single narrative focus -->
-  <rect x="168" y="68" width="824" height="192" rx="8" fill="#eaf3fe"/>
-
-  <!-- phase brackets -->
-  <path d="M196,64 V60 H548 V64" fill="none" stroke="#aeaeb2" stroke-width="1"/>
-  <path d="M564,64 V60 H908 V64" fill="none" stroke="#aeaeb2" stroke-width="1"/>
-
-  <!-- data-valid bus cells -->
-  <!-- MOSI 0x9F / 0x00 -->
-  <path d="M196,188 L204,176 H548 L556,188 L548,200 H204 Z" fill="#f5f5f7" stroke="#6e6e73" stroke-width="1.4"/>
-  <path d="M556,188 L564,176 H900 L908,188 L900,200 H564 Z" fill="#f5f5f7" stroke="#6e6e73" stroke-width="1.4"/>
-  <!-- MISO 0xC2 / 0x20 -->
-  <path d="M556,240 L564,228 H724 L732,240 L724,252 H564 Z" fill="#f5f5f7" stroke="#aeaeb2" stroke-width="1.4"/>
-  <path d="M732,240 L740,228 H900 L908,240 L900,252 H732 Z" fill="#f5f5f7" stroke="#aeaeb2" stroke-width="1.4"/>
-
-  <!-- sampling verticals at each SCLK rising edge -->
-  <g stroke="#d2d2d7" stroke-width="1" stroke-dasharray="3 3">
-    <line x1="248" y1="68" x2="248" y2="260"/>
-    <line x1="336" y1="68" x2="336" y2="260"/>
-    <line x1="424" y1="68" x2="424" y2="260"/>
-    <line x1="512" y1="68" x2="512" y2="260"/>
-    <line x1="600" y1="68" x2="600" y2="260"/>
-    <line x1="688" y1="68" x2="688" y2="260"/>
-    <line x1="776" y1="68" x2="776" y2="260"/>
-    <line x1="864" y1="68" x2="864" y2="260"/>
+  <rect width="1120" height="610" fill="#ffffff"/>
+  <text x="24" y="40" font-size="21" font-weight="600" fill="#1d1d1f">Data changes on the falling edge, so the rising edge always finds it steady</text>
+  <text x="24" y="64" font-size="14" fill="#6e6e73">SPI mode 0 at 25 MHz, reading the ID of a serial flash chip; 24 clocks, all to scale</text>
+  <path d="M284,100 H328 V252 L1096,408 V586 H300 V408 L284,252 Z" fill="#f5f5f7"/>
+  <rect x="24" y="92" width="92" height="226" rx="7" fill="#454b57" filter="url(#hwtimingwaveform-soft)"/>
+  <rect x="25.5" y="93.5" width="89" height="223" rx="6" fill="url(#hwtimingwaveform-grresin)"/>
+  <circle cx="35" cy="103" r="3.2" fill="#7d8189"/>
+  <g transform="translate(48,205) rotate(-90)">
+  <text x="0" y="0" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">controller</text>
   </g>
-
-  <!-- timing reference extensions -->
-  <g stroke="#aeaeb2" stroke-width="1" stroke-dasharray="2 3">
-    <line x1="168" y1="148" x2="168" y2="292"/>
-    <line x1="248" y1="260" x2="248" y2="292"/>
-    <line x1="556" y1="252" x2="556" y2="292"/>
-    <line x1="600" y1="260" x2="600" y2="292"/>
-  </g>
-
-  <!-- timing parameter arrows -->
-  <line x1="168" y1="284" x2="248" y2="284" stroke="#6e6e73" stroke-width="1" marker-start="url(#awavArr)" marker-end="url(#awavArr)"/>
-  <line x1="556" y1="284" x2="600" y2="284" stroke="#6e6e73" stroke-width="1" marker-start="url(#awavArr)" marker-end="url(#awavArr)"/>
-
-  <!-- time axis -->
-  <line x1="104" y1="304" x2="1096" y2="304" stroke="#d2d2d7" stroke-width="1"/>
-  <g stroke="#aeaeb2" stroke-width="1">
-    <line x1="248" y1="304" x2="248" y2="312"/>
-    <line x1="336" y1="304" x2="336" y2="312"/>
-    <line x1="424" y1="304" x2="424" y2="312"/>
-    <line x1="512" y1="304" x2="512" y2="312"/>
-    <line x1="600" y1="304" x2="600" y2="312"/>
-    <line x1="688" y1="304" x2="688" y2="312"/>
-    <line x1="776" y1="304" x2="776" y2="312"/>
-    <line x1="864" y1="304" x2="864" y2="312"/>
-    <line x1="952" y1="304" x2="952" y2="312"/>
-  </g>
-
-  <!-- waveforms -->
-  <!-- SCLK: CPOL=0 idle low, 8 periods -->
-  <path d="M104,100 H248 V76 H292 V100 H336 V76 H380 V100 H424 V76 H468 V100 H512 V76 H556 V100 H600 V76 H644 V100 H688 V76 H732 V100 H776 V76 H820 V100 H864 V76 H908 V100 H1096" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
-  <!-- CS_N: the blue focus signal, frames the transfer window -->
-  <path d="M104,124 H168 V148 H992 V124 H1096" fill="none" stroke="#0066cc" stroke-width="1.8"/>
-  <!-- MOSI idle low, slants into / out of bus cells -->
-  <path d="M104,200 H188 L196,188" fill="none" stroke="#6e6e73" stroke-width="1.4"/>
-  <path d="M908,188 L916,200 H1096" fill="none" stroke="#6e6e73" stroke-width="1.4"/>
-  <!-- MISO high-Z before and after the data phase -->
-  <path d="M104,240 H556" fill="none" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <path d="M908,240 H1096" fill="none" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="5 4"/>
-
-  <!-- legend swatches -->
-  <rect x="104" y="344" width="16" height="12" rx="2" fill="#f5f5f7" stroke="#aeaeb2" stroke-width="1"/>
-  <line x1="264" y1="352" x2="284" y2="352" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <line x1="448" y1="344" x2="448" y2="360" stroke="#d2d2d7" stroke-width="1" stroke-dasharray="3 3"/>
-  <rect x="656" y="344" width="16" height="12" rx="2" fill="#eaf3fe"/>
-
-  <!-- text (drawn last, nothing covers it) -->
-  <text x="24" y="28" font-size="12" font-weight="600" fill="#6e6e73">SPI mode 0 · CPOL=0 CPHA=0 · clocks elided</text>
-  <text x="1096" y="28" text-anchor="end" font-size="12" fill="#6e6e73">MX25L6433F flash · JEDEC ID read (0x9F)</text>
-
-  <text x="376" y="48" text-anchor="middle" font-size="11" fill="#6e6e73">command phase · MOSI drives</text>
-  <text x="732" y="48" text-anchor="middle" font-size="11" fill="#6e6e73">data phase · MISO drives</text>
-
-  <text x="24" y="92" font-size="12" font-weight="600" fill="#1d1d1f">SCLK</text>
-  <text x="24" y="140" font-size="12" font-weight="600" fill="#1d1d1f">CS_N</text>
-  <text x="24" y="192" font-size="12" font-weight="600" fill="#1d1d1f">MOSI</text>
-  <text x="24" y="244" font-size="12" font-weight="600" fill="#1d1d1f">MISO</text>
-
-  <text x="376" y="192" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">0x9F</text>
-  <text x="732" y="192" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">0x00</text>
-  <text x="644" y="244" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">0xC2</text>
-  <text x="820" y="244" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">0x20</text>
-
-  <text x="208" y="272" text-anchor="middle" font-size="11" fill="#6e6e73">tCSS</text>
-  <text x="608" y="288" font-size="11" fill="#6e6e73">tSU ≥ 5 ns</text>
-
-  <g font-size="11" fill="#6e6e73" text-anchor="middle">
-    <text x="248" y="328">t0</text>
-    <text x="336" y="328">t1</text>
-    <text x="424" y="328">t2</text>
-    <text x="512" y="328">t3</text>
-    <text x="600" y="328">t4</text>
-    <text x="688" y="328">t5</text>
-    <text x="776" y="328">t6</text>
-    <text x="864" y="328">t7</text>
-    <text x="952" y="328">t8</text>
-  </g>
-
-  <g font-size="11" fill="#6e6e73">
-    <text x="128" y="356">data-valid window</text>
-    <text x="292" y="356">high-Z (not driven)</text>
-    <text x="456" y="356">sampling edge · SCLK rising</text>
-    <text x="680" y="356">transfer window · CS_N low</text>
-    <text x="1096" y="356" text-anchor="end">SCLK 25 MHz · bit period 40 ns</text>
-  </g>
+  <text x="108" y="127.8" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="end">SCLK</text>
+  <rect x="116" y="118" width="17" height="10" rx="1.5" fill="url(#hwtimingwaveform-grpin)"/>
+  <text x="108" y="178.8" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="end">CS</text>
+  <rect x="116" y="169" width="17" height="10" rx="1.5" fill="url(#hwtimingwaveform-grpin)"/>
+  <text x="108" y="232.8" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="end">MOSI</text>
+  <rect x="116" y="223" width="17" height="10" rx="1.5" fill="url(#hwtimingwaveform-grpin)"/>
+  <text x="108" y="290.8" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="end">MISO</text>
+  <rect x="116" y="281" width="17" height="10" rx="1.5" fill="url(#hwtimingwaveform-grpin)"/>
+  <path d="M198,138 V108 H216 V138 Z M234,138 V108 H252 V138 Z M270,138 V108 H288 V138 Z M306,138 V108 H324 V138 Z M342,138 V108 H360 V138 Z M378,138 V108 H396 V138 Z M414,138 V108 H432 V138 Z M450,138 V108 H468 V138 Z M486,138 V108 H504 V138 Z M522,138 V108 H540 V138 Z M558,138 V108 H576 V138 Z M594,138 V108 H612 V138 Z M630,138 V108 H648 V138 Z M666,138 V108 H684 V138 Z M702,138 V108 H720 V138 Z M738,138 V108 H756 V138 Z M774,138 V108 H792 V138 Z M810,138 V108 H828 V138 Z M846,138 V108 H864 V138 Z M882,138 V108 H900 V138 Z M918,138 V108 H936 V138 Z M954,138 V108 H972 V138 Z M990,138 V108 H1008 V138 Z M1026,138 V108 H1044 V138 Z " fill="#f8eaed"/>
+  <path d="M134,138 H198 V108 H216 V138 H234 V108 H252 V138 H270 V108 H288 V138 H306 V108 H324 V138 H342 V108 H360 V138 H378 V108 H396 V138 H414 V108 H432 V138 H450 V108 H468 V138 H486 V108 H504 V138 H522 V108 H540 V138 H558 V108 H576 V138 H594 V108 H612 V138 H630 V108 H648 V138 H666 V108 H684 V138 H702 V108 H720 V138 H738 V108 H756 V138 H774 V108 H792 V138 H810 V108 H828 V138 H846 V108 H864 V138 H882 V108 H900 V138 H918 V108 H936 V138 H954 V108 H972 V138 H990 V108 H1008 V138 H1026 V108 H1044 V138 H1096" fill="none" stroke="#8f4557" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M134,186 V162 H172 V186 Z M1060,186 V162 H1096 V186 Z " fill="#e8e8ed"/>
+  <path d="M134,162 H172 V186 H1060 V162 H1096" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M172,244 V212 H216 V244 Z M288,244 V212 H324 V244 Z M324,244 V212 H360 V244 Z M360,244 V212 H396 V244 Z M396,244 V212 H432 V244 Z M432,244 V212 H468 V244 Z " fill="#e4f0ef"/>
+  <path d="M134,244 H172 V212 H216 V244 H252 V244 H288 V212 H324 V212 H360 V212 H396 V212 H432 V212 H468 V244 H1096" fill="none" stroke="#33696a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <line x1="134" y1="286" x2="468" y2="286" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="1060" y1="286" x2="1096" y2="286" stroke="#aeaeb2" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M468,302 V270 H504 V302 Z M504,302 V270 H540 V302 Z M684,302 V270 H720 V302 Z M828,302 V270 H864 V302 Z " fill="#f8f0de"/>
+  <path d="M468,270 H504 V270 H540 V302 H576 V302 H612 V302 H648 V302 H684 V270 H720 V302 H756 V302 H792 V302 H828 V270 H864 V302 H900 V302 H936 V302 H972 V302 H1008 V302 H1060" fill="none" stroke="#7d5f22" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="butt"/>
+  <line x1="198" y1="108" x2="198" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="198" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="198" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="234" y1="108" x2="234" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="234" cy="244" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="234" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="270" y1="108" x2="270" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="270" cy="244" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="270" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="306" y1="108" x2="306" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="306" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="306" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="342" y1="108" x2="342" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="342" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="342" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="378" y1="108" x2="378" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="378" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="378" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="414" y1="108" x2="414" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="414" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="414" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="450" y1="108" x2="450" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="450" cy="212" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="450" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="486" y1="108" x2="486" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="486" cy="270" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="486" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="522" y1="108" x2="522" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="522" cy="270" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="522" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="558" y1="108" x2="558" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="558" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="558" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="594" y1="108" x2="594" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="594" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="594" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="630" y1="108" x2="630" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="630" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="630" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="666" y1="108" x2="666" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="666" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="666" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="702" y1="108" x2="702" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="702" cy="270" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="702" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="738" y1="108" x2="738" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="738" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="738" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="774" y1="108" x2="774" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="774" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="774" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="810" y1="108" x2="810" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="810" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="810" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="846" y1="108" x2="846" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="846" cy="270" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="846" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">1</text>
+  <line x1="882" y1="108" x2="882" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="882" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="882" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="918" y1="108" x2="918" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="918" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="918" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="954" y1="108" x2="954" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="954" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="954" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="990" y1="108" x2="990" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="990" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="990" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <line x1="1026" y1="108" x2="1026" y2="316" stroke="#0066cc" stroke-width="1"/>
+  <circle cx="1026" cy="302" r="3.6" fill="#0066cc" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="1026" y="334" font-size="15" font-weight="600" fill="#1d1d1f" text-anchor="middle">0</text>
+  <rect x="270.97" y="274" width="106.06" height="24" rx="12" fill="#ffffff" stroke="#d2d2d7" data-box="1"/>
+  <text x="324" y="290.38" font-size="12.5" font-weight="500" fill="#1d1d1f" text-anchor="middle">not driven yet</text>
+  <path d="M188,338 V344 H460 V338" fill="none" stroke="#aeaeb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="216.3" y="368" font-size="15" font-weight="600" fill="#1d1d1f">0x9F</text>
+  <text x="263.09" y="368" font-size="13.5" fill="#6e6e73">the question: who are you?</text>
+  <path d="M476,338 V344 H748 V338" fill="none" stroke="#aeaeb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="530.07" y="368" font-size="15" font-weight="600" fill="#1d1d1f">0xC2</text>
+  <text x="578.46" y="368" font-size="13.5" fill="#6e6e73">the answer: maker</text>
+  <path d="M764,338 V344 H1036 V338" fill="none" stroke="#aeaeb2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="848.96" y="368" font-size="15" font-weight="600" fill="#1d1d1f">0x20</text>
+  <text x="896.34" y="368" font-size="13.5" fill="#6e6e73">and type</text>
+  <rect x="379.6" y="420" width="318.4" height="112" fill="#eaf3fe"/>
+  <rect x="618.4" y="420" width="79.6" height="112" fill="#a4c9ef"/>
+  <path d="M300,430 H370.048 L389.152,462 H688.448 L707.552,430 H1006.848 L1025.952,462 H1096" fill="none" stroke="#8f4557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
+  <path d="M300,524 H370.048 L389.152,488 H1006.848 L1025.952,488 H1096" fill="none" stroke="#33696a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="butt"/>
+  <line x1="698" y1="416" x2="698" y2="536" stroke="#0066cc" stroke-width="2.4"/>
+  <circle cx="698" cy="488" r="6" fill="#0066cc" stroke="#ffffff" stroke-width="2"/>
+  <text x="710" y="481" font-size="15" font-weight="600" fill="#0066cc">read here</text>
+  <text x="393.6" y="481" font-size="14" font-weight="600" fill="#1d1d1f">changes here</text>
+  <text x="658.2" y="511" font-size="14" font-weight="500" fill="#1d1d1f" text-anchor="middle">needs 5 ns</text>
+  <path d="M379.6,540 L379.6,559 M698,540 L698,559" fill="none" stroke="#6e6e73" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M486.27,554 L379.6,554" stroke="#6e6e73" stroke-width="1" fill="none" marker-end="url(#hwtimingwaveform-arrmut)"/><path d="M591.33,554 L698,554" stroke="#6e6e73" stroke-width="1" fill="none" marker-end="url(#hwtimingwaveform-arrmut)"/>
+  <text x="538.8" y="558.9" font-size="14" font-weight="500" fill="#1d1d1f" text-anchor="middle">20 ns to settle</text>
+  <path d="M698,540 L698,559 M1016.4,540 L1016.4,559" fill="none" stroke="#6e6e73" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M754.98,554 L698,554" stroke="#6e6e73" stroke-width="1" fill="none" marker-end="url(#hwtimingwaveform-arrmut)"/><path d="M959.42,554 L1016.4,554" stroke="#6e6e73" stroke-width="1" fill="none" marker-end="url(#hwtimingwaveform-arrmut)"/>
+  <text x="857.2" y="558.9" font-size="14" font-weight="500" fill="#1d1d1f" text-anchor="middle">20 ns more before it changes</text>
+  <text x="24" y="434" font-size="17" font-weight="600" fill="#1d1d1f">One bit, enlarged</text>
+  <text x="24" y="462" font-size="14" fill="#1d1d1f">The reader asks for 5 ns of steady</text>
+  <text x="24" y="483" font-size="14" fill="#1d1d1f">signal before the edge. Half a clock</text>
+  <text x="24" y="504" font-size="14" fill="#1d1d1f">gives 20, less whatever the sender</text>
+  <text x="24" y="525" font-size="14" fill="#1d1d1f">takes to move the wire.</text>
 </svg>
