@@ -14,6 +14,7 @@
 // F6 颜色        用了 apple 配色之外的色。真需要就在根元素写 data-extra-colors="#abc123 …"
 // F7 id          页内 id 没带图名前缀,几张图放进一页会互相串
 // F8 说明        缺 role="img" 或 aria-label
+// F11 深压深      深色底上一排(≥ 4 个)同色的实心图形,和底色对比不到 1.35,看不出是什么
 // F10 字被盖住   后画的实心图形盖在字上面,字还在、但看不见
 // F9 留白(提醒) 内容离画布边缘 > 64px,viewBox 该收
 //
@@ -117,6 +118,18 @@ const inPage = () => {
     const y = (t.t + t.b) / 2, pts = [0.12, 0.5, 0.88].map(k => new DOMPoint(t.l + (t.r - t.l) * k, y).matrixTransform(svg.getScreenCTM()));
     for (const c of solids) { if (order.get(c) < order.get(t.e) || t.e.contains(c)) continue; const k = c.getScreenCTM().inverse(); const n = pts.filter(q => c.isPointInFill(q.matrixTransform(k))).length; if (n >= 2) { out.push(['F10', `「${t.s}」被后画的 <${c.tagName}> 盖住`]); break; } }
   }
+  // F11:只管没描边、成排出现的;描边够清楚的、单个的明暗面不算
+  const lumOf = c => { const v = c.match(/[\d.]+/g).slice(0, 3).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+  const ratio = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  const solid = all.filter(e => ['rect', 'circle', 'ellipse', 'path'].includes(e.tagName) && vis(e)).map(e => { const s = getComputedStyle(e); return { e, fill: s.fill, op: +s.opacity * +(s.fillOpacity || 1), st: s.stroke !== 'none' && parseFloat(s.strokeWidth) > .4 ? s.stroke : null }; }), rows = new Map();
+  solid.forEach((a, i) => {
+    if (!/^rgb\(/.test(a.fill) || a.op < .8) return; const r = a.e.getBoundingClientRect(); if (r.width < 9 || r.height < 7) return;
+    const at = (q, x, y) => q.e.isPointInFill(new DOMPoint(x, y).matrixTransform(q.e.getScreenCTM().inverse())), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!at(a, x, y)) return;
+    let bg = null; for (let j = i - 1; j >= 0 && !bg; j--) if (solid[j].op >= .8 && solid[j].fill !== 'none' && at(solid[j], x, y)) bg = solid[j];
+    if (!bg || !/^rgb\(/.test(bg.fill) || lumOf(bg.fill) > .18 || (a.st && ratio(a.st, bg.fill) >= 1.35)) return; const c = ratio(a.fill, bg.fill);
+    if (c > 1.001 && c < 1.35) { const k = a.fill + bg.fill + Math.round(r.width / 6) + '/' + Math.round(r.height / 6); rows.set(k, [(rows.get(k)?.[0] || 0) + 1, c, `${Math.round(r.width)}×${Math.round(r.height)}`]); }
+  });
+  for (const [n, c, sz] of rows.values()) if (n >= 4) out.push(['F11', `深色底上 ${n} 个 ${sz} 的图形和底色对比只有 ${c.toFixed(2)}`]);
   // F5
   for (const t of texts) if (t.fs < 12.45) out.push(['F5', `「${t.s}」只有 ${t.fs.toFixed(1)}px`]);
   return out;
@@ -154,6 +167,7 @@ async function selfTest() {
     ['F7', wrapSvg('<g id="arrow"></g>'), wrapSvg('<g id="t-arrow"></g>')],
     ['F8', wrapSvg('').replace(' role="img"', ''), wrapSvg('')],
     ['F10', wrapSvg(T(60, 60, 'now you see it') + '<rect x="50" y="40" width="160" height="30" fill="#0066cc"/>'), wrapSvg('<rect x="50" y="40" width="160" height="30" fill="#e8e8ed"/>' + T(60, 60, 'now you see it'))],
+    ['F11', wrapSvg('<rect x="20" y="40" width="300" height="60" fill="#1d1d1f"/>' + [0, 1, 2, 3].map(i => `<rect x="${40 + i * 40}" y="50" width="20" height="40" fill="#2c2c2e"/>`).join('')), wrapSvg('<rect x="20" y="40" width="300" height="60" fill="#1d1d1f"/>' + [0, 1, 2, 3].map(i => `<rect x="${40 + i * 40}" y="50" width="20" height="40" fill="#6e6e73"/>`).join(''))],
     ['F9', wrapSvg('').replace('width="380"', 'width="200"'), wrapSvg('')],
   ];
   const res = await run(cases.flatMap(([, bad, good]) => [{ name: 't', svg: bad }, { name: 't', svg: good }]));

@@ -293,12 +293,12 @@ export default [
     f.title('Out of reset this UART can talk, but it cannot listen', `UART_CTRL, offset 0x04, every field read and write; the switches show the reset value ${h4(RST)}, up is 1`);
     F.forEach(([hi, lo, c, x, w]) => { const t = c ? C[c + 'T'] : C.zone, a = X(hi), b = X(lo) + p; f.path(`M${a},${y0 + H - 6} C${a},${y0 + H + 44} ${x},${py - 44} ${x},${py + 12} H${x + w} C${x + w},${py - 44} ${b},${y0 + H + 44} ${b},${y0 + H - 6} Z`, { fill: t }); f.rect(x, py, w, ph, { r: 14, fill: t }); });
     // 开关
-    f.rect(24, y0, 1072, H, { r: 10, fill: C.silicon, shadow: true });
+    f.rect(24, y0, 1072, H, { r: 10, fill: f.shade('silicon', .16), shadow: true });
     F.forEach(([hi, lo, c]) => c && f.rect(X(hi) + 1, y0 + 6, X(lo) + p - X(hi) - 2, H - 12, { r: 6, fill: c }));
     seq(8, i => f.text(X(31 - i * 4) + p * 2, y0 - 32, hex(RST >>> (28 - i * 4) & 15, 1), { size: 24, weight: 600, anchor: 'middle', mono: true }));
     seq(32, i => { const b = 31 - i, x = X(b) + p / 2, on = bit(b), use = F.some(([hi, lo]) => b <= hi && b >= lo), key = b === 1; f.text(x, y0 - 11, b, { size: 12.5, anchor: 'middle', fill: key ? C.blue : C.mut, weight: key ? 600 : 400 });
-      f.rect(x - 9.5, y0 + 15, 19, 62, { r: 5, fill: key ? C.blue : f.shade('silicon', use ? -.35 : -.18) }); const ly = on ? y0 + 18 : y0 + 46;
-      f.rect(x - 7.5, ly, 15, 28, { r: 3.5, fill: use ? C.white : 'silicon' }); if (use) f.text(x, ly + 18.5, on, { size: 13, weight: 600, anchor: 'middle' }); });
+      f.rect(x - 9.5, y0 + 15, 19, 62, { r: 5, fill: key ? C.blue : f.shade('silicon', use ? -.62 : -.5) }); const ly = on ? y0 + 18 : y0 + 46;
+      f.rect(x - 7.5, ly, 15, 28, { r: 3.5, fill: use ? C.white : f.shade('silicon', .42) }); if (use) f.text(x, ly + 18.5, on, { size: 13, weight: 600, anchor: 'middle' }); });
     M(f, X(31), y0 + H + 24, 'grey ones: reserved');
     const N = (i, a, b) => { const x = F[i][3] + 18; f.text(x, py + 34, a, { size: 16, weight: 600 }); f.text(x, py + 55, b, { size: 13, fill: C.mut }); return x; };
     // 波特率:时钟除下来

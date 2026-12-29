@@ -29,7 +29,7 @@ const PAL = {
     line: '#d2d2d7', rail: '#aeaeb2', edge: '#d2d2d7',                                        // 细分隔线 · 结构线
     mut: '#6e6e73', ink: '#1d1d1f',                                          // 次要字 · 正文字
     blue: '#0066cc', tint: '#eaf3fe', blueD: '#0066cc', badge: '#0066cc',    // 强调 · 它的浅底 · 当字色 · 编号圆
-    dark: '#1d1d1f', darkbar: '#2c2c2e', darktext: '#f5f5f7', darkmut: '#98989d', // 深色屏、终端卡
+    dark: '#1d1d1f', darkbar: '#424246', darktext: '#f5f5f7', darkmut: '#98989d', // 深色屏、终端卡
     ok: '#1f7a37', warn: '#b25000', bad: '#d70015',                          // 状态色,真有状态要说才用
     teal: '#6fa8a6', tealT: '#e4f0ef', tealD: '#33696a',
     sage: '#93ab84', sageT: '#ebf1e6', sageD: '#4f6b41',
@@ -38,7 +38,7 @@ const PAL = {
     rose: '#cd95a0', roseT: '#f8eaed', roseD: '#8f4557',
     plum: '#a196c2', plumT: '#eeebf6', plumD: '#5d4f8c',
     mist: '#9bb1ca', mistT: '#eaf0f6', mistD: '#46607f',
-    shell: '#eceae6', glass: '#d6e4ea', lcd: '#29313d', metal: '#c8cbd0', pcb: '#64907a', copper: '#c98f63', gold: '#d9bb70',
+    shell: '#eceae6', glass: '#d6e4ea', lcd: '#303947', metal: '#c8cbd0', pcb: '#64907a', copper: '#c98f63', gold: '#d9bb70',
     silicon: '#454b57', rubber: '#55555a', wood: '#dcc6a8', skin: '#e6c4a8', leaf: '#93ab84',
   },
   anthropic: {
@@ -46,7 +46,7 @@ const PAL = {
     line: '#d9d5c7', rail: '#b0aea5', edge: '#e0dccf',
     mut: '#5e5d55', ink: '#141413',
     blue: '#d97757', tint: '#f9e8e0', blueD: '#a8502f', badge: '#b85c3d',
-    dark: '#1c1b18', darkbar: '#2a2925', darktext: '#ece9df', darkmut: '#a19e92',
+    dark: '#1c1b18', darkbar: '#403d36', darktext: '#ece9df', darkmut: '#a19e92',
     ok: '#56683f', warn: '#85591a', bad: '#a14238',
     teal: '#7aa7a0', tealT: '#e2ebe6', tealD: '#37655e',
     sage: '#8a9d70', sageT: '#e6eadc', sageD: '#54653c',                      // 橄榄绿 #788c5d 提亮一点,大块不闷
@@ -55,7 +55,7 @@ const PAL = {
     rose: '#c4938f', roseT: '#f3e4e0', roseD: '#86454a',
     plum: '#a292b3', plumT: '#eae4ec', plumD: '#614e75',
     mist: '#6a9bcc', mistT: '#e2ecf5', mistD: '#39648f',                      // anthropic 蓝原值
-    shell: '#ebe6da', glass: '#d3dfe2', lcd: '#2d3138', metal: '#c9c6bc', pcb: '#6f8a63', copper: '#c28a5c', gold: '#d3b061',
+    shell: '#ebe6da', glass: '#d3dfe2', lcd: '#343940', metal: '#c9c6bc', pcb: '#6f8a63', copper: '#c28a5c', gold: '#d3b061',
     silicon: '#4a4a48', rubber: '#57554e', wood: '#d8c1a0', skin: '#e3bfa1', leaf: '#8a9d70',
   },
 };

@@ -143,7 +143,7 @@ export default [
     // 提请求的那条线程
     const G = ['queue_work', 'drm_atomic_helper_commit', 'drm_atomic_nonblocking_commit', 'drm_mode_atomic_ioctl'], sx = 800, sw = 296, sy = by + 14, sh = 32;
     f.text(sx, sy + G.length * 36 + 21, 'Another thread, earlier', { size: 15, weight: 600, fill: C.blue }); f.text(sx, sy + G.length * 36 + 41, 'the caller you were looking for', { size: 13, fill: C.mut });
-    G.forEach((n, i) => { f.rect(sx, sy + i * 36 + 3, sw, sh, { r: 6, fill: f.shade('blue', -.25) }); f.rect(sx, sy + i * 36, sw, sh, { r: 6, fill: C.badge }); code(f, sx + 14, sy + i * 36 + 21, n + '()', { size: 13, weight: 500, fill: C.white }); });
+    G.forEach((n, i) => { f.rect(sx, sy + i * 36 + 3, sw, sh, { r: 6, fill: f.shade('blue', -.45) }); f.rect(sx, sy + i * 36, sw, sh, { r: 6, fill: C.badge }); code(f, sx + 14, sy + i * 36 + 21, n + '()', { size: 13, weight: 500, fill: C.white }); });
     wire(f, [[sx + 60, sy], [sx + 60, tm], [x0 + W - 150, tm]], { tone: 'blue', w: 2.6, r: 14 });
     const tx = x0 + W - 60; f.rect(tx, tm - 15, 112, 30, { r: 6, fill: C.tint, stroke: C.blue, sw: 1.6 }); f.circle(tx + 13, tm, 3.4, { fill: C.page, stroke: C.blue, sw: 1.4 }); f.text(tx + 62, tm + 4.8, 'work item', { size: 13.5, weight: 600, anchor: 'middle', fill: C.blue });
     f.foot('The same cut has other names: call_timer_fn means a timer fired, rcu_do_batch means an RCU callback ran.');
@@ -206,7 +206,7 @@ export default [
       f.text(x, 408, `at ${t} ms`, { size: 16, weight: 600, fill: hot ? C.blue : C.ink });
       for (let j = 0; j < 14; j++) { f.rect(x + 17 + j * 21.2, cy - 6, 9, 7, { fill: 'rail' }); f.rect(x + 17 + j * 21.2, cy + ch - 1, 9, 7, { fill: 'rail' }); }
       f.rect(x, cy, cw3, ch, { r: 9, fill: 'silicon' });
-      [0, 1, 2].forEach(c => { const n = who(c, t), sx = x + 12 + c * 101, k = 94; f.rect(sx, cy + 12, k, ch - 24, { r: 7, fill: n ? HUE[n] : f.shade('silicon', -.35) }); f.text(sx + k / 2, cy + ch / 2, n ? n.split('/')[0] : 'idle', { size: 15, weight: n ? 600 : 400, anchor: 'middle', fill: n ? C.ink : C.line }); f.text(sx + k / 2, cy + ch / 2 + 19, `CPU ${c}`, { size: 12.5, anchor: 'middle', fill: n ? C.ink : C.darkmut }); });
+      [0, 1, 2].forEach(c => { const n = who(c, t), sx = x + 12 + c * 101, k = 94; f.rect(sx, cy + 12, k, ch - 24, { r: 7, fill: n ? HUE[n] : f.shade('silicon', -.52) }); f.text(sx + k / 2, cy + ch / 2, n ? n.split('/')[0] : 'idle', { size: 15, weight: n ? 600 : 400, anchor: 'middle', fill: n ? C.ink : C.line }); f.text(sx + k / 2, cy + ch / 2 + 19, `CPU ${c}`, { size: 12.5, anchor: 'middle', fill: n ? C.ink : C.darkmut }); });
       if (wait) { f.rect(x + 86, 416, 94, 40, { r: 7, fill: 'blue' }); f.text(x + 133, 441, 'render', { size: 15, weight: 600, fill: C.white, anchor: 'middle' }); f.text(x + 194, 434, 'can run, nobody', { size: 13.5, weight: 500, fill: C.blue }); f.text(x + 194, 451, 'runs it', { size: 13.5, weight: 500, fill: C.blue }); }
     });
     f.foot('CPU 0 was idle again from 5 ms on, so the task paid for a move as well as for the wait.');

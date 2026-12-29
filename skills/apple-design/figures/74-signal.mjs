@@ -104,12 +104,12 @@ export default [
       for (let i = 0; i < 5; i++) f.circle(cx, cy, r3 + (r4 - r3) * (.16 + i * .17), { fill: 'none', stroke: f.shade('rubber', i % 2 ? .1 : -.12), sw: .7, op: .7 });
       // 编织:一束束细铜丝里外交叠
       f.circle(cx, cy, r3, { fill: f.shade('metal', -.6) }); const n = Math.round(2 * Math.PI * (r2 + r3) / 2 / (.092 * k)); for (let i = 0; i < n; i++) { const a = 360 * i / n, w = Math.sin(rad(a * Math.round(n / 9) )) * .045 * k, m = (r2 + r3) / 2; [w, -w].forEach(o => f.circle(...pol(cx, cy, m + o, a + (o > 0 ? .6 : 0)), .05 * k, { fill: tin })); }
-      f.circle(cx, cy, r2, { fill: f.shade('metal', .55), stroke: f.shade('metal', -.45), sw: 1 }); f.circle(cx, cy, r1, { fill: f.shade('silicon', -.35) });
+      f.circle(cx, cy, r2, { fill: f.shade('metal', .55), stroke: f.shade('metal', -.45), sw: 1 }); f.circle(cx, cy, r1, { fill: f.shade('silicon', -.62) });
       const wires = pack(W, R);
       // 填充纱:哪里空往哪里塞
       const rn = rng(7), yarn = []; for (let i = 0; i < 5200; i++) { const a = rn() * 360, q = Math.sqrt(rn()) * R, x = Math.sin(rad(a)) * q, y = -Math.cos(rad(a)) * q, r = .05 + rn() * .02; if (q + r > R - .02 || wires.some(w => Math.hypot(w.x - x, w.y - y) < w.r + r + .012) || yarn.some(w => Math.hypot(w[0] - x, w[1] - y) < w[2] + r + .006)) continue; yarn.push([x, y, r]); } yarn.forEach(([x, y, r], i) => f.circle(cx + x * k, cy + y * k, r * k, { fill: f.shade('shell', i % 3 ? -.12 : -.02) }));
       wires.forEach(w => { const x = cx + w.x * k, y = cy + w.y * k, r = w.r * k, c = COL[w.k]; f.circle(x, y, r, { fill: c, stroke: f.shade(c, -.3), sw: 1 }); f.circle(x, y, r * .93, { fill: 'none', stroke: f.shade(c, .22), sw: 1.2, op: .75 });
-        if (w.k === 'hs') { const m = 26; f.circle(x, y, r * .82, { fill: f.shade('metal', -.5) }); for (let i = 0; i < m; i++) f.circle(...pol(x, y, r * .745, 360 * i / m), r * .078, { fill: tin }); f.circle(x, y, r * .665, { fill: C.white, stroke: C.rail, sw: .8 }); strands(x, y, r * .235, 1, tin); }
+        if (w.k === 'hs') { const m = 26; f.circle(x, y, r * .82, { fill: f.shade('metal', -.78) }); for (let i = 0; i < m; i++) f.circle(...pol(x, y, r * .745, 360 * i / m), r * .078, { fill: tin }); f.circle(x, y, r * .665, { fill: C.white, stroke: C.rail, sw: .8 }); strands(x, y, r * .235, 1, tin); }
         else strands(x, y, r * (w.n === 2 ? .66 : .56), w.n, cu); });
       return { r: r4, r1, r2, r3, od: 2 * (R + foil + braid + jac) };
     };
