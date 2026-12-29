@@ -272,8 +272,8 @@
   <div class="relief-stagebox"><div class="relief-stage relief-raised relief-store"><span class="relief-sn"><span class="lang-en">Panel</span><span class="lang-zh">面板</span></span><span class="relief-ss"><span class="lang-en">driver IC</span><span class="lang-zh">驱动 IC</span></span></div>
     <div class="relief-rate">60 Hz<br><span class="lang-en">line by line</span><span class="lang-zh">逐行刷新</span></div></div>
 </div>
-<div class="relief-bwbar relief-sunken relief-thin"><span style="width:58%"></span></div>
-<div class="relief-bwcap"><span><span class="lang-en">Whole-path bandwidth ≈ 594 MB/s (9.9 MB × 60 Hz)</span><span class="lang-zh">整链带宽占用 ≈ 594 MB/s（9.9 MB × 60 Hz）</span></span><span><span class="lang-en">58% of the 1.03 GB/s DDR theoretical bandwidth</span><span class="lang-zh">DDR 理论带宽 1.03 GB/s 的 58%</span></span></div>
+<div class="relief-bwbar relief-sunken relief-thin"><span style="width:9%"></span></div>
+<div class="relief-bwcap"><span><span class="lang-en">Whole-path bandwidth ≈ 594 MB/s (9.9 MB × 60 Hz)</span><span class="lang-zh">整链带宽占用 ≈ 594 MB/s（9.9 MB × 60 Hz）</span></span><span><span class="lang-en">9% of the 6.4 GB/s a 32-bit DRAM at 1600 MT/s can give</span><span class="lang-zh">32 位、1600 MT/s 的内存能给 6.4 GB/s，这里用掉 9%</span></span></div>
 </div>
 
 <h2><span class="lang-en">G · Clock tree</span><span class="lang-zh">G · 时钟树</span></h2>
@@ -352,27 +352,22 @@
 <p class="relief-note"><span class="lang-en">Protocol level, not electrical level — the question a driver author brings here is <b>which beat stopped getting acknowledged</b>. The two measure bars name the two failures that look identical from userspace: no ACK on the address means nobody answered, no ACK on the register means the chip is there but does not know that register.</span><span class="lang-zh">这是协议层不是电气层 —— 写驱动的人来看这张图，问的是<b>从哪一拍开始没人应答</b>。底下两条量取条标出的，正是从用户态看长得一模一样的两种失败：地址没 ACK 是根本没人答，寄存器没 ACK 是器件在、但不认这个寄存器。</span></p>
 <div class="relief-board relief-raised" id="fig-i2c-write-one-register-address"><div class="relief-bt"><span class="lang-en">I2C WRITE · one register address</span><span class="lang-zh">I2C 写 · 一个寄存器地址</span><em><span class="lang-en">an analyser shows the same picture; this one labels what each missing ACK means</span><span class="lang-zh">逻辑分析仪抓出来的就是这张图，这里多标了每个缺失的 ACK 各自意味着什么</span></em></div>
 <div style="--pan-w:920px" class="relief-scope relief-sunken"><svg viewBox="0 0 1120 250">
-  <g class="relief-guide">
-    <line x1="200" y1="28" x2="200" y2="196"/><line x1="332" y1="28" x2="332" y2="196"/>
-    <line x1="464" y1="28" x2="464" y2="196"/><line x1="712" y1="28" x2="712" y2="196"/>
-    <line x1="960" y1="28" x2="960" y2="196"/><line x1="1054" y1="28" x2="1054" y2="196"/>
-  </g>
-  <text class="relief-siglbl" x="150" y="66" text-anchor="end">SCL</text>
-  <path class="relief-wave" d="M170 78 H200 M200 78 v-30 h22 v30 h22 v-30 h22 v30 h22 v-30 h22 v30 h22 v-30 h22 v30 H1090"/>
-  <text class="relief-siglbl" x="150" y="140" text-anchor="end">SDA</text>
-  <text class="relief-signote" x="150" y="156" text-anchor="end">7-bit addr + W</text>
-  <path class="relief-wave" d="M170 122 H196 L206 152 H326 L336 122 H458 L468 152 H706 L716 122 H954 L964 152 H1048 L1058 122 H1090"/>
-  <text class="relief-signote" x="266" y="146" text-anchor="middle">START</text>
-  <text class="relief-signote" x="398" y="112" text-anchor="middle">addr 0x38 + W</text>
-  <text class="relief-signote" x="588" y="146" text-anchor="middle">ACK</text>
-  <text class="relief-signote" x="836" y="112" text-anchor="middle">reg 0x00</text>
-  <text class="relief-signote" x="1006" y="146" text-anchor="middle">ACK</text>
+  <g class="relief-guide"><line x1="190" y1="28" x2="190" y2="196"/><line x1="214" y1="28" x2="214" y2="196"/><line x1="582" y1="28" x2="582" y2="196"/><line x1="628" y1="28" x2="628" y2="196"/><line x1="996" y1="28" x2="996" y2="196"/><line x1="1042" y1="28" x2="1042" y2="196"/></g>
+  <text class="relief-siglbl" x="150" y="68" text-anchor="end">SCL</text>
+  <path class="relief-wave" d="M170 48 H204 v30 H228 v-30 H248 v30 H274 v-30 H294 v30 H320 v-30 H340 v30 H366 v-30 H386 v30 H412 v-30 H432 v30 H458 v-30 H478 v30 H504 v-30 H524 v30 H550 v-30 H570 v30 H596 v-30 H616 v30 H642 v-30 H662 v30 H688 v-30 H708 v30 H734 v-30 H754 v30 H780 v-30 H800 v30 H826 v-30 H846 v30 H872 v-30 H892 v30 H918 v-30 H938 v30 H964 v-30 H984 v30 H1010 v-30 H1030 v30 H1056 v-30 H1096"/>
+  <text class="relief-siglbl" x="150" y="142" text-anchor="end">SDA</text>
+  <path class="relief-wave" d="M170 122 H188 l6 30 H260 L266 122 H398 L404 152 H1068 l6 -30 H1096"/>
+  <text class="relief-signote" x="196" y="22" text-anchor="middle">START</text>
+  <text class="relief-signote" x="398" y="22" text-anchor="middle">addr 0x38 + W</text>
+  <text class="relief-signote" x="605" y="22" text-anchor="middle">ACK</text>
+  <text class="relief-signote" x="812" y="22" text-anchor="middle">reg 0x00</text>
+  <text class="relief-signote" x="1019" y="22" text-anchor="middle">ACK</text>
   <g class="relief-tspan">
-    <path d="M200 216 H332 M206 211 l-8 5 8 5 M326 211 l8 5 -8 5"/>
-    <path d="M464 216 H712 M470 211 l-8 5 8 5 M706 211 l8 5 -8 5"/>
+    <path d="M582 206 H628 M588 201 l-6 5 6 5 M622 201 l6 5 -6 5"/>
+    <path d="M996 206 H1042 M1002 201 l-6 5 6 5 M1036 201 l6 5 -6 5"/>
   </g>
-  <text class="lang-en relief-tcap" x="266" y="238">no ACK here = wrong address, or nobody home</text><text class="lang-zh relief-tcap" x="266" y="238">这里没 ACK = 地址写错，或者器件根本不在</text>
-  <text class="lang-en relief-tcap" x="588" y="238">no ACK here = the chip is there but does not know that register</text><text class="lang-zh relief-tcap" x="588" y="238">这里没 ACK = 器件在，但不认这个寄存器</text>
+  <text class="lang-en relief-tcap" x="605" y="232">no ACK here = wrong address, or nobody home</text><text class="lang-zh relief-tcap" x="605" y="232">这里没 ACK = 地址写错，或者器件根本不在</text>
+  <text class="lang-en relief-tcap" x="934" y="232">no ACK here = the chip is there but refuses that register</text><text class="lang-zh relief-tcap" x="934" y="232">这里没 ACK = 器件在，但不认这个寄存器</text>
 </svg></div></div>
 <h2><span class="lang-en">Terms used above</span><span class="lang-zh">上面用到的术语</span></h2>
 <p class="relief-note"><span class="lang-en">A diagram that needs a word the reader does not have is not a diagram, it is a quiz. Every term below appears somewhere on this page.</span><span class="lang-zh">一张图要是用了读者没有的词，那不是图，是考试。下面每个词在这页上都出现过。</span></p>
