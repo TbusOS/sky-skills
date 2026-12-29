@@ -1,7 +1,7 @@
 ---
 name: anthropic-design
-description: "anthropic 配色的讲解页 / 技术介绍页 / 编辑式长文 HTML。只有配色定死:暖米白底 #faf9f5、橙色主色 #d97757、低饱和蓝 #6a9bcc / 橄榄绿 #788c5d / 金 #c9913f 当语义色、墨色字 #141413;版式、字体、动画、组件写法由模型按内容自由发挥。配图例库(templates/diagrams/ 78 张现成 SVG + diagram-craft.md 画图手法 + 图集页,含调用链定位图与十种「判断与覆盖」图)和「让人看懂」的三种做法案例(首屏动画演示机制 · 证据模块 · 读者能点选的解释器,范例 demos/anthropic-design/explainer.html)。检查只查客观缺陷:design-review/scripts/check_objective.mjs(JS 报错 / 对比度 / 真实横向滚动 / 手机上图里的字 / 关掉动画也完整 / 图里的字对比度)。TRIGGER: 'anthropic 风格' / 'anthropic style' / 'claude 官网风格' / 'Anthropic 品牌' / 暖米白加橙 / 技术介绍页 / 原理讲解页 / 编辑式长文 / 报告页 / 架构图 / 流程图 / editorial long-form page. DO NOT TRIGGER: apple 风格(apple-design)、零基础图解(primer-design)、深色玻璃展示(glass-design)、只给自己看一次的数据页(explain-ladder 第 3 级)、高饱和霓虹。"
-last-verified: 2026-10-07
+description: "anthropic 配色的讲解页 / 技术介绍页 / 编辑式长文 HTML。只有配色定死:暖米白底 #faf9f5、橙色主色 #d97757、低饱和蓝 #6a9bcc / 橄榄绿 #788c5d / 金 #c9913f 当语义色、墨色字 #141413;版式、字体、动画、组件写法由模型按内容自由发挥。配图例库(templates/diagrams/ 193 张现成 SVG:产品经营 · 结构工业设计 · 电路光声无线 · agent · 数据界面,多数带源码改数据就能重画,另有手画的架构 / 内核 / 芯片 / 调用链 / 判断覆盖)、「一句话怎么变成一张图」的指引、按人学口味和「让人看懂」的三种做法案例(首屏动画演示机制 · 证据模块 · 读者能点选的解释器,范例 demos/anthropic-design/explainer.html)。检查只查客观缺陷:design-review/scripts/check_objective.mjs(JS 报错 / 对比度 / 真实横向滚动 / 手机上图里的字 / 关掉动画也完整 / 图里的字对比度)。TRIGGER: 'anthropic 风格' / 'anthropic style' / 'claude 官网风格' / 'Anthropic 品牌' / 暖米白加橙 / 技术介绍页 / 原理讲解页 / 编辑式长文 / 报告页 / 架构图 / 流程图 / 方案对比图 / 温度图 / agent 泳道图 / 地铁图式系统图 / 把代码或架构画成图 / 别画成 PPT / editorial long-form page. DO NOT TRIGGER: apple 风格(apple-design)、零基础图解(primer-design)、深色玻璃展示(glass-design)、只给自己看一次的数据页(explain-ladder 第 3 级)、高饱和霓虹。"
+last-verified: 2026-12-30
 ---
 
 # Anthropic 配色的讲解页
@@ -23,6 +23,7 @@ last-verified: 2026-10-07
 | 正文字 · 次要字 | `#141413` · `#5e5d55` |
 | 主色 | 橙 `#d97757`:按钮底、重点、主路径 |
 | 语义色 | 蓝 `#6a9bcc` · 橄榄绿 `#788c5d` · 金 `#c9913f` · 灰 `#b0aea5`(画图时各代表什么见 `references/diagram-craft.md` §1) |
+| 分类超过四种时再加 | 青 `#7aa7a0` · 紫 `#a292b3` · 粉 `#c4938f` · 棕 `#c18b6c`,都是低饱和(2026-12-30 加,浅底和字色见 `references/diagram-craft.md` §1.1) |
 | 危险 | `#a14238` |
 | 深色框(终端 / 代码) | 底 `#1c1b18` · 标题条 `#2a2925` · 字 `#ece9df` |
 
@@ -54,10 +55,24 @@ last-verified: 2026-10-07
 
 ## 3. 图例库
 
+**先看 `../apple-design/references/draw-with-ai.md`**:从一句结论到一张图的走法 —— 按问题选形式、把东西画成东西、给颜色派活、
+自己的产品怎么描述给 AI、可以直接说的话。图例是画法示范,不是产品大全;要讲的东西不在里面很正常,照画法画就行。
+
+**越用越懂你**:动笔前跑 `node ../design-taste/scripts/taste.mjs --style=anthropic suggest`,读到的参数和提醒照着画;
+对方一有反应(「太灰」「太满」「像 PPT」「字太小」)就 `… --style=anthropic say "原话"` 记下来,下次自动生效。
+重画库里的图加 `--taste`;库本身永远是默认样子。参数表在 `assets/taste-profile.js`,`check_taste.mjs` 验每个量真的管用。
+
 先按内容选图型。下表是起点,结构按实际内容改,可以混搭,也可以自创:
 
 | 内容 | 可以用 | 内容 | 可以用 |
 |---|---|---|---|
+| 一天怎么用、声音传到哪 | `day-ribbon` `sound-map` | 温度、装箱、选工艺、圆角 | `thermal-map` `pack-out` `process-crossover` `edge-highlight` |
+| 接口、线缆、频谱 | `usb-c-pins` `cable-section` `spectrum-sharing` | 屏、光、仪器 | `colour-gamut` `light-budget` `scope-shot` |
+| 一群 agent 在忙什么、卡在谁 | `agent-lanes` `attention-budget` `permission-map` `handoff-blur` `knowledge-strata` | 升级回滚、快照、断网、语音、服务之间 | `ab-slots` `snapshot-tree` `line-map` `voice-turn` `who-talks` |
+| 发货、现金、关键路径、良率 | `sea-route` `cash-valley` `critical-path` `yield-chain` `spec-lines` `pledge-curve` | 分布、排名、流向、数量级 | `ridgeline` `beeswarm` `rank-lines` `dumbbell` `event-stream` `request-river` `latency-journey` |
+| 选方案 / 拆报价 / 定价 / 要人拍板 | `option-compare` `quote-teardown` `bom-waterfall` `decision-brief` | 周报 / 计划 / 调研 | `week-board` `okr-cascade` `phase-gates` `evidence-ladder` `market-map` |
+| 结构、模具、可靠性 | `three-view` `tolerance-stack` `snap-fit` `parting-line` `hinge-torque` `drop-test` | 电源、信号、散热、布局 | `power-tree` `buck-converter` `eye-diagram` `thermal-ladder` `pcb-stackup` |
+| 服务慢、出错、上线 | `trace-waterfall` `race-interleave` `latency-percentiles` `canary-rollout` | 界面样子 | `ui-browser` `ui-dashboard` `ui-phone-pair` |
 | ≥3 步流程 / 启动链 / 数据流 | 流程图或时序图 | 数字对比 / 统计 | 大号数字或图表 |
 | 系统结构 / 分层 / 依赖 | 架构图 | 时间演进 / 版本 / 里程碑 | 时间线 |
 | 产品 / UI 描述 | 窗口示意 | 函数控制流 / 寄存器位域 | 函数流程图 / 位域图 |
@@ -69,9 +84,14 @@ last-verified: 2026-10-07
 | 一串文本被一步步加工 | 文本工序序列(§15.58) | 流程每一步能在哪拦下 | 处理流程 + 拦截出口列(§15.59) |
 | 几页讲同一个流程的不同一块 | 跨页共用底图 + 调暗点亮(§15.60) | | |
 
-- `templates/diagrams/`:78 张现成 SVG,直接抄。图集 `demos/anthropic-design/diagrams.html` 按编号分节,硬件类另见 `hardware.html`。
+- `templates/diagrams/`:193 张现成 SVG,直接抄。图集 `demos/anthropic-design/diagrams.html` 分节,能搜,硬件类另见 `hardware.html`。
 - `references/diagram-craft.md`:画图手法(语义色、节点卡、连线、编号、先算尺寸再选容器);时序图看 `references/sequence-diagrams.md`。
 - 调用链定位图不手画:`python3 ~/.claude/skills/design-review/scripts/gen_call_site_figure.py <源文本> --style=anthropic`,原文按行号从文件里读。
+- **带源码的图不用改坐标**:产品、场景、结构、电路、光声无线、agent、经营、数据这些图的源码和 apple-design 共用一份
+  (`../apple-design/figures/*.mjs`),复制那一段 `draw`,改字、改数,再画成 anthropic 的颜色:
+  `node scripts/build_figures.mjs --out <目录> <图名>`;`--list` 看有哪些。源码里只写颜色名,`C.blue` 在这套主题里就是橙。
+  画完查一遍:`node ../apple-design/scripts/check_figures.mjs --theme anthropic <图.svg>`(压字、出界、线穿字、配色之外的颜色)。
+- 早先手写的 78 张名字列在 `scripts/hand-drawn.json`,生成脚本不会碰它们。
 - 手机上的宽图包进 `<div class="anth-scroll" style="--pan-w:NNNpx">`,在图框里左右拖。`--pan-w` 是最小字刚好 9px 时图的宽度;不需要读字的图片类标 `data-allow-shrink`。不用 `anthropic.css` 时,范例页里有同样作用的三行 `.pan` CSS。
 
 ## 4. 检查:只查客观缺陷

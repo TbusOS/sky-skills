@@ -3,6 +3,7 @@
 //
 //   node check_figures.mjs a.svg b.svg …      # 查这几张
 //   node check_figures.mjs --lib              # 查 templates/diagrams/ 里由 figures/ 生成的那些
+//   node check_figures.mjs --theme anthropic …   # 按 anthropic 配色查
 //   node check_figures.mjs --self-test        # 每条规则各造一张坏图,必须报出来;改好后必须不报
 //
 // F1 出界        文字或图形画到 viewBox 外面(浏览器不报错,直接裁掉)
@@ -22,10 +23,13 @@ import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { C } from './figkit.mjs';
+import { C, useTheme } from './figkit.mjs';
 import { loadFigures } from './build_figures.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url)), LIB = join(HERE, '..', 'templates', 'diagrams');
+const ti = process.argv.indexOf('--theme'), THEME = ti >= 0 ? process.argv.splice(ti, 2)[1] : 'apple';
+useTheme(THEME);
+
+const HERE = dirname(fileURLToPath(import.meta.url)), LIB = join(HERE, '..', '..', `${THEME}-design`, 'templates', 'diagrams');
 const PALETTE = [...new Set([...Object.values(C), '#000000', '#636366'])].map(c => c.toLowerCase());
 
 function staticChecks(name, svg) {
@@ -166,6 +170,6 @@ async function selfTest() {
 const args = process.argv.slice(2);
 if (args.includes('--self-test')) process.exit(await selfTest() ? 1 : 0);
 let files = args.filter(a => !a.startsWith('--'));
-if (args.includes('--lib')) files = (await loadFigures()).map(f => join(LIB, f.name + '.svg'));
+if (args.includes('--lib')) { const hand = THEME === 'apple' ? [] : JSON.parse(readFileSync(join(HERE, '..', '..', `${THEME}-design`, 'scripts', 'hand-drawn.json'), 'utf8')); files = (await loadFigures()).filter(f => !hand.includes(f.name)).map(f => join(LIB, f.name + '.svg')); }
 if (!files.length) { console.error('用法:check_figures.mjs <a.svg …> | --lib | --self-test'); process.exit(2); }
 process.exit(report(await run(files.map(f => ({ name: basename(f, '.svg'), svg: readFileSync(resolve(f), 'utf8') })))) ? 1 : 0);

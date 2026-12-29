@@ -1,20 +1,23 @@
 # Diagram Craft — 手工 SVG 图示工艺（apple-design）
 
-> **约束分三层**:① 审美(灰阶 + 一处蓝、无边框柔影、留白)不可变;② 工艺质量(可读性 / 字号 /
+> **约束分三层**:① 审美(一处蓝、低饱和、无边框柔影、留白)不可变;② 工艺质量(可读性 / 字号 /
 > 不留白画布)机器闸强制;③ **图型与结构自由定制**——模板和 §12 谱系是审美起点和设计思想,
 > 不是强制规格。内容决定结构,变体 / 混搭 / 自创图型都允许,只要 ①② 成立。
 
 > 适用：架构图 / 流程图 / 层级图 / 时间线 / 时序图等一切工程类图示。
-> 与 anthropic 的多色语义路线不同，**apple 图的美感来自"少"**：无彩色为主、蓝色一处、柔影分层、留白比信息多。
-> 模板：`templates/diagrams/`,按八组分在图集页 `demos/apple-design/diagrams.html` 里:产品和经营 · 数据和界面 · 结构和工业设计 ·
-> 硬件电路 · 软件和 AI agent · 内核、内存和显示 · 看进里面去 · 判断和覆盖。每张带 Copy SVG;有源码的(`figures/*.mjs`)能改数据重画,见 §18。
+> **apple 图的美感来自"少"**：蓝色一处、别的颜色都低饱和而且各有含义、柔影分层、留白比信息多。
+> 2026-12-30 改(user:「apple design 的有些图例感觉可以多一点颜色的」):原来规定「无彩色为主、不许彩色分类」,
+> 结果铜、木头、温度、天色都画成灰的。现在蓝仍然只有一处,另外给一组低饱和的分类色和材料色,规矩见 §1.1。
+> 模板：`templates/diagrams/`,按八组分在图集页 `demos/apple-design/diagrams.html` 里:产品和经营 · 结构和工业设计 · 电路光声无线 ·
+> 软件和 AI agent · 数据和界面 · 内核、内存和显示 · 看进里面去 · 判断和覆盖。每张带 Copy SVG;有源码的(`figures/*.mjs`)能改数据重画,见 §18。
+> 怎么从一句话想到一张图,先看 `draw-with-ai.md`;这份讲的是手法和尺寸。
 > 找图最快的办法是图集页的搜索框,或者 `node scripts/build_figures.mjs --list`。
 
 ## 0. 第一原则：美靠"少"
 
-- **无彩色为主**：白底、`#f5f5f7` 分组、灰阶文字与连线
+- **结构用灰**：白底、`#f5f5f7` 分组、灰阶文字与连线
+- **颜色要么分东西,要么是东西本来的颜色**(§1.1);说不出这个颜色代表什么,就用灰
 - **蓝 `#0066cc` 全图只点一处**：主路径 + 1 张焦点卡 + 决策菱形（同属一个叙事焦点）；蓝色元素 > 2 处即过量
-- 颜色覆盖率目标 < 5%；visual-audit 聚合饱和填充 > 30% viewBox 告警（known-bugs §1.27）
 - 不用 dot-grid、不用纹理、不用虚线分组框——背景保持纯净（这是和 anthropic 的核心分界）
 
 ## 1. 调色板
@@ -29,6 +32,30 @@
 | 次要连线 / upcoming 环 | `#aeaeb2` |
 | 时间线轴 / 分隔 | `#d2d2d7` |
 | 分组底 | `#f5f5f7` |
+
+### 1.1 分类色和材料色（2026-12-30）
+
+| 名字 | 色块、线 | 浅底 | 当字色 | 常用来画 |
+|---|---|---|---|---|
+| teal | `#6fa8a6` | `#e4f0ef` | `#33696a` | 传感、数据、已核实 |
+| sage | `#93ab84` | `#ebf1e6` | `#4f6b41` | 做完、正常、植物 |
+| sand | `#d6b77c` | `#f8f0de` | `#7d5f22` | 工厂、能量、待定 |
+| clay | `#d2977a` | `#f9ece4` | `#8f4d2d` | 热、塑料件、代价 |
+| rose | `#cd95a0` | `#f8eaed` | `#8f4557` | 第六类再用 |
+| plum | `#a196c2` | `#eeebf6` | `#5d4f8c` | 渠道、控制信号 |
+| mist | `#9bb1ca` | `#eaf0f6` | `#46607f` | 钢、运输、背景人物 |
+
+材料:外壳 `#eceae6` · 玻璃 `#d6e4ea` · 屏 `#29313d` · 金属 `#c8cbd0` · 板子 `#64907a` · 铜 `#c98f63` · 金 `#d9bb70` · 硅 `#454b57` · 橡胶 `#55555a` · 木 `#dcc6a8`。
+连续量用色带:`f.ramp('heat', t)` 冷到热、`f.ramp('sky', t)` 0 点到 24 点的天色、`f.ramp('depth', t)` 单色相由浅到深。
+
+四条规矩:
+
+1. **喊「看这里」的只有蓝。** 分类色一律低饱和,放在蓝旁边不抢;想强调就换成蓝,不要把分类色调艳。
+2. **一张图里一种颜色一个意思**,分类不超过 5 种;超过就合并,或者拆成两张。
+3. **本来有颜色的就画那个颜色**:铜、PCB、木托盘、皮肤、天色、温度、RGB 子像素。
+4. 分类色底上放墨字,白字只放在 `D` 那一档上;小字当字色只用 `D` 档(都 ≥ 4.5:1)。
+
+源码里写颜色名(`C.teal` / `C.tealT` / `C.tealD`),不写色值:同一份源码换成 anthropic 主题时,这些名字会换成另一套。
 
 ## 2. 深度靠柔影，不靠边框
 
@@ -112,11 +139,11 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 
 ## 11. 反模式清单
 
-- ❌ 彩色分类（多 hue 是 anthropic 的语言；apple 只有蓝一个焦点色）
+- ❌ 高饱和的分类色,或者用分类色去强调(强调只有蓝)；说不出含义的颜色
 - ❌ 卡片加边框 + 阴影双重描边（二选一：普通卡只用柔影，焦点卡只加蓝边）
 - ❌ uppercase letter-spacing 分组标签 / dot-grid / 虚线分组框（anthropic 专属，用了就是 cross-skill smell）
 - ❌ 满宽色带、纯文字盒子、斜线穿心、大箭头、坐标随手写（同 anthropic §14 通用反模式）
-- ❌ 高饱和渐变 / 拟真材质 / 阴影 opacity > 0.12
+- ❌ 高饱和渐变 / 照片级拟真材质 / 阴影 opacity > 0.12（平涂的材料色、等距三面各一档可以）
 - ❌ 一图多焦点（蓝色元素 > 2 处）
 - ❌ viewBox 写大、内容挤中间一窄条（→ §6 先算再画;svg-letterbox 闸）
 - ❌ ≥ 20 个 text 的密图塞 980 标准容器（→ 1280 hero 档;dense-diagram-cramped 闸）
@@ -129,7 +156,7 @@ apple 风时序图 pattern（anthropic 有专文 `sequence-diagrams.md`，apple 
 > 模板是起点不是规格——结构、密度、布局按实际内容重设计,谱系之外的内容自创图型即可。
 > 结构性工艺（布局、lane、车道、交替、双箭头标注）参考 anthropic §15;本节只写 apple 的**翻译规则**。
 
-核心问题只有一个：anthropic 用多 hue 编码类别，apple 只有灰阶 + 一个蓝——**每个图型必须先回答"蓝给谁"**：
+核心问题只有一个：**每个图型必须先回答"蓝给谁"**，再决定要不要用分类色（§1.1）。下表是早期灰阶版的分法，蓝的归属不变：
 
 | 图型 | 蓝的唯一归属（单一叙事） | 其余元素 |
 |---|---|---|
@@ -414,6 +441,9 @@ node scripts/check_figures.mjs /tmp/out/新名字.svg        # 查压字、出�
 | 硬件工程师 | `power-tree` `pcb-stackup` `buck-converter` `eye-diagram` `thermal-ladder` `emi-scan` `pdn-impedance` `bringup-ladder` | 余量最小的那一路,或正在讲的那个回路、那根谱线、那个峰 |
 | 软件工程师 | `trace-waterfall` `race-interleave` `latency-percentiles` `canary-rollout` `heap-growth` `er-schema` | 关键路径 · 丢掉的那次更新 · 用户真正遇到的那一档 · 触发回滚的指标 · 抬高的底线 · 查询要走的连接 |
 | 做 agent 的人 | `agent-loop` `context-budget` `sandbox-pool` `model-memory-fit` `token-speed` | 循环本身 · 占满窗口的那一块 · 租约 · 放得下的那档 · 带宽上限 |
+| 电、光、声、热(2026-12-30 加) | `spectrum-sharing` `light-budget` `scope-shot` `thermal-map` `sound-map` | 没人占的缝 · 吃光最多的那层 · 晚了的那一路 · 定的那条温度线 · 挡住声音的那扇门 |
+| 管一群 agent 的人(2026-12-30 加) | `agent-lanes` `attention-budget` `permission-map` `snapshot-tree` | 在等人的时间 · 整块的时间 · 要拦两次的动作 · 真实占用 |
+| 发货和管钱的人(2026-12-30 加) | `sea-route` `cash-valley` `critical-path` `yield-chain` | 船在走的那几天 · 谷底多深 · 晚一天全晚的那条链 · 漏得最多的那一站 |
 | 讲原理 | `exploded-view` `cross-section` `see-inside` `scale-ladder` `state-triptych` `stepper` | 正在讲的那一件;底图一直不动 |
 
 产品类的图常要写「建议」和「什么情况下改主意」。`option-compare`、`decision-brief`、`break-even` 的图脚就是这么写的:

@@ -14,9 +14,9 @@ function cell(f, x, y, w, h, t, k = 'plain', o = {}) {
 export default [
 {
   name: 'railroad', w: 1120, h: 656,
-  aria: 'A small filter grammar drawn as railway track: a bypass over the optional exclamation mark, a loop under the term, three parallel branches; one legal input is walked in blue',
+  aria: 'A small filter grammar drawn as railway track: a bypass over the optional exclamation mark, a loop under the term, three parallel branches; one legal input is walked in {accent}',
   tag: { en: 'Railroad diagram · grammar you can walk', zh: '语法铁路图 · 走得通就合法' },
-  cap: { en: 'There is one rule: any route from the filled dot to the ring is valid input. Optional, repeatable and pick-one become three shapes, where notation has three kinds of brackets. The blue route is one real input, numbered in the order you pass each stop.', zh: '规则只有一条：从实心点走到圆环，走得通的都合法。可省略、可重复、几选一，在写法里是三种括号，在这里是三种形状。蓝线是一条真实输入走过的路，编号是经过的先后。' },
+  cap: { en: 'There is one rule: any route from the filled dot to the ring is valid input. Optional, repeatable and pick-one become three shapes, where notation has three kinds of brackets. The {accent} route is one real input, numbered in the order you pass each stop.', zh: '规则只有一条：从实心点走到圆环，走得通的都合法。可省略、可重复、几选一，在写法里是三种括号，在这里是三种形状。{强调}线是一条真实输入走过的路，编号是经过的先后。' },
   draw(f) {
     f.title('If you can walk it from start to end, it is legal', 'a small filter language drawn as track');
     const T = (pts, o = {}) => f.arrow(pts, { tone: 'gray', head: false, w: 2.8, r: 18, ...o });
@@ -56,9 +56,9 @@ export default [
 },
 {
   name: 'cheatsheet', w: 1120, h: 706,
-  aria: 'Twelve questions people ask about software, hardware and products, each with a thumbnail and the name of the figure that answers it; the blue in each thumbnail is the part that figure is about',
+  aria: 'Twelve questions people ask about software, hardware and products, each with a thumbnail and the name of the figure that answers it; the {accent} in each thumbnail is the part that figure is about',
   tag: { en: 'Cheat sheet · which figure answers this?', zh: '速查卡 · 这个问题该画哪张图' },
-  cap: { en: 'Start from what the reader is asking, then pick the picture. The blue in each thumbnail shows where that figure spends its one blue. The card carries its own source and limits, so it still works after somebody screenshots it.', zh: '先想读者在问什么，再选图。小图里蓝的那一处，就是那张图把蓝用在哪里。来源和边界都写在卡上，截图发出去也能单独用。' },
+  cap: { en: 'Start from what the reader is asking, then pick the picture. The {accent} in each thumbnail shows where that figure spends its one {accent}. The card carries its own source and limits, so it still works after somebody screenshots it.', zh: '先想读者在问什么，再选图。小图里{强调}的那一处，就是那张图把{强调}用在哪里。来源和边界都写在卡上，截图发出去也能单独用。' },
   draw(f) {
     f.title('Start from the question, not from the picture', 'twelve questions, twelve figures; the blue in each sketch is what that figure is about');
     const W = 256, H = 176, G = 16;
@@ -91,7 +91,7 @@ export default [
 },
 {
   name: 'path-gates', w: 1120, h: 624,
-  aria: 'Five ways to reach a customers table cross four security gates; four are stopped by a closed gate, the admin panel in blue passes an open gate and arrives',
+  aria: 'Five ways to reach a customers table cross four security gates; four are stopped by a closed gate, the admin panel in {accent} passes an open gate and arrives',
   tag: { en: 'Paths and gates · which one gets through', zh: '通路和关卡 · 哪一条没人拦' },
   cap: { en: 'Rows are ways in, columns are gates. A closed bar refuses, an open pair of posts looks and lets it pass, an empty crossing means the gate never sees that path. Follow each line to where it ends.', zh: '横着是进来的路，竖着是关卡。黑条是真拦下；两截短柱是看见了但放行；什么都没画，说明这道关卡根本看不到这条路。顺着线看它停在哪。' },
   draw(f) {
@@ -128,7 +128,7 @@ export default [
 },
 {
   name: 'coverage-dots', w: 1120, h: 632,
-  aria: 'Six kinds of failure against four release checks as a dot grid; four rows hang on a single dot, and the webhook row has none, tinted blue',
+  aria: 'Six kinds of failure against four release checks as a dot grid; four rows hang on a single dot, and the webhook row has none, tinted {accent}',
   tag: { en: 'Coverage dots · what nobody catches', zh: '覆盖点阵 · 哪种错没人查' },
   cap: { en: 'Look at the holes, not the dots. A row with one dot ships the day somebody removes that check. The bottom line reads the grid the other way: how many failures each check holds up alone.', zh: '看空的地方，不看点。只有一个点的行，谁把那道检查删了它就会漏出去。最下面一行反过来数：每道检查独自撑着几种错。' },
   draw(f) {
@@ -163,7 +163,7 @@ export default [
 },
 {
   name: 'where-when-grid', w: 1120, h: 612,
-  aria: 'Four places a vulnerability can live against build time and the weeks after; the printed zero covers only two rows, and the first failure, in blue, sits in a row the scan never read',
+  aria: 'Four places a vulnerability can live against build time and the weeks after; the printed zero covers only two rows, and the first failure, in {accent}, sits in a row the scan never read',
   tag: { en: 'Where and when · why a reading goes stale', zh: '在哪、什么时候 · 读数怎么过期的' },
   cap: { en: 'Rows are places, columns are moments. The black stamp covers exactly the rows it was computed from. Each number sits in the cell where the reading stopped being true, and number one was there from the start.', zh: '横着是地方，竖着是时刻。黑色那块罩住的，正好是这个读数用到的两行。每个编号钉在读数失效的那一格，一号从一开始就在。' },
   draw(f) {
@@ -191,9 +191,9 @@ export default [
 },
 {
   name: 'segment-align', w: 1120, h: 606,
-  aria: 'A file path cut into aligned cells with a wildcard rule under it: in gitignore the blue star covers one folder and misses, in Python fnmatch it covers three and matches',
+  aria: 'A file path cut into aligned cells with a wildcard rule under it: in gitignore the {accent} star covers one folder and misses, in Python fnmatch it covers three and matches',
   tag: { en: 'Segment alignment · what the star swallows', zh: '路径分段对照 · 星号吞了几段' },
-  cap: { en: 'Every folder keeps its column in every row, so you compare columns, not strings. The width of the blue cell is how much the star took. Below, a cut shows which half of a rule survives when a tool starts one folder deeper.', zh: '同一段路径在每一行都占同一列，对列就行，不用对字符串。蓝格有多宽，星号就吞了多少。下面那一刀说明：工具从更深的目录启动时，规则还剩哪半截有效。' },
+  cap: { en: 'Every folder keeps its column in every row, so you compare columns, not strings. The width of the {accent} cell is how much the star took. Below, a cut shows which half of a rule survives when a tool starts one folder deeper.', zh: '同一段路径在每一行都占同一列，对列就行，不用对字符串。{强调}格有多宽，星号就吞了多少。下面那一刀说明：工具从更深的目录启动时，规则还剩哪半截有效。' },
   draw(f) {
     f.title('In one tool the star stops at a slash. In the other it takes three folders.', 'the same rule, the same file, two readers');
     const X0 = 212, H = 42, gap = 28, W = [98, 78, 98, 78, 118], X = []; W.reduce((a, w) => (X.push(a), a + w + gap), X0);
@@ -245,7 +245,7 @@ export default [
 },
 {
   name: 'count-flow', w: 1120, h: 578,
-  aria: 'Thirty-one findings from outside testers flow into nineteen fixed and twelve deferred; the deferred flow in blue splits into nine real and three gone, and two new ones appear with no band',
+  aria: 'Thirty-one findings from outside testers flow into nineteen fixed and twelve deferred; the deferred flow in {accent} splits into nine real and three gone, and two new ones appear with no band',
   tag: { en: 'Count flow · where 31 findings went', zh: '条数流向 · 31 条问题去了哪' },
   cap: { en: 'Height is count, ten pixels per finding, and every split adds up. The two at the bottom have no band because they were never on the list. That missing band is the point.', zh: '高度就是条数，每条十个像素，每次分流都加得起来。最下面两条没有带子连着，因为它们本来就不在清单上，这一点正是要说的。' },
   draw(f) {
@@ -276,7 +276,7 @@ export default [
 },
 {
   name: 'leaf-groups', w: 1120, h: 648,
-  aria: 'Ten ways an authorization check can fail to answer, grouped by what broke, each with its reason, its outcome as a pill and its price; the health check leaf is blue',
+  aria: 'Ten ways an authorization check can fail to answer, grouped by what broke, each with its reason, its outcome as a pill and its price; the health check leaf is {accent}',
   tag: { en: 'Leaf groups · one failure, ten answers', zh: '分组的叶子 · 一种故障，十种处理' },
   cap: { en: 'Grouped by what broke, because that is what you know at the moment it breaks. The pill is the outcome and the grey line is who pays for it. Compare the first and the last leaf of the top row: same fault, opposite answer.', zh: '按哪里坏了来分组，因为出事那一刻你只知道这个。药丸写怎么处理，灰字写代价谁来付。对比第一排头尾两张：同一个故障，处理正好相反。' },
   draw(f) {
@@ -300,7 +300,7 @@ export default [
 },
 {
   name: 'text-steps', w: 1120, h: 566,
-  aria: 'One shell line processed step by step, each command keeping its column; changed cells turn black, and the last command, in blue, turns out to run in the web folder with tag dev',
+  aria: 'One shell line processed step by step, each command keeping its column; changed cells turn black, and the last command, in {accent}, turns out to run in the web folder with tag dev',
   tag: { en: 'Text in steps · what a line turns into', zh: '一行文字的工序 · 最后跑的是什么' },
   cap: { en: 'Each command stays in its column, so reading down shows what one step did to it. Black means changed in this step. The right side holds what is not in the text: the folder and the variable. The last row swaps the input to prove which cells depend on it.', zh: '每条命令始终待在自己那一列，往下看就是它被每一步改成了什么。黑的是这一步改动的。右边记的是文字里看不到的东西：当前目录和变量。最后一行换个输入，看哪几格跟着变。' },
   draw(f) {
@@ -328,9 +328,9 @@ export default [
 },
 {
   name: 'pipeline-exits', w: 1120, h: 640,
-  aria: 'Six release steps on a vertical rail, each with the condition that sends a change into a black stop lane and the incident that created the step; the seventh incident, in blue, has no step yet',
+  aria: 'Six release steps on a vertical rail, each with the condition that sends a change into a black stop lane and the incident that created the step; the seventh incident, in {accent}, has no step yet',
   tag: { en: 'Steps, exits, incidents · why each step exists', zh: '步骤、出口、事故 · 每一步为什么在这儿' },
-  cap: { en: 'Read across: what the step does, what makes it stop, and which incident paid for it. A step with no incident beside it could go. An incident with no step beside it is still open, and that one is blue.', zh: '横着读：这一步干什么，什么情况会拦下，当初是哪次事故逼出来的。旁边没有事故的步骤可以考虑删；旁边没有步骤的事故还没解决，就是蓝的那条。' },
+  cap: { en: 'Read across: what the step does, what makes it stop, and which incident paid for it. A step with no incident beside it could go. An incident with no step beside it is still open, and that one is {accent}.', zh: '横着读：这一步干什么，什么情况会拦下，当初是哪次事故逼出来的。旁边没有事故的步骤可以考虑删；旁边没有步骤的事故还没解决，就是{强调}的那条。' },
   draw(f) {
     f.title('Six steps, each paid for by an incident. The seventh is still open.', 'how one merged change reaches production');
     const y0 = 122, rh = 66, RX = 46, EX = 330, LX = 618, LW = 58, IX = 712, yy = i => y0 + i * rh + rh / 2;
@@ -360,7 +360,7 @@ export default [
 },
 {
   name: 'dim-spotlight', w: 1120, h: 640,
-  aria: 'A search pipeline drawn once and dimmed except for the full-text matcher, whose three inner steps are blue; three thumbnails below show the same map lit in a different place on each page',
+  aria: 'A search pipeline drawn once and dimmed except for the full-text matcher, whose three inner steps are {accent}; three thumbnails below show the same map lit in a different place on each page',
   tag: { en: 'One map, one part lit · for a series of pages', zh: '同一张底图 · 每页只亮一块' },
   cap: { en: 'When several pages explain parts of one system, keep the map identical and dim everything except today’s part. The reader learns the layout once. Here the three thumbnails are drawn by the same code as the big one.', zh: '几页讲同一个系统的不同部分时，底图一个像素都别动，只把今天不讲的地方调淡。读者认一次路就够了。下面三张小图和上面的大图，是同一段代码画出来的。' },
   draw(f) {

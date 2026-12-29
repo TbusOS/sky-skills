@@ -16,9 +16,9 @@ function flowPath(f, d, w = 2.6) {
 export default [
 {
   name: 'trace-waterfall', w: 1120, h: 626,
-  aria: 'Waterfall of one 820 millisecond checkout request with eleven nested spans; the critical path runs through them in blue and one group of 48 repeated queries owns most of it',
+  aria: 'Waterfall of one 820 millisecond checkout request with eleven nested spans; the critical path runs through them in {accent} and one group of 48 repeated queries owns most of it',
   tag: { en: 'Trace waterfall · who owns the latency', zh: '请求追踪瀑布图 · 时间花在谁身上' },
-  cap: { en: 'Grey is how long each span was open; blue is the critical path, the chain of work the user was really waiting for. The strip at the bottom lays that path flat on the same time axis, so the widest block is the one to fix.', zh: '灰条是每一段从开始到结束的时间，蓝色是关键路径，也就是用户真正在等的那条线。最下面把它压平，时间轴和上面对齐，最宽的那块就是该先改的地方。' },
+  cap: { en: 'Grey is how long each span was open; {accent} is the critical path, the chain of work the user was really waiting for. The strip at the bottom lays that path flat on the same time axis, so the widest block is the one to fix.', zh: '灰条是每一段从开始到结束的时间，{强调}色是关键路径，也就是用户真正在等的那条线。最下面把它压平，时间轴和上面对齐，最宽的那块就是该先改的地方。' },
   draw(f) {
     // [深度, 服务, 操作, 起, 止, 重复次数]
     const S = [[0, 'gateway', 'GET /checkout', 0, 820], [1, 'auth', 'verify token', 8, 34], [1, 'cart', 'load cart', 40, 118], [2, 'cache', 'GET cart:81', 46, 58], [2, 'db', 'SELECT cart_items', 62, 112], [1, 'pricing', 'quote', 124, 748], [2, 'stock', 'check 3 items', 130, 196], [2, 'tax', 'get rates', 130, 212], [2, 'promo', 'evaluate rules', 216, 736], [3, 'db', 'SELECT promo', 224, 704, 48], [1, 'render', 'to JSON', 752, 812]]
@@ -36,7 +36,7 @@ export default [
       if (s.up) f.path(`M${lx - 14},${ry(s.up.i) + 11} V${y - 6} q0,6 6,6 h4`, { tone: 'line', w: 1.2 });
       f.text(lx, y + 4.5, s.svc, { size: 13.5, weight: 600 });
       f.text(lx + tw(s.svc, 13.5, 600) + 8, y + 4.5, s.op, { size: 12.5, mono: true, fill: C.mut });
-      f.rect(x(s.a), y - 9, x(s.b) - x(s.a), 18, { r: 4, fill: s === top ? C.tint : C.line });
+      f.rect(x(s.a), y - 9, x(s.b) - x(s.a), 18, { r: 4, fill: s === top ? C.tint : f.mix({ auth: 'sage', cart: 'sand', cache: 'teal', db: 'clay', pricing: 'plum', stock: 'sage', tax: 'sage', promo: 'plum', render: 'mist' }[s.svc] || 'rail', '#ffffff', .3) });
     });
     // 蓝:关键路径。竖线把一段的结尾接到下一段的开头
     seg.forEach(([s, a, b], j) => {
@@ -48,7 +48,7 @@ export default [
     f.text(x(top.a), ry(top.i) + 27, `${top.n} × ${+(own[top.i] / top.n).toFixed(1)} ms, in a row`, { size: 13, weight: 600, fill: C.blue });
     // 压平
     const sy = yb + 26, P = [[0, S[5].a, 'auth, cart'], [S[5].a, top.a, 'tax, quote'], [top.a, top.b, `${top.n} promo queries`], [top.b, total, 'the rest']];
-    f.text(24, sy + 20, 'The blue path, laid flat', { size: 14, weight: 600 }); f.text(24, sy + 39, `adds up to ${sum(P.map(p => p[1] - p[0]))} ms`, { size: 13, fill: C.mut });
+    f.text(24, sy + 20, 'The {accent} path, laid flat', { size: 14, weight: 600 }); f.text(24, sy + 39, `adds up to ${sum(P.map(p => p[1] - p[0]))} ms`, { size: 13, fill: C.mut });
     P.forEach(([a, b, l], i) => { const foc = i === 2, X = x(a), w = x(b) - X - 3; f.rect(X, sy, w, 52, { r: 8, fill: foc ? C.blue : C.zone2, box: 1 }); f.text(X + 12, sy + 22, l, { size: 13, weight: 600, fill: foc ? C.white : C.ink }); f.text(X + 12, sy + 41, `${b - a} ms${foc ? ` of ${total}` : ''}`, { size: 13, fill: foc ? C.white : C.ink }); });
     const one = Math.round(own[top.i] / top.n);
     f.foot(`The code asks the database once per promotion rule. Ask once for all ${top.n} rules, at about ${one} ms, and the request drops to about ${total - own[top.i] + one} ms.`, { y: sy + 88 });
@@ -58,7 +58,7 @@ export default [
   name: 'agent-loop', w: 1120, h: 604,
   aria: 'The loop of a coding agent drawn as a ring: context, model, tool call, result and back to context, with one exit at each station for budget, done, a question to a person, and error',
   tag: { en: 'Agent loop · one way round, four ways out', zh: 'agent 循环 · 一条路转圈，四个出口' },
-  cap: { en: 'The blue ring is the whole program: read everything so far, choose a step, run it, add the result, go again. Each station has exactly one exit, and an agent that never stops is missing one of them.', zh: '蓝圈就是整个程序：读完目前所有内容，选下一步，去执行，把结果加进来，再转一圈。每一站正好有一个出口，停不下来的 agent，就是少做了其中一个。' },
+  cap: { en: 'The {accent} ring is the whole program: read everything so far, choose a step, run it, add the result, go again. Each station has exactly one exit, and an agent that never stops is missing one of them.', zh: '{强调}圈就是整个程序：读完目前所有内容，选下一步，去执行，把结果加进来，再转一圈。每一站正好有一个出口，停不下来的 agent，就是少做了其中一个。' },
   draw(f) {
     f.title('One way round, four ways out', 'a coding agent fixing one bug, numbers from an example run');
     const cx = 560, cy = 344, R = 190, cw = 172, ch = 66, rad = a => a * Math.PI / 180, P = a => [cx + R * Math.sin(rad(a)), cy - R * Math.cos(rad(a))];
@@ -85,12 +85,12 @@ export default [
 },
 {
   name: 'context-budget', w: 1120, h: 598,
-  aria: 'A 200 thousand token context window drawn as 200 cells before and after trimming; tool output is blue and shrinks from 104 to 20 cells, which become free space',
+  aria: 'A 200 thousand token context window drawn as 200 cells before and after trimming; tool output is {accent} and shrinks from 104 to 20 cells, which become free space',
   tag: { en: 'Context budget · 200 cells of 1,000 tokens', zh: '上下文预算 · 200 格，一格一千 token' },
   cap: { en: 'One cell is 1,000 tokens, so the bar can be counted. The instructions and the talk are small; what the tools print is more than half. The middle row says which outputs to cut and what to keep of each.', zh: '一格是一千 token，可以直接数。指令和对话都不大，工具打印出来的东西占了一半多。中间一排写明该砍哪些输出，每样留下什么。' },
   draw(f) {
     const T = [['npm test', 38, 4, 'keep the failing tests'], ['npm run build', 26, 2, 'keep the last 40 lines'], ['grep -r', 18, 5, 'keep paths and one hit each'], ['ls -R', 12, 1, 'keep two levels'], ['40 small results', 10, 8, 'keep as they are']];
-    const out0 = sum(T.map(t => t[1])), out1 = sum(T.map(t => t[2])), fixed = [['System', 12, C.ink], ['Tool list', 16, C.mut], ['Files read', 28, C.rail], ['Conversation', 20, C.line]], CAP = 200;
+    const out0 = sum(T.map(t => t[1])), out1 = sum(T.map(t => t[2])), fixed = [['System', 12, C.plum], ['Tool list', 16, C.teal], ['Files read', 28, C.sand], ['Conversation', 20, C.sage]], CAP = 200;
     f.title(`Tool output takes ${Math.round(out0 / CAP * 100)}% of the window, and most of it can go`, 'one coding session in a 200k-token context, example numbers');
     const pit = 1072 / 50, cell = pit - 3;
     const bar = (y, out) => {
@@ -117,7 +117,7 @@ export default [
   name: 'sandbox-pool', w: 1120, h: 624,
   aria: 'An environment manager gives agent 17 a warm workspace on one of three nodes; below, the life of that lease on a time ruler from ready to crash to expiry and back to warm',
   tag: { en: 'Workspace pool · every lease has a timer', zh: '环境池 · 每份租约都有倒计时' },
-  cap: { en: 'Every tile is one isolated workspace with its own worktree and its own ten ports; the bar in it is the time left. Follow the blue one: the agent crashes, stops renewing, and the clock hands the workspace back without anyone noticing the crash.', zh: '一格是一个隔离的工作区，有自己的 worktree 和十个端口，格里的横条是剩余时间。跟着蓝色那格看：agent 崩了，不再续租，时间一到工作区自己收回来，不需要有人发现它崩了。' },
+  cap: { en: 'Every tile is one isolated workspace with its own worktree and its own ten ports; the bar in it is the time left. Follow the {accent} one: the agent crashes, stops renewing, and the clock hands the workspace back without anyone noticing the crash.', zh: '一格是一个隔离的工作区，有自己的 worktree 和十个端口，格里的横条是剩余时间。跟着{强调}色那格看：agent 崩了，不再续租，时间一到工作区自己收回来，不需要有人发现它崩了。' },
   draw(f) {
     f.title('A crashed agent cannot keep its workspace', 'environment manager with three nodes and 18 slots, example numbers');
     const NODES = [['a04 .8', 'a09 .35', 'w', 'a11 .6', 'a12 .95', '-'], ['a03 .5', 'A17 1', 'w', 'a21 .7', 'w', '-'], ['a08 .25', 'w', 'w', 'a15 .85', '-', '-']];
@@ -135,10 +135,10 @@ export default [
         const x = X + 14 + (i % 3) * 108, y = Y + 40 + Math.floor(i / 3) * 88, w = 102, h = 82, p = 4700 + i * 10;
         if (s === '-') { f.rect(x, y, w, h, { r: 12, fill: C.zone2 }); f.text(x + 12, y + 25, 'empty', { size: 12.5, fill: '#636366' }); return; }
         const foc = s[0] === 'A', [id, left] = s.split(' ');
-        if (s === 'w') { f.rect(x, y, w, h, { r: 12, fill: C.white, stroke: C.rail, sw: 1.2, box: 1 }); f.text(x + 12, y + 25, 'warm', { size: 13, weight: 600 }); f.text(x + 12, y + 45, 'no owner', { size: 12.5, fill: C.mut }); return; }
+        if (s === 'w') { f.rect(x, y, w, h, { r: 12, fill: C.sageT, stroke: C.sage, sw: 1.2, box: 1 }); f.text(x + 12, y + 25, 'warm', { size: 13, weight: 600 }); f.text(x + 12, y + 45, 'no owner', { size: 12.5, fill: C.sageD }); return; }
         f.rect(x, y, w, h, { r: 12, fill: foc ? C.blue : C.white, shadow: true, box: 1 });
         f.text(x + 12, y + 25, `agent ${+id.slice(1)}`, { size: 13, weight: 600, fill: foc ? C.white : C.ink }); f.text(x + 12, y + 45, `${p}–${p + 9}`, { size: 12.5, fill: foc ? C.white : C.mut });
-        f.rect(x + 12, y + 60, w - 24, 6, { r: 3, fill: foc ? C.white : C.zone2, op: foc ? 0.4 : undefined }); f.rect(x + 12, y + 60, (w - 24) * +left, 6, { r: 3, fill: foc ? C.white : C.ink });
+        f.rect(x + 12, y + 60, w - 24, 6, { r: 3, fill: foc ? C.white : C.zone2, op: foc ? 0.4 : undefined }); f.rect(x + 12, y + 60, (w - 24) * +left, 6, { r: 3, fill: foc ? C.white : C.teal });
       });
     });
     f.arrow([[560, 144], [560, Y + 38]], { tone: 'blue' });
@@ -184,9 +184,9 @@ export default [
 },
 {
   name: 'er-schema', w: 1120, h: 600,
-  aria: 'Five database tables with keys and crow foot cardinalities; the three joins from users through orders and order items to products are blue, payments stays grey, and the query is printed below',
+  aria: 'Five database tables with keys and crow foot cardinalities; the three joins from users through orders and order items to products are {accent}, payments stays grey, and the query is printed below',
   tag: { en: 'Database schema · the joins a query needs', zh: '数据库表结构 · 这条查询要连哪几张表' },
-  cap: { en: 'Each line starts at a key and ends at the column that holds it, and the foot shape says how many rows can match. Blue follows one question through the schema, so you can check the query below line by line.', zh: '每条线从主键出发，连到存着它的那一列，线端的形状说明能对上几行。蓝线是一个问题在表里走过的路，下面的 SQL 可以照着一行一行核对。' },
+  cap: { en: 'Each line starts at a key and ends at the column that holds it, and the foot shape says how many rows can match. {Accent} follows one question through the schema, so you can check the query below line by line.', zh: '每条线从主键出发，连到存着它的那一列，线端的形状说明能对上几行。{强调}线是一个问题在表里走过的路，下面的 SQL 可以照着一行一行核对。' },
   draw(f) {
     f.title('Three joins answer “what did Ana buy?”', 'a small shop, five tables, example row counts');
     const W = 214, HH = 42, RH = 30, gap = (1072 - 4 * W) / 3, X = i => 24 + i * (W + gap), top = 96;
@@ -226,7 +226,7 @@ export default [
 },
 {
   name: 'latency-percentiles', w: 1120, h: 576,
-  aria: 'Histogram of ten thousand request times on a logarithmic axis with a fast peak and a slow hump; the mean, in blue, falls in the empty valley between them while p50, p95 and p99 are marked in ink',
+  aria: 'Histogram of ten thousand request times on a logarithmic axis with a fast peak and a slow hump; the mean, in {accent}, falls in the empty valley between them while p50, p95 and p99 are marked in ink',
   tag: { en: 'Latency histogram · the mean and the percentiles', zh: '延迟直方图 · 平均值和分位数' },
   cap: { en: 'Cache hits make the tall peak, cache misses make the low one, and the mean lands in the valley where almost no request is. The time axis is logarithmic because the slowest one per cent is twenty times the typical request. All marks are computed from the same 10,000 samples.', zh: '命中缓存的堆成高峰，没命中的是右边矮的那座，平均值正好落在中间的谷里，那里几乎没有请求。横轴用对数，因为最慢的 1% 是普通请求的二十倍左右。所有标线都由同一批一万个样本算出来。' },
   draw(f) {
@@ -254,7 +254,7 @@ export default [
   name: 'canary-rollout', w: 1120, h: 572,
   aria: 'Planned traffic steps of 1, 10, 50 and 100 percent drawn as an area; the release really stops at 10 percent when the error rate crosses the 1 percent guard line, and traffic returns to zero',
   tag: { en: 'Canary rollout · stopped at 10%', zh: '灰度发布 · 停在 10%' },
-  cap: { en: 'Height is the share of traffic on the new version, so area is exposure: the ink sliver is what users met, the dashed steps are what they were spared. The guard metric below shares the time axis, and the blue line is the moment the system acted by itself.', zh: '高度是新版本分到的流量，所以面积就是受影响的量：黑色那一小条是用户真的碰上的，虚线台阶是躲过去的。下面的指标和上面共用时间轴，蓝线是系统自己动手的那一刻。' },
+  cap: { en: 'Height is the share of traffic on the new version, so area is exposure: the ink sliver is what users met, the dashed steps are what they were spared. The guard metric below shares the time axis, and the {accent} line is the moment the system acted by itself.', zh: '高度是新版本分到的流量，所以面积就是受影响的量：黑色那一小条是用户真的碰上的，虚线台阶是躲过去的。下面的指标和上面共用时间轴，{强调}线是系统自己动手的那一刻。' },
   draw(f) {
     const PLAN = [[1, 0, 30], [10, 30, 90], [50, 90, 150], [100, 150, 200]], RPS = 1200, LIMIT = 1, HOLD = 3, r = rng(11);
     // 新版本错误率(%):40 分钟后连接池慢慢耗尽
@@ -322,7 +322,7 @@ export default [
 },
 {
   name: 'retry-backoff', w: 1120, h: 640,
-  aria: 'One client retries at 1, 3, 7 and 15 seconds; a histogram of 1,000 clients without jitter shows four spikes far above server capacity, and the same retries with jitter, in blue, stay under it',
+  aria: 'One client retries at 1, 3, 7 and 15 seconds; a histogram of 1,000 clients without jitter shows four spikes far above server capacity, and the same retries with jitter, in {accent}, stay under it',
   tag: { en: 'Retry backoff · with and without jitter', zh: '重试退避 · 加抖动和不加抖动' },
   cap: { en: 'All three rows share one time axis. Backoff alone moves the crowd without breaking it up: everyone who failed together comes back together. Drawing the wait at random spreads the same number of retries under the capacity line. Both histograms use one vertical scale and a fixed random seed.', zh: '三行共用一条时间轴。只做退避，只是把人群整体往后挪：一起失败的，还是一起回来。等待时间改成随机取，同样多的重试就摊平到容量线以下。两张直方图用同一个纵向比例，随机种子固定。' },
   draw(f) {
@@ -352,7 +352,7 @@ export default [
 },
 {
   name: 'heap-growth', w: 1120, h: 604,
-  aria: 'Saw-tooth of a garbage-collected heap over sixteen hours; the line through the bottoms of the teeth is blue and climbs until the teeth have no room left under the memory limit',
+  aria: 'Saw-tooth of a garbage-collected heap over sixteen hours; the line through the bottoms of the teeth is {accent} and climbs until the teeth have no room left under the memory limit',
   tag: { en: 'Heap over time · read the floor', zh: '堆内存曲线 · 看下沿' },
   cap: { en: 'The teeth are normal: memory fills and the collector empties it. Look only at the bottoms, which are what the collector could not free. They climb in a straight line, and that line reaches the limit at a time you can calculate. The curve is simulated.', zh: '锯齿本身是正常的：内存涨上去，回收器再清一遍。只看每个齿的底部，那是清不掉的部分。它沿一条直线往上走，什么时候撞到上限，可以直接算出来。曲线是模拟的。' },
   draw(f) {
@@ -387,9 +387,9 @@ export default [
 },
 {
   name: 'btree-lookup', w: 1120, h: 620,
-  aria: 'An index lookup drawn as four pages read in order, root, branch, leaf and table page, with the followed entry blue on each; below, 1,000 squares stand for the 100,000 pages of a full scan',
+  aria: 'An index lookup drawn as four pages read in order, root, branch, leaf and table page, with the followed entry {accent} on each; below, 1,000 squares stand for the 100,000 pages of a full scan',
   tag: { en: 'B-tree lookup · four pages, one row', zh: 'B 树查找 · 读四页，找到一行' },
-  cap: { en: 'Each page holds sorted keys; pick the entry whose range covers your key, and it names the next page to read. The grey field below is the same table read front to back, drawn to the same scale as the blue dot beside it. Every key and page number is computed.', zh: '每一页里的键都排好序，找到覆盖目标的那一项，它会告诉你下一页读哪里。下面那片灰格是把整张表从头读到尾，和旁边的蓝点是同一个比例。图里的键和页号都是算出来的。' },
+  cap: { en: 'Each page holds sorted keys; pick the entry whose range covers your key, and it names the next page to read. The grey field below is the same table read front to back, drawn to the same scale as the {accent} dot beside it. Every key and page number is computed.', zh: '每一页里的键都排好序，找到覆盖目标的那一项，它会告诉你下一页读哪里。下面那片灰格是把整张表从头读到尾，和旁边的{强调}点是同一个比例。图里的键和页号都是算出来的。' },
   draw(f) {
     const ROWS = 1e7, FAN = 300, PER = 100, KEY = 7340218, leafs = Math.ceil(ROWS / FAN), br = Math.ceil(leafs / FAN), heap = ROWS / PER, reads = 4;
     f.title(`${['', '', '', 'Three', 'Four'][reads]} page reads find one row in ten million`, `WHERE id = ${k3(KEY)}, an index with ${FAN} keys to a page, a table with ${PER} rows to a page`);
@@ -423,9 +423,9 @@ export default [
 },
 {
   name: 'api-contract', w: 1120, h: 640,
-  aria: 'A payment request in a terminal card with each field marked required or optional and the idempotency key in blue, next to a success response and an error response, with a table of what a repeated send returns',
+  aria: 'A payment request in a terminal card with each field marked required or optional and the idempotency key in {accent}, next to a success response and an error response, with a table of what a repeated send returns',
   tag: { en: 'API contract · one request, both answers', zh: '接口约定 · 一个请求，两种回答' },
-  cap: { en: 'Read it like the wire: what you send on the left, what can come back on the right. The one blue line is the header that makes a retry safe, and the table below it says exactly what a second send returns.', zh: '照着网络上真实走的内容来读：左边是发出去的，右边是可能收到的。唯一的蓝行是让重试变安全的那个请求头，下面的表写清楚同一个请求再发一次会得到什么。' },
+  cap: { en: 'Read it like the wire: what you send on the left, what can come back on the right. The one {accent} line is the header that makes a retry safe, and the table below it says exactly what a second send returns.', zh: '照着网络上真实走的内容来读：左边是发出去的，右边是可能收到的。唯一的{强调}行是让重试变安全的那个请求头，下面的表写清楚同一个请求再发一次会得到什么。' },
   draw(f) {
     f.title('The same key sent twice charges the card once', 'create a payment, one call, example values');
     const LH = 21, y0 = 96, line = i => y0 + 56 + i * LH, body = ['{', '  "amount": 14900,', '  "currency": "usd",', '  "customer": "cus_81",', '  "memo": "Order 3107",', '  "metadata": { "cart": "c_55" }', '}'];
@@ -447,7 +447,7 @@ export default [
 },
 {
   name: 'module-layers', w: 1120, h: 640,
-  aria: 'Ten packages in four layers with block width proportional to lines of code; grey arrows point down, one blue import points up from the database package to checkout and joins four packages, drawn in ink, into a cycle',
+  aria: 'Ten packages in four layers with block width proportional to lines of code; grey arrows point down, one {accent} import points up from the database package to checkout and joins four packages, drawn in ink, into a cycle',
   tag: { en: 'Module layers · one import the wrong way', zh: '模块分层 · 一条反向引用' },
   cap: { en: 'Arrows may only point down, and block width is lines of code. One import points up, and that closes a ring: the ink blocks can no longer be built, tested or shipped apart. The set of ink blocks is computed from the arrows.', zh: '箭头只许朝下，方块的宽度是代码行数。有一条引用朝上，圈就合上了：黑色那几块从此不能分开编译、分开测、分开发布。哪些块是黑的，由程序按箭头算出来。' },
   draw(f) {
@@ -461,7 +461,7 @@ export default [
     f.title(`One import upwards ties ${k3(K * 1000)} lines into a single knot`, `${all.length} packages, ${k3(TOT * 1000)} lines, block width is lines of code, example repository`);
     const y0 = 96, H = 64, ST = 104, pos = {}, right = X0 + (7.8 + 5.4 + 4.6) * PX + 2 * GAP;
     LAY.forEach(([n, s, ps], i) => {
-      const y = y0 + i * ST; f.rect(24, y - 6, 1072, H + 12, { r: 18, fill: C.zone }); f.text(44, y + 28, n, { size: 15, weight: 600 }); f.text(44, y + 48, s, { size: 12.5, fill: C.mut });
+      const y = y0 + i * ST; f.rect(24, y - 6, 1072, H + 12, { r: 18, fill: [C.sandT, C.tealT, C.plumT, C.mistT][i] || C.zone }); f.text(44, y + 28, n, { size: 15, weight: 600 }); f.text(44, y + 48, s, { size: 12.5, fill: [C.sandD, C.tealD, C.plumD, C.mistD][i] || C.mut });
       let x = X0; ps.forEach(([p, l, e]) => { const w = l * PX, X = e ? right - w : x; pos[p] = [X, y, w]; x = X + w + GAP; });
     });
     // 向下的依赖:竖直线,落在两块重叠的那一段里;同一块上有几条就错开
@@ -477,7 +477,7 @@ export default [
 },
 {
   name: 'model-memory-fit', w: 1120, h: 668,
-  aria: 'Stacked bars of memory needed by 8, 32, 70 and 120 billion parameter models at 4 and 8 bits against a 128 gigabyte limit; the 120 billion model at 4 bits, in blue, is the largest that fits and at 8 bits it runs over the line',
+  aria: 'Stacked bars of memory needed by 8, 32, 70 and 120 billion parameter models at 4 and 8 bits against a 128 gigabyte limit; the 120 billion model at 4 bits, in {accent}, is the largest that fits and at 8 bits it runs over the line',
   tag: { en: 'Model memory · what fits in 128 GB', zh: '模型占内存 · 128 GB 放得下谁' },
   cap: { en: 'Three things share the memory: the system, the KV cache and the weights. Only the weights depend on the bits, so the same model halves when you go from 8 bits to 4. The formulas at the top produce every bar, and real files run a little larger.', zh: '内存里有三样东西：系统、KV 缓存、权重。只有权重跟位宽有关，所以同一个模型从 8 位降到 4 位，权重正好减半。每根条都由上面两个公式算出来，真实的文件会再大一点。' },
   draw(f) {
@@ -495,20 +495,20 @@ export default [
       if (!(i % 2)) f.text(24, y + 44, `${r.p}B`, { size: 24, weight: 600 });
       f.text(124, y + bh / 2 + 4.8, `${r.b}-bit`, { size: 13, fill: C.mut, anchor: 'end' });
       const seg = (a, b, fill) => f.rect(x(a), y, x(b) - x(a) - 2, bh, { r: 5, fill, box: 1 });
-      seg(0, OS, C.zone2); seg(OS, OS + r.k, C.rail);
-      if (r.t <= LIM) seg(OS + r.k, r.t, foc ? C.blue : C.ink); else { f.rect(x(OS + r.k), y, x(LIM) - x(OS + r.k), bh, { r: 5, fill: C.ink, box: 1 }); f.rect(x(LIM), y, x(r.t) - x(LIM), bh, { r: 5, fill: f.hatch({ gap: 6 }), stroke: C.rail }); }
+      seg(0, OS, C.plum); seg(OS, OS + r.k, C.sand);
+      if (r.t <= LIM) seg(OS + r.k, r.t, foc ? C.blue : C.teal); else { f.rect(x(OS + r.k), y, x(LIM) - x(OS + r.k), bh, { r: 5, fill: C.teal, box: 1 }); f.rect(x(LIM), y, x(r.t) - x(LIM), bh, { r: 5, fill: f.hatch({ gap: 6, tone: 'clay', bg: C.clayT }), stroke: C.clay }); }
       const ww = x(Math.min(r.t, LIM)) - x(OS + r.k); if (ww > 62) f.text(x(OS + r.k) + 12, y + bh / 2 + 4.8, `${r.w} GB`, { size: 13, weight: 600, fill: C.white });
       if (r.t <= LIM) f.text(x(r.t) + 8, y + bh / 2 + 4.8, `${r.t.toFixed(0)} GB${foc ? `, ${(LIM - r.t).toFixed(0)} GB to spare` : ''}`, { size: 13, weight: foc ? 600 : 400, fill: foc ? C.blue : C.ink });
       else f.text(x(LIM) + 8, y - 12, `${(r.t - LIM).toFixed(0)} GB too many`, { size: 13, weight: 600 });
     });
     const yb = y0 + 3 * gp + 2 * bh + 6; f.line(x(LIM), 186, x(LIM), yb + 10, { tone: 'ink', w: 2 }); f.text(x(LIM) + 8, 198, `${LIM} GB`, { size: 15, weight: 600 });
-    f.legend(132, yb + 36, [[`box:${C.zone2}`, `system and apps, ${OS} GB`], [`box:${C.rail}`, 'KV cache'], [`box:${C.ink}`, 'weights'], ['hatch', 'does not fit']]);
+    f.legend(132, yb + 36, [['box:plum', `system and apps, ${OS} GB`], ['box:sand', 'KV cache'], ['box:teal', 'weights'], ['hatch', 'does not fit']]);
     f.foot([`Layer counts are typical for each size: ${M.map(m => m[1]).join(', ')}. A longer context grows only the KV cache.`, 'Real 4-bit files come out nearer 4.5 bits a weight or more, and some systems cap how much memory the GPU may use.']);
   },
 },
 {
   name: 'token-speed', w: 1120, h: 620,
-  aria: 'Left, all 35 gigabytes of weights flow through a memory bus for each token; right, two straight lines show token speed against memory bandwidth for an 8B and a 70B model, with the 70B line in blue staying low',
+  aria: 'Left, all 35 gigabytes of weights flow through a memory bus for each token; right, two straight lines show token speed against memory bandwidth for an 8B and a 70B model, with the 70B line in {accent} staying low',
   tag: { en: 'Token speed · bandwidth divided by bytes', zh: '出字速度 · 带宽除以要读的字节' },
   cap: { en: 'To write one token the chip reads every weight once, so the memory bus sets the pace, not the arithmetic. That gives a straight line per model. It is a ceiling: real runs land below it, and a model that uses only part of its weights per token sits above it.', zh: '每写一个 token，芯片都要把全部权重读一遍，所以快慢由内存带宽定，不由算力定，每个模型就是一条直线。这是上限：真实跑出来会低一些；每次只用一部分权重的模型，会比这条线高。' },
   draw(f) {

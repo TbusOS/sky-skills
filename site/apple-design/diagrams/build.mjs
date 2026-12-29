@@ -12,21 +12,19 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFigures, render } from '../../../skills/apple-design/scripts/build_figures.mjs';
+import { C, words } from '../../../skills/apple-design/scripts/figkit.mjs';
+import { SECTIONS, GLYPH, panW, T as T0, plain } from '../../figure-sections.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '../../..');
 const LIB = join(ROOT, 'skills/apple-design/templates/diagrams'), OUT = join(ROOT, 'demos/apple-design/diagrams.html');
 
-// ── 分组。from:整份源码文件都归这组;also:早先手写的图归到哪组 ────────────────
-const SECTIONS = [
-  { id: 'product', from: ['product'], also: ['timeline'], en: 'Product and business', zh: '产品和经营', noteEn: 'Choosing an option, taking a quote apart, planning a visit, telling people what happened this week.', noteZh: '选方案、拆报价、排拜访、讲清这一周做了什么。' },
-  { id: 'screens', from: ['data-ui'], also: ['device-mock'], en: 'Data and screens', zh: '数据和界面', noteEn: 'Numbers that make one point each, and screens that look like screens.', noteZh: '一张图只说一个数的意思；界面图要像真的界面。' },
-  { id: 'structure', from: ['structure'], also: [], en: 'Mechanical and industrial design', zh: '结构和工业设计', noteEn: 'Drawings a mechanical engineer makes every week, from three views to tooling trials. Dimensions, torque and strain are computed in the source.', noteZh: '结构工程师每周都在画的图，从三视图到试模。尺寸、扭矩、应变都在源码里算出来。' },
-  { id: 'hardware', from: ['hardware'], also: ['power-sequence', 'soc-block', 'bus-fabric', 'register-bitfield', 'hw-timing-waveform', 'system-topology', 'die-floorplan', 'datapath', 'interconnect-map'], en: 'Electronics', zh: '硬件电路', noteEn: 'Power, clocks, layout, signal and heat. Waveforms and curves come from formulas, not from the hand.', noteZh: '电源、时钟、布局、信号和散热。波形和曲线是按公式算的，不是手描的。' },
-  { id: 'software', from: ['software'], also: ['architecture', 'deployment', 'sequence', 'state-machine', 'flow', 'hierarchy', 'function-flowchart', 'build-pipeline', 'call-graph', 'call-site-locator', 'terminal-annotated', 'algorithm-ringbuffer'], en: 'Software and agents', zh: '软件和 AI agent', noteEn: 'Structure, flow, failure and cost, for services and for the agents that now write them.', noteZh: '结构、流程、故障和开销：画服务，也画现在帮着写服务的 agent。' },
-  { id: 'kernel', from: ['memory-display'], also: ['address-map', 'protocol-stack', 'packet-encap', 'struct-graph', 'call-stack', 'runtime-timeline', 'sched-timeline', 'multicore-calls', 'frame-pipeline', 'glyphs'], en: 'Kernel, memory and display', zh: '内核、内存和显示', noteEn: 'Where the bytes live, who moves them, and what the panel sees at the end.', noteZh: '字节在哪、谁在搬、屏幕最后看到什么。' },
-  { id: 'inside', from: ['inside'], also: [], en: 'Looking inside', zh: '看进里面去', noteEn: 'Cut it, open it, pull it apart, zoom in. The last one is a stepper you can click.', noteZh: '切开、打开、拆散、放大。最后一张是可以点的步进图。' },
-  { id: 'judgement', from: ['judgement'], also: [], en: 'Judgement and coverage', zh: '判断和覆盖', noteEn: 'Which path is blocked where, what no check catches, and where the findings went.', noteZh: '哪条路被哪一关拦下、哪种问题没人查、查出来的都去哪了。' },
-];
+// 早先手写的图归到哪组(没有源码的那些)
+const ALSO = {
+  product: ['timeline'], screens: ['device-mock'],
+  hardware: ['power-sequence', 'soc-block', 'bus-fabric', 'register-bitfield', 'hw-timing-waveform', 'system-topology', 'die-floorplan', 'datapath', 'interconnect-map'],
+  software: ['architecture', 'deployment', 'sequence', 'state-machine', 'flow', 'hierarchy', 'function-flowchart', 'build-pipeline', 'call-graph', 'call-site-locator', 'terminal-annotated', 'algorithm-ringbuffer'],
+  kernel: ['address-map', 'protocol-stack', 'packet-encap', 'struct-graph', 'call-stack', 'runtime-timeline', 'sched-timeline', 'multicore-calls', 'frame-pipeline', 'glyphs'],
+};
 
 const figs = await loadFigures(), legacy = JSON.parse(readFileSync(join(HERE, 'legacy.json'), 'utf8'));
 const byName = new Map([...legacy.map(l => [l.name, { ...l, legacy: true }]), ...figs.map(f => [f.name, f])]);
@@ -35,7 +33,7 @@ for (const f of figs) if (!existsSync(join(LIB, f.name + '.svg')) || readFileSyn
 
 const placed = new Set();
 const groups = SECTIONS.map(s => {
-  const names = [...figs.filter(f => s.from.includes(f.group)).map(f => f.name), ...s.also];
+  const names = [...s.from.flatMap(g => figs.filter(f => f.group === g)).map(f => f.name), ...(ALSO[s.id] || [])];
   for (const n of names) { if (!byName.has(n)) throw new Error(`分组 ${s.id} 里的 ${n} 没有说明文字`); if (placed.has(n)) throw new Error(`${n} 分到了两组`); placed.add(n); }
   return { ...s, names };
 });
@@ -44,11 +42,8 @@ if (lost.length) throw new Error('没分组的图:' + lost.join(' '));
 const stepper = existsSync(join(LIB, 'stepper.html')) ? readFileSync(join(LIB, 'stepper.html'), 'utf8') : null;
 const N = placed.size + (stepper ? 1 : 0);
 
-// 手机上图不缩小、改成左右拖:最小的字按 9px 算出图的宽度
-const panW = svg => { const w = +svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/)[2], m = Math.min(...[...svg.matchAll(/font-size="([\d.]+)"/g)].map(x => +x[1]), 16); return Math.ceil(w * 9.1 / m / 10) * 10; };
-const T = (en, zh) => `<span class="lang-en">${en}</span><span class="lang-zh">${zh}</span>`;
-const plain = s => s.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/\s+/g, ' ').trim();
-const attr = s => plain(s).replace(/"/g, '&quot;').toLowerCase();
+const T = (en, zh) => words(T0(en, zh));
+const attr = s => plain(words(s)).replace(/"/g, '&quot;').toLowerCase();
 
 const figure = n => {
   const f = byName.get(n), svg = read(n);
@@ -88,27 +83,15 @@ const hero = `<div class="hx" data-on="fit">
   <div class="hx-seg" role="group" aria-label="Move the blue">${HERO.map(([k, en, zh], i) => `<button type="button" data-to="${k}" aria-pressed="${!i}">${T(en, zh)}</button>`).join('')}</div>
 </div>`;
 
-// 分组格子上的小图,每个一处蓝
-const GLYPH = {
-  product: '<path d="M4,52 V36 h12 v16 z M24,52 V24 h12 v28 z M64,52 V6 h12 v46 z"/><path class="b" d="M44,52 V14 h12 v38 z"/>',
-  screens: '<rect x="2" y="6" width="76" height="46" rx="7"/><path d="M2,18 H78"/><path class="s" d="M12,42 L28,32 L42,37 L68,24"/>',
-  structure: '<rect x="14" y="18" width="52" height="34" rx="6"/><path class="s" d="M14,8 H66 M14,4 V12 M66,4 V12"/>',
-  hardware: '<path d="M2,44 H14 V26 H28 V44 H42 V26 H56 V44 H78"/><path class="s" d="M14,14 H56 M14,8 V20 M56,8 V20"/>',
-  software: '<circle cx="14" cy="12" r="6"/><circle cx="14" cy="46" r="6"/><path d="M14,18 V40"/><circle class="b" cx="60" cy="22" r="6"/><path class="s" d="M60,28 C60,42 36,38 20,44"/>',
-  kernel: '<rect x="2" y="18" width="76" height="24" rx="5"/><path d="M22,18 V42 M56,18 V42"/><rect class="b" x="22" y="18" width="34" height="24"/>',
-  inside: '<path d="M40,2 L70,13 L40,24 L10,13 Z"/><path d="M10,41 L40,52 L70,41 L40,30 Z"/><path class="s" d="M10,27 L40,38 L70,27 L40,16 Z"/>',
-  judgement: '<circle cx="12" cy="14" r="5"/><circle cx="40" cy="14" r="5"/><circle cx="68" cy="14" r="5"/><circle cx="12" cy="42" r="5"/><circle class="b" cx="40" cy="42" r="5"/><circle cx="68" cy="42" r="5"/>',
-};
-
 const page = `<!doctype html>
 <html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${N} figures · apple-design diagram gallery</title>
-<meta name="description" content="${N} figures in the apple-design language for product, software, electronics and mechanical work: greyscale structure and one blue. Copy any of them.">
+<meta name="description" content="${N} figures in the apple-design language for product, software, electronics and mechanical work: soft colour to tell things apart and one blue for the point. Copy any of them.">
 <meta property="og:title" content="${N} figures · apple-design diagram gallery">
-<meta property="og:description" content="Quotes, trade-offs, power trees, eye diagrams, tolerance stacks, agent loops: greyscale structure and one blue. Copy any of them.">
+<meta property="og:description" content="Quotes, trade-offs, power trees, eye diagrams, tolerance stacks, agent loops: soft colour to tell things apart, one blue for the point. Copy any of them.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="../../skills/apple-design/assets/fonts.css">
 <link rel="stylesheet" href="../../skills/apple-design/assets/apple.css">
@@ -124,7 +107,7 @@ const page = `<!doctype html>
   .hero h1 { font-family: var(--font-display); font-size: clamp(44px, 6vw, 80px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 0 0 24px; }
   .hx { background: #f5f5f7; border-radius: 32px; padding: 34px 36px 28px; text-align: center; }
   .hx svg { display: block; width: 100%; height: auto; } .hx svg * { transition: fill .45s, stroke .45s, opacity .45s; }
-  .hx .ink { fill: #1d1d1f; } .hx .g2 { fill: #d2d2d7; } .hx .g3 { fill: #6e6e73; } .hx .p-colour, .hx .p-heat { fill: #aeaeb2; } .hx .p-fit { fill: #ffffff; }
+  .hx .ink { fill: #1d1d1f; } .hx .g2 { fill: ${C.sand}; } .hx .g3 { fill: ${C.pcb}; } .hx .p-colour { fill: ${C.shell}; stroke: ${C.rail}; } .hx .p-heat { fill: ${C.silicon}; } .hx .p-fit { fill: #ffffff; }
   .hx .g-fit path, .hx .g-heat path, .hx .g-colour { stroke: #0066cc; stroke-width: 2.4; fill: #0066cc; stroke-linecap: round; } .hx .g-fit, .hx .g-heat, .hx .g-colour { opacity: 0; } .hx .g-colour { fill: none; stroke-width: 4; }
   .hx[data-on="fit"] .p-fit, .hx[data-on="heat"] .p-heat, .hx[data-on="colour"] .p-colour { fill: #0066cc; }
   .hx[data-on="fit"] .g-fit, .hx[data-on="heat"] .g-heat, .hx[data-on="colour"] .g-colour { opacity: 1; }
@@ -133,12 +116,13 @@ const page = `<!doctype html>
   .hx-seg { display: inline-flex; background: #e8e8ed; border-radius: 980px; padding: 3px; } .hx-seg button { border: 0; background: none; font: 500 15px/1 var(--font-text); color: var(--apple-text); padding: 10px 20px; border-radius: 980px; cursor: pointer; } .hx-seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.14); } .hx-seg button:focus-visible { outline: 3px solid var(--apple-link); outline-offset: 2px; }
   .hero h1 em { font-style: normal; color: var(--apple-link); }
   .hero .lede { font-size: 21px; line-height: 1.5; color: var(--apple-text-secondary); max-width: 40em; margin: 0; }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin: 64px 0 0; padding: 26px 0 0; list-style: none; border-top: 1px solid var(--apple-divider); } .how b { display: block; font: 600 21px/1.3 var(--font-display); letter-spacing: -0.01em; margin-bottom: 8px; } html[data-lang="zh"] .how b { font-family: inherit; } .how span { font-size: 16px; line-height: 1.6; color: var(--apple-text-secondary); } .how b span { font: inherit; letter-spacing: inherit; color: inherit; } .how-more { margin: 20px 0 0; font-size: 17px; } .how-more a { color: var(--apple-link); text-decoration: none; } .how-more a:hover { text-decoration: underline; }
   .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 52px 0 0; padding: 0; list-style: none; }
-  .tiles a { display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; box-sizing: border-box; padding: 22px 24px; border-radius: 24px; background: #f5f5f7; color: var(--apple-text); text-decoration: none; transition: background .24s; }
-  .tiles a:hover { background: #e8e8ed; }
+  .tiles a { display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; box-sizing: border-box; padding: 22px 24px; border-radius: 24px; background: var(--hT); color: var(--apple-text); text-decoration: none; transition: box-shadow .24s; }
+  .tiles a:hover { box-shadow: 0 0 0 2px var(--h); }
   .tiles a:focus-visible, .gal-copy:focus-visible, .find input:focus-visible, .idx a:focus-visible { outline: 3px solid var(--apple-link); outline-offset: 2px; }
   .tiles b { font: 600 19px/1.25 var(--font-display); letter-spacing: -0.01em; } html[data-lang="zh"] .tiles b { font-family: inherit; }
-  .tl { display: flex; align-items: flex-end; justify-content: space-between; } .tl svg { width: 72px; height: 50px; overflow: visible; fill: none; stroke: #aeaeb2; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .tl .b { fill: #0066cc; stroke: #0066cc; } .tl .s { stroke: #0066cc; }
+  .tl { display: flex; align-items: flex-end; justify-content: space-between; } .tl svg { width: 72px; height: 50px; overflow: visible; fill: none; stroke: var(--h); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; } .tl .b { fill: var(--hD); stroke: var(--hD); } .tl .s { stroke: var(--hD); }
   .tiles i { font: 600 40px/1 var(--font-display); letter-spacing: -0.03em; font-style: normal; }
   .bar { position: sticky; top: 44px; z-index: 20; background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(1.8) blur(20px); backdrop-filter: saturate(1.8) blur(20px); border-bottom: 1px solid var(--apple-divider); }
   .bar .wrap { display: flex; align-items: center; gap: 22px; padding: 10px 0; }
@@ -152,6 +136,7 @@ const page = `<!doctype html>
   .gal-fig { box-sizing: border-box; background: #fff; border-radius: 28px; padding: 34px 36px 28px; margin: 0 0 28px; scroll-margin-top: 116px; }
   .grp:nth-of-type(even) .gal-fig { box-shadow: 0 0 0 1px var(--apple-divider); }
   .gal-fig .apple-scroll > svg { display: block; width: 100%; height: auto; }
+  .gal-fig { content-visibility: auto; contain-intrinsic-size: auto 760px; }
   .gal-cap { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e8e8ed; }
   .gal-cap-text { max-width: 720px; } .gal-cap-text p { font-size: 15px; line-height: 1.6; color: var(--apple-text-secondary); margin: 0; }
   .gal-tag { font: 600 17px/1.4 var(--font-display); margin: 0 0 6px; color: var(--apple-text); }
@@ -161,6 +146,7 @@ const page = `<!doctype html>
   .none { display: none; font-size: 19px; color: var(--apple-text-secondary); padding: 88px 0 200px; } body.is-empty .none { display: block; }
   [hidden] { display: none !important; }
   footer { border-top: 1px solid var(--apple-divider); padding: 40px 0 64px; } footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; } footer p { font-size: 14px; line-height: 1.6; color: var(--apple-text-secondary); margin: 0; max-width: 46em; } footer .links { display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px; }
+  @media (max-width: 860px) { .how { grid-template-columns: 1fr; gap: 22px; margin-top: 44px; } }
   @media (max-width: 1000px) { .hero-top { grid-template-columns: 1fr; gap: 40px; } .hx { max-width: 560px; } .tiles { grid-template-columns: repeat(2, 1fr); } .gal-cap { flex-direction: column; align-items: flex-start; gap: 16px; } .gal-act { flex-wrap: wrap; } }
   @media (max-width: 734px) { .apple-nav-inner > div { display: none; } .hx { padding: 24px 18px 22px; border-radius: 24px; } .hx-say { font-size: 19px; } .tl svg { width: 56px; height: 40px; } .hero { padding: 48px 0 40px; } .hero h1 { font-size: 44px !important; } .hero .lede { font-size: 18px; } .tiles a { min-height: 118px; padding: 18px; border-radius: 20px; } .tiles b { font-size: 16px; } .tiles i { font-size: 32px; } .bar { top: 0; } .bar .wrap { flex-direction: column; align-items: stretch; gap: 8px; } .find { flex: none; } .gal-fig { padding: 20px 16px; border-radius: 20px; } .grp { padding: 56px 0 40px; scroll-margin-top: 110px; } .gal-fig { scroll-margin-top: 160px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -182,10 +168,12 @@ const page = `<!doctype html>
 <header class="hero"><div class="wrap">
   <div class="hero-top"><div>
   <h1>${T(`Quiet drawings.<br><em>One blue.</em>`, `安静的图，<br><em>一处蓝。</em>`)}</h1>
-  <p class="lede">${T(`${N} figures for the things engineers and product people draw every week. Grey carries the structure, one blue carries the point, and the title says what the point is. Copy one, change the words, keep the drawing.`, `${N} 张图，画的是工程师和做产品的人每周都要画的东西。灰阶负责结构，唯一的蓝负责要说的那件事，标题直接把这件事写出来。拿一张，换掉字，图还能用。`)}</p>
+  <p class="lede">${T(`${N} worked examples of how to draw, not a catalogue of products. Soft colours tell things apart, one blue carries the point, and the title says what the point is. Your product, code or plan will not be here; the way to draw it is.`, `${N} 张画法示范，不是产品大全。低饱和的颜色负责把东西分开，唯一的蓝负责要说的那件事，标题直接把这件事写出来。你的产品、代码、计划不在这里面，但怎么画它在这里面。`)}</p>
   </div>${hero}</div>
+  <ol class="how"><li><b>${T('Say the point first', '先说结论')}</b><span>${T('Write the title as a sentence someone could disagree with. If you cannot, it is not time to draw.', '标题写成一句能被反驳的话。写不出来，说明还没到画的时候。')}</span></li><li><b>${T('Draw the thing, not a box', '画成东西，不画方框')}</b><span>${T('Days become rope, money becomes depth, a cable is cut open. Boxes are for what has no shape.', '富余的天数画成绳子，钱画成水深，线缆就切开看。没有形状的才用框。')}</span></li><li><b>${T('Tell it what you like', '告诉它你喜欢什么')}</b><span>${T('“Too grey”, “looks like slides”. It is written down on your machine and read before the next drawing.', '「太灰」「像 PPT」，说一句就记在你自己的电脑上，下次画之前先读。')}</span></li></ol>
+  <p class="how-more"><a href="https://github.com/TbusOS/sky-skills/blob/main/skills/apple-design/references/draw-with-ai.md">${T('How to turn one sentence into one good picture', '一句话怎么变成一张好图')}</a></p>
   <ul class="tiles">
-${groups.map(g => `    <li><a href="#${g.id}"><b>${T(g.en, g.zh)}</b><span class="tl"><i>${count(g)}</i><svg viewBox="0 0 80 56" aria-hidden="true" data-allow-shrink>${GLYPH[g.id]}</svg></span></a></li>`).join('\n')}
+${groups.map(g => `    <li><a href="#${g.id}" style="--hT:${C[g.hue + 'T']};--hD:${C[g.hue + 'D']};--h:${C[g.hue]}"><b>${T(g.en, g.zh)}</b><span class="tl"><i>${count(g)}</i><svg viewBox="0 0 80 56" aria-hidden="true" data-allow-shrink>${GLYPH[g.id]}</svg></span></a></li>`).join('\n')}
   </ul>
 </div></header>
 

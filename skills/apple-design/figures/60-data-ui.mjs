@@ -21,9 +21,9 @@ function phone(f, x, y, w, h) {
 export default [
 {
   name: 'stat-bars', w: 1120, h: 500,
-  aria: 'A giant 67 percent next to fourteen quiet bars that shrink night by night; only the last bar is blue',
+  aria: 'A giant 67 percent next to fourteen quiet bars that shrink night by night; only the last bar is {accent}',
   tag: { en: 'One number and its proof', zh: '一个大数字，加上它的证据' },
-  cap: { en: 'The number is the message, the bars are the evidence, and the evidence stays quiet. Only the bar the number comes from is blue. The percentage is computed from the first and last bar in the source.', zh: '大数字是要说的话，柱子是证据，证据要安静。只有算出这个数的那一根是蓝的。百分比由源码拿第一根和最后一根算出来，不手填。' },
+  cap: { en: 'The number is the message, the bars are the evidence, and the evidence stays quiet. Only the bar the number comes from is {accent}. The percentage is computed from the first and last bar in the source.', zh: '大数字是要说的话，柱子是证据，证据要安静。只有算出这个数的那一根是{强调}的。百分比由源码拿第一根和最后一根算出来，不手填。' },
   draw(f) {
     const N = [6.4, 6.6, 5.9, 6.2, 5.1, 4.6, 4.8, 3.9, 3.4, 3.1, 2.6, 2.4, 2.2, 2.1], a = N[0], z = N.at(-1);
     f.title('Two weeks in, two thirds of the stale hours are gone', 'hours per night above 1,000 ppm of CO₂ in one bedroom, example data');
@@ -42,9 +42,9 @@ export default [
 },
 {
   name: 'grouped-bars', w: 1120, h: 560,
-  aria: 'Units sold through five channels, last year in light grey against this year in black; the online store more than doubled and is the only blue bar',
+  aria: 'Units sold through five channels, last year in light grey against this year in black; the online store more than doubled and is the only {accent} bar',
   tag: { en: 'Grouped bars · this year against last', zh: '分组柱 · 今年对去年' },
-  cap: { en: 'Two bars per group: pale is last year, dark is this year. The change is printed under the name, so nobody has to subtract by eye. Blue goes to the one group the title talks about.', zh: '每组两根：浅的是去年，深的是今年。涨跌直接写在名字下面，不用拿眼睛减。蓝色只给标题说的那一组。' },
+  cap: { en: 'Two bars per group: pale is last year, dark is this year. The change is printed under the name, so nobody has to subtract by eye. {Accent} goes to the one group the title talks about.', zh: '每组两根：浅的是去年，深的是今年。涨跌直接写在名字下面，不用拿眼睛减。{强调}色只给标题说的那一组。' },
   draw(f) {
     const D = [['Online store', 8.2, 17.1], ['Retail chains', 14.6, 15.3], ['Office resellers', 6.1, 6.4], ['Schools', 3.4, 3.3], ['Distributors', 9.8, 9.4]];
     const sum = k => D.reduce((a, d) => a + d[k], 0), up = v => `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v * 100))}%`;
@@ -63,9 +63,9 @@ export default [
 },
 {
   name: 'stage-funnel', w: 1120, h: 540,
-  aria: 'A black stream of 48,000 visitors narrows through page, cart, payment and thirty days later; the steepest drop, between page and cart, is blue',
+  aria: 'A stream of 48,000 visitors narrows through page, cart, payment and thirty days later; the steepest drop, between page and cart, is {accent}',
   tag: { en: 'Funnel · where people leave', zh: '漏斗 · 人是在哪一步走的' },
-  cap: { en: 'Thickness is people, to scale, so the picture drops where the business drops. Names and counts sit on top, losses sit below the slope they belong to. Blue is the one slope worth working on.', zh: '粗细就是人数，按比例画，生意在哪掉，图就在哪掉。上面写每一步剩多少，下面写走掉多少，写在它对应的那段斜坡下面。蓝色是最该下功夫的那一段。' },
+  cap: { en: 'Thickness is people, to scale, so the picture drops where the business drops. Names and counts sit on top, losses sit below the slope they belong to. {Accent} is the one slope worth working on.', zh: '粗细就是人数，按比例画，生意在哪掉，图就在哪掉。上面写每一步剩多少，下面写走掉多少，写在它对应的那段斜坡下面。{强调}色是最该下功夫的那一段。' },
   draw(f) {
     const S = [['Visitors', 48000], ['Product page', 21600], ['In the cart', 5180], ['Paid', 1940], ['Kept, 30 days', 1785]];
     const why = ['came for something else', 'the price first shows here', 'shipping, then an account', 'returned it'];
@@ -74,8 +74,8 @@ export default [
     const G = 236, flat = 112, x0 = 24, cy = 322, k = 270 / S[0][1], X = i => x0 + i * G, h = i => Math.max(S[i][1] * k, 3) / 2;
     S.forEach(([n, v], i) => {
       const x = X(i), e = i === S.length - 1 ? x + 128 : x + flat;
-      f.path(`M${x},${cy - h(i)} H${e} V${cy + h(i)} H${x} Z`, { fill: C.ink });
-      if (i < S.length - 1) { const nx = X(i + 1), m = (e + nx) / 2; f.path(`M${e - 0.5},${cy - h(i)} C${m},${cy - h(i)} ${m},${cy - h(i + 1)} ${nx + 0.5},${cy - h(i + 1)} V${cy + h(i + 1)} C${m},${cy + h(i + 1)} ${m},${cy + h(i)} ${e - 0.5},${cy + h(i)} Z`, { fill: i === worst ? C.blue : C.rail }); }
+      f.path(`M${x},${cy - h(i)} H${e} V${cy + h(i)} H${x} Z`, { fill: C.tealD });
+      if (i < S.length - 1) { const nx = X(i + 1), m = (e + nx) / 2; f.path(`M${e - 0.5},${cy - h(i)} C${m},${cy - h(i)} ${m},${cy - h(i + 1)} ${nx + 0.5},${cy - h(i + 1)} V${cy + h(i + 1)} C${m},${cy + h(i + 1)} ${m},${cy + h(i)} ${e - 0.5},${cy + h(i)} Z`, { fill: i === worst ? C.blue : C.teal }); }
       f.text(x, 112, n, { size: 15, weight: 600 }); f.text(x - 1, 148, num(v), { size: 30, weight: 600, spacing: '-0.02em' });
     });
     loss.forEach((l, i) => {
@@ -87,9 +87,9 @@ export default [
 },
 {
   name: 'roadmap', w: 1120, h: 536,
-  aria: 'Four quarters and three tracks; finished work is black, current work grey, later work outlined, and one blue milestone marks the first units shipping on 1 September',
+  aria: 'Four quarters and three tracks; finished work is dark, current work paler, later work outlined, each track in its own colour, and one {accent} milestone marks the first units shipping on 1 September',
   tag: { en: 'Roadmap · one date that matters', zh: '路线图 · 只有一个日子要紧' },
-  cap: { en: 'State is shown by how full the bar is: solid is done, grey is in progress, an outline is a plan. That leaves the colour free for the one date everything is lined up against.', zh: '做到哪一步看填充：黑的做完了，灰的在做，空框是计划。颜色就省下来，只给大家都在对着赶的那一个日子。' },
+  cap: { en: 'Each track keeps one colour, and state is how full the bar is: dark is done, pale is in progress, an outline is a plan. The strong accent is saved for the one date everything is lined up against.', zh: '一条线一种颜色，做到哪一步看深浅：深的做完了，浅的在做，空框是计划。最重的那个颜色留给大家都在对着赶的那一个日子。' },
   draw(f) {
     f.title('Everything on this board is lined up against 1 September', 'desk air monitor, one year, three tracks');
     const x0 = 160, q = (1096 - x0) / 4, X = v => x0 + v * q, y0 = 156, rh = 104, today = 1.52, ship = 2 + 2 / 3, bot = y0 + 3 * rh;
@@ -99,7 +99,7 @@ export default [
       ['Firmware', [[0.04, 0.8, 'Sensor drivers', 'three sensors', 2], [0.86, 1.9, 'Updates over Wi-Fi', 'signed images', 1], [1.96, 2.6, 'Calibration', 'on the line', 0], [2.76, 3.96, 'Matter support', 'after launch', 0]]]];
     T.forEach(([n, bars], r) => {
       const y = y0 + r * rh; f.line(24, y, 1096, y, { tone: 'line', w: 0.8 }); f.text(24, y + rh / 2 + 6, n, { size: 17, weight: 600 });
-      bars.forEach(([a, b, t, s, st]) => { const x = X(a), w = X(b) - x; f.rect(x, y + 21, w, 62, { r: 12, fill: st === 2 ? C.ink : st === 1 ? C.line : C.white, stroke: st ? undefined : C.rail, sw: 1.4, box: 1 }); f.text(x + 16, y + 48, t, { size: 14.5, weight: 600, fill: st === 2 ? C.white : C.ink }); f.text(x + 16, y + 68, s, { size: 13, fill: st === 2 ? C.darktext : st === 1 ? C.ink : C.mut }); });
+      const hue = ['clay', 'teal', 'plum'][r]; bars.forEach(([a, b, t, s, st]) => { const x = X(a), w = X(b) - x; f.rect(x, y + 21, w, 62, { r: 12, fill: st === 2 ? C[hue + 'D'] : st === 1 ? f.mix(hue, '#ffffff', .3) : C.white, stroke: st ? undefined : C[hue], sw: 1.4, box: 1 }); f.text(x + 16, y + 48, t, { size: 14.5, weight: 600, fill: st === 2 ? C.white : C.ink }); f.text(x + 16, y + 68, s, { size: 13, fill: st === 2 ? C.darktext : st === 1 ? C.ink : C.mut }); });
     });
     f.line(24, bot, 1096, bot, { tone: 'line', w: 0.8 });
     // 今天
@@ -107,13 +107,13 @@ export default [
     // 唯一的里程碑
     f.line(X(ship), 116, X(ship), bot + 6, { tone: 'blue', w: 2.4 }); f.poly([[X(ship), 94], [X(ship) + 13, 107], [X(ship), 120], [X(ship) - 13, 107]], { close: true, fill: C.blue });
     f.text(X(ship) + 22, 112, 'First 5,000 units ship on 1 September', { size: 14.5, weight: 600, fill: C.blue });
-    f.legend(24, 506, [['box:' + C.ink, 'shipped'], ['box:' + C.line, 'building'], ['outline', 'later']]);
-    f.text(1096, 506, 'What sits right of the blue line does not hold up the launch.', { size: 13.5, weight: 600, anchor: 'end' });
+    f.legend(24, 506, [['box:tealD', 'shipped'], ['box:' + f.mix('teal', '#ffffff', .3), 'building'], ['outline', 'later']]);
+    f.text(1096, 506, 'What sits right of the {accent} line does not hold up the launch.', { size: 13.5, weight: 600, anchor: 'end' });
   },
 },
 {
   name: 'small-multiples', w: 1120, h: 604,
-  aria: 'Twelve small line charts of carbon dioxide through one working day, one per room on a shared scale; eleven stay under 1,000 ppm, the small meeting room in blue does not',
+  aria: 'Twelve small line charts of carbon dioxide through one working day, one per room on a shared scale; eleven stay under 1,000 ppm, the small meeting room in {accent} does not',
   tag: { en: 'Small multiples · twelve rooms, one scale', zh: '小图阵 · 十二间屋子一把尺' },
   cap: { en: 'Twelve lines in one chart are a tangle; twelve charts on one scale are a comparison. The threshold is labelled once. The curves come from a small formula with people in and air out, so they behave like real rooms.', zh: '十二条线挤在一张图里是一团麻，拆成十二张、共用一把尺，才比得出来。刻度只在第一张上标一次。曲线由一个小公式算出来：进多少人，换多少气，所以走势像真的房间。' },
   draw(f) {
@@ -140,9 +140,9 @@ export default [
 },
 {
   name: 'calendar-heat', w: 1120, h: 520,
-  aria: 'A year of days as a grid of squares, darker grey for more hours of stale air; the longest run of clean days, 23 in a row, is blue, with monthly totals as bars below',
+  aria: 'A year of days as a grid of squares, warmer and darker for more hours of stale air; the longest run of clean days, 23 in a row, is {accent}, with monthly totals as bars below',
   tag: { en: 'Calendar heat map · a year of days', zh: '日历热力图 · 一年的每一天' },
-  cap: { en: 'One square is one day, weeks run left to right. Darker means more hours of stale air. The blue run is found by the source, not picked by hand, and the bars below add up the same squares by month.', zh: '一格是一天，一列是一周，从左往右过完一年。越深，空气闷的时间越长。蓝色那一段是源码自己找出来的最长连续，不是手挑的。下面的柱子把同样的格子按月加起来。' },
+  cap: { en: 'One square is one day, weeks run left to right. Pale green is a clean day, warmer and darker means more hours of stale air. The {accent} run is found by the source, not picked by hand, and the bars below add up the same squares by month.', zh: '一格是一天，一列是一周，从左往右过完一年。浅绿是干净的一天，越暖越深，空气闷的时间越长。{强调}色那一段是源码自己找出来的最长连续，不是手挑的。下面的柱子把同样的格子按月加起来。' },
   draw(f) {
     // 示例数据:冬天关窗多、周末在家久;9 月 19 日到 10 月 11 日天天开窗
     const Y = 2026, day = 864e5, t0 = Date.UTC(Y, 0, 1), n = 365, rnd = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -152,7 +152,7 @@ export default [
     const len = best[1] - best[0], clean = H.filter(v => !v).length, M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), d = i => `${at(i).getUTCDate()} ${M[at(i).getUTCMonth()]}`;
     f.title(`${len} clean days in a row, until the heating came on`, `hours above 1,000 ppm in one bedroom, every day of ${Y}, example data`);
     const x0 = 66, p = (1096 - x0) / 53, c = p - 3, y0 = 122, first = (at(0).getUTCDay() + 6) % 7, wk = i => Math.floor((i + first) / 7), dow = i => (i + first) % 7;
-    const G = [C.zone, C.zone2, C.line, C.rail, C.mut], lvl = v => v === 0 ? 0 : v < 1.5 ? 1 : v < 3.5 ? 2 : v < 5.5 ? 3 : 4;
+    const G = [C.sageT, C.sandT, C.sand, C.clay, C.clayD], lvl = v => v === 0 ? 0 : v < 1.5 ? 1 : v < 3.5 ? 2 : v < 5.5 ? 3 : 4;
     H.forEach((v, i) => f.rect(x0 + wk(i) * p, y0 + dow(i) * p, c, c, { r: 4, fill: i >= best[0] && i < best[1] ? C.blue : G[lvl(v)] }));
     [['Mon', 0], ['Wed', 2], ['Fri', 4], ['Sun', 6]].forEach(([t, k]) => f.text(24, y0 + k * p + 13, t, { size: 12.5, fill: C.mut }));
     const ms = M.map((_, m) => Math.round((Date.UTC(Y, m, 1) - t0) / day)), mx = ms.map(i => x0 + (wk(i) + (dow(i) ? 1 : 0)) * p), gy = y0 + 7 * p;
@@ -164,12 +164,12 @@ export default [
     const tot = ms.map((a, m) => H.slice(a, ms[m + 1] ?? n).reduce((q, v) => q + v, 0)), yb = 474, y = linear(0, Math.max(...tot), yb, 386);
     f.text(x0, 340, 'Hours of stale air, month by month', { size: 15, weight: 600 }); f.text(1096, 340, `${clean} of ${n} days had none at all`, { size: 15, weight: 600, anchor: 'end' });
     f.line(x0, yb + 0.5, 1096, yb + 0.5, { tone: 'gray', w: 1.2 });
-    tot.forEach((v, m) => { const w = (mx[m + 1] ?? 1096 + 3) - mx[m] - 14; f.rect(mx[m], y(v), w, yb - y(v), { r: 5, fill: C.ink }); f.text(mx[m] + w / 2, y(v) - 8, Math.round(v), { size: 13.5, weight: 600, anchor: 'middle' }); f.text(mx[m] + w / 2, yb + 22, M[m], { size: 13, fill: C.mut, anchor: 'middle' }); });
+    tot.forEach((v, m) => { const w = (mx[m + 1] ?? 1096 + 3) - mx[m] - 14; f.rect(mx[m], y(v), w, yb - y(v), { r: 5, fill: G[Math.min(4, 1 + Math.floor(v / Math.max(...tot) * 3.99))] }); f.text(mx[m] + w / 2, y(v) - 8, Math.round(v), { size: 13.5, weight: 600, anchor: 'middle' }); f.text(mx[m] + w / 2, yb + 22, M[m], { size: 13, fill: C.mut, anchor: 'middle' }); });
   },
 },
 {
   name: 'performance-curve', w: 1120, h: 620,
-  aria: 'Performance against power for two chip generations on a dark panel; a bracket at equal performance spans from 20 to 30 watts, one third less power for the new chip in blue',
+  aria: 'Performance against power for two chip generations on a dark panel; a bracket at equal performance spans from 20 to 30 watts, one third less power for the new chip in {accent}',
   tag: { en: 'Performance per watt · two generations', zh: '能效曲线 · 两代芯片' },
   cap: { en: 'Up is faster, right is hungrier, so the better chip is the one further up and to the left. Read it sideways at one speed to get the power saved. Both curves are formulas, not measurements: swap in your own points.', zh: '越高越快，越往右越费电，所以靠左上的那条更好。在同一个性能上横着量，就是省下来的功耗。两条都是公式算的示例，不是实测，换成自己的数据点再用。' },
   draw(f) {
@@ -198,11 +198,11 @@ export default [
 },
 {
   name: 'ui-browser', w: 1120, h: 716,
-  aria: 'A browser window showing a device fleet page with a sidebar, filters and a table of eight monitors; the only blue thing on the page is the Add device button',
+  aria: 'A browser window showing a device fleet page with a sidebar, filters and a table of eight monitors; the only {accent} thing on the page is the Add device button',
   tag: { en: 'Browser mock · one page of a web app', zh: '浏览器界面 · 一页后台' },
-  cap: { en: 'A mock is only convincing when the data is: real labels, numbers that line up on the right, the rows with a problem on top. The interface spends its blue the way a figure does, on the one thing you are meant to press.', zh: '界面图像不像，看数据：真的栏目名，数字右对齐，出了问题的几行排在最前面。蓝色的用法和画图一样，只给希望你去按的那个按钮。' },
+  cap: { en: 'A mock is only convincing when the data is: real labels, numbers that line up on the right, the rows with a problem on top, a quiet green or clay dot for their state. The interface spends its {accent} the way a figure does, on the one thing you are meant to press.', zh: '界面图像不像，看数据：真的栏目名，数字右对齐，出了问题的几行排在最前面，状态点用淡绿和陶土色。{强调}色的用法和画图一样，只给希望你去按的那个按钮。' },
   draw(f) {
-    f.title('The only blue thing on the page is the next step', 'fleet page of a small web app, example data');
+    f.title('The only {accent} thing on the page is the next step', 'fleet page of a small web app, example data');
     const X = 24, Y = 84, W = 1072, H = 608;
     f.rect(X, Y, W, H, { r: 16, fill: C.white, shadow: true, stroke: C.line });
     f.path(`M${X},${Y + 48} V${Y + 16} a16,16 0 0 1 16,-16 H${X + W - 16} a16,16 0 0 1 16,16 V${Y + 48} Z`, { fill: C.zone2 });
@@ -214,7 +214,7 @@ export default [
     const top = Y + 48, sw = 208; f.path(`M${X},${top} H${X + sw} V${Y + H} H${X + 16} a16,16 0 0 1 -16,-16 Z`, { fill: C.zone });
     f.icon('fan', X + 20, top + 22, { size: 24, tone: 'ink' }); f.text(X + 54, top + 40, 'Breeze', { size: 17, weight: 600 });
     [['chart', 'Overview'], ['display', 'Devices', '46'], ['home', 'Rooms', '31'], ['bolt', 'Alerts', '3'], ['doc', 'Reports'], ['people', 'Team']].forEach(([ic, t, n], i) => { const y = top + 74 + i * 42, on = i === 1; if (on) f.rect(X + 12, y, sw - 24, 36, { r: 9, fill: C.white }); f.icon(ic, X + 24, y + 9, { size: 18, tone: on ? 'ink' : 'mut' }); f.text(X + 54, y + 23, t, { size: 14, weight: on ? 600 : 400 }); if (n) f.text(X + sw - 26, y + 23, n, { size: 13, fill: C.mut, anchor: 'end' }); });
-    f.circle(X + 36, Y + H - 36, 15, { fill: C.ink }); f.text(X + 36, Y + H - 31.5, 'MK', { size: 12.5, weight: 600, fill: C.white, anchor: 'middle' }); f.text(X + 62, Y + H - 40, 'Mira Kovač', { size: 13.5, weight: 600 }); f.text(X + 62, Y + H - 23, 'Facilities', { size: 12.5, fill: C.mut });
+    f.circle(X + 36, Y + H - 36, 15, { fill: C.plumD }); f.text(X + 36, Y + H - 31.5, 'MK', { size: 12.5, weight: 600, fill: C.white, anchor: 'middle' }); f.text(X + 62, Y + H - 40, 'Mira Kovač', { size: 13.5, weight: 600 }); f.text(X + 62, Y + H - 23, 'Facilities', { size: 12.5, fill: C.mut });
     // 主区
     const mx = X + sw + 32, me = X + W - 32;
     f.text(mx, top + 52, 'Devices', { size: 28, weight: 600 }); f.text(mx, top + 77, '46 monitors in 3 buildings', { size: 14, fill: C.mut });
@@ -228,10 +228,10 @@ export default [
     const R = [['BR-2041', 'Meeting room 2B', 1640, 62, 'now', 3], ['BR-1187', 'Lecture hall', 1120, 88, 'now', 2], ['BR-1077', 'Workshop', 580, 18, 'now', 1], ['BR-3009', 'Storage, basement', null, 0, '3 days ago', 0], ['BR-1190', 'Open desks, north', 870, 91, '1 min ago', 1], ['BR-2044', 'Kitchen, floor 2', 760, 47, 'now', 2], ['BR-1032', 'Reception', 690, 100, 'now', 1], ['BR-2051', 'Library', 640, 73, '2 min ago', 1]];
     R.forEach(([id, room, v, b, seen, amp], i) => {
       const y = ty + 12 + i * 39, m = y + 24, bad = i === 0, off = v == null; if (i) f.line(mx, y, me, y, { tone: 'line', w: 0.7 });
-      f.circle(c[0] + 5, m - 4.5, off ? 4 : 5, { fill: off ? C.white : C.ink, stroke: off ? C.rail : undefined }); f.text(c[0] + 20, m, id, { size: 14, weight: 500 }); f.text(c[1], m, room, { size: 14 });
+      f.circle(c[0] + 5, m - 4.5, off ? 4 : 5, { fill: off ? C.white : v > 1000 || b < 20 ? C.clay : C.sage, stroke: off ? C.rail : undefined }); f.text(c[0] + 20, m, id, { size: 14, weight: 500 }); f.text(c[1], m, room, { size: 14 });
       f.text(c[2], m, off ? 'offline' : num(v), { size: 14, weight: bad ? 600 : 400, fill: off ? C.mut : C.ink, anchor: 'end' });
-      if (!off) { const pts = Array.from({ length: 13 }, (_, k) => [c[3] + 6 + k * 9, m - 1 - (amp * 4.6) * (0.5 + 0.5 * Math.sin(k * 0.55 + i * 1.7 + (bad ? 3.4 : 0))) - (bad ? k * 0.3 : 0)]); f.curve(pts, { tone: bad ? 'ink' : 'gray', w: bad ? 2 : 1.6 }); } else f.line(c[3] + 6, m - 4, c[3] + 114, m - 4, { tone: 'gray', w: 1.4, dash: '3 5' });
-      f.rect(c[4], m - 11, 26, 13, { r: 4, fill: C.white, stroke: C.rail, sw: 1.3 }); if (b) f.rect(c[4] + 2.5, m - 8.5, 21 * b / 100, 8, { r: 2, fill: b < 20 ? C.ink : C.rail }); f.rect(c[4] + 27.5, m - 7.5, 2, 6, { r: 1, fill: C.rail }); f.text(c[4] + 38, m, b + '%', { size: 13.5, weight: b < 20 && b ? 600 : 400, fill: b ? C.ink : C.mut });
+      if (!off) { const pts = Array.from({ length: 13 }, (_, k) => [c[3] + 6 + k * 9, m - 1 - (amp * 4.6) * (0.5 + 0.5 * Math.sin(k * 0.55 + i * 1.7 + (bad ? 3.4 : 0))) - (bad ? k * 0.3 : 0)]); f.curve(pts, { tone: v > 1000 ? 'clay' : 'sage', w: bad ? 2.4 : 1.8 }); } else f.line(c[3] + 6, m - 4, c[3] + 114, m - 4, { tone: 'gray', w: 1.4, dash: '3 5' });
+      f.rect(c[4], m - 11, 26, 13, { r: 4, fill: C.white, stroke: C.rail, sw: 1.3 }); if (b) f.rect(c[4] + 2.5, m - 8.5, 21 * b / 100, 8, { r: 2, fill: b < 20 ? C.clay : C.sage }); f.rect(c[4] + 27.5, m - 7.5, 2, 6, { r: 1, fill: C.rail }); f.text(c[4] + 38, m, b + '%', { size: 13.5, weight: b < 20 && b ? 600 : 400, fill: b ? C.ink : C.mut });
       f.text(c[5], m, seen, { size: 14, fill: C.mut, anchor: 'end' });
     });
     const by = ty + 12 + 8 * 39; f.line(mx, by, me, by); f.text(mx, by + 28, '1–8 of 46', { size: 13.5, fill: C.mut });
@@ -240,9 +240,9 @@ export default [
 },
 {
   name: 'ui-phone-pair', w: 1120, h: 700,
-  aria: 'Two phone screens of the same air app: before, nine equal readings and three buttons; after, one large number, one sentence and one blue button, with three numbered notes',
+  aria: 'Two phone screens of the same air app: before, nine equal readings and three buttons; after, one large number, one sentence and one {accent} button, with three numbered notes',
   tag: { en: 'Phone pair · before and after', zh: '手机对比 · 改版前后' },
-  cap: { en: 'Same phone size, same data, same three numbers on both screens, so the eye jumps left to right along each number. The notes say what changed and what it replaced. Blue is the one button that survived.', zh: '两台手机一样大，数据一样，两边标同样的三个编号，眼睛顺着编号左右对着看。右边写改了什么、原来是什么。蓝色是留下来的那一个按钮。' },
+  cap: { en: 'Same phone size, same data, same three numbers on both screens, so the eye jumps left to right along each number. The notes say what changed and what it replaced. {Accent} is the one button that survived.', zh: '两台手机一样大，数据一样，两边标同样的三个编号，眼睛顺着编号左右对着看。右边写改了什么、原来是什么。{强调}色是留下来的那一个按钮。' },
   draw(f) {
     f.title('Same sensor, same data. One number instead of nine.', 'home screen of an air monitor app, before and after, example data');
     const Y = 124, PW = 276, PH = 552, A = 48, B = 396;
@@ -250,10 +250,10 @@ export default [
     // 改版前
     phone(f, A, Y, PW, PH);
     f.text(A + 26, Y + 74, 'My devices', { size: 18, weight: 600 }); f.icon('gear', A + PW - 46, Y + 58, { size: 20 });
-    [['CO₂', '612'], ['PM2.5', '8'], ['TVOC', '0.12'], ['Temp', '22.4'], ['Humid.', '47'], ['Press.', '1013'], ['Noise', '38'], ['Light', '210'], ['Dew pt', '10.6']].forEach(([l, v], i) => { const x = A + 22 + (i % 3) * 79, y = Y + 92 + Math.floor(i / 3) * 66; f.rect(x, y, 74, 60, { r: 9, fill: C.zone }); f.text(x + 10, y + 21, l, { size: 12.5, fill: C.mut }); f.text(x + 10, y + 45, v, { size: 17, weight: 600 }); });
+    [['CO₂', '612'], ['PM2.5', '8'], ['TVOC', '0.12'], ['Temp', '22.4'], ['Humid.', '47'], ['Press.', '1013'], ['Noise', '38'], ['Light', '210'], ['Dew pt', '10.6']].forEach(([l, v], i) => { const x = A + 22 + (i % 3) * 79, y = Y + 92 + Math.floor(i / 3) * 66; const hue = ['mist', 'clay', 'plum', 'sand', 'teal', 'rose', 'sage', 'sand', 'mist'][i]; f.rect(x, y, 74, 60, { r: 9, fill: C[hue + 'T'] }); f.text(x + 10, y + 21, l, { size: 12.5, fill: C[hue + 'D'] }); f.text(x + 10, y + 45, v, { size: 17, weight: 600 }); });
     f.rect(A + 22, Y + 300, 232, 40, { r: 9, fill: C.zone }); f.text(A + 34, Y + 325, 'Air index 2 of 10', { size: 13.5 }); f.path(`M${A + 236},${Y + 315} l5,5 l-5,5`, { tone: 'mut', w: 1.6 });
     ['1H', '1D', '1W', '1M', '1Y'].forEach((t, i) => { const x = A + 45 + i * 46.5; if (i === 1) f.rect(x - 19, Y + 352, 38, 24, { r: 7, fill: C.zone2 }); f.text(x, Y + 368.5, t, { size: 12.5, anchor: 'middle', weight: i === 1 ? 600 : 400 }); });
-    f.rect(A + 22, Y + 382, 232, 62, { r: 9, fill: C.zone }); [[0, C.rail], [1.9, C.mut], [4.1, C.ink]].forEach(([ph, col], k) => f.path(f.smooth(Array.from({ length: 12 }, (_, i) => [A + 32 + i * 19.3, Y + 413 + (k - 1) * 9 + 9 * Math.sin(i * (0.7 + k * 0.2) + ph)])), { stroke: col, w: 1.6 }));
+    f.rect(A + 22, Y + 382, 232, 62, { r: 9, fill: C.zone }); [[0, C.clay], [1.9, C.plum], [4.1, C.teal]].forEach(([ph, col], k) => f.path(f.smooth(Array.from({ length: 12 }, (_, i) => [A + 32 + i * 19.3, Y + 413 + (k - 1) * 9 + 9 * Math.sin(i * (0.7 + k * 0.2) + ph)])), { stroke: col, w: 1.6 }));
     ['Export', 'Compare', 'Add'].forEach((t, i) => { const x = A + 22 + i * 79; f.rect(x, Y + 454, 74, 32, { r: 9, fill: C.white, stroke: C.rail, sw: 1.2 }); f.text(x + 37, Y + 474.5, t, { size: 13, weight: 500, anchor: 'middle' }); });
     ['home', 'chart', 'bolt', 'people', 'gear'].forEach((ic, i) => f.icon(ic, A + 35 + i * 46.5, Y + 500, { size: 20, tone: i ? 'mut' : 'ink' }));
     // 改版后
@@ -263,7 +263,7 @@ export default [
     f.text(B + 28, Y + 268, 'Fresh air.', { size: 23, weight: 600 }); f.text(B + 28, Y + 296, 'You can leave the window shut.', { size: 14.5 });
     const now = 612, wake = co2(t => t >= 23 ? 1 : 0, { from: 18, to: 31, k: 0.75, start: 640 }), c7 = wake.at(-1)[1], end = 33 + 41 / 60, kd = Math.log((c7 - 420) / (now - 420)) / (end - 31);
     const night = [...wake, ...Array.from({ length: 16 }, (_, i) => { const t = (i + 1) / 16 * (end - 31); return [31 + t, 420 + (c7 - 420) * Math.exp(-kd * t)]; })], x = linear(18, end, B + 28, B + PW - 28), y = linear(400, 1100, Y + 414, Y + 330);
-    f.line(B + 28, Y + 414, B + PW - 28, Y + 414); f.path(pathOf(night, x, y), { tone: 'ink', w: 2.4 }); f.circle(x(end), y(now), 4.5, { fill: C.ink });
+    f.line(B + 28, Y + 414, B + PW - 28, Y + 414); f.path(`${pathOf(night, x, y)} V${Y + 414} H${B + 28} Z`, { fill: f.fade('teal', .5) }); f.path(pathOf(night, x, y), { tone: 'tealD', w: 2.4 }); f.circle(x(end), y(now), 4.5, { fill: C.ink });
     f.text(B + 28, Y + 433, 'last evening', { size: 12.5, fill: C.mut }); f.text(B + PW - 28, Y + 433, '9:41', { size: 12.5, fill: C.mut, anchor: 'end' });
     f.rect(B + 24, Y + 464, PW - 48, 50, { r: 25, fill: C.blue, box: 1 }); f.text(B + PW / 2, Y + 494.5, 'Remind me at 1,000', { size: 16, weight: 600, fill: C.white, anchor: 'middle' });
     // 编号:两边同一件事用同一个号
@@ -274,8 +274,8 @@ export default [
 },
 {
   name: 'ui-dashboard', w: 1120, h: 724,
-  aria: 'A laptop showing a home air dashboard: rooms on the left, a day of carbon dioxide in the middle, alerts on the right; everything is grey except the bedroom line in blue',
-  tag: { en: 'Laptop dashboard · one series in blue', zh: '笔记本看板 · 只有一条线是蓝的' },
+  aria: 'A laptop showing a home air dashboard: rooms on the left, a day of carbon dioxide in the middle, alerts on the right; everything is grey except the bedroom line in {accent}',
+  tag: { en: 'Laptop dashboard · one series in {accent}', zh: '笔记本看板 · 只有一条线是{强调}的' },
   cap: { en: 'Six rooms share the chart, five of them in grey, so the bedroom does not need a legend. The number, the line and the alert all come from the same simulated day, which is why they agree.', zh: '六间屋子画在同一张图里，五条是灰的，卧室那条就不用图例。大数字、曲线和提醒取自同一天的模拟数据，所以彼此对得上。' },
   draw(f) {
     f.title('One room needs air. It is the only thing in colour.', 'home dashboard at 6:40 in the morning, simulated example data');

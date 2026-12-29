@@ -14,16 +14,91 @@
 //
 // 示例全在 ../figures/*.mjs。查缺陷用 check_figures.mjs。
 //
-// 颜色只有这些。蓝只给这张图要讲的那一件事,别的靠灰阶、线宽、虚实分。
-export const C = {
-  white: '#ffffff', zone: '#f5f5f7', zone2: '#e8e8ed',        // 底:卡面 · 分组 · 再深一档(上面只放 ink 字)
-  line: '#d2d2d7', rail: '#aeaeb2',                            // 细分隔线 · 结构线
-  mut: '#6e6e73', ink: '#1d1d1f',                              // 次要字 · 正文字
-  blue: '#0066cc', tint: '#eaf3fe',                            // 唯一的强调色 · 它的浅底
-  dark: '#1d1d1f', darkbar: '#2c2c2e', darktext: '#f5f5f7', darkmut: '#98989d', // 终端卡
-  ok: '#1f7a37', warn: '#b25000', bad: '#d70015',              // 状态色,真有状态要说才用
+// ── 颜色 ────────────────────────────────────────────────────────────────
+// 两套主题共用一份图源码:apple(默认)和 anthropic。源码里只写 C.xxx,不写色值,换主题时整张图跟着换。
+//
+//   强调   blue / tint     这张图要讲的那一件事。apple 是蓝,anthropic 是橙(名字都叫 blue,别被名字骗了)。
+//   分类   teal sage sand clay rose plum mist   低饱和,用来分「不同的东西」;或者画本来就有颜色的东西。
+//          每个三档:C.teal 色块和线 · C.tealT 浅底 · C.tealD 能当字色、也能垫白字
+//   材料   shell glass lcd metal pcb copper gold silicon rubber wood skin leaf   画实物用
+//   灰阶   结构、连线、次要字
+// 分类色不许拿来喊「看这里」:喊的那一声只能是 blue。
+const PAL = {
+  apple: {
+    page: '#ffffff', white: '#ffffff', zone: '#f5f5f7', zone2: '#e8e8ed',   // 画布 · 卡面 · 分组 · 再深一档(上面只放 ink 字)
+    line: '#d2d2d7', rail: '#aeaeb2', edge: '#d2d2d7',                                        // 细分隔线 · 结构线
+    mut: '#6e6e73', ink: '#1d1d1f',                                          // 次要字 · 正文字
+    blue: '#0066cc', tint: '#eaf3fe', blueD: '#0066cc', badge: '#0066cc',    // 强调 · 它的浅底 · 当字色 · 编号圆
+    dark: '#1d1d1f', darkbar: '#2c2c2e', darktext: '#f5f5f7', darkmut: '#98989d', // 深色屏、终端卡
+    ok: '#1f7a37', warn: '#b25000', bad: '#d70015',                          // 状态色,真有状态要说才用
+    teal: '#6fa8a6', tealT: '#e4f0ef', tealD: '#33696a',
+    sage: '#93ab84', sageT: '#ebf1e6', sageD: '#4f6b41',
+    sand: '#d6b77c', sandT: '#f8f0de', sandD: '#7d5f22',
+    clay: '#d2977a', clayT: '#f9ece4', clayD: '#8f4d2d',
+    rose: '#cd95a0', roseT: '#f8eaed', roseD: '#8f4557',
+    plum: '#a196c2', plumT: '#eeebf6', plumD: '#5d4f8c',
+    mist: '#9bb1ca', mistT: '#eaf0f6', mistD: '#46607f',
+    shell: '#eceae6', glass: '#d6e4ea', lcd: '#29313d', metal: '#c8cbd0', pcb: '#64907a', copper: '#c98f63', gold: '#d9bb70',
+    silicon: '#454b57', rubber: '#55555a', wood: '#dcc6a8', skin: '#e6c4a8', leaf: '#93ab84',
+  },
+  anthropic: {
+    page: '#faf9f5', white: '#ffffff', zone: '#f0ede3', zone2: '#e5e1d3',
+    line: '#d9d5c7', rail: '#b0aea5', edge: '#e0dccf',
+    mut: '#5e5d55', ink: '#141413',
+    blue: '#d97757', tint: '#f9e8e0', blueD: '#a8502f', badge: '#b85c3d',
+    dark: '#1c1b18', darkbar: '#2a2925', darktext: '#ece9df', darkmut: '#a19e92',
+    ok: '#56683f', warn: '#85591a', bad: '#a14238',
+    teal: '#7aa7a0', tealT: '#e2ebe6', tealD: '#37655e',
+    sage: '#8a9d70', sageT: '#e6eadc', sageD: '#54653c',                      // 橄榄绿 #788c5d 提亮一点,大块不闷
+    sand: '#cfa055', sandT: '#f3e7d0', sandD: '#7f571b',                      // 金 #c9913f 同理
+    clay: '#c18b6c', clayT: '#f2e3d8', clayD: '#7f4a2f',
+    rose: '#c4938f', roseT: '#f3e4e0', roseD: '#86454a',
+    plum: '#a292b3', plumT: '#eae4ec', plumD: '#614e75',
+    mist: '#6a9bcc', mistT: '#e2ecf5', mistD: '#39648f',                      // anthropic 蓝原值
+    shell: '#ebe6da', glass: '#d3dfe2', lcd: '#2d3138', metal: '#c9c6bc', pcb: '#6f8a63', copper: '#c28a5c', gold: '#d3b061',
+    silicon: '#4a4a48', rubber: '#57554e', wood: '#d8c1a0', skin: '#e3bfa1', leaf: '#8a9d70',
+  },
 };
-const TONE = { blue: C.blue, gray: C.rail, ink: C.ink, mut: C.mut, line: C.line, white: C.white, bad: C.bad, warn: C.warn, ok: C.ok };
+/** 分类色按这个顺序发:相邻两个色相拉得开。cat(i) 返回颜色名,配 C[name]、C[name + 'T']、C[name + 'D'] 用。 */
+const ORDER = { apple: ['teal', 'sand', 'plum', 'sage', 'clay', 'mist', 'rose'], anthropic: ['mist', 'sage', 'sand', 'plum', 'teal', 'rose', 'clay'] };
+const RAMP = {
+  heat: ['#5f7fa8', '#8fb0bf', '#dfe0cc', '#e6c48a', '#d99464', '#b5553f'],   // 冷 → 热
+  sky: ['#262d47', '#4a4f78', '#c99a94', '#f0cfae', '#cfe1ec', '#b4d2e6', '#cfe1ec', '#f0cfae', '#c08a8c', '#4a4f78', '#262d47'], // 0 点 → 24 点
+  depth: ['#e9eef2', '#b9cbd6', '#7f9fb3', '#4c7189', '#2b4a5f'],            // 浅 → 深,单色相
+};
+export const C = { ...PAL.apple };
+export const TH = { name: 'apple' };
+const LOOK = {
+  apple: { rk: 1, card: null, titleFont: '', titleSize: 21, shadow: [4, 8, 0.08], shadowS: [2, 4, 0.1] },
+  anthropic: { rk: 0.72, card: '#e0dccf', titleFont: `Lora, 'Source Serif 4', 'Iowan Old Style', Charter, Georgia, 'Songti SC', serif`, titleSize: 22.5, shadow: [1, 3, 0.05], shadowS: [1, 2, 0.06] },
+};
+Object.assign(TH, LOOK.apple);
+/** 换主题。要在读图源码之前调:有的源码在加载时就把 C.xxx 取走了。 */
+export function useTheme(name) {
+  if (!PAL[name]) throw new Error(`没有这个主题:${name}(有:${Object.keys(PAL).join(' ')})`);
+  Object.assign(C, PAL[name]); Object.assign(TH, { name }, LOOK[name]); if (TASTE.colour !== 1) tint(); return C;
+}
+/** 按人的口味调的五个量,默认值就是图例库的样子。来自 design-taste:
+ *    node skills/design-taste/scripts/taste.mjs --style=apple suggest
+ *  colour 分类色浓淡 · labelSize 图里最小的字 · lineWeight 线粗 · round 圆角 · depth 影子。
+ *  要在读图源码之前调。强调色、灰阶、字色不跟着变。 */
+export const TASTE = { colour: 1, labelSize: 12.5, lineWeight: 1, round: 1, depth: 1 };
+export function setTaste(t = {}) { for (const k of Object.keys(TASTE)) if (typeof t[k] === 'number') TASTE[k] = t[k]; return useTheme(TH.name); }
+const HUES = ['teal', 'sage', 'sand', 'clay', 'rose', 'plum', 'mist'], STUFF = ['shell', 'glass', 'pcb', 'copper', 'gold', 'wood', 'leaf'];
+/** 颜色离自己的灰有多远,就按 colour 拉近或推远;明暗不动。 */
+function tint() { for (const k of [...HUES.flatMap(h => [h, h + 'T']), ...STUFF]) { const a = hex(C[k]), g = 0.299 * a[0] + 0.587 * a[1] + 0.114 * a[2]; C[k] = toHex(a.map(v => g + (v - g) * TASTE.colour)); } }
+export const cat = i => ORDER[TH.name][((i % 7) + 7) % 7];
+const ALIAS = { gray: 'rail' };
+const TONE = new Proxy({}, { get: (_, k) => typeof k === 'string' ? C[ALIAS[k] || k] : undefined });
+
+// ── 算颜色 ──
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const toHex = a => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+export const mixHex = (a, b, t) => { const p = hex(a), q = hex(b); return toHex(p.map((v, i) => v + (q[i] - v) * t)); };
+const lum = c => { const [r, g, b] = hex(c).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+/** 这个底色上该用白字还是墨字。 */
+export const inkOn = bg => contrast(C.white, bg) >= 4.5 ? C.white : C.ink;
 
 // ── 字宽 ────────────────────────────────────────────────────────────────
 // 每个字的前进宽度(千分之一 em),2026-12-25 用 Chromium 在 macOS 上按 13.5px 实测。
@@ -55,7 +130,55 @@ export function wrap(str, width, size = 13.5, weight = 400) {
 export const linear = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
 export const log10 = (d0, d1, r0, r1) => v => r0 + (Math.log10(v) - Math.log10(d0)) / (Math.log10(d1) - Math.log10(d0)) * (r1 - r0);
 
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** 等值线:grid[行][列] 里大于等于 level 的那块区域,返回 path 的 d(格子坐标经 px(列, 行) 换成画布坐标)。
+ *  温度图、场强图、密度图用:从低到高一层层叠着填色,就是带状的热力图。区域碰到边会沿边收口。 */
+export function contour(grid, level, px) {
+  const R = grid.length, K = grid[0].length, v = (i, j) => i < 0 || j < 0 || i >= R || j >= K ? -1e9 : grid[i][j], next = new Map(), key = p => p[0].toFixed(4) + ',' + p[1].toFixed(4);
+  const cut = (a, b, p, q) => { const t = a <= -1e8 ? 1 : b <= -1e8 ? 0 : (level - a) / (b - a); return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
+  for (let i = -1; i < R; i++) for (let j = -1; j < K; j++) {
+    const c = [[j, i], [j + 1, i], [j + 1, i + 1], [j, i + 1]], w = [v(i, j), v(i, j + 1), v(i + 1, j + 1), v(i + 1, j)], on = w.map(x => x >= level), ins = [], outs = [];
+    for (let k = 0; k < 4; k++) { const m = (k + 1) % 4; if (on[k] !== on[m]) (on[k] ? outs : ins).push([k, cut(w[k], w[m], c[k], c[m])]); }
+    outs.forEach(([k, p]) => { let best = null, bd = 9; ins.forEach(e => { const d = (e[0] - k + 4) % 4 || 4; if (!e.used && (ins.length < 2 ? true : (4 - d) % 4 < bd)) { bd = (4 - d) % 4; best = e; } }); best.used = 1; if (key(best[1]) !== key(p)) next.set(key(best[1]), [best[1], p]); });   // 角点那一格首尾重合,留着会盖掉真的那一段
+  }
+  let d = '';
+  while (next.size) { const [k0, [p0]] = next.entries().next().value; let k = k0; const loop = []; while (next.has(k)) { const [p, q] = next.get(k); next.delete(k); loop.push(p); k = key(q); } if (loop.length > 2) d += 'M' + loop.map(p => px(...p).map(u => Math.round(u * 10) / 10).join(',')).join(' L') + ' Z '; }
+  return d;
+}
+/** 多边形求交(凸的裁剪框 b),返回点列。area 算面积。 */
+export const area = q => Math.abs(q.reduce((s, [x, y], i) => { const [a, b] = q[(i + 1) % q.length]; return s + x * b - a * y; }, 0)) / 2;
+export function clipPoly(a, b) {
+  const sg = Math.sign(b.reduce((s, [x, y], i) => { const [p, q] = b[(i + 1) % b.length]; return s + x * q - p * y; }, 0)); let out = a;
+  b.forEach((p, i) => { const q = b[(i + 1) % b.length], side = r => sg * ((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])), src = out; out = []; src.forEach((r, j) => { const t = src[(j + 1) % src.length], u = side(r), v = side(t); if (u >= 0) out.push(r); if (u * v < 0) out.push([r[0] + (t[0] - r[0]) * u / (u - v), r[1] + (t[1] - r[1]) * u / (u - v)]); }); });
+  return out;
+}
+
+/** 把 path 的 d 粗略拉成一圈点(弧线只取端点,曲线取 6 段),只用来判断一个点在不在里面。 */
+function flatten(d) {
+  const tk = String(d).match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g) || [], out = []; let i = 0, c = '', x = 0, y = 0, sx = 0, sy = 0;
+  const num = () => +tk[i++], bez = (p) => { for (let k = 1; k <= 6; k++) { const t = k / 6; let q = p; while (q.length > 1) q = q.slice(1).map((b, j) => [q[j][0] + (b[0] - q[j][0]) * t, q[j][1] + (b[1] - q[j][1]) * t]); out.push(q[0]); } [x, y] = p.at(-1); };
+  while (i < tk.length) {
+    if (/[a-zA-Z]/.test(tk[i])) c = tk[i++];
+    const r = c === c.toLowerCase(), U = c.toUpperCase(), ox = r ? x : 0, oy = r ? y : 0, pt = () => [ox + num(), oy + num()];
+    if (U === 'Z') { x = sx; y = sy; continue; }
+    if (i >= tk.length) break;
+    if (U === 'M') { [x, y] = pt(); sx = x; sy = y; out.push([x, y]); c = r ? 'l' : 'L'; }
+    else if (U === 'L' || U === 'T') { [x, y] = pt(); out.push([x, y]); }
+    else if (U === 'H') { x = ox + num(); out.push([x, y]); }
+    else if (U === 'V') { y = oy + num(); out.push([x, y]); }
+    else if (U === 'C') { const a = pt(), b = pt(), e = pt(); bez([[x, y], a, b, e]); }
+    else if (U === 'S' || U === 'Q') { const a = pt(), e = pt(); bez([[x, y], a, e]); }
+    else if (U === 'A') { i += 5; const e = pt(); [x, y] = e; out.push(e); }
+    else i++;
+  }
+  return out;
+}
+const inPoly = (q, x, y) => { let k = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) k = !k; return k; };
+
+/** 强调色在两套主题里不是同一个颜色。文字里要提到它时写占位词:{accent} {Accent} {强调} {浅强调},画的时候换成 blue / orange、蓝 / 橙。 */
+export const words = s => String(s).replace(/\{(accent|Accent|强调|浅强调)\}/g, (_, k) => TH.name === 'apple' ? { accent: 'blue', Accent: 'Blue', 强调: '蓝', 浅强调: '浅蓝' }[k] : { accent: 'orange', Accent: 'Orange', 强调: '橙', 浅强调: '浅橙' }[k]);
+/** 线粗跟口味走;5px 以上的是色带、管道,粗细本身有含义,不动。 */
+const lw = w => TASTE.lineWeight === 1 || w >= 5 ? w : Math.round(w * TASTE.lineWeight * 100) / 100;
+const esc = s => words(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escA = s => esc(s).replace(/"/g, '&quot;');
 const n = v => typeof v === 'number' ? String(Math.round(v * 100) / 100) : v;
 const at = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== false)
@@ -122,7 +245,7 @@ export class Fig {
   constructor(name, w, h, aria) {
     this.name = name; this.w = w; this.h = h; this.aria = aria || name;
     this.p = name.replace(/[^a-z0-9]/gi, '');
-    this.body = []; this.defs = new Map(); this.styles = [];
+    this.body = []; this.defs = new Map(); this.styles = []; this.extra = new Set(); this.ground = [];
   }
   /** 原样塞一段 SVG。引用 defs 里的 id 时用 f.id('xx')。 */
   raw(s) { this.body.push(s); return this; }
@@ -130,12 +253,52 @@ export class Fig {
   def(key, make) { const id = this.id(key); if (!this.defs.has(key)) this.defs.set(key, make(id)); return id; }
   /** 一段 CSS,里面的 %p 换成图名前缀。动画写进 @media (prefers-reduced-motion:no-preference)。 */
   css(s) { this.styles.push(s.replace(/%p/g, this.p)); return this; }
+  /** 两个颜色按 t 混。混出来的颜色自动登记,检查脚本不会当成配色之外的颜色报。 */
+  mix(a, b, t) { const c = mixHex(TONE[a] || a, TONE[b] || b, Math.max(0, Math.min(1, t))); this.extra.add(c); return c; }
+  /** 同一材料的亮面、暗面:k > 0 变亮,k < 0 变暗。 */
+  shade(c, k) { return this.mix(c, k > 0 ? '#ffffff' : (TH.name === 'apple' ? '#14161c' : '#1c1712'), Math.abs(k)); }
+  /** 连续色带取色。name: heat 冷到热 · sky 0 点到 24 点的天色 · depth 单色相由浅到深。分成 48 档,图里不会冒出几百个颜色。 */
+  ramp(name, t) { const R = RAMP[name], u = Math.round(Math.max(0, Math.min(1, t)) * 48) / 48 * (R.length - 1), i = Math.min(R.length - 2, Math.floor(u)); return this.mix(R[i], R[i + 1], u - i); }
+  /** 线性渐变,返回 url。stops: [[0–1, 颜色, 不透明度?], …];dir: 'x' 横 · 'y' 竖 · [x1,y1,x2,y2]。 */
+  grad(key, stops, dir = 'y') {
+    const v = dir === 'x' ? [0, 0, 1, 0] : dir === 'y' ? [0, 0, 0, 1] : dir;
+    stops.forEach(s => this.extra.add(TONE[s[1]] || s[1]));
+    return this._mid(`url(#${this.def('gr' + key, id => `<linearGradient id="${id}" x1="${v[0]}" y1="${v[1]}" x2="${v[2]}" y2="${v[3]}">${stops.map(([o, c, a]) => `<stop offset="${n(o)}" stop-color="${TONE[c] || c}"${a != null ? ` stop-opacity="${a}"` : ''}/>`).join('')}</linearGradient>`)})`, stops);
+  }
+  /** 径向渐变:灯光、辐射、热点。 */
+  glow(key, stops, o = {}) {
+    stops.forEach(s => this.extra.add(TONE[s[1]] || s[1]));
+    return this._mid(`url(#${this.def('gl' + key, id => `<radialGradient id="${id}" cx="${o.cx ?? 0.5}" cy="${o.cy ?? 0.5}" r="${o.r ?? 0.5}">${stops.map(([p, c, a]) => `<stop offset="${n(p)}" stop-color="${TONE[c] || c}"${a != null ? ` stop-opacity="${a}"` : ''}/>`).join('')}</radialGradient>`)})`, stops);
+  }
+  /** 只在一块轮廓里画。d 是 path 的 d。 */
+  clip(key, d, fn) { const id = this.def('cl' + key, id => `<clipPath id="${id}"><path d="${d}"/></clipPath>`); this.raw(`<g clip-path="url(#${id})">`); fn(this); return this.raw('</g>'); }
+  /** 登记图里要用的自定义颜色(真实物体的颜色、屏幕里的画面)。 */
+  use(...cs) { cs.forEach(c => this.extra.add(c)); return this; }
+  // 记下画过的实底,放字的时候用来判断白字还看不看得清
+  _g(x, y, w, h, fill, poly) { const c = /^#/.test(fill || '') ? fill : this.mids?.[fill]; if (c) this.ground.push([x, y, w, h, c, poly]); }
+  /** 渐变底按各档颜色的平均算;半透明的不算底。 */
+  _mid(url, stops) { if (stops.every(s => s[2] == null || s[2] > 0.6)) { const k = stops.map(s => TONE[s[1]] || s[1]); (this.mids ||= {})[url] = k.reduce((a, c, i) => i ? mixHex(a, c, 1 / (i + 1)) : c, k[0]); } return url; }
+  /** 小字对比度差一点(3–4.5)时,朝墨色或白色挪到刚好 4.5。只管记得底色的地方。 */
+  _lift(c, x, y, size) {
+    if (!/^#/.test(c) || size >= 24) return c; const g = this._under(x, y); let r = contrast(c, g); if (r >= 4.5 || r < 2.4) return c;
+    const to = contrast(C.ink, g) > contrast('#ffffff', g) ? C.ink : '#ffffff'; for (let t = 0.06; t <= 1; t += 0.06) if (contrast(mixHex(c, to, t), g) >= 4.52) return this.mix(c, to, t); return to;
+  }
+  _under(x, y) { for (let i = this.ground.length - 1; i >= 0; i--) { const [a, b, w, h, c, q] = this.ground[i]; if (x >= a - 1 && x <= a + w + 1 && y >= b && y <= b + h && (!q || inPoly(q, x, y))) return c; } return C.page;
+  }
+  _ink(x, y, fill) {
+    const hit = () => this._under(x, y);
+    if (fill === C.white || fill === C.darktext) { const g = hit(); return contrast(fill, g) >= 4.4 || g === C.page ? fill : C.ink; }
+    if (fill === C.mut) { const g = hit(); if (contrast(fill, g) >= 4.5 || contrast(C.ink, g) < 4.5) return fill; const h = Object.keys(C).find(k => k.endsWith('T') && C[k] === g && C[k.slice(0, -1) + 'D']); if (h) return C[h.slice(0, -1) + 'D']; const d = this.mix(C.mut, C.ink, 0.16); return contrast(d, g) >= 4.5 ? d : C.ink; }
+    if (fill === C.blue && C.blueD !== C.blue) { const g = hit(); return contrast(C.blueD, g) >= 4 ? C.blueD : contrast(fill, g) >= 3 ? fill : inkOn(g); }
+    return fill;
+  }
   g(attrs, fn) { this.raw(`<g${at(attrs)}>`); fn(this); this.raw('</g>'); return this; }
 
   // ── 字 ──
   text(x, y, str, o = {}) {
-    const { size = 13.5, weight = 400, fill = C.ink, anchor, mono, italic, op, cls, spacing } = o;
-    return this.raw(`<text x="${n(x)}" y="${n(y)}" font-size="${size}"${weight !== 400 ? ` font-weight="${weight}"` : ''} fill="${fill}"${anchor ? ` text-anchor="${anchor}"` : ''}${mono ? ` font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace"` : ''}${italic ? ' font-style="italic"' : ''}${spacing ? ` letter-spacing="${spacing}"` : ''}${op ? ` opacity="${op}"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}>${esc(str)}</text>`);
+    const { weight = 400, fill = C.ink, anchor, mono, italic, op, cls, spacing } = o, size = Math.max(o.size ?? 13.5, TASTE.labelSize);
+    const ff = mono ? `'SF Mono', ui-monospace, Menlo, Consolas, monospace` : o.font, gx = x + (anchor === 'middle' ? 0 : anchor === 'end' ? -4 : 4), gy = y - size * 0.35, fc = this._lift(this._ink(gx, gy, TONE[fill] || fill), gx, gy, size);
+    return this.raw(`<text x="${n(x)}" y="${n(y)}" font-size="${size}"${weight !== 400 ? ` font-weight="${weight}"` : ''} fill="${fc}"${anchor ? ` text-anchor="${anchor}"` : ''}${ff ? ` font-family="${ff}"` : ''}${italic ? ' font-style="italic"' : ''}${spacing ? ` letter-spacing="${spacing}"` : ''}${op ? ` opacity="${op}"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}>${esc(str)}</text>`);
   }
   /** 折行的一段字;返回最后一行的 y。 */
   para(x, y, width, str, o = {}) {
@@ -147,7 +310,7 @@ export class Fig {
   /** 图题:一句说结论的话 + 一句说这是什么。放在左上角。 */
   title(t, sub, o = {}) {
     const x = o.x ?? 24, y = o.y ?? 40;
-    this.text(x, y, t, { size: 21, weight: 600 });
+    this.text(x, y, t, { size: TH.titleSize, weight: 600, font: TH.titleFont || undefined });
     if (sub) this.text(x, y + 24, sub, { size: 14, fill: C.mut });
     return this;
   }
@@ -160,26 +323,28 @@ export class Fig {
 
   // ── 形 ──
   soft() {
-    return this.def('soft', id => `<filter id="${id}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.08"/></filter>`);
+    return this.def('soft', id => `<filter id="${id}" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="${TH.shadow[0]}" stdDeviation="${TH.shadow[1]}" flood-color="#000000" flood-opacity="${n(TH.shadow[2] * TASTE.depth)}"/></filter>`);
   }
   softS() {
-    return this.def('softS', id => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.1"/></filter>`);
+    return this.def('softS', id => `<filter id="${id}" x="-40%" y="-60%" width="180%" height="240%"><feDropShadow dx="0" dy="${TH.shadowS[0]}" stdDeviation="${TH.shadowS[1]}" flood-color="#000000" flood-opacity="${n(TH.shadowS[2] * TASTE.depth)}"/></filter>`);
   }
   rect(x, y, w, h, o = {}) {
-    const { r = 0, fill = C.zone, stroke, sw = 1, dash, op, shadow, cls, box } = o;
-    return this.raw(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${r ? ` rx="${r}"` : ''} fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${shadow ? ` filter="url(#${this.soft()})"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}${box ? ' data-box="1"' : ''}/>`);
+    const { fill: f0 = C.zone, sw = 1, dash, op, shadow, cls, box } = o, fill = TONE[f0] || f0, stroke = o.stroke ? TONE[o.stroke] || o.stroke : shadow && TH.card ? TH.card : undefined;
+    const r = (o.r || 0) >= 9 && h > 34 && o.r < Math.min(w, h) / 2 - 1 ? Math.round(o.r * TH.rk * TASTE.round) : o.r || 0; if (!(op < 0.6)) this._g(x, y, w, h, fill);
+    return this.raw(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${r ? ` rx="${n(r)}"` : ''} fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${shadow ? ` filter="url(#${this.soft()})"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}${box ? ' data-box="1"' : ''}/>`);
   }
   circle(cx, cy, r, o = {}) {
-    const { fill = C.white, stroke, sw = 1.5, op, dash, cls } = o;
+    const { fill: f0 = C.white, sw = 1.5, op, dash, cls } = o, fill = TONE[f0] || f0, stroke = o.stroke ? TONE[o.stroke] || o.stroke : undefined; if (!(op < 0.6)) this._g(cx - r * .8, cy - r * .8, r * 1.6, r * 1.6, fill);
     return this.raw(`<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}/>`);
   }
   line(x1, y1, x2, y2, o = {}) {
     const { tone = 'line', w = 1, dash, cap } = o;
-    return this.raw(`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${TONE[tone] || tone}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}${cap ? ` stroke-linecap="${cap}"` : ''}/>`);
+    return this.raw(`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${TONE[tone] || tone}" stroke-width="${lw(w)}"${dash ? ` stroke-dasharray="${dash}"` : ''}${cap ? ` stroke-linecap="${cap}"` : ''}/>`);
   }
   path(d, o = {}) {
-    const { fill = 'none', tone, stroke = tone ? (TONE[tone] || tone) : undefined, w = 1.5, dash, op, cap = 'round', cls, len } = o;
-    return this.raw(`<path d="${d}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="${cap}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${len ? ` pathLength="${len}"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}/>`);
+    const { fill: f0 = 'none', tone, stroke: s0 = tone, w = 1.5, dash, op, cap = 'round', cls, len } = o, fill = TONE[f0] || f0, stroke = s0 ? TONE[s0] || s0 : undefined;
+    if ((/^#/.test(fill) || this.mids?.[fill]) && !(op < 0.6)) { const q = flatten(d); if (q.length > 2) { const xs = q.map(p => p[0]), ys = q.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys); this._g(x0, y0, Math.max(...xs) - x0, Math.max(...ys) - y0, fill, q); } }
+    return this.raw(`<path d="${d}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${lw(w)}" stroke-linejoin="round" stroke-linecap="${cap}"` : ''}${dash ? ` stroke-dasharray="${dash}"` : ''}${op ? ` opacity="${op}"` : ''}${len ? ` pathLength="${len}"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}/>`);
   }
   poly(pts, o = {}) { return this.path('M' + pts.map(p => `${n(p[0])},${n(p[1])}`).join(' L') + (o.close ? ' Z' : ''), o); }
   /** 过所有点的平滑曲线(单调三次插值,不会冲过头)。返回 path 的 d,给 f.path 用。 */
@@ -211,7 +376,7 @@ export class Fig {
   card(x, y, w, h, o = {}) {
     const { focus, title, sub, icon, align = icon ? 'left' : (o.align || 'left'), ghost, r = 14, size = 15, tone, mono } = o;
     if (ghost) this.rect(x, y, w, h, { r, fill: 'none', stroke: C.rail, sw: 1.2, dash: '4 4', box: 1 });
-    else this.rect(x, y, w, h, { r, fill: tone === 'tint' ? C.tint : tone === 'zone' ? C.zone : C.white, stroke: focus ? C.blue : undefined, sw: 1.5, shadow: tone ? false : true, box: 1 });
+    else this.rect(x, y, w, h, { r, fill: focus && TH.name !== 'apple' ? C.tint : tone ? TONE[tone] || tone : C.white, stroke: focus ? C.blue : undefined, sw: 1.5, shadow: tone ? false : true, box: 1 });
     if (!title && !sub) return this;
     const pad = o.pad ?? 18, ix = icon ? 36 : 0, tx = align === 'center' ? x + w / 2 : x + pad + ix;
     const subs = sub == null ? [] : Array.isArray(sub) ? sub : wrap(sub, w - pad * 2 - ix, 12.5);
@@ -228,14 +393,15 @@ export class Fig {
     const { tone = 'white', size = 12.5, weight = 500, mono, h = 24, pad = 12 } = o;
     const w = o.w || tw(str, size, weight, mono) + pad * 2;
     const x = o.anchor === 'start' ? cx : o.anchor === 'end' ? cx - w : cx - w / 2;
-    const F = { white: [C.white, C.ink], tint: [C.tint, C.ink], blue: [C.blue, C.white], ink: [C.ink, C.white], zone: [C.zone, C.ink], zone2: [C.zone2, C.ink], line: [C.white, C.ink] }[tone];
-    this.raw(`<rect x="${n(x)}" y="${n(cy - h / 2)}" width="${n(w)}" height="${h}" rx="${h / 2}" fill="${F[0]}"${tone === 'line' ? ` stroke="${C.line}"` : ''}${tone === 'white' ? ` filter="url(#${this.softS()})"` : ''} data-box="1"/>`);
+    const F = { white: [C.white, C.ink], tint: [C.tint, C.ink], blue: [C.blue, C.white], ink: [C.ink, C.white], zone: [C.zone, C.ink], zone2: [C.zone2, C.ink], line: [C.white, C.ink] }[tone] || [TONE[tone] || tone, inkOn(TONE[tone] || tone)];
+    this._g(x, cy - h / 2, w, h, F[0]);
+    this.raw(`<rect x="${n(x)}" y="${n(cy - h / 2)}" width="${n(w)}" height="${h}" rx="${h / 2}" fill="${F[0]}"${tone === 'line' || (tone === 'white' && TH.card) ? ` stroke="${TH.card || C.line}"` : ''}${tone === 'white' ? ` filter="url(#${this.softS()})"` : ''} data-box="1"/>`);
     return this.text(x + w / 2, cy + size * 0.35, str, { size, weight, mono, fill: o.fill || F[1], anchor: 'middle' });
   }
   /** 编号圆。tone: blue · gray · ink · line。 */
   badge(cx, cy, s, o = {}) {
     const { tone = 'blue', r = 11 } = o;
-    const [bg, fg, st] = { blue: [C.blue, C.white], gray: [C.mut, C.white], ink: [C.ink, C.white], line: [C.white, C.ink, C.rail] }[tone];
+    const [bg, fg, st] = { blue: [C.badge, C.white], gray: [C.mut, C.white], ink: [C.ink, C.white], line: [C.white, C.ink, C.rail] }[tone] || [TONE[tone] || tone, inkOn(TONE[tone] || tone)];
     this.circle(cx, cy, r, { fill: bg, stroke: st, sw: 1.2 });
     return this.text(cx, cy + 4.4, s, { size: 12.5, weight: 600, fill: fg, anchor: 'middle' });
   }
@@ -257,7 +423,7 @@ export class Fig {
       d += ` L${n(x)},${n(y)}`;
     }
     const m = head || tail ? this.marker(tone) : null;
-    return this.raw(`<path d="${d}" fill="none" stroke="${TONE[tone] || tone}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash === true ? '4 4' : dash}"` : ''}${head ? ` marker-end="url(#${m})"` : ''}${tail ? ` marker-start="url(#${m})"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}/>`);
+    return this.raw(`<path d="${d}" fill="none" stroke="${TONE[tone] || tone}" stroke-width="${lw(w)}"${dash ? ` stroke-dasharray="${dash === true ? '4 4' : dash}"` : ''}${head ? ` marker-end="url(#${m})"` : ''}${tail ? ` marker-start="url(#${m})"` : ''}${cls ? ` class="${this.p}-${cls}"` : ''}/>`);
   }
   /** 会流动的蓝线:底下一条实线照常画,上面一串小圆点沿线走。关掉动画时只剩实线,图仍然完整。
    *  圆点直径 6px,底下的线别粗过 3px,不然圆点看不出来。
@@ -344,10 +510,10 @@ export class Fig {
     const ws = items.map(([, l]) => 26 + tw(l, 12.5) + 22);
     let cx = o.end ? x - ws.reduce((a, b) => a + b, 0) + 22 : x;
     items.forEach(([k, l], i) => {
-      if (k.startsWith('box:')) this.rect(cx + 4, y - 10, 14, 11, { r: 3, fill: k.slice(4), stroke: [C.white, C.zone].includes(k.slice(4)) ? C.line : undefined });
+      if (k.startsWith('box:')) this.rect(cx + 4, y - 10, 14, 11, { r: 3, fill: TONE[k.slice(4)] || k.slice(4), stroke: [C.white, C.zone, C.page].includes(TONE[k.slice(4)] || k.slice(4)) ? C.line : undefined });
       else if (k === 'hatch') this.rect(cx + 4, y - 10, 14, 11, { r: 3, fill: this.hatch({ gap: 5 }), stroke: C.line });
       else if (k === 'outline') this.rect(cx + 4, y - 10, 14, 11, { r: 3, fill: C.white, stroke: C.rail, sw: 1.2 });
-      else if (k.startsWith('dot:')) this.circle(cx + 11, y - 4.5, 4.5, { fill: k.slice(4) });
+      else if (k.startsWith('dot:')) this.circle(cx + 11, y - 4.5, 4.5, { fill: TONE[k.slice(4)] || k.slice(4) });
       else if (k.startsWith('ring:')) this.circle(cx + 11, y - 4.5, 4, { fill: C.white, stroke: k.slice(5) });
       else this.line(cx, y - 4.5, cx + 20, y - 4.5, { tone: k === 'dash' ? 'gray' : k, w: k === 'blue' ? 2 : 1.5, dash: k === 'dash' ? '4 4' : undefined });
       this.text(cx + 26, y, l, { size: 12.5, fill: C.mut });
@@ -428,14 +594,15 @@ export class Fig {
       const t = typeof l === 'object' ? l : { t: l }, ly = y + 56 + i * lh;
       // 高亮条左右各留 8px,右端落在整字符上
       const st = size * 0.602; if (t.tone === 'blue') this.rect(x + 12, ly - 15, Math.floor((w - 40) / st) * st + 16, lh, { r: 5, fill: C.blue, op: 0.42 });
-      this.raw(`<text x="${n(x + 20)}" y="${n(ly)}" font-size="${size}" xml:space="preserve"${t.t ? ` textLength="${n([...t.t].length * size * 0.602)}" lengthAdjust="spacing"` : ''} fill="${t.tone === 'mut' ? C.darkmut : t.tone === 'hi' || t.tone === 'blue' ? '#ffffff' : '#d2d2d7'}" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace"${t.tone === 'hi' ? ' font-weight="600"' : ''}>${esc(t.t)}</text>`);
+      this.raw(`<text x="${n(x + 20)}" y="${n(ly)}" font-size="${size}" xml:space="preserve"${t.t ? ` textLength="${n([...t.t].length * size * 0.602)}" lengthAdjust="spacing"` : ''} fill="${t.tone === 'mut' ? C.darkmut : t.tone === 'hi' || t.tone === 'blue' ? '#ffffff' : C.line}" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace"${t.tone === 'hi' ? ' font-weight="600"' : ''}>${esc(t.t)}</text>`);
     });
     return this;
   }
 
   toString() {
     const defs = this.defs.size ? `  <defs>\n    ${[...this.defs.values()].join('\n    ')}\n  </defs>\n` : '';
+    const known = new Set(Object.values(C)), ex = [...this.extra].filter(c => !known.has(c)).sort();
     const style = this.styles.length ? `  <style>${this.styles.join('')}</style>\n` : '';
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${escA(this.aria)}">\n${defs}${style}  <rect width="${this.w}" height="${this.h}" fill="#ffffff"/>\n  ${this.body.join('\n  ')}\n</svg>\n`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${escA(this.aria)}"${ex.length ? ` data-extra-colors="${ex.join(' ')}"` : ''}>\n${defs}${style}  <rect width="${this.w}" height="${this.h}" fill="${C.page}"/>\n  ${this.body.join('\n  ')}\n</svg>\n`;
   }
 }

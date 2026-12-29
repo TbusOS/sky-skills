@@ -660,7 +660,7 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
   <div class="wrap">
     <span class="kicker rv"><span class="lang-en">Diagram library</span><span class="lang-zh">图例库</span></span>
     <h2 class="rv"><span class="lang-en">155 figures you copy instead of draw.</span><span class="lang-zh">155 张现成的图,抄过去就能用。</span></h2>
-    <p class="lede rv"><span class="lang-en">Counted with <code>ls skills/*/templates/diagrams/*.svg</code>: 78 anthropic, 158 apple, 25 glass, 8 ember, 8 sage, 3 primer — call chains, register bitfields, tolerance stacks, power trees, cost waterfalls. Every tile below is one of those files. Hover to pause.</span><span class="lang-zh">用 <code>ls skills/*/templates/diagrams/*.svg</code> 数的:anthropic 78、apple 158、glass 25、ember 8、sage 8、primer 3 —— 调用链、寄存器位域、公差链、电源树、成本瀑布。下面每一格都是其中一个文件。鼠标移上去会停。</span></p>
+    <p class="lede rv"><span class="lang-en">Counted with <code>ls skills/*/templates/diagrams/*.svg</code>: 193 anthropic, 194 apple, 25 glass, 8 ember, 8 sage, 3 primer — call chains, register bitfields, tolerance stacks, power trees, cost waterfalls. Every tile below is one of those files. Hover to pause.</span><span class="lang-zh">用 <code>ls skills/*/templates/diagrams/*.svg</code> 数的:anthropic 193、apple 194、glass 25、ember 8、sage 8、primer 3 —— 调用链、寄存器位域、公差链、电源树、成本瀑布。下面每一格都是其中一个文件。鼠标移上去会停。</span></p>
   </div>
   <div class="marquee rv" id="marquee">
     <div class="mrow" style="--t:110s"><div class="mtrack" data-row="0"></div></div>
@@ -668,8 +668,8 @@ footer { background: var(--night); color: var(--night-mute); padding-block: 64px
   </div>
   <div class="wrap">
     <div class="gals rv">
-      <a href="demos/anthropic-design/diagrams.html"><span class="lang-en">anthropic gallery · 87 figures</span><span class="lang-zh">anthropic 图集 · 87 张</span></a>
-      <a href="demos/apple-design/diagrams.html"><span class="lang-en">apple gallery · 159 figures</span><span class="lang-zh">apple 图集 · 159 张</span></a>
+      <a href="demos/anthropic-design/diagrams.html"><span class="lang-en">anthropic gallery · 202 figures</span><span class="lang-zh">anthropic 图集 · 202 张</span></a>
+      <a href="demos/apple-design/diagrams.html"><span class="lang-en">apple gallery · 195 figures</span><span class="lang-zh">apple 图集 · 195 张</span></a>
       <a href="demos/glass-design/diagrams.html"><span class="lang-en">glass gallery · 25 figures</span><span class="lang-zh">glass 图集 · 25 张</span></a>
       <a href="demos/ember-design/diagrams.html"><span class="lang-en">ember gallery · 8 figures</span><span class="lang-zh">ember 图集 · 8 张</span></a>
       <a href="demos/sage-design/diagrams.html"><span class="lang-en">sage gallery · 8 figures</span><span class="lang-zh">sage 图集 · 8 张</span></a>

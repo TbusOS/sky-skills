@@ -14,12 +14,12 @@ function scene(f, key, x, y, w, h, t, o = {}) {
   f.rect(x, y, w, h, { r, fill: C.white, stroke: part < 1 ? C.rail : undefined, dash: part < 1 ? '3 4' : undefined });
   f.raw(`<g clip-path="url(#${id})">`);
   const hh = h * part;
-  if (part >= 1) f.rect(x, y, w, h, { fill: C.zone2 }); else f.rect(x, y, w, hh, { fill: C.zone2 });
+  const sky = f.grad('scsky', [[0, 'mist'], [1, 'sandT']]); if (part >= 1) f.rect(x, y, w, h, { fill: sky }); else f.rect(x, y, w, hh, { fill: C.mist });
   const sx = x + w * (0.14 + 0.72 * t), sy = y + h * (0.46 - 0.5 * Math.sin(Math.PI * t) * 0.55);
-  f.circle(sx, sy, h * 0.12, { fill: C.ink });
+  f.circle(sx, sy, h * 0.12, { fill: C.white });
   if (part >= 1) {
-    f.path(`M${x},${y + h * .74} L${x + w * .28},${y + h * .5} L${x + w * .5},${y + h * .72} L${x + w * .72},${y + h * .56} L${x + w},${y + h * .78} V${y + h} H${x} Z`, { fill: C.rail });
-    f.path(`M${x},${y + h} V${y + h * .86} L${x + w * .4},${y + h * .74} L${x + w},${y + h * .9} V${y + h} Z`, { fill: C.mut });
+    f.path(`M${x},${y + h * .74} L${x + w * .28},${y + h * .5} L${x + w * .5},${y + h * .72} L${x + w * .72},${y + h * .56} L${x + w},${y + h * .78} V${y + h} H${x} Z`, { fill: C.sage });
+    f.path(`M${x},${y + h} V${y + h * .86} L${x + w * .4},${y + h * .74} L${x + w},${y + h * .9} V${y + h} Z`, { fill: C.sageD });
   } else f.rect(x, y + hh, w, h - hh, { fill: C.white });
   f.raw('</g>');
 }
@@ -44,9 +44,9 @@ function seg(f, x, y, w, h, t, s, o = {}) {
 export default [
 {
   name: 'what-is-a-frame', w: 1120, h: 612,
-  aria: 'One 1080 by 2400 frame drawn as a tall blue rectangle of 9.89 mebibytes, with the three memories inside the chip drawn as squares at the same area scale beside it: 20, 79 and 633 times smaller',
+  aria: 'One 1080 by 2400 frame drawn as a tall {accent} rectangle of 9.89 mebibytes, with the three memories inside the chip drawn as squares at the same area scale beside it: 20, 79 and 633 times smaller',
   tag: { en: 'What a frame is · drawn to one scale', zh: '一帧有多大 · 同一比例画出来' },
-  cap: { en: 'Area is bytes, and the scale is the same everywhere: the blue sheet is one frame, the black squares are all the memory the chip carries. Nobody has to be told that it does not fit.', zh: '面积就是字节数，全图一个比例。蓝的是一帧，三个黑方块是芯片里自带的内存。装不装得下，看一眼就知道，不用再解释。' },
+  cap: { en: 'Area is bytes, and the scale is the same everywhere: the {accent} sheet is one frame, the black squares are all the memory the chip carries. Nobody has to be told that it does not fit.', zh: '面积就是字节数，全图一个比例。{强调}的是一帧，三个黑方块是芯片里自带的内存。装不装得下，看一眼就知道，不用再解释。' },
   draw(f) {
     const chip = [['GPU L2 cache', 512 * 1024, '512 KiB'], ['Display line buffer', 2048 * 16 * 4, '128 KiB · 2048 × 16 lines'], ['GPU tile buffer', 16 * 1024, '16 KiB']];
     f.title(`One frame is ${Math.round(TALL / chip[0][1])} times bigger than the largest memory on the chip`, 'a 1080 × 2400 phone screen; area is bytes, one scale for the whole figure');
@@ -59,7 +59,7 @@ export default [
     // 一个像素
     f.rect(X + W - 30, Y + 66, 9, 9, { fill: C.white });
     f.path(`M${X + W - 21},${Y + 66} L272,${Y + 6} M${X + W - 21},${Y + 75} L272,${Y + 76}`, { tone: 'gray', w: 1 });
-    ['R', 'G', 'B', 'A'].forEach((c, i) => { f.rect(276 + i * 58, Y + 6, 54, 70, { r: 8, fill: C.zone }); f.text(303 + i * 58, Y + 49, c, { size: 22, weight: 600, anchor: 'middle' }); });
+    ['R', 'G', 'B', 'A'].forEach((c, i) => { f.rect(276 + i * 58, Y + 6, 54, 70, { r: 8, fill: [C.rose, C.sage, C.mist, C.zone2][i] }); f.text(303 + i * 58, Y + 49, c, { size: 22, weight: 600, anchor: 'middle' }); });
     f.text(526, Y + 36, 'One pixel is 4 bytes', { size: 17, weight: 600 });
     f.text(526, Y + 62, `1080 × 2400 × 4 = ${TALL.toLocaleString('en-US')} bytes, nothing compressed`, { size: 14, fill: C.mut });
     // 片上内存,同一面积比例
@@ -81,9 +81,9 @@ export default [
 },
 {
   name: 'buffer-roles', w: 1120, h: 588,
-  aria: 'Two fixed blocks of memory, A and B, across three frames: in each frame the block the panel reads is blue, and blue hops from B to A to B at every vsync while the addresses on the left never change',
+  aria: 'Two fixed blocks of memory, A and B, across three frames: in each frame the block the panel reads is {accent}, and {accent} hops from B to A to B at every vsync while the addresses on the left never change',
   tag: { en: 'Front and back · two jobs, taking turns', zh: '前缓冲和后缓冲 · 两份差事轮着干' },
-  cap: { en: 'Rows are addresses, columns are frames. Follow the blue and you see a role hopping; follow a row and you see that the memory itself never went anywhere. The picture half drawn in one column is the picture on screen in the next.', zh: '一行是一块内存，一列是一帧。顺着蓝色看，是角色在跳；顺着一行看，内存从没挪过地方。这一列里画了一半的图，下一列就上了屏。' },
+  cap: { en: 'Rows are addresses, columns are frames. Follow the {accent} and you see a role hopping; follow a row and you see that the memory itself never went anywhere. The picture half drawn in one column is the picture on screen in the next.', zh: '一行是一块内存，一列是一帧。顺着{强调}色看，是角色在跳；顺着一行看，内存从没挪过地方。这一列里画了一半的图，下一列就上了屏。' },
   draw(f) {
     f.title('Front and back are jobs, not places', 'two blocks of DRAM, 1080 × 1920, three frames in a row');
     const X = [250, 545, 840], W = 256, H = 134, Y = [130, 280], S = [0.3, 0.42, 0.54, 0.66];
@@ -132,9 +132,9 @@ export default [
 },
 {
   name: 'copy-vs-share', w: 1120, h: 600,
-  aria: 'The same producer, consumer and memory drawn twice: on the left a blue block moves 8.3 megabytes between two copies of the picture, on the right both arrows land on the one picture and nothing moves',
+  aria: 'The same producer, consumer and memory drawn twice: on the left a {accent} block moves 8.3 megabytes between two copies of the picture, on the right both arrows land on the one picture and nothing moves',
   tag: { en: 'Copy or share · one difference', zh: '拷贝还是共享 · 只差一处' },
-  cap: { en: 'Both halves use the same coordinates, so the one difference is easy to find: the blue block. Read any other diagram the same way. If you cannot point at the block that copies, nothing was copied.', zh: '左右两半坐标完全一样，差别只有一处：那个蓝块。看别人的图也用这条：指不出哪一块在拷贝，那就没有拷贝。' },
+  cap: { en: 'Both halves use the same coordinates, so the one difference is easy to find: the {accent} block. Read any other diagram the same way. If you cannot point at the block that copies, nothing was copied.', zh: '左右两半坐标完全一样，差别只有一处：那个{强调}块。看别人的图也用这条：指不出哪一块在拷贝，那就没有拷贝。' },
   draw(f) {
     f.title('If you cannot point at the copy, there was no copy', 'handing one 1080 × 1920 frame from a producer to a consumer');
     const half = (x0, copy) => {
@@ -167,7 +167,7 @@ export default [
   name: 'address-spaces', w: 1120, h: 604,
   aria: 'One 60 kibibyte buffer followed through three stacked address bars, process, system and device; it has a different start address in each, printed large on the left, and only the system bar really stores the bytes',
   tag: { en: 'Address spaces · one buffer, three numbers', zh: '地址空间 · 一块内存三个号码' },
-  cap: { en: 'Follow the pale blue band down: it is always the same bytes, and the number on the left is always different. Only the solid blue block stores anything. The outlined one is a name for it, the hatched one is a window onto it.', zh: '顺着浅蓝色的带子往下看：始终是同一批字节，左边的号码却每次都不同。只有实心蓝那块真的存着东西；描边的是它的名字，斜线的是看它的窗口。' },
+  cap: { en: 'Follow the pale {accent} band down: it is always the same bytes, and the number on the left is always different. Only the solid {accent} block stores anything. The outlined one is a name for it, the hatched one is a window onto it.', zh: '顺着{浅强调}色的带子往下看：始终是同一批字节，左边的号码却每次都不同。只有实心{强调}那块真的存着东西；描边的是它的名字，斜线的是看它的窗口。' },
   draw(f) {
     f.title('One buffer, three addresses, all correct at the same time', 'the same 60 KiB seen from a process, from the system, and from a device');
     const X = 330, H = 84, Y = [104, 262, 420], W = 220, bx = [540, 662, 440];
@@ -236,14 +236,14 @@ export default [
 },
 {
   name: 'gpu-memory-flow', w: 1120, h: 600,
-  aria: 'A black memory bar in the middle with the CPU and the opened GPU above it and the display controller below; every arrow starts or ends on the bar, and the two blue flows are finished pixels going into the back buffer and out of the front buffer',
+  aria: 'A black memory bar in the middle with the CPU and the opened GPU above it and the display controller below; every arrow starts or ends on the bar, and the two {accent} flows are finished pixels going into the back buffer and out of the front buffer',
   tag: { en: 'Who reads, who writes · around the memory', zh: '谁读谁写 · 以内存条为中心' },
-  cap: { en: 'Arrows point the way the bytes travel. Count the ones that join two blocks directly and you get none: that is the whole point. Blue is the picture itself, so the moving dots show both ends of a frame at once.', zh: '箭头朝着字节走的方向。数一数有几根直接连着两个模块：一根也没有，这张图要说的就是这个。蓝色是画面本身，会动的点让人同时看到一帧的写入和读出。' },
+  cap: { en: 'Arrows point the way the bytes travel. Count the ones that join two blocks directly and you get none: that is the whole point. {Accent} is the picture itself, so the moving dots show both ends of a frame at once.', zh: '箭头朝着字节走的方向。数一数有几根直接连着两个模块：一根也没有，这张图要说的就是这个。{强调}色是画面本身，会动的点让人同时看到一帧的写入和读出。' },
   draw(f) {
     f.title('Nobody hands anyone a frame; they only meet in memory', 'a phone chip drawing one frame while it shows the previous one, 1080 × 1920');
     const y = 262, h = 104, S = [[24, 140, 'Commands', '64 KiB'], [167, 140, 'Page tables', '2 MiB'], [310, 250, 'Textures', '48 MiB'], [563, 265, 'Front buffer', MB(FHD)], [831, 265, 'Back buffer', MB(FHD)]];
     f.rect(16, y - 8, 1088, h + 16, { r: 18, fill: C.ink });
-    S.forEach(([x, w, t, s], i) => seg(f, x, y, w, h, t, s, { fill: i > 2 ? C.blue : C.darkbar, fg: C.white, sfg: i > 2 ? C.white : C.darktext, size: 17, r: 12 }));
+    S.forEach(([x, w, t, s], i) => seg(f, x, y, w, h, t, s, { fill: i > 2 ? C.blue : [C.plum, C.sage, C.teal][i], fg: C.white, sfg: C.white, size: 17, r: 12 }));
     // 上:CPU 和打开的 GPU
     f.card(24, 116, 140, 70, { title: 'CPU', sub: 'fills commands', align: 'center' });
     f.rect(187, 84, 909, 112, { r: 18, fill: C.zone }); f.text(205, 107, 'GPU, opened up', { size: 13, weight: 600, fill: C.mut });
@@ -270,7 +270,7 @@ export default [
 },
 {
   name: 'gpu-dataflow', w: 1120, h: 724,
-  aria: 'A vertical tower of DDR addresses in the centre with the CPU and the display on its left and the opened GPU on its right; seven numbered accesses all end on the tower, and the three that leave the GPU port are blue',
+  aria: 'A vertical tower of DDR addresses in the centre with the CPU and the display on its left and the opened GPU on its right; seven numbered accesses all end on the tower, and the three that leave the GPU port are {accent}',
   tag: { en: 'GPU accesses · an address tower', zh: 'GPU 的七次访问 · 中间一座地址塔' },
   cap: { en: 'Arrows point where the address goes, so every one of them ends on the tower. The capacities printed inside the GPU do the arguing: none of them can hold a frame, so nothing can have been moved in.', zh: '箭头朝着地址发出去的方向，所以每一根都落在中间的塔上。GPU 里面标了每块存储的容量：哪一块都装不下一帧，那就不可能有东西被“搬进去”。' },
   draw(f) {
@@ -310,9 +310,9 @@ export default [
 },
 {
   name: 'vram-dataflow', w: 1120, h: 714,
-  aria: 'A graphics card drawn standing in the PCIe slot of a motherboard; the blue path lifts 48 mebibytes of mapped host pages through the connector into the copy engine and up into video memory, where shaders and display use them without crossing the slot again',
+  aria: 'A graphics card drawn standing in the PCIe slot of a motherboard; the {accent} path lifts 48 mebibytes of mapped host pages through the connector into the copy engine and up into video memory, where shaders and display use them without crossing the slot again',
   tag: { en: 'Discrete card · one connector between two memories', zh: '独立显卡 · 两块内存隔着一个插槽' },
-  cap: { en: 'It is drawn the way it is built: the card stands in a slot, and the slot is the only way in. The two stacks on the motherboard are the same pages, so mapping them moved nothing. The blue line is the copy.', zh: '照着实物画：显卡插在槽里，槽是唯一的入口。主板上左右两摞是同一批页面，建映射那一步什么都没搬。蓝线才是真正的拷贝。' },
+  cap: { en: 'It is drawn the way it is built: the card stands in a slot, and the slot is the only way in. The two stacks on the motherboard are the same pages, so mapping them moved nothing. The {accent} line is the copy.', zh: '照着实物画：显卡插在槽里，槽是唯一的入口。主板上左右两摞是同一批页面，建映射那一步什么都没搬。{强调}线才是真正的拷贝。' },
   draw(f) {
     f.title('Here the upload is real: 48 MiB cross one connector, once', 'a desktop graphics card with its own memory, standing in its slot');
     // 显卡
@@ -347,7 +347,7 @@ export default [
 },
 {
   name: 'vram-copy-flow', w: 1120, h: 640,
-  aria: 'A top to bottom timeline of one upload with the PCIe link as a gap in the middle: the CPU writes one job and goes idle, then the copy engine on the card sends read requests to the left and thick blue data comes back to the right, four rounds shown',
+  aria: 'A top to bottom timeline of one upload with the PCIe link as a gap in the middle: the CPU writes one job and goes idle, then the copy engine on the card sends read requests to the left and thick {accent} data comes back to the right, four rounds shown',
   tag: { en: 'Who pulls from whom · time runs down', zh: '谁向谁要数据 · 从上往下是时间' },
   cap: { en: 'Look at the two black bars. The CPU’s ends almost at once, the copy engine’s runs the whole way: that is the difference between push and pull. The requests are thin because they are small, the data is thick because it is 48 MiB.', zh: '先看两根黑条：CPU 那根一开头就断了，拷贝引擎那根一直到底。推和拉的差别就在这。请求画得细，因为它小；数据画得粗，因为有 48 MiB。' },
   draw(f) {
@@ -374,9 +374,9 @@ export default [
 },
 {
   name: 'soc-dataflow', w: 1120, h: 618,
-  aria: 'A chip outline with a fat blue pipe running straight through it from the DRAM chip to the panel, 8.3 megabytes per frame, and a hairline along the bottom from the CPU to the registers, 4 bytes per frame',
+  aria: 'A chip outline with a fat {accent} pipe running straight through it from the DRAM chip to the panel, 8.3 megabytes per frame, and a hairline along the bottom from the CPU to the registers, 4 bytes per frame',
   tag: { en: 'Two wires · data and configuration', zh: '两种线 · 数据走粗的，配置走细的' },
-  cap: { en: 'Line weight is the argument. The blue pipe and the grey hairline run to the same display controller, and people call both of them “setting the frame buffer”. Only one of them carries a picture.', zh: '线的粗细就是论点。蓝色粗管和灰色细线都通到显示控制器，平时都被叫作“设置帧缓冲”，真正运画面的只有一根。' },
+  cap: { en: 'Line weight is the argument. The {accent} pipe and the grey hairline run to the same display controller, and people call both of them “setting the frame buffer”. Only one of them carries a picture.', zh: '线的粗细就是论点。{强调}色粗管和灰色细线都通到显示控制器，平时都被叫作“设置帧缓冲”，真正运画面的只有一根。' },
   draw(f) {
     f.title('Two wires reach the display controller, and only one carries pixels', 'a display pipeline without a GPU, 1080 × 1920; everything on grey is inside one chip');
     // 芯片外形 + 焊盘
@@ -415,7 +415,7 @@ export default [
   name: 'arm64-display-path', w: 1120, h: 628,
   aria: 'One frame as a route map with ten numbered stops: five on the write line above, a black DRAM block as stop six in the middle, and four on the read line below that ends at the panel; DRAM is the only stop that holds a whole frame',
   tag: { en: 'One frame, ten stops · route map', zh: '一帧的十站 · 线路图' },
-  cap: { en: 'One continuous blue line, like a map in a train carriage. Each stop says what it can hold; ride along and only stop 6 ever holds the picture. The line enters it on one side and leaves from the other, because the display is reading the previous frame.', zh: '一条蓝线从头走到尾，像车厢里的线路图。每一站写着自己装得下多少，一路看过去，只有第 6 站装得下整张图。线从一头进、另一头出，因为屏上正在显示的是上一帧。' },
+  cap: { en: 'One continuous {accent} line, like a map in a train carriage. Each stop says what it can hold; ride along and only stop 6 ever holds the picture. The line enters it on one side and leaves from the other, because the display is reading the previous frame.', zh: '一条{强调}线从头走到尾，像车厢里的线路图。每一站写着自己装得下多少，一路看过去，只有第 6 站装得下整张图。线从一头进、另一头出，因为屏上正在显示的是上一帧。' },
   draw(f) {
     f.title('Ten stops, and only one of them can hold the picture', `a phone chip, 1080 × 1920, ${MB(FHD)} per frame; the line is the path of the pixels`);
     const y1 = 138, y2 = 486, sy = 262, sh = 116;
@@ -442,7 +442,7 @@ export default [
 },
 {
   name: 'dataflow-animated', w: 1120, h: 606,
-  aria: 'Pixels flow along a blue path from DRAM through the display controller and the DSI link to the panel, while one thin line from the CPU carries a single register write; a time strip below shows three frames of continuous pixels against three short ticks',
+  aria: 'Pixels flow along a {accent} path from DRAM through the display controller and the DSI link to the panel, while one thin line from the CPU carries a single register write; a time strip below shows three frames of continuous pixels against three short ticks',
   tag: { en: 'Moving data path · what never stops', zh: '会动的数据通路 · 哪条一直在跑' },
   cap: { en: 'Only the lines that really run all the time are moving. The register write stands still because it happens once and is over. The strip at the bottom says the same thing without motion, for paper and for people who turned animation off.', zh: '会动的只有真正一直在跑的那条。写寄存器那根不动，因为它一帧只发生一次，写完就没事了。下面的时间条不靠动画也把同一件事讲清楚，打印出来、关掉动画都看得懂。' },
   draw(f) {
@@ -476,20 +476,20 @@ export default [
 },
 {
   name: 'bus-tenants', w: 1120, h: 664,
-  aria: 'The 6.4 gigabytes per second of one DRAM drawn as a single bar shared by five blocks; the display share is blue, its requests jump the queue, and two small pictures compare a late GPU with a late display',
+  aria: 'The 6.4 gigabytes per second of one DRAM drawn as a single bar shared by five blocks; the display share is {accent}, its requests jump the queue, and two small pictures compare a late GPU with a late display',
   tag: { en: 'Bandwidth tenants · who may be late', zh: '内存带宽 · 谁能等谁不能等' },
-  cap: { en: 'The bar is the whole memory bus, drawn to scale. Then the same requests twice: as they arrived and as they were served. The two pictures at the bottom are the reason the blue ones go first.', zh: '长条是整条内存总线，按比例画。中间是同一批请求排两遍：先来后到的顺序，和真正被服务的顺序。蓝色为什么能插队，看最下面两张小图。' },
+  cap: { en: 'The bar is the whole memory bus, drawn to scale. Then the same requests twice: as they arrived and as they were served. The two pictures at the bottom are the reason the {accent} ones go first.', zh: '长条是整条内存总线，按比例画。中间是同一批请求排两遍：先来后到的顺序，和真正被服务的顺序。{强调}色为什么能插队，看最下面两张小图。' },
   draw(f) {
     f.title('Everyone can wait for memory except the display', 'five blocks on one chip, one DRAM, example loads while the camera is open');
     const x = linear(0, 6.4, 24, 1096), y = 112, h = 84;
     const T = [['Display', 1.2, 'every line on time, no exceptions'], ['GPU', 2.4, 'can drop a frame and catch up'], ['Camera', 0.9, 'only while the camera is open'], ['Codec', 0.7, 'only while video plays'], ['CPU', 0.6, 'bursty, small']];
     let a = 0;
-    T.forEach(([n, v, s], i) => { const x0 = x(a), w = x(a + v) - x0 - 3; f.rect(x0, y, w, h, { r: 12, fill: i ? C.zone2 : C.blue, box: 1 }); const fg = i ? C.ink : C.white; f.text(x0 + 16, y + 32, n, { size: 14, weight: 600, fill: fg }); f.text(x0 + 15, y + 64, v.toFixed(1), { size: 28, weight: 600, fill: fg }); f.para(x0 + 2, y + h + 24, w - 6, s, { size: 13, fill: C.mut, lh: 18 }); a += v; });
+    T.forEach(([n, v, s], i) => { const x0 = x(a), w = x(a + v) - x0 - 3; f.rect(x0, y, w, h, { r: 12, fill: i ? [0, C.teal, C.sand, C.plum, C.sage][i] || C.clay : C.blue, box: 1 }); const fg = i ? C.ink : C.white; f.text(x0 + 16, y + 32, n, { size: 14, weight: 600, fill: fg }); f.text(x0 + 15, y + 64, v.toFixed(1), { size: 28, weight: 600, fill: fg }); f.para(x0 + 2, y + h + 24, w - 6, s, { size: 13, fill: C.mut, lh: 18 }); a += v; });
     f.rect(x(a) + 1, y + 1, x(6.4) - x(a) - 2, h - 2, { r: 12, fill: 'none', stroke: C.rail, sw: 1.2, dash: '4 4' }); f.text(x(a) + 16, y + 32, 'left', { size: 14, weight: 600, fill: C.mut }); f.text(x(a) + 15, y + 64, (6.4 - a).toFixed(1), { size: 28, weight: 600, fill: C.mut });
     f.text(1096, y - 14, '6.4 GB/s is all this DRAM can give', { size: 14, weight: 600, anchor: 'end' });
     // 排队
     const qy = 312, arr = 'GCGVDGPGDC'.split(''), srv = ['D', 'D', ...arr.filter(c => c !== 'D')], cw = 41;
-    const q = (x0, l) => l.forEach((c, i) => { f.rect(x0 + i * cw, qy, cw - 5, 40, { r: 9, fill: c === 'D' ? C.blue : C.zone2, box: 1 }); f.text(x0 + i * cw + (cw - 5) / 2, qy + 25.5, c, { size: 14, weight: 600, fill: c === 'D' ? C.white : C.ink, anchor: 'middle' }); });
+    const q = (x0, l) => l.forEach((c, i) => { f.rect(x0 + i * cw, qy, cw - 5, 40, { r: 9, fill: { D: C.blue, G: C.teal, C: C.sand, V: C.plum, P: C.sage }[c], box: 1 }); f.text(x0 + i * cw + (cw - 5) / 2, qy + 25.5, c, { size: 14, weight: 600, fill: c === 'D' ? C.white : C.ink, anchor: 'middle' }); });
     f.text(24, qy - 14, 'Requests, in the order they arrived', { size: 13.5, weight: 600 }); f.text(691, qy - 14, 'The order they are served', { size: 13.5, weight: 600 });
     q(24, arr); q(691, srv);
     f.arrow([[436, qy + 20], [684, qy + 20]], { tone: 'ink' }); f.pill(560, qy + 20, 'memory controller', { tone: 'ink', size: 13.5, h: 32, pad: 16 });
@@ -507,9 +507,9 @@ export default [
 },
 {
   name: 'display-controller-inside', w: 1120, h: 676,
-  aria: 'Four layer buffers in DRAM drawn to scale feed four of six hardware windows, a tall blue overlay block adds them together, and the finished picture leaves through the video port to a phone screen without going back to memory',
+  aria: 'Four layer buffers in DRAM drawn to scale feed four of six hardware windows, a tall {accent} overlay block adds them together, and the finished picture leaves through the video port to a phone screen without going back to memory',
   tag: { en: 'Inside the display controller · where layers add up', zh: '显示控制器内部 · 图层在哪里合起来' },
-  cap: { en: 'Left to right: four separate pictures in memory, one fetch unit for each, one block that adds them, one screen. The layers are drawn to scale. Blue is the only place where they become a single picture, and nothing comes back out of it to memory.', zh: '从左到右：内存里四张各自独立的图，每张一个取数单元，一个负责叠加的模块，一块屏。四张图按真实比例画。蓝色是它们唯一变成一张图的地方，而且没有任何线从这里回到内存。' },
+  cap: { en: 'Left to right: four separate pictures in memory, one fetch unit for each, one block that adds them, one screen. The layers are drawn to scale. {Accent} is the only place where they become a single picture, and nothing comes back out of it to memory.', zh: '从左到右：内存里四张各自独立的图，每张一个取数单元，一个负责叠加的模块，一块屏。四张图按真实比例画。{强调}色是它们唯一变成一张图的地方，而且没有任何线从这里回到内存。' },
   draw(f) {
     f.title('Four layers become one picture here, on the way out of the chip', 'a 1080 × 2400 phone screen; block names from an upstream Linux display driver');
     const k = 118 / 1080, y0 = 100, H = 432;
@@ -546,9 +546,9 @@ export default [
 },
 {
   name: 'dsi-panel-inside', w: 1120, h: 690,
-  aria: 'Pixels leave the chip on 27 parallel wires, squeeze into four serial lanes and a clock on a flex cable, and spread out again into 3,240 column outputs that light one blue row of the panel at a time; one dashed line comes back from the panel',
+  aria: 'Pixels leave the chip on 27 parallel wires, squeeze into four serial lanes and a clock on a flex cable, and spread out again into 3,240 column outputs that light one {accent} row of the panel at a time; one dashed line comes back from the panel',
   tag: { en: 'Out of the chip, into the glass', zh: '出了芯片，进到玻璃里' },
-  cap: { en: 'Count the wires. Blue is the picture, and its shape changes twice: wide, narrow, wide. The dashed line is the only thing travelling the other way, and it carries no picture, just “I have finished a refresh”.', zh: '数线就行。蓝色是画面，它的样子变了两次：宽、窄、再变宽。虚线是全图唯一往回走的，上面没有画面，只有一句“我刚刷完一遍”。' },
+  cap: { en: 'Count the wires. {Accent} is the picture, and its shape changes twice: wide, narrow, wide. The dashed line is the only thing travelling the other way, and it carries no picture, just “I have finished a refresh”.', zh: '数线就行。{强调}色是画面，它的样子变了两次：宽、窄、再变宽。虚线是全图唯一往回走的，上面没有画面，只有一句“我刚刷完一遍”。' },
   draw(f) {
     f.title('Parallel, then serial, then parallel again, and stored nowhere', 'a 1080 × 2400 phone panel, 60 frames per second');
     // 芯片
@@ -582,9 +582,9 @@ export default [
 },
 {
   name: 'platform-block', w: 1120, h: 640,
-  aria: 'A circuit board seen from above with the application processor in the middle, memory on its left, storage above, small control parts below and a phone panel on a flex cable at the right; only the memory bus and the display link are blue',
+  aria: 'A circuit board seen from above with the application processor in the middle, memory on its left, storage above, small control parts below and a phone panel on a flex cable at the right; only the memory bus and the display link are {accent}',
   tag: { en: 'Platform block · one board, by interface', zh: '平台框图 · 一块板子上谁连着谁' },
-  cap: { en: 'It is the board from above, so black shapes are real packages and every wire has its bus name on it. Two wires are blue because a pixel travels on them; the rest carry boot code or a few control bytes.', zh: '这是从上往下看的一块板：黑块就是真的芯片，每根线上都写着接口名。蓝的只有两根，画面从那里走；其余的只运启动代码，或者几个字节的控制信号。' },
+  cap: { en: 'It is the board from above, so black shapes are real packages and every wire has its bus name on it. Two wires are {accent} because a pixel travels on them; the rest carry boot code or a few control bytes.', zh: '这是从上往下看的一块板：黑块就是真的芯片，每根线上都写着接口名。{强调}的只有两根，画面从那里走；其余的只运启动代码，或者几个字节的控制信号。' },
   draw(f) {
     f.title('Only two wires on this board ever carry a pixel', 'a phone-class board, seen from above');
     f.rect(24, 92, 772, 500, { r: 26, fill: C.zone }); [[50, 118], [770, 118], [50, 566], [770, 566]].forEach(([x, y]) => f.circle(x, y, 9, { fill: C.white, stroke: C.rail, sw: 2 }));
@@ -613,7 +613,7 @@ export default [
 },
 {
   name: 'display-vocabulary', w: 1120, h: 694,
-  aria: 'Thirteen display terms sorted under the five pieces of hardware they belong to, and below them a time axis of three scans where the remaining four terms, vsync, tearing, page flip and underflow, are marked in blue at the instant they happen',
+  aria: 'Thirteen display terms sorted under the five pieces of hardware they belong to, and below them a time axis of three scans where the remaining four terms, vsync, tearing, page flip and underflow, are marked in {accent} at the instant they happen',
   tag: { en: 'Vocabulary · places and moments', zh: '术语归位 · 是地方还是时刻' },
   cap: { en: 'Look a word up on the map first. If it is not there, it is one of the four below, and those have no location, only a time. Most confusion about display pipelines is somebody searching a block diagram for a moment.', zh: '先在上面的图里找这个词。找不到，那就是下面四个之一：它们没有位置，只有时间。讲显示通路讲不清，多半是有人在框图上找一个时刻。' },
   draw(f) {
@@ -640,9 +640,9 @@ export default [
 },
 {
   name: 'display-triage', w: 1120, h: 640,
-  aria: 'Four display faults, each with a small picture of what the screen looks like, laid over the five stops of the display path; the blue dot marks where to start and always sits in the middle, the cross marks where people usually start, near one of the ends',
+  aria: 'Four display faults, each with a small picture of what the screen looks like, laid over the five stops of the display path; the {accent} dot marks where to start and always sits in the middle, the cross marks where people usually start, near one of the ends',
   tag: { en: 'Triage · where to start, where not to', zh: '出了问题先查哪一站' },
-  cap: { en: 'Match the picture, then go to the blue dot. The crosses are worth as much as the dots: they are the places where the time is usually lost. The dots all sit in the middle of the path, the crosses sit near its ends.', zh: '先对上左边的样子，再去看蓝点那一站。叉和蓝点一样值钱，那是平时白费时间的地方。蓝点都在通路中间，叉都靠着两头。' },
+  cap: { en: 'Match the picture, then go to the {accent} dot. The crosses are worth as much as the dots: they are the places where the time is usually lost. The dots all sit in the middle of the path, the crosses sit near its ends.', zh: '先对上左边的样子，再去看{强调}点那一站。叉和{强调}点一样值钱，那是平时白费时间的地方。{强调}点都在通路中间，叉都靠着两头。' },
   draw(f) {
     f.title('The fault sits in the middle of the path; people start near the ends', 'four symptoms of a phone display, and the stop each one comes from');
     const X = i => 340 + i * 152, cw = 146, y0 = 158, rh = 108;
@@ -673,9 +673,9 @@ export default [
 },
 {
   name: 'debug-map', w: 1120, h: 738,
-  aria: 'Ten blocks of a display system, each with the exact file or command that shows its state in a black strip underneath; five symptoms on the left point to a block number, and the one command that changes the system is blue',
+  aria: 'Ten blocks of a display system, each with the exact file or command that shows its state in a black strip underneath; five symptoms on the left point to a block number, and the one command that changes the system is {accent}',
   tag: { en: 'Debug map · the command is on the block', zh: '调试地图 · 命令贴在模块上' },
-  cap: { en: 'Enter from the left with what you see, take the number, read the file under that block. Nine strips are black because they only read. The blue one changes the running system, and at two in the morning on somebody else’s board that difference has to be visible.', zh: '从左边进：看到什么现象，拿到一个号码，去读那一块下面的文件。九条是黑的，只读不改，随便敲。蓝的那条会改变正在跑的系统；半夜在别人的板子上调试，这个区别得一眼看得出来。' },
+  cap: { en: 'Enter from the left with what you see, take the number, read the file under that block. Nine strips are black because they only read. The {accent} one changes the running system, and at two in the morning on somebody else’s board that difference has to be visible.', zh: '从左边进：看到什么现象，拿到一个号码，去读那一块下面的文件。九条是黑的，只读不改，随便敲。{强调}的那条会改变正在跑的系统；半夜在别人的板子上调试，这个区别得一眼看得出来。' },
   draw(f) {
     f.title('Nine of these commands only look, one changes the system', 'a display stack on Linux: every block carries the command that shows its state');
     // 左:从现象进
@@ -703,7 +703,7 @@ export default [
   name: 'glyphs-memory', w: 1120, h: 696,
   aria: 'A sheet of twelve reusable drawing parts for memory figures: address bar, window, page grid, copy block, memory module, memory chip, panel, named wire, register, line buffer, data pipe beside a control line, and vsync mark',
   tag: { en: 'Parts sheet · memory and display', zh: '零件表 · 画内存和显示用' },
-  cap: { en: 'Each part is one <g> with its own id, so it can be copied out alone. A part means exactly one thing: if there is no copy in the system, there is no copy block in the drawing. Blue is for the one piece that is live or moving.', zh: '每个零件是一个单独的 <g>，带自己的 id，可以只拷这一个走。一个零件只有一个意思：系统里没有拷贝，图上就不许出现拷贝块。蓝色只给正在动、正在用的那一处。' },
+  cap: { en: 'Each part is one <g> with its own id, so it can be copied out alone. A part means exactly one thing: if there is no copy in the system, there is no copy block in the drawing. {Accent} is for the one piece that is live or moving.', zh: '每个零件是一个单独的 <g>，带自己的 id，可以只拷这一个走。一个零件只有一个意思：系统里没有拷贝，图上就不许出现拷贝块。{强调}色只给正在动、正在用的那一处。' },
   draw(f) {
     f.title('Twelve parts, and each one means exactly one thing', 'every part is a separate group with its own id; blue marks what is live or moving');
     const cell = (i, id, name, note, draw) => {

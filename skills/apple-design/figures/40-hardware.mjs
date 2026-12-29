@@ -58,9 +58,9 @@ const POWER = (() => {
 export default [
 {
   name: 'power-tree', w: 1120, h: 668,
-  aria: 'Power tree of a small device: USB-C and a battery feed one system rail, eight regulators hang off it with load drawn against rating, and the sensor LDO with 18 percent spare is blue',
+  aria: 'Power tree of a small device: USB-C and a battery feed one system rail, eight regulators hang off it with load drawn against rating, and the sensor LDO with 18 percent spare is {accent}',
   tag: { en: 'Power tree · load against rating', zh: '电源树 · 负载对额定' },
-  cap: { en: 'Every bar is one regulator: its full length is what the part can give, the filled part is the worst case, the white tick is a normal day. The rail with the shortest empty end is the one to fix first, and it is blue.', zh: '一根横条是一路电源：全长是这颗芯片最多能给多少，填满的部分是最坏情况，白色刻度是平常用量。右边空得最少的那一路最先出问题，标成蓝色。' },
+  cap: { en: 'Every bar is one regulator: its full length is what the part can give, the filled part is the worst case, the white tick is a normal day. The rail with the shortest empty end is the one to fix first, and it is {accent}.', zh: '一根横条是一路电源：全长是这颗芯片最多能给多少，填满的部分是最坏情况，白色刻度是平常用量。右边空得最少的那一路最先出问题，标成{强调}色。' },
   draw(f) {
     const spare = RAILS.map(r => 1 - r[3] / r[4]), worst = spare.indexOf(Math.min(...spare)), pct = v => `${Math.round(v * 100)}%`;
     f.title(`The CO₂ sensor rail runs out first: only ${pct(spare[worst])} is spare`, 'power tree of the main board; design values, screen on, radio busy');
@@ -69,7 +69,7 @@ export default [
     // 左边:两个来源
     f.rect(24, 176, 92, 36, { r: 18, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(44, 189.5, 52, 9, { r: 4, fill: C.ink });
     f.text(24, 160, 'USB-C', { size: 15, weight: 600 }); f.text(24, 232, '5 V, 3 A, 15 W', { size: 13, fill: C.mut });
-    f.rect(24, 420, 92, 46, { r: 10, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(117, 434, 6, 18, { r: 2, fill: C.ink }); f.rect(30, 426, 62, 34, { r: 6, fill: C.line });
+    f.rect(24, 420, 92, 46, { r: 10, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(117, 434, 6, 18, { r: 2, fill: C.ink }); f.rect(30, 426, 62, 34, { r: 6, fill: C.sage });
     f.text(24, 404, 'One cell', { size: 15, weight: 600 }); f.text(24, 488, '3.85 V, 5,000 mAh', { size: 13, fill: C.mut }); f.text(24, 506, '19.25 Wh', { size: 13, fill: C.mut });
     f.arrow([[116, 194], [202, 194], [202, 262]], { tone: 'ink' });
     f.arrow([[124, 443], [202, 443], [202, 374]], { tone: 'ink', tail: true });
@@ -105,9 +105,9 @@ export default [
 },
 {
   name: 'clock-tree', w: 1120, h: 616,
-  aria: 'Clock tree from a 24 MHz crystal and a 32.768 kHz crystal through five PLLs and their dividers to nine consumers; the audio clock path is blue',
+  aria: 'Clock tree from a 24 MHz crystal and a 32.768 kHz crystal through five PLLs and their dividers to nine consumers; the audio clock path is {accent}',
   tag: { en: 'Clock tree · crystal to consumer', zh: '时钟树 · 从晶体到用它的模块' },
-  cap: { en: 'Read one row left to right and multiply as you go: the number at the end has to match. The blue row is the one that cannot share a PLL, because its frequency is not a whole fraction of anything else on the chip.', zh: '沿着一行从左往右边走边乘，最后那个数必须对得上。蓝色那行没法和别人共用锁相环，因为它要的频率不是芯片上任何一个时钟的整数分之一。' },
+  cap: { en: 'Read one row left to right and multiply as you go: the number at the end has to match. The {accent} row is the one that cannot share a PLL, because its frequency is not a whole fraction of anything else on the chip.', zh: '沿着一行从左往右边走边乘，最后那个数必须对得上。{强调}色那行没法和别人共用锁相环，因为它要的频率不是芯片上任何一个时钟的整数分之一。' },
   draw(f) {
     f.title('Audio needs a PLL of its own: 24 MHz never divides into 12.288 MHz', 'clock tree of the main SoC, frequencies as configured in the boot loader');
     const y0 = 104, rh = 50, Y = i => y0 + i * rh + rh / 2, trunk = 226, px = 262, pw = 128, fx = 402, dx = 506, lx = 760, tx = 780, wx = 1002;
@@ -164,7 +164,7 @@ export default [
 },
 {
   name: 'pcb-stackup', w: 1120, h: 612,
-  aria: 'Cut-away of a six-layer 1.6 mm circuit board drawn to scale, each layer peeled back to show its copper, with the ground plane under the top layer in blue and two impedance cross-sections',
+  aria: 'Cut-away of a six-layer 1.6 mm circuit board drawn to scale, each layer peeled back to show its copper, with the ground plane under the top layer in {accent} and two impedance cross-sections',
   tag: { en: 'PCB stack-up · to scale, peeled back', zh: '电路板叠层 · 按比例，一层层掀开' },
   cap: { en: 'The front face is drawn to scale, so you can see how thin the copper is and how close the first ground sits. The two insets zoom in on the top 0.15 mm. Trace widths are solved from the thickness, so change the prepreg and they change.', zh: '正面按真实比例画，铜有多薄、第一层地离得多近，一眼看得出。右边两个小图放大最上面 0.15 毫米。走线宽度是按厚度解出来的，换一种半固化片，线宽就得跟着变。' },
   draw(f) {
@@ -182,17 +182,17 @@ export default [
     const top = (g, y) => { const a = X0, b = X0 + w0 + g * st; return `M${a},${y} L${a + dx},${y + dy} H${b + dx} L${b},${y} Z`; };
     for (let g = 5; g >= 0; g--) {
       const [i0, i1] = groups[g], y = yOf(i0), yb = yOf(i1), b = X0 + w0 + g * st, foc = g === 1;
-      f.path(top(g, y), { fill: foc ? C.blue : g === 0 ? C.zone2 : g === 4 ? C.rail : C.zone, stroke: g === 1 ? C.blue : C.rail, w: 0.8 });
+      f.path(top(g, y), { fill: foc ? C.blue : g === 0 ? C.pcb : g === 4 ? C.copper : C.sageT, stroke: g === 1 ? C.blue : C.rail, w: 0.8 });
       // 露出来那一条上的铜皮图案(沿深度方向的平行四边形)
       const a = b - st, S4 = (u0, u1, v0, v1) => `M${a + u0 + dx * v0},${y + dy * v0} L${a + u1 + dx * v0},${y + dy * v0} L${a + u1 + dx * v1},${y + dy * v1} L${a + u0 + dx * v1},${y + dy * v1} Z`;
       if (g === 1) { [[10, 0.25], [25, 0.5], [12, 0.75]].forEach(([u, v]) => f.raw(`<ellipse cx="${r2(a + u + dx * v)}" cy="${r2(y + dy * v)}" rx="4" ry="2.4" fill="${C.white}"/>`)); }
-      if (g === 2) [6, 15, 26].forEach(u => f.path(S4(u, u + 3, 0, 1), { fill: C.ink }));
-      if (g === 3) { f.path(S4(3, 17, 0.05, 0.95), { fill: C.rail }); f.path(S4(21, 33, 0.05, 0.45), { fill: C.rail }); f.path(S4(21, 33, 0.55, 0.95), { fill: C.rail }); }
+      if (g === 2) [6, 15, 26].forEach(u => f.path(S4(u, u + 3, 0, 1), { fill: C.copper }));
+      if (g === 3) { f.path(S4(3, 17, 0.05, 0.95), { fill: C.copper }); f.path(S4(21, 33, 0.05, 0.45), { fill: C.copper }); f.path(S4(21, 33, 0.55, 0.95), { fill: C.copper }); }
       if (g === 4) { f.raw(`<ellipse cx="${r2(a + 17 + dx * 0.4)}" cy="${r2(y + dy * 0.4)}" rx="4" ry="2.4" fill="${C.white}"/>`); }
-      if (g === 5) [9, 22].forEach(u => f.path(S4(u, u + 3, 0, 1), { fill: C.ink }));
-      if (g === 0) { const P = (u, v) => `${r2(X0 + u + dx * v)},${r2(y + dy * v)}`; const strip = (u0, u1, v0 = 0, v1 = 1) => f.path(`M${P(u0, v0)} L${P(u1, v0)} L${P(u1, v1)} L${P(u0, v1)} Z`, { fill: C.ink }); strip(36, 47); strip(104, 113); strip(121, 130); f.path(`M${P(176, 0.25)} L${P(216, 0.25)} L${P(216, 0.75)} L${P(176, 0.75)} Z`, { fill: C.ink }); f.path(`M${P(166, 0.35)} L${P(170, 0.35)} L${P(170, 0.42)} L${P(166, 0.42)} Z`, { fill: C.ink }); }
+      if (g === 5) [9, 22].forEach(u => f.path(S4(u, u + 3, 0, 1), { fill: C.copper }));
+      if (g === 0) { const P = (u, v) => `${r2(X0 + u + dx * v)},${r2(y + dy * v)}`; const strip = (u0, u1, v0 = 0, v1 = 1) => f.path(`M${P(u0, v0)} L${P(u1, v0)} L${P(u1, v1)} L${P(u0, v1)} Z`, { fill: C.gold }); strip(36, 47); strip(104, 113); strip(121, 130); f.path(`M${P(176, 0.25)} L${P(216, 0.25)} L${P(216, 0.75)} L${P(176, 0.75)} Z`, { fill: C.ink }); f.path(`M${P(166, 0.35)} L${P(170, 0.35)} L${P(170, 0.42)} L${P(166, 0.42)} Z`, { fill: C.ink }); }
       // 侧面和正面
-      let yy = y; for (let i = i0; i < i1; i++) { const [t, h] = stack[i], hh = h * k, cu = t[0] === 'L'; const fill = t === 'L2' ? C.blue : cu ? C.ink : t === 'mask' ? C.rail : t === 'pp' ? C.zone2 : C.white; f.path(`M${b},${r2(yy)} L${b + dx},${r2(yy + dy)} V${r2(yy + dy + hh)} L${b},${r2(yy + hh)} Z`, { fill: cu ? fill : t === 'core' ? C.zone : C.line, stroke: C.rail, w: 0.5 }); f.rect(X0, yy, b - X0, hh, { fill, stroke: cu || t === 'mask' ? undefined : C.rail, sw: 0.7 }); yy += hh; }
+      let yy = y; for (let i = i0; i < i1; i++) { const [t, h] = stack[i], hh = h * k, cu = t[0] === 'L'; const fill = t === 'L2' ? C.blue : cu ? C.copper : t === 'mask' ? C.pcb : t === 'pp' ? C.sandT : C.sageT; f.path(`M${b},${r2(yy)} L${b + dx},${r2(yy + dy)} V${r2(yy + dy + hh)} L${b},${r2(yy + hh)} Z`, { fill: cu ? fill : t === 'core' ? f.shade('sageT', -.08) : t === 'mask' ? C.pcb : f.shade('sandT', -.08), stroke: C.rail, w: 0.5 }); f.rect(X0, yy, b - X0, hh, { fill, stroke: cu || t === 'mask' ? undefined : C.rail, sw: 0.7 }); yy += hh; }
     }
     const mid = i => (yOf(i) + yOf(i + 1)) / 2;
     [[2, 'prepreg'], [6, 'prepreg'], [10, 'prepreg'], [4, 'core'], [8, 'core']].forEach(([i, n]) => f.text(X0 + w0 / 2, mid(i) + 4.6, `${n}  ${stack[i][1].toFixed(2)} mm`, { size: 12.5, anchor: 'middle' }));
@@ -202,8 +202,8 @@ export default [
     // ── 右边两个放大剖面
     const kk = 520, IX = 774, IW = 322;
     const inset = (y, z, title, draw) => { const x = IX, gy = y + 146; f.rect(x, y, IW, 186, { r: 18, fill: C.zone }); f.text(x + 20, y + 40, z, { size: 26, weight: 600 }); f.text(x + IW - 20, y + 39, title, { size: 13, fill: C.mut, anchor: 'end' });
-      f.rect(x + 20, gy - hp * kk, IW - 40, hp * kk, { fill: C.zone2 }); f.rect(x + 20, gy, IW - 40, 9, { fill: C.blue }); f.text(x + 20, gy + 27, 'L2 ground', { size: 12.5, weight: 600 }); draw(x, gy - hp * kk); };
-    const tr = (a, t, w, unit = '') => { f.rect(a, t - T * kk, w * kk, T * kk, { r: 1, fill: C.ink }); f.dim(a, t - T * kk, a + w * kk, t - T * kk, w.toFixed(2) + unit, { off: -18 }); };
+      f.rect(x + 20, gy - hp * kk, IW - 40, hp * kk, { fill: C.sageT }); f.rect(x + 20, gy, IW - 40, 9, { fill: C.blue }); f.text(x + 20, gy + 27, 'L2 ground', { size: 12.5, weight: 600 }); draw(x, gy - hp * kk); };
+    const tr = (a, t, w, unit = '') => { f.rect(a, t - T * kk, w * kk, T * kk, { r: 1, fill: C.copper }); f.dim(a, t - T * kk, a + w * kk, t - T * kk, w.toFixed(2) + unit, { off: -18 }); };
     inset(88, '50 Ω', 'one trace: the antenna feed', (x, t) => { tr(x + 136, t, w50, ' mm'); f.dim(x + 62, t, x + 62, t + hp * kk, '0.10 mm', { off: 0.01 }); });
     inset(292, '90 Ω', 'a pair: USB 2.0 data', (x, t) => { const a = x + (IW - (2 * w90 + s2) * kk) / 2; tr(a, t, w90); tr(a + (w90 + s2) * kk, t, w90); f.dim(a + w90 * kk, t - T * kk, a + (w90 + s2) * kk, t - T * kk, s2.toFixed(2), { off: -18 }); });
     f.foot([`First-order formulas for εr ${er}: ${Z0(w50, hp).toFixed(1)} Ω and ${Zd(w90, s2, hp).toFixed(1)} Ω at the widths shown. The board maker will nudge the widths; give them the ohms, not only the millimetres.`, 'A slot in the blue layer under either trace forces the return current around it, and both numbers stop being true.'], { y: 558 });
@@ -211,13 +211,13 @@ export default [
 },
 {
   name: 'board-floorplan', w: 1120, h: 612,
-  aria: 'Top view of a 96 by 62 mm main board to scale with every large part placed; the supply return current is drawn in blue from the processor back to the USB connector, away from the sensor connector',
+  aria: 'Top view of a 96 by 62 mm main board to scale with every large part placed; the supply return current is drawn in {accent} from the processor back to the USB connector, away from the sensor connector',
   tag: { en: 'Board floorplan · where the current goes home', zh: '主板布局 · 电流从哪里流回去' },
-  cap: { en: 'Drawn at 7.4 pixels per millimetre from real package sizes. The ink line is the supply going out, the dashed blue lines are the same current coming back through the ground layer. The parts were placed so those lines never pass under the sensor connector or the antenna.', zh: '按封装实际尺寸画，1 毫米等于 7.4 像素。黑线是供电出去的路，蓝色虚线是同一股电流从地层流回来的路。器件这样摆，就是为了让蓝线不从传感器插座和天线底下过。' },
+  cap: { en: 'Drawn at 7.4 pixels per millimetre from real package sizes. The ink line is the supply going out, the dashed {accent} lines are the same current coming back through the ground layer. The parts were placed so those lines never pass under the sensor connector or the antenna.', zh: '按封装实际尺寸画，1 毫米等于 7.4 像素。黑线是供电出去的路，{强调}色虚线是同一股电流从地层流回来的路。器件这样摆，就是为了让{强调}线不从传感器插座和天线底下过。' },
   draw(f) {
     const k = 7.4, OX = 30, OY = 92, x = v => OX + v * k, y = v => OY + v * k, BW = 96, BH = 62;
     f.title('Supply current goes home on the left, so the sensor ground stays quiet', 'main board, top side, 96 × 62 mm, to scale; example layout of the desk air monitor');
-    f.rect(x(0), y(0), BW * k, BH * k, { r: 3 * k, fill: C.zone, stroke: C.rail, sw: 1.6 });
+    f.rect(x(0), y(0), BW * k, BH * k, { r: 3 * k, fill: f.mix('pcb', '#ffffff', .72), stroke: C.pcb, sw: 1.6 });
     const part = (px, py, w, h, o = {}) => f.rect(x(px), y(py), w * k, h * k, { r: o.r ?? 4, fill: o.fill || C.white, stroke: o.stroke || C.ink, sw: o.sw || 1.3 });
     const label = (cx, cy, t, s, o = {}) => { f.text(x(cx), y(cy) + (s ? -1 : 5), t, { size: o.size || 14, weight: 600, anchor: 'middle', fill: o.fill || C.ink }); if (s) f.text(x(cx), y(cy) + 15, s, { size: 12.5, anchor: 'middle', fill: o.sub || C.mut }); };
     // 天线净空
@@ -228,7 +228,7 @@ export default [
     const ret = [[[48.5, 41.2], [46, 50], [30, 52.5], [14, 51], [7.2, 47]], [[44, 41.2], [38, 47.5], [26, 49], [14, 48], [7.2, 45.4]], [[53, 41.2], [51, 54], [32, 56], [14, 54.6], [6.4, 49.2]]];
     // 小料:去耦、电感、阻容
     const caps = []; for (let i = 0; i < 7; i++) { caps.push([41.5 + i * 2.2, 21], [41.5 + i * 2.2, 39.6]); } for (let i = 0; i < 5; i++) caps.push([72, 24.5 + i * 2.6]); [[28, 34], [30.5, 34], [33, 34], [18.6, 35.4], [21, 35.4], [58, 21], [60.2, 21], [62.4, 21], [64.6, 21], [77.6, 12.5], [77.6, 15], [77.6, 17.5], [78, 53.6], [81, 53.6], [84, 53.6], [59.5, 45], [59.5, 47.6], [59.5, 50.2]].forEach(p => caps.push(p));
-    caps.forEach(([a, b]) => f.rect(x(a), y(b), 1.4 * k, 0.8 * k, { r: 1.5, fill: C.rail }));
+    caps.forEach(([a, b]) => f.rect(x(a), y(b), 1.4 * k, 0.8 * k, { r: 1.5, fill: C.copper }));
     // 接插件
     f.path(`M${x(-1)},${y(40)} H${x(6.3)} V${y(49)} H${x(-1)} a10,10 0 0 1 -10,-10 V${y(40) + 10} a10,10 0 0 1 10,-10 Z`, { fill: C.white, tone: 'ink', w: 1.6 }); f.rect(x(-0.9), y(42), 2.6 * k, 5 * k, { r: 6, fill: C.ink }); f.text(x(0.6), y(38.6), 'USB-C', { size: 14, weight: 600 });
     part(27, 1.2, 28, 5); for (let i = 0; i < 30; i++) f.line(x(28.4 + i * 0.87), y(6.2), x(28.4 + i * 0.87), y(7), { tone: 'mut', w: 1.6 }); label(41, 3.7, 'Display, 30 pins');
@@ -254,7 +254,7 @@ export default [
 },
 {
   name: 'kvm-switch', w: 1120, h: 640,
-  aria: 'KVM switch between two computers and one display, keyboard and mouse; the active computer has blue video and USB paths, the idle one is kept awake by stored EDID and a held hot-plug line',
+  aria: 'KVM switch between two computers and one display, keyboard and mouse; the active computer has {accent} video and USB paths, the idle one is kept awake by stored EDID and a held hot-plug line',
   tag: { en: 'KVM switch · who has the desk', zh: 'KVM 切换器 · 现在归哪台电脑用' },
   cap: { en: 'Two switches turn together: one for the picture, one for the keyboard and mouse. The idle computer is not simply cut off. The box keeps answering as if a display and a keyboard were still there, which is why its windows are where you left them when you switch back.', zh: '两个开关一起拨：一个管画面，一个管键盘鼠标。没在用的那台不是直接断开，盒子一直替显示器和键盘应答，电脑以为它们还插着，所以切回去时窗口还在原来的位置。' },
   draw(f) {
@@ -271,23 +271,23 @@ export default [
     const port = (x, y, kind) => { if (kind === 'dp') f.path(`M${x - 9},${y - 14} H${x + 9} V${y + 14} H${x - 3} L${x - 9},${y + 8} Z`, { fill: C.white, tone: 'ink', w: 1.8 }); else f.rect(x - 8, y - 14, 16, 28, { r: 8, fill: C.white, stroke: C.ink, sw: 1.8 }); if (kind === 'dp') f.line(x, y - 8, x, y + 8, { tone: 'ink', w: 2.4 }); else f.line(x, y - 7, x, y + 7, { tone: 'ink', w: 3, cap: 'round' }); };
     const Av = 176, Au = 212, Bv = 436, Bu = 472, vIn = [vy + 26, vy + 94], uIn = [uy + 26, uy + 94], vOut = vy + 60, uOut = uy + 60;
     // B 的线(灰),终点是两块仿真
-    f.arrow([[224, Bv], [330, Bv]], { tone: 'gray', w: 1.8, head: false }); f.arrow([[224, Bu], [330, Bu]], { tone: 'gray', w: 1.8, head: false });
-    f.arrow([[339, Bv], [404, Bv], [404, 306], [428, 306]], { tone: 'gray', w: 1.8, head: false }); f.arrow([[339, Bu], [428, Bu]], { tone: 'gray', w: 1.8, head: false });
+    f.arrow([[224, Bv], [330, Bv]], { tone: 'sand', w: 2, head: false }); f.arrow([[224, Bu], [330, Bu]], { tone: 'sand', w: 2, head: false });
+    f.arrow([[339, Bv], [404, Bv], [404, 306], [428, 306]], { tone: 'sand', w: 2, head: false }); f.arrow([[339, Bu], [428, Bu]], { tone: 'sand', w: 2, head: false });
     // B 到开关那一段:没接通
-    f.arrow([[560, 306], [578, 306], [578, vIn[1]], [mx, vIn[1]]], { tone: 'gray', w: 1.8, head: false }); f.arrow([[560, Bu], [580, Bu], [580, uIn[1]], [mx, uIn[1]]], { tone: 'gray', w: 1.8, head: false });
+    f.arrow([[560, 306], [578, 306], [578, vIn[1]], [mx, vIn[1]]], { tone: 'sand', w: 2, head: false }); f.arrow([[560, Bu], [580, Bu], [580, uIn[1]], [mx, uIn[1]]], { tone: 'sand', w: 2, head: false });
     // A 的线(蓝,走动):画面从左往右,键鼠从右往左
-    f.flow([[224, Av], [321, Av]], { w: 2.4, head: false }); f.flow([[321, Au], [224, Au]], { w: 2.4, head: false });
+    f.flow([[224, Av], [321, Av]], { w: 2.4, head: false }); f.flow([[321, Au], [224, Au]], { w: 2.4, head: false, tone: 'teal' });
     f.line(404, uIn[0] - 8, 404, uIn[0] + 8, { tone: 'white', w: 5 });
-    f.flow([[339, Av], [440, Av], [440, vIn[0]], [mx, vIn[0]]], { w: 2.4, head: false, r: 3 }); f.flow([[mx, uIn[0]], [378, uIn[0]], [378, Au], [339, Au]], { w: 2.4, head: false });
+    f.flow([[339, Av], [440, Av], [440, vIn[0]], [mx, vIn[0]]], { w: 2.4, head: false, r: 3 }); f.flow([[mx, uIn[0]], [378, uIn[0]], [378, Au], [339, Au]], { w: 2.4, head: false, tone: 'teal' });
     mux(mx, vy, 120); mux(mx, uy, 120);
     f.path(`M${mx + 3},${vIn[0]} L${mx + 41},${vOut}`, { tone: 'blue', w: 3 }); f.path(`M${mx + 3},${uIn[0]} L${mx + 41},${uOut}`, { tone: 'blue', w: 3 }); f.circle(mx + 4, vIn[1], 3, { fill: C.white, stroke: C.rail }); f.circle(mx + 4, uIn[1], 3, { fill: C.white, stroke: C.rail });
-    f.flow([[mx + 44, vOut], [761, vOut]], { w: 2.4, head: false }); f.flow([[mx + 73, uOut], [mx + 44, uOut]], { w: 2.4, head: false });
+    f.flow([[mx + 44, vOut], [761, vOut]], { w: 2.4, head: false }); f.flow([[mx + 73, uOut], [mx + 44, uOut]], { w: 2.4, head: false, tone: 'teal' });
     f.text(mx + 22, vy - 8, 'video', { size: 12.5, fill: C.mut, anchor: 'middle' }); f.text(mx + 22, uy - 8, 'USB', { size: 12.5, fill: C.mut, anchor: 'middle' });
     // 按钮带动两个开关
     f.path(`M${mx + 22},${vy + 111} V${uy - 24}`, { tone: 'ink', w: 1.6 }); f.circle(mx + 22, 312, 17, { fill: C.ink }); f.text(mx + 22, 316.5, 'A', { size: 14, weight: 600, fill: C.white, anchor: 'middle' }); f.text(mx + 48, 309, 'one button', { size: 13, weight: 600 }); f.text(mx + 48, 326, 'turns both', { size: 12.5, fill: C.mut });
     // hub
     f.rect(mx + 74, uOut - 30, 66, 60, { r: 8, fill: C.white, stroke: C.ink, sw: 1.8 }); f.text(mx + 107, uOut + 5, 'hub', { size: 13.5, weight: 600, anchor: 'middle' });
-    f.flow([[761, 402], [mx + 140, 402]], { w: 2.4, head: false }); f.flow([[761, 450], [mx + 140, 450]], { w: 2.4, head: false });
+    f.flow([[761, 402], [mx + 140, 402]], { w: 2.4, head: false, tone: 'teal' }); f.flow([[761, 450], [mx + 140, 450]], { w: 2.4, head: false, tone: 'teal' });
     // 仿真块
     const emu = (y, a, b) => { f.rect(428, y, 132, 62, { r: 10, fill: C.zone2, box: 1 }); f.text(494, y + 26, a, { size: 13.5, weight: 600, anchor: 'middle' }); f.text(494, y + 45, b, { size: 12.5, anchor: 'middle' }); };
     emu(275, 'Stand-in display', 'EDID copy, HPD high'); emu(441, 'Stand-in keyboard', 'keeps answering');
@@ -297,16 +297,16 @@ export default [
     // 显示器、键盘、鼠标
     f.flow([[779, vOut], [846, vOut]], { w: 2.4, head: false }); f.rect(848, 116, 248, 156, { r: 12, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(856, 124, 232, 140, { r: 5, fill: C.ink }); f.path('M948,272 L942,304 H1002 L996,272 Z', { fill: C.line }); f.line(920, 304, 1024, 304, { tone: 'ink', w: 3, cap: 'round' });
     f.text(972, 186, 'A’s desktop', { size: 20, weight: 600, fill: C.white, anchor: 'middle' }); f.text(972, 210, '3,840 × 2,160 at 120 Hz', { size: 13, fill: C.darktext, anchor: 'middle' });
-    f.flow([[846, 402], [779, 402]], { w: 2.4, head: false }); f.rect(848, 366, 184, 70, { r: 9, fill: C.white, stroke: C.ink, sw: 2 }); for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) f.rect(857 + c * 16.8, 375 + r * 14, 13, 10, { r: 2, fill: C.line }); f.rect(890, 418, 98, 10, { r: 2, fill: C.line });
-    f.flow([[1070, 478], [1070, 492], [806, 492], [806, 450], [779, 450]], { w: 2.4, head: false }); f.rect(1050, 404, 40, 72, { r: 20, fill: C.white, stroke: C.ink, sw: 2 }); f.line(1070, 414, 1070, 428, { tone: 'ink', w: 3, cap: 'round' });
+    f.flow([[846, 402], [779, 402]], { w: 2.4, head: false, tone: 'teal' }); f.rect(848, 366, 184, 70, { r: 9, fill: C.white, stroke: C.ink, sw: 2 }); for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) f.rect(857 + c * 16.8, 375 + r * 14, 13, 10, { r: 2, fill: C.line }); f.rect(890, 418, 98, 10, { r: 2, fill: C.line });
+    f.flow([[1070, 478], [1070, 492], [806, 492], [806, 450], [779, 450]], { w: 2.4, head: false, tone: 'teal' }); f.rect(1050, 404, 40, 72, { r: 20, fill: C.white, stroke: C.ink, sw: 2 }); f.line(1070, 414, 1070, 428, { tone: 'ink', w: 3, cap: 'round' });
     f.foot(['EDID is the note a display keeps about its own sizes and rates; HPD is the wire that says “something is plugged in”. A plain switch drops both, so the idle computer', 'moves every window and may fall asleep. 4K at 120 Hz fills 25.8 of the 25.9 Gb/s a DisplayPort 1.4 link carries, so the video switch must pass the full rate.'], { y: 580 });
   },
 },
 {
   name: 'lane-budget', w: 1120, h: 620,
-  aria: 'Twenty PCIe lanes leave a processor as twenty lines: eight to a GPU slot, four to an SSD, four to USB4 and four blue ones to a switch chip that has ten lanes hanging behind it',
+  aria: 'Twenty PCIe lanes leave a processor as twenty lines: eight to a GPU slot, four to an SSD, four to USB4 and four {accent} ones to a switch chip that has ten lanes hanging behind it',
   tag: { en: 'PCIe lane budget · one line is one lane', zh: 'PCIe 通道分配 · 一根线就是一条通道' },
-  cap: { en: 'Count the lines. Sixteen of the twenty lanes go straight to a device and can never be crowded. The last four are blue: everything behind the switch chip goes through them, and there are ten lanes waiting on the other side.', zh: '数线就行。二十条里有十六条直通设备，谁也挤不着谁。剩下四条是蓝色的：交换芯片后面的东西都得从这四条过，而那一头排着十条。' },
+  cap: { en: 'Count the lines. Sixteen of the twenty lanes go straight to a device and can never be crowded. The last four are {accent}: everything behind the switch chip goes through them, and there are ten lanes waiting on the other side.', zh: '数线就行。二十条里有十六条直通设备，谁也挤不着谁。剩下四条是{强调}色的：交换芯片后面的东西都得从这四条过，而那一头排着十条。' },
   draw(f) {
     const G = 16 * 128 / 130 / 8, gb = n => (n * G).toFixed(1); // 每条 PCIe 4.0 通道,GB/s,单方向
     const direct = [['GPU slot', 8, 144, 'gpu'], ['SSD 1', 4, 226, 'ssd'], ['USB4 ports', 4, 292, 'usb']], behind = [['SSD 2', 4, 382, 'ssd'], ['SSD 3', 4, 446, 'ssd'], ['10 Gb Ethernet', 1, 502, 'net'], ['Wi-Fi', 1, 546, 'wifi']];
@@ -323,7 +323,7 @@ export default [
     const sx = 420, sw = 128, sy = 372, sh = 182, uy = cpu[3]; f.rect(sx, sy, sw, sh, { r: 14, fill: C.white, stroke: C.ink, sw: 1.8 });
     uy.forEach(y => f.path(`M${x0},${r1(y)} H${sx}`, { tone: 'blue', w: 4, cap: 'butt' }));
     const out = []; let oy = sy + 24; behind.forEach(([, n]) => { const a = Array.from({ length: n }, (_, i) => oy + i * p); out.push(a); oy = a[n - 1] + 26; });
-    behind.forEach(([, n, cy], i) => lanes(n, cy).forEach((y, k) => wire(sx + sw, out[i][k], xd, y, { tone: 'ink' })));
+    behind.forEach(([, n, cy], i) => lanes(n, cy).forEach((y, k) => wire(sx + sw, out[i][k], xd, y, { tone: ['sand', 'sand', 'teal', 'plum'][i] || 'ink' })));
     f.text(sx + sw / 2, sy + sh / 2 - 3, 'PCIe switch', { size: 16, weight: 600, anchor: 'middle' }); f.text(sx + sw / 2, sy + sh / 2 + 17, '4 in, 10 out', { size: 13, fill: C.mut, anchor: 'middle' });
     [uy, ...out].forEach((g, k) => g.forEach(y => f.rect(k ? sx + sw - 5 : sx - 1, y - 2.5, 6, 5, { fill: k ? C.ink : C.blue })));
     // 上行的数
@@ -345,7 +345,7 @@ export default [
 },
 {
   name: 'power-sankey', w: 1120, h: 640,
-  aria: 'Sankey diagram drawn to scale: 15 watts from the adapter split into 7.2 watts stored in the cell, drawn blue, and 7.8 watts that end as heat inside the case',
+  aria: 'Sankey diagram drawn to scale: 15 watts from the adapter split into 7.2 watts stored in the cell, drawn {accent}, and 7.8 watts that end as heat inside the case',
   tag: { en: 'Power Sankey · where 15 W goes', zh: '功率桑基图 · 15 W 去了哪里' },
   cap: { en: 'Ribbon width is watts, one scale for the whole picture, and every split adds up. Losses bend down and out. Whatever does not end in the cell ends as heat, which is the number the thermal design starts from.', zh: '带子多宽就是多少瓦，整张图一个比例，每个分叉都加得回来。损耗往下弯出去。没进电池的最后都变成热，散热设计就从这个数开始算。' },
   draw(f) {
@@ -358,10 +358,10 @@ export default [
     const k = 20, X = [96, 330, 560, 800], bar = 10, top = 130;
     const rib = (x1, y1, x2, y2, w, fill) => { const m = (x1 + x2) / 2; f.path(`M${x1},${r2(y1)} C${m},${r2(y1)} ${m},${r2(y2)} ${x2},${r2(y2)} V${r2(y2 + w * k)} C${m},${r2(y2 + w * k)} ${m},${r2(y1 + w * k)} ${x1},${r2(y1 + w * k)} Z`, { fill }); };
     // 损耗:从主流的下缘弯下去,竖着流出去
-    const drop = (x, y, w, yEnd, label) => { const t = w * k, R = 26; f.path(`M${x},${r2(y)} H${x + 16} a${R + t},${r2(R + t)} 0 0 1 ${r2(R + t)},${r2(R + t)} V${yEnd} h${-t} V${r2(y + t + R)} a${R},${R} 0 0 0 -${R},-${R} H${x} Z`, { fill: C.line }); const cx = x + 16 + R + t / 2; f.path(`M${r2(cx - t / 2 - 7)},${yEnd - 1} h${r2(t + 14)} L${r2(cx)},${r2(yEnd + 8 + t / 2)} Z`, { fill: C.line }); f.text(cx, yEnd + 28 + t / 2, `${w.toFixed(1)} W`, { size: 15, weight: 600, anchor: 'middle' }); f.text(cx, yEnd + 46 + t / 2, label, { size: 12.5, fill: C.mut, anchor: 'middle' }); };
+    const drop = (x, y, w, yEnd, label) => { const t = w * k, R = 26; f.path(`M${x},${r2(y)} H${x + 16} a${R + t},${r2(R + t)} 0 0 1 ${r2(R + t)},${r2(R + t)} V${yEnd} h${-t} V${r2(y + t + R)} a${R},${R} 0 0 0 -${R},-${R} H${x} Z`, { fill: C.clay }); const cx = x + 16 + R + t / 2; f.path(`M${r2(cx - t / 2 - 7)},${yEnd - 1} h${r2(t + 14)} L${r2(cx)},${r2(yEnd + 8 + t / 2)} Z`, { fill: C.line }); f.text(cx, yEnd + 28 + t / 2, `${w.toFixed(1)} W`, { size: 15, weight: 600, anchor: 'middle' }); f.text(cx, yEnd + 46 + t / 2, label, { size: 12.5, fill: C.mut, anchor: 'middle' }); };
     const node = (x, y, w, tone = 'ink') => f.rect(x, y, bar, w * k, { r: 2, fill: col(tone) });
     // 进线
-    const y1 = top; f.rect(X[0] + bar, y1, X[1] - X[0] - bar, IN * k, { fill: C.zone2 });
+    const y1 = top; f.rect(X[0] + bar, y1, X[1] - X[0] - bar, IN * k, { fill: C.sand });
     f.text(24, y1 + 128, '15.0', { size: 30, weight: 600 }); f.text(24, y1 + 152, 'W from', { size: 14, weight: 600 }); f.text(24, y1 + 171, 'USB-C', { size: 14, weight: 600 });
     f.text((X[0] + X[1]) / 2 + 6, y1 + 146, '5 V, 3 A', { size: 15, weight: 600, anchor: 'middle' }); f.text((X[0] + X[1]) / 2 + 6, y1 + 166, 'all the adapter has', { size: 12.5, anchor: 'middle' });
     node(X[0], y1, IN);
@@ -371,7 +371,7 @@ export default [
     f.text(X[2], yc + 66, `${stored}`, { size: 44, weight: 600, fill: C.white }); f.text(X[2] + tw(`${stored}`, 44, 600) + 2, yc + 66, 'W stored', { size: 17, weight: 600, fill: C.white }); f.text(X[2] + 2, yc + 92, 'at this rate, empty to full takes 2 h 40 min', { size: 13.5, fill: C.white });
     // 电芯自己发热:贴着蓝带下缘走一段,再落下去
     rib(X[1] + bar, y1 + stored * k, X[1] + 190, yc + stored * k, cellHeat, C.line);
-    f.rect(X[1] + 190, yc + stored * k, 880 - X[1] - 190, cellHeat * k, { fill: C.line });
+    f.rect(X[1] + 190, yc + stored * k, 880 - X[1] - 190, cellHeat * k, { fill: C.clay });
     f.text(890, yc + stored * k + 12, `${cellHeat} W warms the cell`, { size: 12.5, fill: C.mut });
     rib(X[1] + bar, y1 + cell * k, X[2], ys, sys, C.zone2);
     drop(X[1] + bar, y1 + (cell + sys) * k, loss, 506, 'charger loss');
@@ -379,7 +379,7 @@ export default [
     // 系统
     node(X[2], ys, sys); f.text(X[2] - 14, ys + 58, `${sys} W`, { size: 22, weight: 600, anchor: 'end' }); f.text(X[2] - 14, ys + 78, 'runs the device', { size: 13, anchor: 'end' });
     drop(X[2] + bar, ys + (sys - conv) * k, conv, 506, 'regulator loss');
-    let y = ys, yt = 298; uses.forEach(([n, w, s]) => { rib(X[2] + bar, y, X[3], yt, w, C.zone2); node(X[3], yt, w, 'mut'); const m = yt + w * k / 2, tight = w < 0.7; f.text(X[3] + 24, m + 6, `${w.toFixed(1)} W`, { size: 17, weight: 600 }); f.text(X[3] + 84, m + (tight ? 5 : -1), n, { size: 13.5, weight: 600 }); if (tight) f.text(X[3] + 94 + tw(n, 13.5, 600), m + 5, s, { size: 12.5, fill: C.mut }); else f.text(X[3] + 84, m + 16, s, { size: 12.5, fill: C.mut }); y += w * k; yt += w * k + 25; });
+    let y = ys, yt = 298; uses.forEach(([n, w, s]) => { rib(X[2] + bar, y, X[3], yt, w, C.sand); node(X[3], yt, w, 'mut'); const m = yt + w * k / 2, tight = w < 0.7; f.text(X[3] + 24, m + 6, `${w.toFixed(1)} W`, { size: 17, weight: 600 }); f.text(X[3] + 84, m + (tight ? 5 : -1), n, { size: 13.5, weight: 600 }); if (tight) f.text(X[3] + 94 + tw(n, 13.5, 600), m + 5, s, { size: 12.5, fill: C.mut }); else f.text(X[3] + 84, m + 16, s, { size: 12.5, fill: C.mut }); y += w * k; yt += w * k + 25; });
     // 电池
     f.rect(xe, yc - 8, 58, stored * k + 16, { r: 12, fill: C.white, stroke: C.ink, sw: 2 }); f.rect(xe + 18, yc - 16, 22, 7, { r: 2, fill: C.ink }); f.rect(xe + 7, yc + 60, 44, stored * k - 59 - 1, { r: 7, fill: C.blue });
     f.text(1096, 616, `Heat in the case: ${loss} + ${cellHeat} + ${conv} + ${r1(sum(uses.map(u => u[1])))} = ${heat} W`, { size: 14, weight: 600, anchor: 'end' });
@@ -387,7 +387,7 @@ export default [
 },
 {
   name: 'battery-discharge', w: 1120, h: 610,
-  aria: 'Terminal voltage of one lithium cell against drained capacity at three loads; at 3.2 amps the voltage hits the 3.4 volt cut-off early and the capacity left behind is blue',
+  aria: 'Terminal voltage of one lithium cell against drained capacity at three loads; at 3.2 amps the voltage hits the 3.4 volt cut-off early and the capacity left behind is {accent}',
   tag: { en: 'Battery discharge · three loads, one cut-off', zh: '电池放电曲线 · 三种负载，一条关机线' },
   cap: { en: 'All three curves are the same cell. The grey one is what it would show with nothing connected, and each load pulls it down by current times internal resistance. The device switches off at the flat line, so the heavier the load, the more charge is still in the cell when it does.', zh: '三条曲线是同一颗电芯。灰线是什么都不接时的电压，负载越大，往下掉得越多，掉多少等于电流乘内阻。碰到那条横线设备就关机，所以负载越重，关机时电池里剩得越多。' },
   draw(f) {
@@ -421,9 +421,9 @@ export default [
 },
 {
   name: 'thermal-ladder', w: 1120, h: 600,
-  aria: 'Two temperature ladders from chip junction to room air for the same 2.5 watts, without and with a thermal pad; the gap step falls from 50 to 4 kelvin and is blue',
+  aria: 'Two temperature ladders from chip junction to room air for the same 2.5 watts, without and with a thermal pad; the gap step falls from 50 to 4 kelvin and is {accent}',
   tag: { en: 'Thermal ladder · one gap, 50 degrees', zh: '热阻阶梯 · 一道空气缝差 50 度' },
-  cap: { en: 'Rung height is temperature, and each step is watts times thermal resistance. Start at the room and climb. The outer rungs are identical on both sides, because the same heat has to leave through the same frame; only the blue step moved.', zh: '横档的高低就是温度，每一级等于功率乘热阻，从室温往上爬。左右两边外侧几级一模一样，因为同样多的热都得从同一个铝框出去，变的只有蓝色那一级。' },
+  cap: { en: 'Rung height is temperature, and each step is watts times thermal resistance. Start at the room and climb. The outer rungs are identical on both sides, because the same heat has to leave through the same frame; only the {accent} step moved.', zh: '横档的高低就是温度，每一级等于功率乘热阻，从室温往上爬。左右两边外侧几级一模一样，因为同样多的热都得从同一个铝框出去，变的只有{强调}色那一级。' },
   draw(f) {
     const P = 2.5, room = 35, pad = r1(1e-3 / (3 * 14e-3 * 14e-3)), gap = r1(1 / (1 / (1e-3 / (0.026 * 14e-3 * 14e-3)) + 1 / 22.3));
     const steps = g => [['Junction to case', 4.0], ['Case to frame', g], ['Across the frame', 1.6], ['Frame to air', 3.2]];
@@ -460,9 +460,9 @@ export default [
 },
 {
   name: 'buck-converter', w: 1120, h: 700,
-  aria: 'A synchronous buck converter drawn twice, high switch on and low switch on, with the current loop blue in each, above computed switch-node voltage and inductor current',
+  aria: 'A synchronous buck converter drawn twice, high switch on and low switch on, with the current loop {accent} in each, above computed switch-node voltage and inductor current',
   tag: { en: 'Buck converter · two loops, one current', zh: '降压电路 · 两个回路，一股电流' },
-  cap: { en: 'Same schematic twice, because the circuit is two circuits taking turns. Follow the blue loop: the inductor and the load are in both, the input capacitor only in the left one. The waveforms below are computed from the four numbers in the sub-line.', zh: '同一张原理图画两遍，因为它本来就是两个电路轮流工作。沿着蓝线走：电感和负载两边都有，输入电容只在左边那个回路里。下面的波形由副标题里那几个数算出来。' },
+  cap: { en: 'Same schematic twice, because the circuit is two circuits taking turns. Follow the {accent} loop: the inductor and the load are in both, the input capacitor only in the left one. The waveforms below are computed from the four numbers in the sub-line.', zh: '同一张原理图画两遍，因为它本来就是两个电路轮流工作。沿着{强调}线走：电感和负载两边都有，输入电容只在左边那个回路里。下面的波形由副标题里那几个数算出来。' },
   draw(f) {
     const Vin = VSYS, Vout = 0.9, Lh = 0.47e-6, fs = 2e6, Io = 0.9, D = Vout / Vin, T = 1e9 / fs, ton = D * T, dI = (Vin - Vout) * D / (Lh * fs), hi = Io + dI / 2, lo = Io - dI / 2;
     f.title('The inductor current never stops; only its way home changes', `CPU rail: ${Vin} V in, ${Vout} V out, ${Io} A load, 0.47 µH, 2 MHz, ideal switches`);
@@ -509,7 +509,7 @@ export default [
 },
 {
   name: 'bus-pullup', w: 1120, h: 640,
-  aria: 'One I2C data line with a pull-up resistor and two open-drain devices, and the rise curves for 10, 4.7 and 2.2 kilohm; only 2.2 kilohm, in blue, rises inside 300 nanoseconds',
+  aria: 'One I2C data line with a pull-up resistor and two open-drain devices, and the rise curves for 10, 4.7 and 2.2 kilohm; only 2.2 kilohm, in {accent}, rises inside 300 nanoseconds',
   tag: { en: 'Pull-up sizing · I2C rise time', zh: '上拉电阻怎么选 · I2C 上升沿' },
   cap: { en: 'Nothing on an I2C line drives it high; a resistor does, charging every picofarad on the wire. Too large and the edge is late, too small and the chips cannot pull it low. The ruler at the bottom shows how narrow the window is on this board.', zh: 'I2C 线上没有谁把电平推高，靠的是一个电阻给整条线的电容充电。电阻太大，上升沿就慢；太小，芯片又拉不低。底下那把尺画的就是这块板子上能选的范围，很窄。' },
   draw(f) {
@@ -553,9 +553,9 @@ export default [
 },
 {
   name: 'eye-diagram', w: 1120, h: 640,
-  aria: 'Eye diagram computed from 150 overlaid pseudo-random bit traces with jitter and noise; the hexagonal keep-out mask in the middle is blue and the eye height and width are dimensioned',
+  aria: 'Eye diagram computed from 150 overlaid pseudo-random bit traces with jitter and noise; the hexagonal keep-out mask in the middle is {accent} and the eye height and width are dimensioned',
   tag: { en: 'Eye diagram · the mask stays empty', zh: '眼图 · 中间那块必须空着' },
-  cap: { en: 'Every bit is drawn on top of every other bit, two bit times wide. Where all the traces agree the ink is dark; where they disagree it spreads. The blue hexagon is the keep-out area from the standard, and one trace through it is a failure.', zh: '把所有比特叠在一起画，横向两个比特宽。大家走得一致的地方颜色深，不一致的地方就散开。蓝色六边形是标准规定的禁区，有一条线穿过去就算不合格。' },
+  cap: { en: 'Every bit is drawn on top of every other bit, two bit times wide. Where all the traces agree the ink is dark; where they disagree it spreads. The {accent} hexagon is the keep-out area from the standard, and one trace through it is a failure.', zh: '把所有比特叠在一起画，横向两个比特宽。大家走得一致的地方颜色深，不一致的地方就散开。{强调}色六边形是标准规定的禁区，有一条线穿过去就算不合格。' },
   draw(f) {
     const UI = 1e3 / 480, rnd = rng(11), g = gauss(rnd), N = 150, A = 400;
     // PRBS-7,差分 NRZ,两级低通 + 一个反射回波 + 抖动 + 噪声
@@ -576,7 +576,7 @@ export default [
     f.rect(84, 104, 640, 396, { r: 0, fill: C.zone });
     [-400, 0, 400].forEach(v => { f.line(84, y(v), 724, y(v), { tone: 'line', w: 0.8 }); f.text(74, y(v) + 4.5, v ? (v > 0 ? '+400' : '−400') : '0', { size: 12.5, fill: C.mut, anchor: 'end' }); }); f.text(74, 120, 'mV', { size: 12.5, fill: C.mut, anchor: 'end' });
     // 坐标存成整数(横向一格一个采样点,纵向一格 1 mV),交给外层 <g> 缩放,文件小一半
-    f.raw(`<g transform="translate(84,${y(0)}) scale(${r2(640 / M * 1e4) / 1e4},${(-(y(0) - y(100)) / 100).toFixed(4)})" fill="none" stroke="${C.ink}" stroke-width="1.1" stroke-linejoin="round" opacity="1">`);
+    f.raw(`<g transform="translate(84,${y(0)}) scale(${r2(640 / M * 1e4) / 1e4},${(-(y(0) - y(100)) / 100).toFixed(4)})" fill="none" stroke="${C.tealD}" stroke-width="1.1" stroke-linejoin="round" opacity="1">`);
     all.forEach(p => { let q = Math.round(p[0][1]), d = `M0,${q}l`; for (let j = 1; j <= M; j++) { const v = Math.round(p[j][1]); d += `1,${v - q} `; q = v; } f.raw(`<path d="${d.trim()}" opacity="0.17" vector-effect="non-scaling-stroke"/>`); });
     f.raw('</g>');
     // 模板(USB 2.0 Template 1)
@@ -585,7 +585,7 @@ export default [
     f.axisX(500, 84, 724, x, [[-0.5, '−0.5'], [0, '0'], [0.5, '0.5'], [1, '1'], [1.5, '1.5 bits']]);
     // 右侧:采样点上的电压分布;下侧:过零点的时间分布
     const hist = (vals, lo, hi, n) => { const h = Array(n).fill(0); vals.forEach(v => { const i = Math.floor((v - lo) / (hi - lo) * n); if (i >= 0 && i < n) h[i]++; }); return h; };
-    const hv = hist(mid, -560, 560, 56), mv = Math.max(...hv); hv.forEach((c, i) => { if (c) f.rect(732, y(-560 + (i + 1) * 20) + 0.5, 74 * c / mv, 396 / 56 - 1, { fill: C.ink }); });
+    const hv = hist(mid, -560, 560, 56), mv = Math.max(...hv); hv.forEach((c, i) => { if (c) f.rect(732, y(-560 + (i + 1) * 20) + 0.5, 74 * c / mv, 396 / 56 - 1, { fill: C.teal }); });
     f.text(732, 96, 'level at mid-bit', { size: 12.5, fill: C.mut });
     const ht = hist(cross, -0.5, 1.5, 160), mt = Math.max(...ht); ht.forEach((c, i) => { if (c) f.rect(84 + i * 4 + 0.5, 536, 3, 42 * c / mt, { fill: C.ink }); }); f.line(84, 535, 724, 535, { tone: 'gray' });
     f.text(x(0.5), 560, 'when each trace crosses zero', { size: 12.5, fill: C.mut, anchor: 'middle' });
@@ -597,7 +597,7 @@ export default [
 },
 {
   name: 'emi-scan', w: 1120, h: 620,
-  aria: 'Radiated emission spectrum from 30 MHz to 1 GHz against the EN 55032 class B limit at 3 metres; the third harmonic of the pixel clock is over the line and blue',
+  aria: 'Radiated emission spectrum from 30 MHz to 1 GHz against the EN 55032 class B limit at 3 metres; the third harmonic of the pixel clock is over the line and {accent}',
   tag: { en: 'EMI pre-scan · one clock, one bad harmonic', zh: '辐射预扫 · 一个时钟，一根超标的谐波' },
   cap: { en: 'The staircase is the limit, the jagged line is the box. The small ticks mark every multiple of one clock, which is how you find out who is talking. A peak that lands on a tick belongs to that clock; a peak that does not needs another suspect.', zh: '台阶是限值，锯齿线是这台机器。下面一排小刻度是同一个时钟的各次谐波，靠它找出是谁在发射：峰正好落在刻度上，就是这个时钟；落不上，就得换个嫌疑对象。' },
   draw(f) {
@@ -630,9 +630,9 @@ export default [
 },
 {
   name: 'pdn-impedance', w: 1120, h: 640,
-  aria: 'Power delivery impedance of the CPU rail against frequency on log axes, computed from regulator, bulk, ceramic and package capacitors; the anti-resonance peak above the flat target is blue',
+  aria: 'Power delivery impedance of the CPU rail against frequency on log axes, computed from regulator, bulk, ceramic and package capacitors; the anti-resonance peak above the flat target is {accent}',
   tag: { en: 'PDN impedance · one peak over target', zh: '电源阻抗曲线 · 一个峰超了目标' },
-  cap: { en: 'Each thin line is one group of capacitors alone: it falls, bottoms out, then climbs because every capacitor is also a small inductor. The thick line is all of them in parallel. Where one group is already an inductor and the next still a capacitor, the two ring and the impedance rises: that hill is blue.', zh: '每条细线是一组电容单独的阻抗：先下降，到底，再上升，因为每颗电容同时也是一个小电感。粗线是它们并在一起的结果。前一组已经变成电感、后一组还是电容的地方会互相谐振，阻抗反而鼓起来，就是蓝色那座山。' },
+  cap: { en: 'Each thin line is one group of capacitors alone: it falls, bottoms out, then climbs because every capacitor is also a small inductor. The thick line is all of them in parallel. Where one group is already an inductor and the next still a capacitor, the two ring and the impedance rises: that hill is {accent}.', zh: '每条细线是一组电容单独的阻抗：先下降，到底，再上升，因为每颗电容同时也是一个小电感。粗线是它们并在一起的结果。前一组已经变成电感、后一组还是电容的地方会互相谐振，阻抗反而鼓起来，就是{强调}色那座山。' },
   draw(f) {
     // 复数阻抗,单位 Ω;每组写成 R + jωL + 1/jωC
     const cx = (r, i) => [r, i], add = (a, b) => [a[0] + b[0], a[1] + b[1]], inv = a => { const d = a[0] ** 2 + a[1] ** 2; return [a[0] / d, -a[1] / d]; }, abs = a => Math.hypot(...a);
@@ -663,9 +663,9 @@ export default [
 },
 {
   name: 'signal-chain', w: 1120, h: 660,
-  aria: 'Signal chain of a laser dust sensor in six stages from scattered light to the number on screen, with the waveform at every stage, one small particle traced in blue, and the noise added per stage below',
+  aria: 'Signal chain of a laser dust sensor in six stages from scattered light to the number on screen, with the waveform at every stage, one small particle traced in {accent}, and the noise added per stage below',
   tag: { en: 'Signal chain · one particle to one number', zh: '信号链 · 一颗灰尘怎么变成一个数' },
-  cap: { en: 'The same 2 ms in every box, computed once and passed along. The blue pulse is one 0.3 µm particle, the smallest the sensor must see. Under each stage: how much noise it adds and how much there is in total so far.', zh: '每个格子里是同一段 2 毫秒，算一次，一级一级往后传。蓝色那个小鼓包是一颗 0.3 微米的颗粒，传感器至少要看得见它。每一级下面写着它加了多少噪声，累计到多少。' },
+  cap: { en: 'The same 2 ms in every box, computed once and passed along. The {accent} pulse is one 0.3 µm particle, the smallest the sensor must see. Under each stage: how much noise it adds and how much there is in total so far.', zh: '每个格子里是同一段 2 毫秒，算一次，一级一级往后传。{强调}色那个小鼓包是一颗 0.3 微米的颗粒，传感器至少要看得见它。每一级下面写着它加了多少噪声，累计到多少。' },
   draw(f) {
     const q = 1.602e-19, kT = 4.14e-21, B = 40e3, Ib = 50e-9, Rf = 1e6, Rng = rng(29), g = gauss(Rng);
     // 折算到输入端的噪声电流,pA 有效值
@@ -714,7 +714,7 @@ export default [
 },
 {
   name: 'bringup-ladder', w: 1120, h: 704,
-  aria: 'Nine steps of a first power-on in order, each with the expected reading, the reason to stop and the supply current; the first power-on with a 200 mA limit is blue',
+  aria: 'Nine steps of a first power-on in order, each with the expected reading, the reason to stop and the supply current; the first power-on with a 200 mA limit is {accent}',
   tag: { en: 'Bring-up ladder · first power-on', zh: '新板上电九步 · 每步看什么' },
   cap: { en: 'Go down one rung at a time and stop at the first one that does not match. The bars on the right are what the bench supply shows: a healthy board climbs the same stairs every time, so the current alone tells you roughly how far it got.', zh: '一级一级往下走，哪一级对不上就停在哪一级。右边的横条是稳压电源上的读数：好板子每次都走同样的台阶，光看电流就大概知道它走到了哪一步。' },
   draw(f) {
@@ -753,9 +753,9 @@ export default [
 },
 {
   name: 'pin-mux', w: 1120, h: 660,
-  aria: 'Nine pads of a processor with four alternate functions each; two sensors want the same pads, and moving the UART two pairs down, in blue, lets both keep their bus',
+  aria: 'Nine pads of a processor with four alternate functions each; two sensors want the same pads, and moving the UART two pairs down, in {accent}, lets both keep their bus',
   tag: { en: 'Pin mux · two functions, one pad', zh: '引脚复用 · 两个功能抢一个脚' },
-  cap: { en: 'One row is one physical pad, and it can only be one thing at a time. The filled cell is the choice. The dashed cells are what the laser sensor wanted first and could not have, and the blue ones are where it went. The strip at the bottom is the same table as the register sees it.', zh: '一行是一个实实在在的焊盘，同一时间只能当一样东西用，填实的格子就是选中的功能。虚线格是激光传感器原来想用、但被占了的位置，蓝色是它最后去的地方。最下面一条是同一张表在寄存器里的样子。' },
+  cap: { en: 'One row is one physical pad, and it can only be one thing at a time. The filled cell is the choice. The dashed cells are what the laser sensor wanted first and could not have, and the {accent} ones are where it went. The strip at the bottom is the same table as the register sees it.', zh: '一行是一个实实在在的焊盘，同一时间只能当一样东西用，填实的格子就是选中的功能。虚线格是激光传感器原来想用、但被占了的位置，{强调}色是它最后去的地方。最下面一条是同一张表在寄存器里的样子。' },
   draw(f) {
     f.title('The laser sensor moves to PA4 and PA5, and both sensors keep their bus', 'main SoC, first nine pads of port A; every pad carries one of four functions, the filled cell is selected');
     const P = [['G21', ['GPIO', 'I2C1_SCL', 'UART3_TX', 'PWM2'], 1], ['G20', ['GPIO', 'I2C1_SDA', 'UART3_RX', 'PWM3'], 1], ['H21', ['GPIO', 'SPI1_CLK', 'CAN0_TX', 'PWM4'], 0], ['H20', ['GPIO', 'SPI1_MOSI', 'CAN0_RX', 'PWM5'], 3], ['J22', ['GPIO', 'SPI1_CS0', 'UART3_TX', 'none'], 2], ['J21', ['GPIO', 'SPI1_MISO', 'UART3_RX', 'none'], 2], ['K20', ['GPIO', 'I2S1_BCLK', 'SPI2_CLK', 'PWM6'], 1], ['K19', ['GPIO', 'I2S1_LRCK', 'SPI2_MOSI', 'PWM7'], 1], ['L21', ['GPIO', 'I2S1_SDO', 'SPI2_MISO', 'none'], 1]];
@@ -768,7 +768,7 @@ export default [
       f.rect(163, y - 8, 16, 16, { r: 3, fill: moved ? C.blue : C.white, stroke: moved ? C.blue : C.ink, sw: 1.6 }); f.text(214, y + 5, ball, { size: 12.5, fill: C.mut, anchor: 'middle' });
       if (i) f.line(196, y - rh / 2, 800, y - rh / 2, { tone: 'line', w: 0.8 });
       fn.forEach((n, j) => { const x = cx(j), on = j === sel, lost = j === 2 && i < 2;
-        if (on) f.rect(x, y - 15, cw, 30, { r: 8, fill: moved ? C.blue : C.ink, box: 1 }); else if (lost) f.rect(x, y - 15, cw, 30, { r: 8, fill: C.white, stroke: C.mut, sw: 1.3, dash: '4 4', box: 1 });
+        if (on) f.rect(x, y - 15, cw, 30, { r: 8, fill: moved ? C.blue : C[{ I2C: 'teal', UAR: 'sand', I2S: 'plum', PWM: 'clay', SPI: 'mist' }[n.slice(0, 3)] || 'sage'], box: 1 }); else if (lost) f.rect(x, y - 15, cw, 30, { r: 8, fill: C.white, stroke: C.mut, sw: 1.3, dash: '4 4', box: 1 });
         if (n === 'none') f.mark(x + cw / 2, y, 'dash'); else f.text(x + cw / 2, y + 4.8, n, { size: 13, weight: on ? 600 : 400, fill: on ? C.white : lost ? C.ink : C.mut, anchor: 'middle' }); });
     });
     // 搬家:走第 2、3 列之间的空当
